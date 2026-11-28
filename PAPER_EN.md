@@ -211,12 +211,46 @@ python3.11 x18_formal.py         # mirror inversion + Yukawa + instanton anchor 
 python3.11 x18_discover.py 11    # push to j+k<=11, output 38 new numbers
 python3.11 x18_exact.py          # Fraction zero-floating exact integrality proof
 python3.11 x18_symbolic_proof.py # 10 symbolic identity proofs
+python3.11 semantic_l1_l2.py     # semantic L1+L2: charge matrix and period coefficients
+python3.11 semantic_l3.py        # semantic L3: Yukawa coefficient derivation
 python3.11 verify_levels.py      # eight-level verification suite, ~25 s
 python3.11 metric_reconstruct2.py # X8 metric, curvature, monodromy
 python3.11 flux_scan3.py         # KKLT vacuum scan
 ```
 
-> Key files: x18_formal.py / x18_exact.py / x18_symbolic_proof.py (Pillar II); symbolic_geometry2.py / metric_reconstruct2.py (Pillar I); verify_levels.py (eight-level verification); results2/verification/verification_report.json (machine evidence).
+> Key files: x18_formal.py / x18_exact.py / x18_symbolic_proof.py (Pillar II); symbolic_geometry2.py / metric_reconstruct2.py (Pillar I); semantic_l1_l2.py / semantic_l3.py (semantic layer); verify_levels.py (eight-level verification); results2/verification/verification_report.json (machine evidence).
+
+# Appendix B　Semantic formalization: from transcribed premises to independent derivation
+
+§7 acknowledges that "engine semantics are not fully formalized": the `T₁–T₄` coefficients and mirror coordinates were transcribed from CFKMP. This appendix pushes that premise upward through three layers, all with exact sympy verification and machine-checkable output. Scripts: `semantic_l1_l2.py` (L1+L2), `semantic_l3.py` (L3).
+
+**L1 — coordinate layer (complete).** From the defining polynomial
+
+$$p=x_1^{18}+x_2^{18}+x_3^{18}+x_4^3+x_5^2-18\psi\,x_1x_2x_3x_4x_5-3\phi\,x_1^6x_2^6x_3^6$$
+
+and weights $(1,1,1,6,9)$, build the 7×5 monomial exponent matrix $V$. Its left nullspace gives the two GKZ charge vectors (matching CFKMP):
+
+$$l^A=(-1,-1,-1,-6,-9,18,0),\qquad l^B=(-1,-1,-1,0,0,0,3)$$
+
+Verify $l\cdot V=0$ and the Calabi–Yau condition $\sum l_i=0$ (automatic). From GKZ monomial coordinates $z^A,z^B$ derive the LCSL relations $z^A X_1^3 X_2=1$, $z^B/X_2=-1$, with $X_1=(18\psi)^6/(3\phi)$, $X_2=(3\phi)^3$; also $\rho^6=(18\psi)^6/1296$ and $X_1=432\rho^6/\phi$. **6/6 PROVED.**
+
+**L2 — period layer (complete).** The K3 fibre of $X_{18}$ is $\mathbb P^2_{(1,2,3)}[6]$; its GKZ charge vector $(-1,-2,-3,6)$ directly yields the fundamental-period coefficients
+
+$$C_k=\frac{(6k)!}{k!\,(2k)!\,(3k)!}$$
+
+matching the hard-coded values in `x18_formal.py` entry by entry (k=0..8, after removing the $(-1)^k$ convention). Also prove $k!/(n!^3(k-3n)!)=\binom{k}{3n}(3n)!/(n!^3)$ for $u_k$ and the GKZ negative-part structure of the $N_k$ second sum. **6/6 PROVED.**
+
+**L3 — Yukawa coefficient layer (complete).** CFKMP §7.1 obtains four Yukawa closed forms from the Jacobian-ring calculation $\partial_\alpha p\,\partial_\beta p\,\partial_\gamma p\simeq y_{\alpha\beta\gamma}\,h/\langle h\rangle$ plus period normalization. This appendix does not redo the Jacobian-ring reduction; instead, starting from those four closed forms, the chain rule $\partial_{t_1}=P_1\psi\partial_\psi+Q_1\phi\partial_\phi$ and the three identities from L1/L2 expand $y_{111}$ as
+
+$$y_{111}=y_{\psi\psi\psi}\psi^3P_1^3+3y_{\psi\psi\phi}\psi^2\phi P_1^2Q_1+3y_{\psi\phi\phi}\psi\phi^2P_1Q_1^2+y_{\phi\phi\phi}\phi^3Q_1^3$$
+
+Using $(18\psi)^{18}=1/(w_1^3w_2)$, $\phi^3=1/(27w_2)$, $1/(\tilde\phi^3-1)=27\cdot432^3w_1^3w_2/D$, we derive exactly the four coefficients in `x18_formal.py`:
+
+$$T_1=-\frac{i\,27\cdot432^3}{18^3\cdot1536\,\pi^3},\quad T_2=-\frac{27i\,432^3}{128\pi^3\,18^2}w_1,\quad T_3=-\frac{27i\,432^3}{32\pi^3\,18}w_1^2,\quad T_4=-\frac{9i}{8\pi^3}\left(\frac{432^3w_1^3}{D}-\frac{1}{1-27w_2}\right)$$
+
+Fractional powers are handled by treating $u=\psi^{18}$, $v=\phi^3$ as independent symbols—no numerical root-taking. **11/11 PROVED**; numerical agreement with `x18_formal.py` to relative error $\le 6\times10^{-17}$.
+
+**Remaining boundary (unchanged).** L3 still starts from CFKMP's four Yukawa closed forms; the Jacobian-ring reduction and normalization constants are not recomputed here, and the GKZ → periods → Yukawa analytic-inversion chain is not formalized in Lean/Coq. This work therefore upgrades "pure transcription" to "algebraic derivation from a literature theorem", but does not yet reconstruct the whole chain independently from the defining polynomial. Full semantic formalization remains open.
 
 ---
 

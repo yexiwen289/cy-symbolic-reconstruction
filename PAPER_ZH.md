@@ -208,12 +208,46 @@ python3.11 x18_formal.py        # 镜像映射 + Yukawa + 瞬子数锚定自检
 python3.11 x18_discover.py 11   # 推进到 j+k≤11，输出 38 个新数
 python3.11 x18_exact.py         # Fraction 零浮点精确整数性证明
 python3.11 x18_symbolic_proof.py# 10 项符号恒等式证明
+python3.11 semantic_l1_l2.py    # 语义层 L1+L2：电荷矩阵与周期系数推导
+python3.11 semantic_l3.py       # 语义层 L3：Yukawa 系数推导
 python3.11 verify_levels.py     # 八层验证套件，约 25 秒
 python3.11 metric_reconstruct2.py # X₈ 度规、曲率、单值群
 python3.11 flux_scan3.py        # KKLT 真空扫描
 ```
 
-> 关键文件：x18_formal.py / x18_exact.py / x18_symbolic_proof.py（支柱二）；symbolic_geometry2.py / metric_reconstruct2.py（支柱一）；verify_levels.py（八层验证）；results2/verification/verification_report.json（机器证据）。
+> 关键文件：x18_formal.py / x18_exact.py / x18_symbolic_proof.py（支柱二）；symbolic_geometry2.py / metric_reconstruct2.py（支柱一）；semantic_l1_l2.py / semantic_l3.py（语义层）；verify_levels.py（八层验证）；results2/verification/verification_report.json（机器证据）。
+
+# 附录 B　语义层形式化：从转写前提到独立推导
+
+正文 §7 承认的边界之一是“引擎语义未完全形式化”：`T₁–T₄` 系数与镜像坐标原是从 CFKMP 转写而来。本附录把这个前提向上推进三层，全部以 sympy 精确符号验证，机器可检验。脚本：`semantic_l1_l2.py`（L1+L2）、`semantic_l3.py`（L3）。
+
+**L1　坐标层（完成）。** 从定义多项式
+
+$$p=x_1^{18}+x_2^{18}+x_3^{18}+x_4^3+x_5^2-18\psi\,x_1x_2x_3x_4x_5-3\phi\,x_1^6x_2^6x_3^6$$
+
+与权重 $(1,1,1,6,9)$ 构造 7×5 单项式指数矩阵 $V$。求其左零空间得两个 GKZ 电荷向量（与 CFKMP 一致）：
+
+$$l^A=(-1,-1,-1,-6,-9,18,0),\qquad l^B=(-1,-1,-1,0,0,0,3)$$
+
+验证 $l\cdot V=0$ 与 Calabi–Yau 条件 $\sum l_i=0$（后者自动成立）。由 GKZ 单项式坐标 $z^A,z^B$ 推出 LCSL 坐标关系 $z^A X_1^3 X_2=1$、$z^B/X_2=-1$，其中 $X_1=(18\psi)^6/(3\phi)$、$X_2=(3\phi)^3$；并验证 $\rho^6=(18\psi)^6/1296$、$X_1=432\rho^6/\phi$。**6/6 PROVED。**
+
+**L2　周期层（完成）。** $X_{18}$ 的 K3 纤维是 $\mathbb P^2_{(1,2,3)}[6]$，其 GKZ 电荷向量 $(-1,-2,-3,6)$ 直接给出基础周期系数
+
+$$C_k=\frac{(6k)!}{k!\,(2k)!\,(3k)!}$$
+
+与 `x18_formal.py` 硬编码值（去 $(-1)^k$ 符号）逐项精确相等（k=0..8）。同时证明 $u_k$ 系数 $k!/(n!^3(k-3n)!)=\binom{k}{3n}(3n)!/(n!^3)$，以及 $N_k$ 第二和系数的 GKZ 负部结构。**6/6 PROVED。**
+
+**L3　Yukawa 系数层（完成）。** CFKMP §7.1 由 Jacobian ring 计算 $\partial_\alpha p\,\partial_\beta p\,\partial_\gamma p\simeq y_{\alpha\beta\gamma}\,h/\langle h\rangle$ 配合周期归一化给出四个 Yukawa 闭式。本附录不重做 Jacobian ring 约化，而是从这四个闭式出发，用链式法则 $\partial_{t_1}=P_1\psi\partial_\psi+Q_1\phi\partial_\phi$ 与 L1/L2 的三条恒等式，把 $y_{111}$ 展开为 $T_1P_1^3/D+3T_2P_1^2Q_1/D+\cdots$。
+
+$$y_{111}=y_{\psi\psi\psi}\psi^3P_1^3+3y_{\psi\psi\phi}\psi^2\phi P_1^2Q_1+3y_{\psi\phi\phi}\psi\phi^2P_1Q_1^2+y_{\phi\phi\phi}\phi^3Q_1^3$$
+
+利用 $(18\psi)^{18}=1/(w_1^3w_2)$、$\phi^3=1/(27w_2)$、$1/(\tilde\phi^3-1)=27\cdot432^3w_1^3w_2/D$，精确推出 `x18_formal.py` 的四个系数：
+
+$$T_1=-\frac{i\,27\cdot432^3}{18^3\cdot1536\,\pi^3},\quad T_2=-\frac{27i\,432^3}{128\pi^3\,18^2}w_1,\quad T_3=-\frac{27i\,432^3}{32\pi^3\,18}w_1^2,\quad T_4=-\frac{9i}{8\pi^3}\left(\frac{432^3w_1^3}{D}-\frac{1}{1-27w_2}\right)$$
+
+分数幂以 $u=\psi^{18}$、$v=\phi^3$ 为独立符号处理，无数值开方。**11/11 PROVED**；与 `x18_formal.py` 系数数值对照相对误差 $\le 6\times10^{-17}$。
+
+**剩余边界（未缩小）。** L3 的起点仍是 CFKMP 的四个 Yukawa 闭式，其 Jacobian ring 约化与归一化常数未在本工作重做；GKZ→周期→Yukawa 的解析反演链亦未在 Lean/Coq 中形式化。因此本次推进把“纯转写”升级为“从文献定理经代数推导”，但尚未达到从定义多项式独立重建全链。完整语义层形式化仍是开放问题。
 
 ---
 
