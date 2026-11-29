@@ -1,8 +1,8 @@
 # Composite-Basis Anchoring: Reconstructing Calabi–Yau Moduli Spaces from Picard–Fuchs Data
 
-Paper: [Chinese](PAPER_ZH.md) · [English](PAPER_EN.md) · [PDF ZH](PAPER_ZH.pdf) · [PDF EN](PAPER_EN.pdf)
+Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](../PAPER_ZH.pdf) · [PDF EN](../PAPER_EN.pdf)
 
-**Language**: [中文版 README](README_ZH.md) · [English README](README_EN.md) · [full bilingual index / 全仓库双语对照](LANGUAGE.md)
+**Language**: [中文版 README](../zh/README.md) · [English README](README.md) · [full bilingual index / 全仓库双语对照](../LANGUAGE.md)
 
 > **One-sentence positioning**: the method is an **inversion machine, not a discovery machine** — given the PF/GKZ data of a known CY, it inevitably inverts to its known instanton numbers. Its value lies in: for orders not yet computed in the literature, a verifiable pipeline yields **new enumerations** (not new physics); and negative controls show that "high R² ≠ discovering physics".
 

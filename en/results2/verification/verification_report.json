@@ -1,0 +1,1803 @@
+{
+  "generated_at": "2026-11-29 08:39:54",
+  "overall_status": "PASS",
+  "levels": {
+    "L0": {
+      "title": "基础代数与截断校验",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "L0.1a 幂级数加法/乘法手算验算",
+          "status": "PASS",
+          "metrics": {
+            "add_exact": 1.0,
+            "mul_exact": 1.0
+          },
+          "detail": {
+            "add_got": {
+              "(0, 0)": {
+                "num": 5,
+                "den": 1
+              },
+              "(1, 0)": {
+                "num": 7,
+                "den": 1
+              },
+              "(0, 1)": {
+                "num": 9,
+                "den": 1
+              }
+            },
+            "mul_got": {
+              "(0, 0)": {
+                "num": 4,
+                "den": 1
+              },
+              "(1, 0)": {
+                "num": 13,
+                "den": 1
+              },
+              "(0, 1)": {
+                "num": 18,
+                "den": 1
+              },
+              "(2, 0)": {
+                "num": 10,
+                "den": 1
+              },
+              "(1, 1)": {
+                "num": 27,
+                "den": 1
+              },
+              "(0, 2)": {
+                "num": 18,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "L0.1b 变量替换 compose 手算验算",
+          "status": "PASS",
+          "metrics": {
+            "compose_exact": 1.0
+          },
+          "detail": {
+            "compose_got": {
+              "(0, 0)": {
+                "num": 1,
+                "den": 1
+              },
+              "(1, 0)": {
+                "num": 2,
+                "den": 1
+              },
+              "(2, 0)": {
+                "num": 2,
+                "den": 1
+              },
+              "(0, 1)": {
+                "num": 3,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "L0.1c invp / exp∘log 环公理",
+          "status": "PASS",
+          "metrics": {
+            "invp_exact": 1.0,
+            "exp_log_exact": 1.0
+          },
+          "detail": {
+            "inv_got": {
+              "(0, 0)": {
+                "num": 1,
+                "den": 1
+              },
+              "(1, 0)": {
+                "num": 2,
+                "den": 1
+              },
+              "(2, 0)": {
+                "num": 4,
+                "den": 1
+              },
+              "(3, 0)": {
+                "num": 8,
+                "den": 1
+              },
+              "(4, 0)": {
+                "num": 16,
+                "den": 1
+              },
+              "(5, 0)": {
+                "num": 32,
+                "den": 1
+              },
+              "(6, 0)": {
+                "num": 64,
+                "den": 1
+              }
+            },
+            "exp_log_low": {
+              "(0, 0)": {
+                "num": 1,
+                "den": 1
+              },
+              "(1, 0)": {
+                "num": 1,
+                "den": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "L0.1d 截断阶提升低阶系数不变 (N=8→12)",
+          "status": "PASS",
+          "metrics": {
+            "low_order_coeff_drift": 0.0,
+            "max_abs_drift": 0.0
+          },
+          "detail": null
+        },
+        {
+          "name": "L0.2a HAE 复合基 Li3:Li2 固定比例无漂移",
+          "status": "PASS",
+          "metrics": {
+            "c_Li3": 0.016125767216599748,
+            "c_uLi2": 0.10132118364233778,
+            "ratio": 0.15915494309189537,
+            "target_1_over_2pi": 0.15915494309189535,
+            "abs_err": 2.7755575615628914e-17
+          },
+          "detail": null
+        },
+        {
+          "name": "L0.2b 复合基可区分 / 无重复定义",
+          "status": "PASS",
+          "metrics": {
+            "num_HAE_blocks": 9.0,
+            "expected": 9.0,
+            "unique_labels": 1.0,
+            "max_offdiag_cosine": 0.8281723430436838
+          },
+          "detail": {
+            "HAE_labels": [
+              "HAE[0,1]",
+              "HAE[0,2]",
+              "HAE[0,3]",
+              "HAE[1,0]",
+              "HAE[1,1]",
+              "HAE[1,2]",
+              "HAE[2,0]",
+              "HAE[2,1]",
+              "HAE[3,0]"
+            ]
+          }
+        },
+        {
+          "name": "L0.3 最小二乘/OMP 训练残差基线",
+          "status": "PASS",
+          "metrics": {
+            "r2_train": 1.0,
+            "final_rel_residual": 7.784879485894656e-16,
+            "max_abs_err": 1.7053025658242404e-13,
+            "threshold_rel": 1e-08,
+            "n_terms_selected": 14.0
+          },
+          "detail": null
+        }
+      ],
+      "artifacts": []
+    },
+    "L1": {
+      "title": "整数性校验 (HAD-SR 核心标识)",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "L1 全范围整数性检验 (浮点偏差 + Fraction 分母)",
+          "status": "PASS",
+          "metrics": {
+            "total": 66.0,
+            "passed": 66.0,
+            "outliers": 0.0,
+            "eps_low_EPS1": 1e-09,
+            "eps_high_EPS2": 1e-06,
+            "hard_cap": 0.001,
+            "max_abs_dev": 1.794051759824838e-18,
+            "max_rel_dev": 3.3223180737497003e-21,
+            "exact_all_denominator_1": 1.0
+          },
+          "detail": {
+            "table": [
+              {
+                "beta": "(1,0)",
+                "j": 1.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 2.7369110631344083e-47,
+                "rel_dev": 5.068353820619274e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,1)",
+                "j": 1.0,
+                "k": 1.0,
+                "n_hat": -1080.0,
+                "nearest_int": -1080.0,
+                "abs_dev": 2.7369110631344083e-47,
+                "rel_dev": 2.534176910309637e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,0)",
+                "j": 2.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 3.2870301868244244e-45,
+                "rel_dev": 6.087092938563748e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,2)",
+                "j": 1.0,
+                "k": 2.0,
+                "n_hat": 2700.0,
+                "nearest_int": 2700.0,
+                "abs_dev": 5.473822126268817e-47,
+                "rel_dev": 2.02734152824771e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,1)",
+                "j": 2.0,
+                "k": 1.0,
+                "n_hat": 143370.0,
+                "nearest_int": 143370.0,
+                "abs_dev": 2.0318827732709848e-44,
+                "rel_dev": 1.4172300852835216e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,0)",
+                "j": 3.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 3.786625932288979e-43,
+                "rel_dev": 7.012270244979591e-46,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,3)",
+                "j": 1.0,
+                "k": 3.0,
+                "n_hat": -17280.0,
+                "nearest_int": -17280.0,
+                "abs_dev": 2.45227231256843e-45,
+                "rel_dev": 1.4191390697733969e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,2)",
+                "j": 2.0,
+                "k": 2.0,
+                "n_hat": -574560.0,
+                "nearest_int": -574560.0,
+                "abs_dev": 2.802596928649634e-44,
+                "rel_dev": 4.87781420330276e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,1)",
+                "j": 3.0,
+                "k": 1.0,
+                "n_hat": 204071184.0,
+                "nearest_int": 204071184.0,
+                "abs_dev": 4.663521289272991e-42,
+                "rel_dev": 2.2852424324999216e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(4,0)",
+                "j": 4.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 1.6501280179229576e-41,
+                "rel_dev": 3.055792625783255e-44,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,4)",
+                "j": 1.0,
+                "k": 4.0,
+                "n_hat": 154440.0,
+                "nearest_int": 154440.0,
+                "abs_dev": 2.1720126197034665e-44,
+                "rel_dev": 1.4063795776375721e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,3)",
+                "j": 2.0,
+                "k": 3.0,
+                "n_hat": 5051970.0,
+                "nearest_int": 5051970.0,
+                "abs_dev": 1.1210387714598537e-43,
+                "rel_dev": 2.219013120544765e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,2)",
+                "j": 3.0,
+                "k": 2.0,
+                "n_hat": 74810520.0,
+                "nearest_int": 74810520.0,
+                "abs_dev": 3.354148004207882e-41,
+                "rel_dev": 4.483524515279244e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(4,1)",
+                "j": 4.0,
+                "k": 1.0,
+                "n_hat": 21772947555.0,
+                "nearest_int": 21772947555.0,
+                "abs_dev": 3.03057137321371e-39,
+                "rel_dev": 1.3918976131083185e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(5,0)",
+                "j": 5.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 7.829262574222675e-37,
+                "rel_dev": 1.4498634396708658e-39,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,5)",
+                "j": 1.0,
+                "k": 5.0,
+                "n_hat": -1640520.0,
+                "nearest_int": -1640520.0,
+                "abs_dev": 1.0089348943138683e-43,
+                "rel_dev": 6.150092009325509e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,4)",
+                "j": 2.0,
+                "k": 4.0,
+                "n_hat": -57879900.0,
+                "nearest_int": -57879900.0,
+                "abs_dev": 5.919084713308027e-42,
+                "rel_dev": 1.0226494367315816e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,3)",
+                "j": 3.0,
+                "k": 3.0,
+                "n_hat": -913383000.0,
+                "nearest_int": -913383000.0,
+                "abs_dev": 2.4106817741472693e-40,
+                "rel_dev": 2.639289076047254e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(4,2)",
+                "j": 4.0,
+                "k": 2.0,
+                "n_hat": -49933059660.0,
+                "nearest_int": -49933059660.0,
+                "abs_dev": 3.948926334793622e-38,
+                "rel_dev": 7.908440543564364e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(5,1)",
+                "j": 5.0,
+                "k": 1.0,
+                "n_hat": 1076518252152.0,
+                "nearest_int": 1076518252152.0,
+                "abs_dev": 1.2519014836257362e-36,
+                "rel_dev": 1.162917099754824e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(6,0)",
+                "j": 6.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 8.61402259808033e-35,
+                "rel_dev": 1.5951893700148759e-37,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,6)",
+                "j": 1.0,
+                "k": 6.0,
+                "n_hat": 19369800.0,
+                "nearest_int": 19369800.0,
+                "abs_dev": 1.1658803223182478e-42,
+                "rel_dev": 6.019062263514583e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,5)",
+                "j": 2.0,
+                "k": 5.0,
+                "n_hat": 751684050.0,
+                "nearest_int": 751684050.0,
+                "abs_dev": 1.133594405700204e-40,
+                "rel_dev": 1.5080729805297905e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,4)",
+                "j": 3.0,
+                "k": 4.0,
+                "n_hat": 13593850920.0,
+                "nearest_int": 13593850920.0,
+                "abs_dev": 1.3086558202513748e-39,
+                "rel_dev": 9.626821920829e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(4,3)",
+                "j": 4.0,
+                "k": 3.0,
+                "n_hat": 224108858700.0,
+                "nearest_int": 224108858700.0,
+                "abs_dev": 4.28320754080871e-37,
+                "rel_dev": 1.9112174171313604e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(5,2)",
+                "j": 5.0,
+                "k": 2.0,
+                "n_hat": 7772494870800.0,
+                "nearest_int": 7772494870800.0,
+                "abs_dev": 2.50262747290065e-35,
+                "rel_dev": 3.219850915955718e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(6,1)",
+                "j": 6.0,
+                "k": 1.0,
+                "n_hat": 33381348217290.0,
+                "nearest_int": 33381348217290.0,
+                "abs_dev": 2.016395989626519e-33,
+                "rel_dev": 6.040486970451717e-47,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(7,0)",
+                "j": 7.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 5.368021566451819e-31,
+                "rel_dev": 9.94078067861448e-34,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,7)",
+                "j": 1.0,
+                "k": 7.0,
+                "n_hat": -245635200.0,
+                "nearest_int": -245635200.0,
+                "abs_dev": 6.457183323608757e-42,
+                "rel_dev": 2.628769542642405e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,6)",
+                "j": 2.0,
+                "k": 6.0,
+                "n_hat": -10500261120.0,
+                "nearest_int": -10500261120.0,
+                "abs_dev": 7.346839692639297e-40,
+                "rel_dev": 6.996816182642987e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,5)",
+                "j": 3.0,
+                "k": 5.0,
+                "n_hat": -218032516800.0,
+                "nearest_int": -218032516800.0,
+                "abs_dev": 9.183549615799121e-39,
+                "rel_dev": 4.212009176696859e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(4,4)",
+                "j": 4.0,
+                "k": 4.0,
+                "n_hat": -2953943334360.0,
+                "nearest_int": -2953943334360.0,
+                "abs_dev": 1.2048817095928447e-36,
+                "rel_dev": 4.078892426871464e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(5,3)",
+                "j": 5.0,
+                "k": 3.0,
+                "n_hat": -42712135606368.0,
+                "nearest_int": -42712135606368.0,
+                "abs_dev": 1.6908310742227784e-34,
+                "rel_dev": 3.9586666651495893e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(6,2)",
+                "j": 6.0,
+                "k": 2.0,
+                "n_hat": 3.112816331504707e+16,
+                "nearest_int": 3.112816331504707e+16,
+                "abs_dev": 3.129636159629258e-33,
+                "rel_dev": 1.0054034116803867e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(7,1)",
+                "j": 7.0,
+                "k": 1.0,
+                "n_hat": 746807207168880.0,
+                "nearest_int": 746807207168880.0,
+                "abs_dev": 1.6725512907115592e-30,
+                "rel_dev": 2.2396025033718442e-45,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(8,0)",
+                "j": 8.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 4.477823713369246e-28,
+                "rel_dev": 8.292266135868975e-31,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,8)",
+                "j": 1.0,
+                "k": 8.0,
+                "n_hat": 3279587940.0,
+                "nearest_int": 3279587940.0,
+                "abs_dev": 1.0101904577379033e-39,
+                "rel_dev": 3.0802359205464796e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,7)",
+                "j": 2.0,
+                "k": 7.0,
+                "n_hat": 153827405370.0,
+                "nearest_int": 153827405370.0,
+                "abs_dev": 2.204051907791789e-39,
+                "rel_dev": 1.4328083493902783e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,6)",
+                "j": 3.0,
+                "k": 6.0,
+                "n_hat": 3630383423100.0,
+                "nearest_int": 3630383423100.0,
+                "abs_dev": 6.406444211981467e-37,
+                "rel_dev": 1.764674268623389e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(4,5)",
+                "j": 4.0,
+                "k": 5.0,
+                "n_hat": 51350781706785.0,
+                "nearest_int": 51350781706785.0,
+                "abs_dev": 2.040658193027491e-35,
+                "rel_dev": 3.9739574066851215e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(5,4)",
+                "j": 5.0,
+                "k": 4.0,
+                "n_hat": 603778002921828.0,
+                "nearest_int": 603778002921828.0,
+                "abs_dev": 4.739593222515463e-34,
+                "rel_dev": 7.849893834454756e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(6,3)",
+                "j": 6.0,
+                "k": 3.0,
+                "n_hat": 4047949393968960.0,
+                "nearest_int": 4047949393968960.0,
+                "abs_dev": 2.759195571888526e-31,
+                "rel_dev": 6.816279808239331e-47,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(7,2)",
+                "j": 7.0,
+                "k": 2.0,
+                "n_hat": 8.211715737128557e+18,
+                "nearest_int": 8.211715737128557e+18,
+                "abs_dev": 9.749827750465943e-30,
+                "rel_dev": 1.1873070211603826e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(8,1)",
+                "j": 8.0,
+                "k": 1.0,
+                "n_hat": 1.3066023094376184e+16,
+                "nearest_int": 1.3066023094376184e+16,
+                "abs_dev": 1.5026400093390705e-27,
+                "rel_dev": 1.150036241697621e-43,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(9,0)",
+                "j": 9.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 1.0756334995287059e-24,
+                "rel_dev": 1.991913888016122e-27,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,9)",
+                "j": 1.0,
+                "k": 9.0,
+                "n_hat": -45523225800.0,
+                "nearest_int": -45523225800.0,
+                "abs_dev": 2.0754822131706014e-38,
+                "rel_dev": 4.559172107637858e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,8)",
+                "j": 2.0,
+                "k": 8.0,
+                "n_hat": -2330291414880.0,
+                "nearest_int": -2330291414880.0,
+                "abs_dev": 2.2922139841034606e-37,
+                "rel_dev": 9.836597987129862e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,7)",
+                "j": 3.0,
+                "k": 7.0,
+                "n_hat": -61789428573120.0,
+                "nearest_int": -61789428573120.0,
+                "abs_dev": 1.786751413249877e-36,
+                "rel_dev": 2.8916781632564895e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(4,6)",
+                "j": 4.0,
+                "k": 6.0,
+                "n_hat": -967920854160960.0,
+                "nearest_int": -967920854160960.0,
+                "abs_dev": 5.160890397850171e-34,
+                "rel_dev": 5.331934295726976e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(5,5)",
+                "j": 5.0,
+                "k": 5.0,
+                "n_hat": -1.103540608927008e+16,
+                "nearest_int": -1.103540608927008e+16,
+                "abs_dev": 4.405564747785802e-32,
+                "rel_dev": 3.9922089972469705e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(6,4)",
+                "j": 6.0,
+                "k": 4.0,
+                "n_hat": -9.043396125127381e+16,
+                "nearest_int": -9.04339612512738e+16,
+                "abs_dev": 3.5822296965602587e-31,
+                "rel_dev": 3.9611553524752864e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(7,3)",
+                "j": 7.0,
+                "k": 3.0,
+                "n_hat": -1.661233312357266e+19,
+                "nearest_int": -1.661233312357266e+19,
+                "abs_dev": 9.68006286416046e-28,
+                "rel_dev": 5.82703392242032e-47,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(8,2)",
+                "j": 8.0,
+                "k": 2.0,
+                "n_hat": 1.028507105335082e+21,
+                "nearest_int": 1.028507105335082e+21,
+                "abs_dev": 1.2929903553115516e-25,
+                "rel_dev": 1.2571525744494517e-46,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(9,1)",
+                "j": 9.0,
+                "k": 1.0,
+                "n_hat": 1.8827161434288445e+17,
+                "nearest_int": 1.8827161434288445e+17,
+                "abs_dev": 1.5142110496006155e-24,
+                "rel_dev": 8.042694353504085e-42,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(10,0)",
+                "j": 10.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 8.659253937846678e-22,
+                "rel_dev": 1.603565544045681e-24,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(1,10)",
+                "j": 1.0,
+                "k": 10.0,
+                "n_hat": 651397306320.0,
+                "nearest_int": 651397306320.0,
+                "abs_dev": 2.5567002130384753e-37,
+                "rel_dev": 3.924947475577205e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(2,9)",
+                "j": 2.0,
+                "k": 9.0,
+                "n_hat": 36188361900000.0,
+                "nearest_int": 36188361900000.0,
+                "abs_dev": 1.88079096131566e-36,
+                "rel_dev": 5.197226021207829e-50,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(3,8)",
+                "j": 3.0,
+                "k": 8.0,
+                "n_hat": 1066731732480960.0,
+                "nearest_int": 1066731732480960.0,
+                "abs_dev": 2.7233853119850757e-34,
+                "rel_dev": 2.5530179979282516e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(4,7)",
+                "j": 4.0,
+                "k": 7.0,
+                "n_hat": 1.8707398902511244e+16,
+                "nearest_int": 1.8707398902511244e+16,
+                "abs_dev": 2.792598419361492e-33,
+                "rel_dev": 1.4927775015192621e-49,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(5,6)",
+                "j": 5.0,
+                "k": 6.0,
+                "n_hat": 2.2465151702886624e+17,
+                "nearest_int": 2.2465151702886624e+17,
+                "abs_dev": 3.2779327653470754e-31,
+                "rel_dev": 1.459118909455609e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(6,5)",
+                "j": 6.0,
+                "k": 5.0,
+                "n_hat": 2.000248139674299e+18,
+                "nearest_int": 2.000248139674299e+18,
+                "abs_dev": 4.905728754343167e-30,
+                "rel_dev": 2.4525600884408115e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(7,4)",
+                "j": 7.0,
+                "k": 4.0,
+                "n_hat": 5.005739031630266e+19,
+                "nearest_int": 5.005739031630266e+19,
+                "abs_dev": 3.169248686725415e-28,
+                "rel_dev": 6.331230347206606e-48,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(8,3)",
+                "j": 8.0,
+                "k": 3.0,
+                "n_hat": 5.5785709922941397e+20,
+                "nearest_int": 5.5785709922941397e+20,
+                "abs_dev": 2.672029658164611e-26,
+                "rel_dev": 4.789810261186193e-47,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(9,2)",
+                "j": 9.0,
+                "k": 2.0,
+                "n_hat": 8.080020890266791e+22,
+                "nearest_int": 8.080020890266791e+22,
+                "abs_dev": 1.1021252699667106e-22,
+                "rel_dev": 1.364012896667548e-45,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(10,1)",
+                "j": 10.0,
+                "k": 1.0,
+                "n_hat": 2.3153587561355075e+18,
+                "nearest_int": 2.3153587561355075e+18,
+                "abs_dev": 1.6868124026466913e-21,
+                "rel_dev": 7.285317656180837e-40,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              },
+              {
+                "beta": "(11,0)",
+                "j": 11.0,
+                "k": 0.0,
+                "n_hat": 540.0,
+                "nearest_int": 540.0,
+                "abs_dev": 1.794051759824838e-18,
+                "rel_dev": 3.3223180737497003e-21,
+                "exact_denominator": 1.0,
+                "pass": 1.0
+              }
+            ],
+            "outlier_list": []
+          }
+        },
+        {
+          "name": "L1 负面基准：自由基系数不聚集整数",
+          "status": "PASS",
+          "metrics": {
+            "had_max_abs_dev": 1.794051759824838e-18,
+            "free_median_abs_dev": 0.2042651894930123,
+            "free_min_abs_dev": 4.587259596746542e-06,
+            "dev_gap_order": 1.1385690985468318e+17,
+            "free_n": 19.0,
+            "free_coeffs_sample": [
+              15.999985201747075,
+              4.587259596746542e-06,
+              10.666670606656533,
+              71.69417264222085,
+              -2.2042651894930123,
+              1501.1873935809865,
+              0.49608944751313006,
+              3825.339531814929
+            ],
+            "free_R2": 0.9999999999998389,
+            "free_max_coeff": 11646335.48988562
+          },
+          "detail": null
+        }
+      ],
+      "artifacts": [
+        "level1_integer_deviation_hist.png"
+      ]
+    },
+    "L2": {
+      "title": "真值锚定比对校验",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "L2.1 低阶文献锚点逐项比对",
+          "status": "PASS",
+          "metrics": {
+            "num_anchors": 9.0,
+            "num_fail": 0.0,
+            "max_rel_err": 0.0
+          },
+          "detail": {
+            "failures": []
+          }
+        },
+        {
+          "name": "L2.2 全范围 HAD vs 正向精确 Möbius 逐项比对",
+          "status": "PASS",
+          "metrics": {
+            "total": 66.0,
+            "exact_match": 65.0,
+            "within_precision": 1.0,
+            "significant_deviation": 0.0,
+            "max_abs_err": 16.0,
+            "mean_abs_err": 0.24242424242424243,
+            "max_rel_err": 1.7692468380925461e-16
+          },
+          "detail": {
+            "table": [
+              {
+                "beta": "(1,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,1)",
+                "value": -1080.0,
+                "truth": -1080.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,2)",
+                "value": 2700.0,
+                "truth": 2700.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,1)",
+                "value": 143370.0,
+                "truth": 143370.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,3)",
+                "value": -17280.0,
+                "truth": -17280.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,2)",
+                "value": -574560.0,
+                "truth": -574560.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,1)",
+                "value": 204071184.0,
+                "truth": 204071184.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(4,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,4)",
+                "value": 154440.0,
+                "truth": 154440.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,3)",
+                "value": 5051970.0,
+                "truth": 5051970.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,2)",
+                "value": 74810520.0,
+                "truth": 74810520.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(4,1)",
+                "value": 21772947555.0,
+                "truth": 21772947555.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(5,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,5)",
+                "value": -1640520.0,
+                "truth": -1640520.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,4)",
+                "value": -57879900.0,
+                "truth": -57879900.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,3)",
+                "value": -913383000.0,
+                "truth": -913383000.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(4,2)",
+                "value": -49933059660.0,
+                "truth": -49933059660.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(5,1)",
+                "value": 1076518252152.0,
+                "truth": 1076518252152.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(6,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,6)",
+                "value": 19369800.0,
+                "truth": 19369800.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,5)",
+                "value": 751684050.0,
+                "truth": 751684050.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,4)",
+                "value": 13593850920.0,
+                "truth": 13593850920.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(4,3)",
+                "value": 224108858700.0,
+                "truth": 224108858700.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(5,2)",
+                "value": 7772494870800.0,
+                "truth": 7772494870800.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(6,1)",
+                "value": 33381348217290.0,
+                "truth": 33381348217290.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(7,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,7)",
+                "value": -245635200.0,
+                "truth": -245635200.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,6)",
+                "value": -10500261120.0,
+                "truth": -10500261120.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,5)",
+                "value": -218032516800.0,
+                "truth": -218032516800.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(4,4)",
+                "value": -2953943334360.0,
+                "truth": -2953943334360.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(5,3)",
+                "value": -42712135606368.0,
+                "truth": -42712135606368.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(6,2)",
+                "value": 3.112816331504707e+16,
+                "truth": 3.112816331504707e+16,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(7,1)",
+                "value": 746807207168880.0,
+                "truth": 746807207168880.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(8,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,8)",
+                "value": 3279587940.0,
+                "truth": 3279587940.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,7)",
+                "value": 153827405370.0,
+                "truth": 153827405370.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,6)",
+                "value": 3630383423100.0,
+                "truth": 3630383423100.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(4,5)",
+                "value": 51350781706785.0,
+                "truth": 51350781706785.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(5,4)",
+                "value": 603778002921828.0,
+                "truth": 603778002921828.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(6,3)",
+                "value": 4047949393968960.0,
+                "truth": 4047949393968960.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(7,2)",
+                "value": 8.211715737128557e+18,
+                "truth": 8.211715737128557e+18,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(8,1)",
+                "value": 1.3066023094376184e+16,
+                "truth": 1.3066023094376184e+16,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(9,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,9)",
+                "value": -45523225800.0,
+                "truth": -45523225800.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,8)",
+                "value": -2330291414880.0,
+                "truth": -2330291414880.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,7)",
+                "value": -61789428573120.0,
+                "truth": -61789428573120.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(4,6)",
+                "value": -967920854160960.0,
+                "truth": -967920854160960.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(5,5)",
+                "value": -1.103540608927008e+16,
+                "truth": -1.103540608927008e+16,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(6,4)",
+                "value": -9.043396125127381e+16,
+                "truth": -9.04339612512738e+16,
+                "abs_err": 16.0,
+                "rel_err": 1.7692468380925461e-16,
+                "class": "within_precision"
+              },
+              {
+                "beta": "(7,3)",
+                "value": -1.661233312357266e+19,
+                "truth": -1.661233312357266e+19,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(8,2)",
+                "value": 1.028507105335082e+21,
+                "truth": 1.028507105335082e+21,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(9,1)",
+                "value": 1.8827161434288445e+17,
+                "truth": 1.8827161434288445e+17,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(10,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(1,10)",
+                "value": 651397306320.0,
+                "truth": 651397306320.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(2,9)",
+                "value": 36188361900000.0,
+                "truth": 36188361900000.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(3,8)",
+                "value": 1066731732480960.0,
+                "truth": 1066731732480960.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(4,7)",
+                "value": 1.8707398902511244e+16,
+                "truth": 1.8707398902511244e+16,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(5,6)",
+                "value": 2.2465151702886624e+17,
+                "truth": 2.2465151702886624e+17,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(6,5)",
+                "value": 2.000248139674299e+18,
+                "truth": 2.000248139674299e+18,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(7,4)",
+                "value": 5.005739031630266e+19,
+                "truth": 5.005739031630266e+19,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(8,3)",
+                "value": 5.5785709922941397e+20,
+                "truth": 5.5785709922941397e+20,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(9,2)",
+                "value": 8.080020890266791e+22,
+                "truth": 8.080020890266791e+22,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(10,1)",
+                "value": 2.3153587561355075e+18,
+                "truth": 2.3153587561355075e+18,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              },
+              {
+                "beta": "(11,0)",
+                "value": 540.0,
+                "truth": 540.0,
+                "abs_err": 0.0,
+                "rel_err": 0.0,
+                "class": "exact_match"
+              }
+            ],
+            "significant": []
+          }
+        }
+      ],
+      "artifacts": []
+    },
+    "L3": {
+      "title": "样本外泛化 / 外推校验",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "L3 样本外外推：HAD 保持机器精度",
+          "status": "PASS",
+          "metrics": {
+            "had_r2_train": 1.0,
+            "had_r2_test": 1.0,
+            "had_max_abs_test": 1.4551915228366852e-11,
+            "free_r2_train": 0.9999999999999996,
+            "free_r2_test": 0.9999999999999999,
+            "free_max_abs_test": 6.106699402153026e-05,
+            "extrap_error_degrade_factor": 4196491.875
+          },
+          "detail": {
+            "note": "训练 y∈[1.3,2.6]，测试 y∈[4,8]，测试点不在回归输入中。自由基样本外 R²≈1(未崩坏)，但绝对误差退化；见 L6 的系数/诱饵证据。"
+          }
+        },
+        {
+          "name": "L3 负面基准：自由基样本外精度显著退化",
+          "status": "PASS",
+          "metrics": {
+            "free_r2_train": 0.9999999999999996,
+            "free_r2_test": 0.9999999999999999,
+            "free_r2_drop": -3.3306690738754696e-16,
+            "had_max_abs_test": 1.4551915228366852e-11,
+            "free_max_abs_test": 6.106699402153026e-05,
+            "degrade_factor": 4196491.875,
+            "honest_note": "R² 不崩坏是真实结果；病态体现在绝对误差退化 + 系数伪值(L6)，不是 R² 作弊能单独捕捉的。"
+          },
+          "detail": null
+        }
+      ],
+      "artifacts": [
+        "level3_extrapolation_residuals.png"
+      ]
+    },
+    "L4": {
+      "title": "B 模型对称性 / 单值群约束校验",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "L4 单值群 T_∞ 量子对称性 n_{j,k}=n_{j,j-k}",
+          "status": "PASS",
+          "metrics": {
+            "satisfied": 1.0,
+            "checked_pairs": 5.0,
+            "violations": 0.0,
+            "monodromy_group": "Sp(6,Z) (b11=2 => 6 periods), NOT SL(2,Z)"
+          },
+          "detail": {
+            "violation_list": [],
+            "note": "SL(2,Z) 适用于 T^2/椭圆曲线; 本模型 LCS 单值是 4x4 Jordan 块 + 2x2 块."
+          }
+        },
+        {
+          "name": "L4b X18 单值对称性",
+          "status": "NOT_IMPLEMENTED",
+          "metrics": {
+            "reason": "X18(1,1,1,6,9) 的单值群作用未在本代码实现；仅 X8 有明确 T_∞: (j,k)->(j,j-k)。不伪造 PASS。"
+          },
+          "detail": null
+        }
+      ],
+      "artifacts": []
+    },
+    "L5": {
+      "title": "收敛性扫描校验",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "L5 截断阶↑ 收敛扫描 (精确 Fraction)",
+          "status": "PASS",
+          "metrics": {
+            "N_scan": [
+              8.0,
+              9.0,
+              10.0,
+              11.0,
+              12.0,
+              13.0,
+              14.0
+            ],
+            "low_order_drift": 0.0,
+            "monotone_counts": 1.0,
+            "all_exact_integer": 1.0,
+            "counts": [
+              15.0,
+              21.0,
+              28.0,
+              36.0,
+              45.0,
+              55.0,
+              66.0
+            ]
+          },
+          "detail": {
+            "scan": [
+              {
+                "N": 8.0,
+                "dmax": 5.0,
+                "num_instantons": 15.0,
+                "num_exact_int": 15.0,
+                "num_non_int": 0.0,
+                "elapsed_sec": 0.239
+              },
+              {
+                "N": 9.0,
+                "dmax": 6.0,
+                "num_instantons": 21.0,
+                "num_exact_int": 21.0,
+                "num_non_int": 0.0,
+                "elapsed_sec": 0.442
+              },
+              {
+                "N": 10.0,
+                "dmax": 7.0,
+                "num_instantons": 28.0,
+                "num_exact_int": 28.0,
+                "num_non_int": 0.0,
+                "elapsed_sec": 0.764
+              },
+              {
+                "N": 11.0,
+                "dmax": 8.0,
+                "num_instantons": 36.0,
+                "num_exact_int": 36.0,
+                "num_non_int": 0.0,
+                "elapsed_sec": 1.282
+              },
+              {
+                "N": 12.0,
+                "dmax": 9.0,
+                "num_instantons": 45.0,
+                "num_exact_int": 45.0,
+                "num_non_int": 0.0,
+                "elapsed_sec": 2.07
+              },
+              {
+                "N": 13.0,
+                "dmax": 10.0,
+                "num_instantons": 55.0,
+                "num_exact_int": 55.0,
+                "num_non_int": 0.0,
+                "elapsed_sec": 3.289
+              },
+              {
+                "N": 14.0,
+                "dmax": 11.0,
+                "num_instantons": 66.0,
+                "num_exact_int": 66.0,
+                "num_non_int": 0.0,
+                "elapsed_sec": 5.003
+              }
+            ]
+          }
+        }
+      ],
+      "artifacts": [
+        "level5_convergence_scan.png"
+      ]
+    },
+    "L6": {
+      "title": "负面对照专项校验 (自由基 SR 病态)",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "L6 自由基 SR 病理四联证据",
+          "status": "PASS",
+          "metrics": {
+            "free_R2": 0.9999999999998389,
+            "had_R2": 1.0,
+            "free_max_coeff": 11646335.48988562,
+            "had_max_coeff": 288383.9995344153,
+            "free_integ_dev": 0.49608944751313006,
+            "had_integ_dev": 0.0015009204944362864,
+            "free_decoys_selected": [
+              "|Li1(q1^2q2^0)|",
+              "|Li1(q1^1q2^1)|",
+              "|Li1(q1^0q2^2)|"
+            ],
+            "had_coeff_jump_frac": 0.0,
+            "free_coeff_jump_frac": 0.75,
+            "criteria": {
+              "high_R2": 1.0,
+              "non_integer": 1.0,
+              "decoys": 1.0,
+              "unstable": 1.0
+            }
+          },
+          "detail": {
+            "negative_control_json": "自由基下同一瞬子块内 Li3~Li2~Li1 共线, OMP 选中诱饵并产生 1e4-1e7 量级伪系数; HAE 块先验消除此病态."
+          }
+        },
+        {
+          "name": "L6 并排对比表 HAD-SR vs 自由基",
+          "status": "PASS",
+          "metrics": {
+            "table": [
+              {
+                "metric": "R² (train)",
+                "had": 1.0,
+                "free": 0.9999999999998389
+              },
+              {
+                "metric": "max |coeff|",
+                "had": 288383.9995344153,
+                "free": 11646335.48988562
+              },
+              {
+                "metric": "max integer deviation",
+                "had": 0.0015009204944362864,
+                "free": 0.49608944751313006
+              },
+              {
+                "metric": "decoy terms selected",
+                "had": 0,
+                "free": 3
+              },
+              {
+                "metric": "coeff jump frac (resample)",
+                "had": 0.0,
+                "free": 0.75
+              }
+            ]
+          },
+          "detail": null
+        }
+      ],
+      "artifacts": [
+        "level6_negative_control_compare.png"
+      ]
+    },
+    "L7": {
+      "title": "交叉一致性校验 (全局锁死)",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "L7 全局交叉一致性 (整数性 ∧ 锚定 ∧ 外推 ∧ 对称 ∧ 收敛 ∧ 对照)",
+          "status": "PASS",
+          "metrics": {
+            "dimension_status": {
+              "L0": "PASS",
+              "L1": "PASS",
+              "L2": "PASS",
+              "L3": "PASS",
+              "L4": "PASS",
+              "L5": "PASS",
+              "L6": "PASS"
+            },
+            "hard_failures": [],
+            "soft_failures": [],
+            "global_trustworthy": 1.0
+          },
+          "detail": {
+            "rule": "仅当全部维度同时 PASS 才判定可信；任一高层失败 -> 结果存疑"
+          }
+        }
+      ],
+      "artifacts": []
+    }
+  }
+}

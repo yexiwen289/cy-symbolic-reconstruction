@@ -80,7 +80,7 @@ The structure contains cross polylogarithms Li_k(q₁^{d₁}q₂^{d₂}) with d�
 
 The full 2×2 metric follows from g_{iī}=∂ᵢ∂īK=−∂ᵢ∂īlog E. Along y₁=y₂=y, g₁₁≈0.54/y², g₁₂≈0.06/y², g₂₂≈0.09/y² — anisotropic, with the off-diagonal g₁₂ nonzero already classically, encoding fiber/base modulus mixing with no one-parameter analogue; numerical differentiation agrees with analytic classical values to ~10⁻⁵. The monodromy T∞:(t₁,t₂)→(t₁−t₂,−t₂+1) induces n_{j,k}=n_{j,j−k}, satisfied throughout our table; the large-complex-structure monodromy group is Sp(6,ℤ), not SL(2,ℤ) (the latter is the symmetry of T²/elliptic curves).
 
-![Figure 1. Two-dimensional profiles of e^(−K), g_{1ī}, and the scalar curvature R (smooth in the large-volume region, no spurious singularities).](paper_images/fig1.png)
+![Figure 1. Two-dimensional profiles of e^(−K), g_{1ī}, and the scalar curvature R (smooth in the large-volume region, no spurious singularities).](../paper_images/fig1.png)
 
 As an application, we insert the reconstructed e^(−K) into the KKLT-type F-term potential V=e^K(g^{iī}DᵢW·conj(DᵢW)−3|W|²), W=W₀+Σᵢe^{2πitᵢ}. The scan exposes three pitfalls: the cross metric must use the same finite-difference scheme as the diagonal entries (else det g<0 and V spuriously explodes); KKLT requires W₀<0 (W₀>0 causes runaway, suppressing instantons to e^(−250) and falsely reporting ΔV=0); and the e^(−K)+ξ truncation loses positivity where ξ dominates, so we take ξ=0. After correction we find stable AdS₄ vacua (all masses positive, gradient ~10⁻¹⁰), with cross instantons monotonically raising the potential by ~3 orders of magnitude as the vacuum moves to small y — the first quantitative comparison of cross-instanton shifts of the energy of stable AdS₄ vacua; the vacua themselves are KKLT-type rediscoveries, and dS uplift is unavailable within this truncation.
 
@@ -142,7 +142,7 @@ All three channels recover the same batch of GV instanton numbers: n₁₀=n₁�
 
 Removing the geometric lock (CH0) splits the Lambert block into independent Fourier monomials: the condition number explodes from ~1 to **3.78×10¹⁶**, the largest coefficient reaches 2.85×10⁸, and coefficients jump **184%** (relative) under resampling. In contrast, the anchored channels jump only ~10⁻⁹ (numerical noise) under resampling. This is hard evidence that "composite bases mitigate collinearity": anchoring lowers the condition number by ~16 orders of magnitude and reduces resampling instability from 184% to machine precision.
 
-![Figure 6. Three anchored channels vs the free basis: condition number differs by ~10¹⁶× (left), resampling coefficient jump by ~10¹¹× (right, log axes).](paper_images/fig6.png)
+![Figure 6. Three anchored channels vs the free basis: condition number differs by ~10¹⁶× (left), resampling coefficient jump by ~10¹¹× (right, log axes).](../paper_images/fig6.png)
 
 ## 5.4　Two honest caveats
 
@@ -171,21 +171,21 @@ To prevent self-deception we formalized verification into an executable, reprodu
 
 For each recovered instanton number compute |n̂−round(n̂)|: a strict threshold ε₁=10⁻⁹ at low order, a relaxed ε₂=10⁻⁶ at high order with a hard cap 10⁻³. More important, a Fraction implementation independent of the floating engine reruns everything with zero floating point — an instanton number is an integer iff its denominator is exactly 1. All 66 entries have denominator 1, a constructive proof that these numbers are integers rather than a numerical coincidence of being “close”. The floating engine at 50 dps has maximum absolute deviation 1.8×10⁻¹⁸, 17 orders of magnitude below the median deviation 0.20 of free-basis SR coefficients.
 
-![Figure 2. Integrality-deviation histograms: HAD-SR deviations cluster at machine precision; free-basis coefficients are far from integers.](paper_images/fig2.png)
+![Figure 2. Integrality-deviation histograms: HAD-SR deviations cluster at machine precision; free-basis coefficients are far from integers.](../paper_images/fig2.png)
 
 ## 6.2　Negative control: high R² is insufficient
 
 Removing the HAE prior at identical sampling points, truncation, and candidate pool, free-basis SR likewise reaches R²≈1 yet selects decoys such as |Li₁| and √(y₁y₂), produces spurious coefficients up to 1.2×10⁷, and 75% of its coefficients jump when the sampling set changes. In contrast HAE mode selects only physical blocks, has stable coefficients, and zero jumps on resampling. This proves that a high R² signals only representational power, not the discovery of physics.
 
-![Figure 3. HAD-SR vs free-basis SR side by side: R², coefficient magnitude, integrality deviation, coefficient jumps.](paper_images/fig3.png)
+![Figure 3. HAD-SR vs free-basis SR side by side: R², coefficient magnitude, integrality deviation, coefficient jumps.](../paper_images/fig3.png)
 
 ## 6.3　An honest point: free-basis out-of-sample R² does not “collapse”
 
 A fact worth recording: the free-basis library still spans the same function space, so its out-of-sample R² is also near 1 and does not collapse as intuition might expect. The real pathology is a ~4.2×10⁶-fold degradation of extrapolation error (6×10⁻⁵ vs 1.5×10⁻¹¹), plus the spurious coefficients, decoys, and jumps of L6. We therefore set the criterion as the extrapolation-precision degradation factor rather than manufacturing a “R² collapse” contradicted by the data — precisely the point of “attacking R² cheating”: **high R² alone cannot prove that physics was discovered**.
 
-![Figure 4. In-sample vs out-of-sample residuals: HAD stays at machine precision throughout; free-basis extrapolation degrades markedly.](paper_images/fig4.png)
+![Figure 4. In-sample vs out-of-sample residuals: HAD stays at machine precision throughout; free-basis extrapolation degrades markedly.](../paper_images/fig4.png)
 
-![Figure 5. Convergence scan: detected instanton count grows monotonically with truncation order; integrality deviation stays at 0.](paper_images/fig5.png)
+![Figure 5. Convergence scan: detected instanton count grows monotonically with truncation order; integrality deviation stays at 0.](../paper_images/fig5.png)
 
 # 7　Negative report on the relation search, and “the equation is the definition”
 
