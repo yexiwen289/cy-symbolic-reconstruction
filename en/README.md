@@ -1,6 +1,6 @@
 # Composite-Basis Anchoring: Reconstructing Calabi–Yau Moduli Spaces from Picard–Fuchs Data
 
-Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](PAPER_ZH.pdf) · [PDF EN](PAPER_EN.pdf)
+Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](../zh/PAPER_ZH.pdf) · [PDF EN](PAPER_EN.pdf)
 
 **Language**: [中文版 README](../zh/README.md) · [English README](README.md) · [full bilingual index / 全仓库双语对照](../LANGUAGE.md)
 
