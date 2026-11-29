@@ -192,7 +192,7 @@ Set $w_i=1/X_i$ (`x18_formal.py` / `x18_discover.py`):
 | Complex branches | $X<0$ requires a real negative root; error-prone | does not arise |
 | Precision | higher-order Möbius cancellation amplified; needs 80–300 dps | exact rationals + harmonic numbers; no precision loss |
 | Verifiability | floating output; integrality checked post hoc | **output is naturally exact integers** |
-| Portability | retune branches/steps for each model | same framework ports to any GKZ system |
+| Portability | retune branches/steps for each model | same algebraic framework is structurally applicable to other GKZ systems, subject to per-model derivation and verification |
 
 **Its general value**: any mirror CY described by a GKZ system (the CFKMP series, CICYs, two-parameter models in the Kreuzer–Skarke list) for which the fundamental period and Yukawa coupling have algebraic expressions can use this pipeline to push instanton numbers into literature-blank regions. It is not a model-specific trick but a **general solution to a class of computational problems**.
 
@@ -253,9 +253,9 @@ This question hit the agent's directional error: it had designed "expanding gene
 | CH1 HAE | 1.485 | $1.2\times10^{-10}$ | recovers 640/10032/72224/288384 |
 | CH2 DVV $C_{111}$ | 1.253 | $1.6\times10^{-9}$ | same batch of integers, cross difference $10^{-9}$ |
 | CH3 DVV $C_{112}$ | 1.113 | $4.4\times10^{-11}$ | mixed component consistent (corroboration) |
-| CH0 free control | $3.8\times10^{16}$ | spurious coefficients $10^{8}$ | resampling jump **184%** |
+| CH0 free control | $3.82\times10^{16}$ | spurious coefficients $2.85\times10^{8}$ | rank-aligned max relative jump **2.00** |
 
-**Collaborative significance**: the agent once again went astray first (numerical basis), and the scholar pulled it back with one rhetorical question to "anchor with real equations". What came out of the correction was not the empty claim of "wider applicability" but a quantifiable conclusion: **equation anchoring reduces the resampling jump from 184% to $10^{-9}$** — that is the hard evidence that "composite bases mitigate collinearity". Honest boundary: CH3 shares its origin with CH2, so the genuinely independent cross-lock is CH1↔CH2; integrality is still numerical near-integrality, with constructive evidence only in `x18_exact.py`; equation anchoring did not strengthen that dimension.
+**Collaborative significance**: the agent once again went astray first (numerical basis), and the scholar pulled it back with one rhetorical question to "anchor with real equations". What came out of the correction was not the empty claim of "wider applicability" but a quantifiable conclusion: **equation anchoring reduces the rank-aligned maximum relative coefficient jump from 2.00 to $10^{-9}$** — that is the hard evidence that "composite bases mitigate collinearity". Honest boundary: CH3 shares its origin with CH2, so the genuinely independent cross-lock is CH1↔CH2; integrality is still numerical near-integrality, with constructive evidence only in `x18_exact.py`; equation anchoring did not strengthen that dimension.
 
 See `results2/EQUATION_ANCHOR_REPORT.md` for details.
 
@@ -269,7 +269,7 @@ See `results2/EQUATION_ANCHOR_REPORT.md` for details.
 | **New geometry / new invariant theory** | ❌ none | — |
 | **New instanton numbers (numeric)** | ✅ 38, outside literature tables, fourfold validated; positioned as "new enumeration" | scholar sets goals and standards + agent executes |
 | **Methodological pillar 1: composite-basis anchoring** (incl. HAE block prior) | ✅ exact equations lock collinear features into composite bases; collinear continuous fit → integer recognition; anchoring is not unique to HAE (Yukawa holomorphy / DVV also work; three-channel cross-lock) | agent measures; upgraded under the scholar's "not only HAE?" challenge |
-| **Methodological pillar 2: fully formal power-series pipeline** | ✅ entire PF → Yukawa → Möbius chain algebraized; portable to any GKZ system | agent implements; scholar's questioning forces correct recognition |
+| **Methodological pillar 2: fully formal power-series pipeline** | ✅ entire PF → Yukawa → Möbius chain algebraized; structurally applicable to other GKZ systems, subject to per-model verification | agent implements; scholar's questioning forces correct recognition |
 | **Verification protocol** | ✅ integrality, negative control, extrapolation, symmetry, precision/truncation convergence, out-of-sample criteria | jointly built |
 | **Cognitive innovation** | ✅ "inverter is not a discoverer" → "change the problem, not the method" → anchor and extrapolate into blank regions | **scholar-led** |
 | **Honesty output** | ✅ three-parameter failure, numerical quagmire, negative relation search all recorded honestly | scholar demands + agent executes |

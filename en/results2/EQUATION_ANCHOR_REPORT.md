@@ -47,13 +47,13 @@ Instanton numbers recovered by CH1/CH2 (digit-for-digit identical):
 | (2,1) | 72224.000000 | 72224.000000 | 72224 |
 | (3,0) | 288384.000000 | 288384.000000 | 288384 |
 
-**Cross-locking**: CH1 and CH2 share 6 values of $(a,b)$, with a maximum inter-channel relative difference of $1.36\times10^{-9}$. Two different equation pathways lock down the same set of integers.
+**Cross-locking**: CH1 and CH2 share 6 values of $(a,b)$, with a maximum inter-channel relative difference of $1.444\times10^{-9}$. Two different equation pathways lock down the same set of integers.
 
 ### 2.2 Free control (CH0): the cost of removing equation locking
 
 | Metric | CH2 equation-anchored | CH0 free control |
 |---|---|---|
-| Condition number | 1.253 | $3.78\times10^{16}$ |
+| Condition number | 1.253 | $3.82\times10^{16}$ |
 | Fit residual | $1.2\times10^{-11}$ | $6.0\times10^{-2}$ |
 | Coefficient meaning | GV integers | Fourier monomial weights, no integer meaning |
 | Median absolute coefficient | — | $8.93\times10^{4}$ |
@@ -64,7 +64,7 @@ Instanton numbers recovered by CH1/CH2 (digit-for-digit identical):
 | Channel | max coefficient jump | Relative jump rate |
 |---|---|---|
 | CH2 DVV (equation-anchored) | $1.69\times10^{-9}$ | $\sim10^{-9}$ |
-| CH0 free control | $5.23\times10^{8}$ | **1.84 (184%)** |
+| CH0 free control | $6.30\times10^{8}$ | **2.00 (rank-aligned max relative jump) |
 
 This is the most convincing comparison: under equation anchoring, changing the sampling set does not budge the result (numerical-noise level); after removing the locking, the coefficients are completely rearranged.
 
@@ -84,7 +84,7 @@ This is the most convincing comparison: under equation anchoring, changing the s
 |---|---|---|
 | Same special-geometry class, the coefficient ratio of one equation is unknown | **Conditionally generalizable** | Switch to another equation-anchored channel (e.g., use Yukawa holomorphy when HAE is unavailable); tests still recover the same set of integers |
 | Non-special geometry, with known symmetry/conservation law | **Conditionally generalizable**, derived model by model | As long as the symmetry gives an exact linear constraint packaging collinear features into a composite basis; but the composite basis must be derived model by model, with high porting cost |
-| Completely prior-free free regression | **Not generalizable** (the counterexample itself) | CH0 measurement: cond $3.8\times10^{16}$, spurious coefficients $10^8$, 184% jump when changing samples |
+| Completely prior-free free regression | **Not generalizable** (the counterexample itself) | CH0 measurement: cond $3.82\times10^{16}$, spurious coefficients $2.85\times10^8$, rank-aligned max relative jump 2.00 when changing samples |
 
 **Conditions an alternative prior must satisfy to approach HAE-SR strength**: exact (given by an analytic expression, not estimated), discrete or fixed ratio (locking collinear features into a single column), and verifiable (cross-locked by an independent equation). A numerically estimated ratio fails "exactness" and can only remain numerically near-integer, unable to reach constructive strength.
 

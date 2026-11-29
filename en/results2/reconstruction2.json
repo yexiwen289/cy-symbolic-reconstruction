@@ -169,5 +169,5 @@
     "monodromy_group": "Sp(6,Z) (b11=2 => 6 periods), NOT SL(2,Z)",
     "note": "SL(2,Z) 适用于 T^2/椭圆曲线; 本模型 LCS 单值是 4x4 Jordan 块 + 2x2 块."
   },
-  "elapsed_sec": 5.483956575393677
+  "elapsed_sec": 4.942554950714111
 }

@@ -55,6 +55,6 @@ if __name__=='__main__':
     ax2.plot(res['cross']['y'][0],res['cross']['y'][1],'k*',ms=16);ax2.set_title('contour + vacuum')
     ax3=fig.add_subplot(133);cs3=ax3.contourf(Y1,Y2,Vc-Vn,25,cmap='RdBu_r');fig.colorbar(cs3,ax=ax3)
     ax3.set_title('Delta V (cross - nocross)')
-    plt.tight_layout();plt.savefig('results2/flux_vacua.png',dpi=130)
-    json.dump(res,open('results2/flux_vacua.json','w'),indent=2)
+    plt.tight_layout();plt.savefig('results2/flux_final_scan.png',dpi=130)
+    json.dump(res,open('results2/flux_final_scan.json','w'),indent=2)
     print('elapsed %.1fs'%(time.time()-t0))

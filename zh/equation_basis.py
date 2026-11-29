@@ -228,6 +228,7 @@ def diagnose(dmax=DMAX, n=NPTS, seed=SEED, mmax=4):
         "cond": cond0, "resid": r0, "n_cols": len(nz0),
         "median_abs_coeff": float(np.median(mags)) if mags else 0.0,
         "max_abs_coeff": float(np.max(mags)) if mags else 0.0,
+        "coeffs": [float(v) for v in np.abs(c0[nz0])],
         "keys": [keys0[j] for j in nz0],
         "note": "CH0 移除等比锁定后，系数是 Fourier 单项权重，无 GV 整数含义；"
                 "其量级/条件数对比 CH2 即为方程锁定的价值。",
@@ -257,11 +258,19 @@ if __name__ == "__main__":
 
     # 换采样集稳定性：CH2 锚定 vs CH0 自由，同参数不同 seed
     print(f"\n=== 换采样集稳定性（seed 11 -> 23，同一批真值）===")
+    seed_res = {}
     for seed in [11, 23, 37]:
         r2s, _ = diagnose(seed=seed)
+        seed_res[seed] = r2s
         print(f"  seed={seed}: CH2 maxIntDev={r2s['CH2_DVV_111'].max_int_dev:.2e} "
               f"CH0 cond={r2s['CH0_FREE']['cond']:.2e} "
               f"CH0 max|coeff|={r2s['CH0_FREE']['max_abs_coeff']:.2e}")
+    c11 = np.sort(seed_res[11]['CH0_FREE']['coeffs'])[::-1]
+    c37 = np.sort(seed_res[37]['CH0_FREE']['coeffs'])[::-1]
+    free_jump = float(np.max(np.abs(c37 - c11) / np.maximum(1.0, np.abs(c11))))
+    anchored_dev = max(seed_res[s]['CH2_DVV_111'].max_int_dev for s in [11, 23, 37])
+    print(f"  CH0 rank-aligned max relative coeff jump (seed 11->37) = {free_jump:.3e}")
+    print(f"  CH2 max integer deviation across seeds = {anchored_dev:.3e}")
 
     # 交叉锁定：CH1/CH2 共同覆盖的 (a,b) 上逐位比对
     common = set(res["CH1_HAE"].recovered) & set(res["CH2_DVV_111"].recovered)

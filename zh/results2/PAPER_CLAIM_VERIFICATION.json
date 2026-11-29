@@ -1,0 +1,272 @@
+{
+  "overall": "PASS_WITH_EXTERNAL_BOUNDARIES",
+  "code_verifiable_claims": 14,
+  "external_claims": 3,
+  "failed_claims": 0,
+  "claims": [
+    {
+      "id": "C1",
+      "title": "X18 的 38 个新瞬子数",
+      "status": "PASS",
+      "evidence": {
+        "recomputed": 38,
+        "exact_json": 38,
+        "discover_json": 38,
+        "all_equal": true
+      },
+      "note": ""
+    },
+    {
+      "id": "C2",
+      "title": "16 个 CFKMP Table 7.1 低阶锚点",
+      "status": "PASS",
+      "evidence": {
+        "checked": 16,
+        "all_ok": true,
+        "max_rel": 0.0
+      },
+      "note": ""
+    },
+    {
+      "id": "C3",
+      "title": "X18 精确整数性（Fraction 分母为 1，零浮点）",
+      "status": "PASS",
+      "evidence": {
+        "entries_compared": 66,
+        "all_denominators_one": true,
+        "bitwise_identical": true,
+        "discover_integer_pass": true
+      },
+      "note": ""
+    },
+    {
+      "id": "C4",
+      "title": "X18 精度、截断阶与 n_{j,0}=540 收敛",
+      "status": "PASS",
+      "evidence": {
+        "max_reldiff_60_120": "4.59143e-31",
+        "convergence": true,
+        "truncation": true,
+        "N_low": 14,
+        "N_high": 18,
+        "max_trunc_absdiff": "0.0",
+        "n_j0": true
+      },
+      "note": ""
+    },
+    {
+      "id": "C5",
+      "title": "X8 低阶 GV 瞬子数与 CFKMP 表一致",
+      "status": "PASS",
+      "evidence": {
+        "expected": {
+          "(0,1)": 4,
+          "(1,0)": 640,
+          "(1,1)": 640,
+          "(2,0)": 10032,
+          "(2,1)": 72224,
+          "(3,0)": 288384
+        },
+        "observed": {
+          "(0,1)": 4,
+          "(1,0)": 640,
+          "(1,1)": 640,
+          "(2,0)": 10032,
+          "(2,1)": 72224,
+          "(3,0)": 288384
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "C6",
+      "title": "X8 的 e^{-K} 闭式、HAE 块与外推验证",
+      "status": "PASS",
+      "evidence": {
+        "y1_3": 10.666666666666684,
+        "expected_y1_3": 10.666666666666666,
+        "y1_2_y2": 15.999999999999996,
+        "hae_ok": true,
+        "r2_train": 1.0,
+        "r2_extrapolate": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "C7",
+      "title": "X8 度规各向异性、单值群与量子对称性",
+      "status": "PASS",
+      "evidence": {
+        "max_rel_dev": 6.768298675896567e-05,
+        "g12_nonzero": true,
+        "monodromy_group": "Sp(6,Z) (b11=2 => 6 periods), NOT SL(2,Z)",
+        "symmetry_satisfied": true
+      },
+      "note": ""
+    },
+    {
+      "id": "C8",
+      "title": "KKLT flux 稳定 AdS4 真空与交叉瞬子能量抬升",
+      "status": "PASS",
+      "evidence": {
+        "valid_W0": [
+          "-0.005",
+          "-0.01",
+          "-0.02"
+        ],
+        "grad_norm_lt_1e_6": true,
+        "positive_masses": true,
+        "DeltaV": [
+          4.719455679868547e-13,
+          1.659740541279874e-11,
+          6.770017008813863e-10
+        ],
+        "orders": 3.1566978477856984,
+        "boundary_W0_m005_invalid": true
+      },
+      "note": ""
+    },
+    {
+      "id": "C9",
+      "title": "三通道锚定同一批 GV 整数；自由基对照病态",
+      "status": "PASS",
+      "evidence": {
+        "condition_numbers": [
+          1.4852239911175318,
+          1.2530349367969436,
+          1.1132627704304985
+        ],
+        "recovered_integers": true,
+        "CH1_CH2_max_rel": 1.443836125693837e-09,
+        "free_cond": 3.819598254418854e+16,
+        "free_max_abs_coeff": 285029426.6734282,
+        "free_rank_aligned_max_rel_jump": 2.0001742197149794,
+        "CH2_max_int_dev_across_seeds": 1.4122472511763374e-09
+      },
+      "note": ""
+    },
+    {
+      "id": "C10",
+      "title": "八级验证协议 L0–L7 全部通过",
+      "status": "PASS",
+      "evidence": {
+        "overall_status": "PASS",
+        "levels": {
+          "L0": "PASS",
+          "L1": "PASS",
+          "L2": "PASS",
+          "L3": "PASS",
+          "L4": "PASS",
+          "L5": "PASS",
+          "L6": "PASS",
+          "L7": "PASS"
+        },
+        "L1": {
+          "total": 66.0,
+          "passed": 66.0,
+          "outliers": 0.0,
+          "eps_low_EPS1": 1e-09,
+          "eps_high_EPS2": 1e-06,
+          "hard_cap": 0.001,
+          "max_abs_dev": 1.794051759824838e-18,
+          "max_rel_dev": 3.3223180737497003e-21,
+          "exact_all_denominator_1": 1.0
+        },
+        "L2_anchors": {
+          "num_anchors": 9.0,
+          "num_fail": 0.0,
+          "max_rel_err": 0.0
+        },
+        "L3_degrade": 5595322.666666667,
+        "L5_counts": [
+          15.0,
+          21.0,
+          28.0,
+          36.0,
+          45.0,
+          55.0,
+          66.0
+        ],
+        "L6_jump_frac": 0.75
+      },
+      "note": ""
+    },
+    {
+      "id": "C11",
+      "title": "X18 单值对称性未实现，不伪造 PASS",
+      "status": "PASS",
+      "evidence": {
+        "L4b_status": "NOT_IMPLEMENTED",
+        "reason": "X18(1,1,1,6,9) 的单值群作用未在本代码实现；仅 X8 有明确 T_∞: (j,k)->(j,j-k)。不伪造 PASS。"
+      },
+      "note": ""
+    },
+    {
+      "id": "C12",
+      "title": "关系搜索否定报告：无独立预测方程",
+      "status": "PASS",
+      "evidence": {
+        "exact_entries": 66,
+        "yukawa_identity": {
+          "checked": 66,
+          "exact_ok": 66,
+          "mismatch": 0,
+          "examples": []
+        },
+        "linear_detected": 0,
+        "d_finite_detected": 0,
+        "asymptotic_rms": 0.5782311007251428,
+        "asymptotic_max_fold": 2941.9020200495515,
+        "symmetry_unequal": 50,
+        "positioning": "new enumeration, not new physics; no independent equation found"
+      },
+      "note": ""
+    },
+    {
+      "id": "C13",
+      "title": "本地路径可复现：无硬编码 /workspace",
+      "status": "PASS",
+      "evidence": {
+        "python_files": 27,
+        "hardcoded_workspace_files": []
+      },
+      "note": ""
+    },
+    {
+      "id": "C14",
+      "title": "未在仓库中提供 Coq/Lean/Agda 全形式化文件",
+      "status": "PASS",
+      "evidence": {
+        "formalization_files": []
+      },
+      "note": ""
+    },
+    {
+      "id": "E1",
+      "title": "文献空白区（j+k≥8 未被发表表格列出）",
+      "status": "EXTERNAL",
+      "evidence": {
+        "code_can_verify": "只能验证计算值与低阶锚点，不能证明文献未列出"
+      },
+      "note": "需要外部文献核查；代码不单独证明该主张。"
+    },
+    {
+      "id": "E2",
+      "title": "新枚举而非新物理",
+      "status": "EXTERNAL",
+      "evidence": {
+        "code_support": "C1–C12 支撑‘新计算’与无独立方程；物理定位仍是解释性判断"
+      },
+      "note": "定位声明，不是可由数值代码证明的定理。"
+    },
+    {
+      "id": "E3",
+      "title": "形式幂级数框架对其他 GKZ 系统的可移植性",
+      "status": "EXTERNAL",
+      "evidence": {
+        "code_support": "已在 X18 实现；X8/Quintic 为 PF 层验证，未逐模型实现所有 GKZ"
+      },
+      "note": "论文已改为‘结构可推广，需逐模型推导与验证’。"
+    }
+  ]
+}

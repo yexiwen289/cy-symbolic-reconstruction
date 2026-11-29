@@ -21,7 +21,7 @@
 
 2. **X₁₈(1,1,1,6,9) 的 38 个新瞬子数**：文献表止于 `j+k≤7`（CFKMP 1994；Huang–Klemm 2015 亦止于 `d_E≤6`）。用形式幂级数推到 `j+k≤11`。16 个低阶锚点相对误差 `~10⁻⁴⁹`；`n_{j,0}=540` 延续；60/120 dps 最大相对差 `4.59×10⁻³¹`；38 个新数全部为精确整数。**定位：新枚举，非新物理。**
 
-3. **三通道交叉锁定**：CH1(HAE)、CH2(DVV `C₁₁₁`)、CH3(DVV `C₁₁₂`) 条件数约 `1.1–1.5`，整数偏差 `10⁻¹¹–10⁻⁹`，CH1↔CH2 最大相对差 `1.36×10⁻⁹`。去掉锁定（自由基）条件数 `3.78×10¹⁶`，系数达 `2.85×10⁸`，重采样跳变 `184%`。图见 `paper_images/fig6.png`。
+3. **三通道交叉锁定**：CH1(HAE)、CH2(DVV `C₁₁₁`)、CH3(DVV `C₁₁₂`) 条件数约 `1.1–1.5`，整数偏差 `10⁻¹¹–10⁻⁹`，CH1↔CH2 最大相对差 `1.444×10⁻⁹`。去掉锁定（自由基）条件数 `3.82×10¹⁶`，系数达 `2.85×10⁸`，秩对齐最大相对跳变 `2.00`。图见 `paper_images/fig6.png`。
 
 4. **关系搜索的负面报告**：常系数线性递推、P-递归/D-有限指纹、渐近指数律、对称性 `n_{j,k}=n_{k,j}` 全部失败；唯一严格成立的“方程”就是 Yukawa 定义本身经 Möbius 反演给出瞬子数。
 
@@ -34,7 +34,7 @@
 | L0 | 代数与截断 | PASS |
 | L1 | 整数性：66/66，`Fraction` 分母全为 1 | PASS |
 | L2 | 文献锚点：9 个全中 | PASS |
-| L3 | 样本外：HAD 误差 `1.5×10⁻¹¹`；自由基外推退化 `4.2×10⁶×` | PASS |
+| L3 | 样本外：HAD 误差 `1.09×10⁻¹¹`；自由基外推退化 `5.60×10⁶×` | PASS |
 | L4 | 单一动力学对称性 `n_{j,k}=n_{j,j−k}`（X₁₈ 标记 NOT_IMPLEMENTED） | PASS |
 | L5 | 截断扫描 N=8…14：单调检出、低阶零漂移 | PASS |
 | L6 | 负面对照：自由基 `R²≈1` 却有 `10⁷` 伪系数、诱饵特征、75% 跳变 | PASS |
@@ -62,6 +62,7 @@ python x18_exact.py           # Fraction 零浮点整数性证明
 python x18_symbolic_proof.py  # 10 个符号恒等式证明
 python verify_levels.py       # 八级验证，约 25 秒
 python relation_search.py # 关系搜索否定报告（66 个精确瞬子数，输出 JSON/Markdown 证据）
+python verify_paper_claims.py # 统一核验论文核心结论，输出 PASS/EXTERNAL/FAIL 报告
 python metric_reconstruct2.py # X₈ 度规、曲率、monodromy
 python flux_scan3.py          # KKLT 真空扫描
 python equation_basis.py      # 三通道锚定交叉锁定 + 自由基对照

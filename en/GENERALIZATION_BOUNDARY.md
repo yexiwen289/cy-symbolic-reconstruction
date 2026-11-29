@@ -2,7 +2,7 @@
 
 > **⚠️ Direction correction (latest)**: the "three-tier decision table without HAE" below is an **overturned old route** — it assumed abandoning HAE and replacing it with numerically estimated ratios. The scholar corrected this: the equations that can anchor a free basis are **not limited to HAE**. The correct direction is to keep HAE and add **other anchoring equations** (Yukawa holomorphy / DVV, special-geometry bilinearity) as composite-basis redundancy, expanding generality; a fitted numerical ratio must not replace an exact equation.
 > The new route has been implemented and measured: **`equation_basis.py` + `results2/EQUATION_ANCHOR_REPORT.md`**.
-> Measured conclusion: three independent equation channels cross-lock the same batch of integers (relative difference $10^{-9}$); the free control has condition number $3.8\times10^{16}$ and a 184% coefficient jump under resampling. The old table below is retained only as a historical record.
+> Measured conclusion: three independent equation channels cross-lock the same batch of integers (relative difference $10^{-9}$); the free control has condition number $3.82\times10^{16}$ and a rank-aligned maximum relative coefficient jump of 2.00 under resampling. The old table below is retained only as a historical record.
 
 ---
 
@@ -18,7 +18,7 @@
 | Dimension | HAE-SR measured value | Source |
 |---|---|---|
 | Training R² | ≈ 1 | L6 |
-| Out-of-sample extrapolation degradation | 4.2×10⁶× (HAD 1.5e-11 vs free basis 6e-5) | L3 |
+| Out-of-sample extrapolation degradation | 5.60×10⁶× (HAD 1.09e-11 vs free basis 6.11e-5) | L3 |
 | Instanton coefficient integrality deviation | max 1.8×10⁻¹⁸ | L1 (native mpmath precision) |
 | Constructive integrality evidence | `Fraction` denominator == 1, 66/66 | L1 / x18_exact.py |
 | Magnitude of free-basis spurious coefficients | 8.8×10⁷ | results2/negative_control.json |

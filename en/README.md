@@ -21,7 +21,7 @@ The anchoring equation is **not unique**: HAE / prepotential (target `e^(−K)`)
 
 2. **38 new instanton numbers for X₁₈(1,1,1,6,9)**: literature tables stop at `j+k≤7` (CFKMP 1994; Huang–Klemm 2015 also stops at `d_E≤6`). Formal power series push this to `j+k≤11`. Relative error of 16 low-order anchors `~10⁻⁴⁹`; `n_{j,0}=540` continues; maximum relative difference at 60/120 dps `4.59×10⁻³¹`; all 38 new numbers are exact integers. **Positioning: new enumeration, not new physics.**
 
-3. **Three-channel cross-locking**: CH1 (HAE), CH2 (DVV `C₁₁₁`), CH3 (DVV `C₁₁₂`) have condition numbers about `1.1–1.5`, integer deviations `10⁻¹¹–10⁻⁹`, and a maximum relative difference CH1↔CH2 of `1.36×10⁻⁹`. With locking removed (free radical), the condition number is `3.78×10¹⁶`, coefficients reach `2.85×10⁸`, and the resampling jump is `184%`. See `paper_images/fig6.png`.
+3. **Three-channel cross-locking**: CH1 (HAE), CH2 (DVV `C₁₁₁`), CH3 (DVV `C₁₁₂`) have condition numbers about `1.1–1.5`, integer deviations `10⁻¹¹–10⁻⁹`, and a maximum relative difference CH1↔CH2 of `1.444×10⁻⁹`. With locking removed (free radical), the condition number is `3.82×10¹⁶`, coefficients reach `2.85×10⁸`, and the rank-aligned maximum relative jump is `2.00`. See `paper_images/fig6.png`.
 
 4. **Negative report on relation search**: constant-coefficient linear recurrences, P-recursive / D-finite fingerprints, asymptotic exponential laws, and the symmetry `n_{j,k}=n_{k,j}` all fail; the only strictly valid "equation" is the Yukawa definition itself yielding the instanton numbers via Möbius inversion.
 
@@ -34,7 +34,7 @@ The anchoring equation is **not unique**: HAE / prepotential (target `e^(−K)`)
 | L0 | Algebra and truncation | PASS |
 | L1 | Integrality: 66/66, all `Fraction` denominators equal to 1 | PASS |
 | L2 | Literature anchors: all 9 hit | PASS |
-| L3 | Out-of-sample: HAD error `1.5×10⁻¹¹`; free-radical extrapolation degrades by `4.2×10⁶×` | PASS |
+| L3 | Out-of-sample: HAD error `1.09×10⁻¹¹`; free-radical extrapolation degrades by `5.60×10⁶×` | PASS |
 | L4 | Single dynamical symmetry `n_{j,k}=n_{j,j−k}` (X₁₈ marked NOT_IMPLEMENTED) | PASS |
 | L5 | Truncation scan N=8…14: monotone detections, zero low-order drift | PASS |
 | L6 | Negative control: free radical has `R²≈1` yet `10⁷` spurious coefficients, decoy features, and a 75% jump | PASS |
@@ -62,6 +62,7 @@ python x18_exact.py           # Fraction zero-floating-point integrality proof
 python x18_symbolic_proof.py  # proofs of 10 symbolic identities
 python verify_levels.py       # eight-level verification, ~25 s
 python relation_search.py # relation-search negative report (66 exact instantons, JSON/Markdown evidence)
+python verify_paper_claims.py # unified paper-claim verification with PASS/EXTERNAL/FAIL report
 python metric_reconstruct2.py # X₈ metric, curvature, monodromy
 python flux_scan3.py          # KKLT vacuum scan
 python equation_basis.py      # three-channel anchoring cross-lock + free-radical control

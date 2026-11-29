@@ -76,6 +76,6 @@ if __name__=='__main__':
     dVV=Vg-Vn
     cs3=ax3.contourf(Y1,Y2,dVV,25,cmap='RdBu_r');fig.colorbar(cs3,ax=ax3)
     ax3.set_xlabel('y1');ax3.set_ylabel('y2');ax3.set_title('Delta V = cross - nocross')
-    plt.tight_layout();plt.savefig('results2/flux_vacua.png',dpi=130)
-    json.dump(results,open('results2/flux_vacua.json','w'),indent=2)
+    plt.tight_layout();plt.savefig('results2/flux_final_scan.png',dpi=130)
+    json.dump(results,open('results2/flux_final_scan.json','w'),indent=2)
     print('elapsed',time.time()-t0,'s; saved results2/flux_vacua.png')
