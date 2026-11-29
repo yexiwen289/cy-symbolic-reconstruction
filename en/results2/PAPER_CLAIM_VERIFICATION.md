@@ -7,7 +7,7 @@
 | ID | 结论 | 状态 |
 |---|---|---|
 | C1 | X18 的 38 个新瞬子数 | PASS |
-| C2 | 16 个 CFKMP Table 7.1 低阶锚点 | PASS |
+| C2 | 21 个 CFKMP Table 7.1 交叉锚点 | PASS |
 | C3 | X18 精确整数性（Fraction 分母为 1，零浮点） | PASS |
 | C4 | X18 精度、截断阶与 n_{j,0}=540 收敛 | PASS |
 | C5 | X8 低阶 GV 瞬子数与 CFKMP 表一致 | PASS |

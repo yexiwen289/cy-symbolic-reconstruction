@@ -347,10 +347,16 @@ def level2():
     n_exact, n_float, dmax, E, X, mp, _ = get_x18()
 
     # 低阶文献锚点 (CFKMP Table 7.1)
-    anchor = {(1, 1): -1080, (2, 1): 143370, (3, 1): 204071184,
-              (4, 1): 21772947555, (5, 1): 1076518252152,
-              (2, 2): -574560, (3, 2): 74810520, (3, 3): -913383000,
-              (1, 6): 19369800}
+    # CFKMP 1994 Table 7.1 (hep-th/9403187), 完整交叉瞬子项 j+k<=7, j,k>=1
+    anchor = {(1, 1): -1080, (1, 2): 2700, (1, 3): -17280, (1, 4): 154440,
+              (1, 5): -1640520, (1, 6): 19369800,
+              (2, 1): 143370, (2, 2): -574560, (2, 3): 5051970,
+              (2, 4): -57879900, (2, 5): 751684050,
+              (3, 1): 204071184, (3, 2): 74810520, (3, 3): -913383000,
+              (3, 4): 13593850920,
+              (4, 1): 21772947555, (4, 2): -49933059660, (4, 3): 224108858700,
+              (5, 1): 1076518252152, (5, 2): 7772494870800,
+              (6, 1): 33381348217290}
     cmp_rows = []
     anchor_fail = []
     for key, tg in sorted(anchor.items()):
@@ -658,16 +664,29 @@ def level7():
     init_level("L7")
     dims = {}
     for L in ["L0", "L1", "L2", "L3", "L4", "L5", "L6"]:
-        st = RESULTS[L]["status"]
-        # NOT_IMPLEMENTED 项不计入 FAIL，但记录
-        dims[L] = st
+        dims[L] = RESULTS[L]["status"]
+    # 显式统计 NOT_IMPLEMENTED 项: 它们不构成 FAIL, 但必须计入覆盖缺口
+    not_impl = []
+    for L, payload in RESULTS.items():
+        for c in payload["checks"]:
+            if c["status"] == "NOT_IMPLEMENTED":
+                not_impl.append({"level": L, "check": c["name"],
+                                 "reason": (c.get("metrics") or {}).get("reason")})
     hard = [L for L in ["L0", "L1", "L2", "L3", "L5", "L6"] if dims[L] == "FAIL"]
     soft = [L for L in ["L4"] if dims[L] == "FAIL"]
     global_ok = len(hard) == 0 and len(soft) == 0
     emit("L7", "L7 全局交叉一致性 (整数性 ∧ 锚定 ∧ 外推 ∧ 对称 ∧ 收敛 ∧ 对照)", global_ok,
          {"dimension_status": dims, "hard_failures": hard, "soft_failures": soft,
-          "global_trustworthy": global_ok},
-         {"rule": "仅当全部维度同时 PASS 才判定可信；任一高层失败 -> 结果存疑"})
+          "global_trustworthy": global_ok,
+          "levels_passed": sum(1 for L in dims if dims[L] == "PASS"),
+          "levels_total": len(dims),
+          "not_implemented_count": len(not_impl),
+          "not_implemented": not_impl,
+          "coverage_statement": f"{sum(1 for L in dims if dims[L] == 'PASS')}/{len(dims)} levels PASS on "
+                               f"implemented dimensions; {len(not_impl)} check(s) are NOT_IMPLEMENTED and are "
+                               f"excluded from the numerator (they are coverage gaps, not passes)."},
+         {"rule": "仅当已实现的全部维度同时 PASS 才判定可信; 任一高层失败 -> 结果存疑; "
+                  "NOT_IMPLEMENTED 项不计入 PASS 分母, 但必须在覆盖声明中显式列出."})
 
 
 # ==========================================================================

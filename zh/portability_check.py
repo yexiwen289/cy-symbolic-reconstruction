@@ -28,11 +28,13 @@ import mpmath as mp
 import cy_periods as Q
 import cy_periods2 as X8
 import x18_exact as X18E
+import x18_exact as EX
 import x18_formal as X18F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results2")
 N = 8
+DMAX_X18 = 11
 
 
 def mobius(n: int) -> int:
@@ -55,17 +57,27 @@ def mobius(n: int) -> int:
     return (-1) ** cnt
 
 
-def check_inverse_lemma():
-    """验证 q_i=w_i*U_i(w)，U_i(0)=1 的通用形式反演。"""
+def _random_unit(rng, degree, dmax):
+    """随机生成 U(w) with U(0)=1, 其余系数为随机有理数."""
+    out = {(0, 0): F(1)}
+    for i in range(1, dmax + 1):
+        for j in range(0, dmax + 1 - i):
+            if i + j > degree:
+                continue
+            num = rng.randint(-40, 40)
+            den = rng.randint(2, 13)
+            if num:
+                out[(i, j)] = F(num, den)
+    return out
+
+
+def _inverse_once(U1, U2, N):
+    """固定点迭代求 w_i = q_i U_i(w)^{-1} 的解，返回 (w1, w2, 迭代次数, 是否稳定)."""
     q1 = {(1, 0): F(1)}
     q2 = {(0, 1): F(1)}
-    U1 = {(0, 0): F(1), (1, 0): F(2, 3), (0, 1): F(-1, 5),
-          (2, 0): F(1, 7), (1, 1): F(-1, 11)}
-    U2 = {(0, 0): F(1), (1, 0): F(-1, 7), (0, 1): F(3, 4),
-          (0, 2): F(1, 13), (1, 1): F(1, 17)}
     w1, w2 = dict(q1), dict(q2)
     stable_iters = None
-    for it in range(30):
+    for it in range(60):
         nw1 = X18E.mulp(q1, X18E.invp(X18E.compose(U1, w1, w2, N), N), N)
         nw2 = X18E.mulp(q2, X18E.invp(X18E.compose(U2, w1, w2, N), N), N)
         if nw1 == w1 and nw2 == w2:
@@ -74,9 +86,214 @@ def check_inverse_lemma():
         w1, w2 = nw1, nw2
     res1 = X18E.mulp(w1, X18E.compose(U1, w1, w2, N), N) == q1
     res2 = X18E.mulp(w2, X18E.compose(U2, w1, w2, N), N) == q2
-    return dict(stable_iterations=stable_iters, q1_residual_zero=res1,
-                q2_residual_zero=res2, exact_fraction=True,
-                passed=stable_iters is not None and res1 and res2)
+    return w1, w2, stable_iters, res1 and res2
+
+
+def _inverse_rejected(U1, U2, N):
+    """负例探测: U_i(0)=0 时 U_i 不可逆, 反演必须失败(抛错或残差非零)."""
+    try:
+        w1, w2, iters, ok = _inverse_once(U1, U2, N)
+    except Exception:
+        return True, "raised"
+    return (not ok), "no_exception_but_residual_nonzero"
+
+
+def check_inverse_lemma():
+    """验证 q_i=w_i*U_i(w)，U_i(0)=1 的通用形式反演。
+
+    抽样方式：固定种子随机生成多组形式单元 U_i，覆盖多个次数与截断阶；
+    另含负例（U_i(0) != 1），必须被正确拒绝。
+    """
+    import random
+    rng = random.Random(20261129)
+    trials = []
+    all_ok = True
+    for trial in range(24):
+        degree = rng.choice([2, 3, 4, 5])
+        dmax = rng.choice([2, 3, 4])
+        U1 = _random_unit(rng, degree, dmax)
+        U2 = _random_unit(rng, degree, dmax)
+        w1, w2, iters, ok = _inverse_once(U1, U2, N)
+        all_ok = all_ok and ok
+        trials.append({"trial": trial, "degree": degree, "dmax": dmax,
+                       "n_terms_U1": len(U1), "n_terms_U2": len(U2),
+                       "stable_iterations": iters, "residual_zero": ok})
+    # 负例：U_i(0)=0 时 U_i 在形式幂级数环中不可逆, 反演必须被拒绝.
+    # (注意: 仅要求 U_i(0) != 0 即可逆; U_i(0)=1 只是标准归一化, 不是可逆性条件.)
+    neg_ok = True
+    neg_detail = []
+    for trial in range(6):
+        degree = rng.choice([2, 3, 4])
+        dmax = rng.choice([2, 3])
+        U1 = _random_unit(rng, degree, dmax)
+        U2 = _random_unit(rng, degree, dmax)
+        bad1 = dict(U1)
+        bad1[(0, 0)] = F(0)
+        rejected, how = _inverse_rejected(bad1, U2, N)
+        neg_ok = neg_ok and rejected
+        neg_detail.append({"trial": trial, "constant_term_U1": "0",
+                            "rejected": rejected, "mode": how})
+    return dict(method="fixed-seed random units over multiple degrees and truncations",
+                seed=20261129, random_trials=len(trials),
+                degrees=sorted({t["degree"] for t in trials}),
+                truncations=sorted({t["dmax"] for t in trials}),
+                all_residuals_zero=all_ok, trials=trials,
+                negative_case_count=len(neg_detail),
+                negative_cases_all_rejected=neg_ok, negative_cases=neg_detail,
+                exact_fraction=True,
+                passed=all_ok and neg_ok)
+
+
+def _a4_residue_report(c, invert_fn, reconstruct_fn, label, perturb_index=None):
+    """A4 逐项残差检验: 把系数表 c 视为纯 Lambert 块展开的证据。
+
+    - invert: 从 c 反演出 n (整数应为分母 1)
+    - reconstruct: 由 n 正向重建 c, 残差必须为 0
+    - negative control: 扰动一个系数后整数性必须被破坏 (证明该检验有鉴别力)
+    """
+    def is_int(v):
+        if hasattr(v, "denominator"):
+            return v.denominator == 1
+        return abs(v - mp.nint(v)) < mp.mpf("1e-30")
+
+    def dev(v):
+        if hasattr(v, "denominator"):
+            return float(v.denominator != 1)
+        return float(abs(v - mp.nint(v)))
+
+    n = invert_fn(c)
+    non_integer = [f"{k[0]},{k[1]}" for k, v in n.items() if not is_int(v)]
+    rebuilt = reconstruct_fn(n)
+    residual = max((abs(rebuilt[k] - c[k]) for k in c if k in rebuilt), default=F(0))
+    neg = None
+    if perturb_index is not None:
+        c_bad = dict(c)
+        eps = F(1, 1000) if hasattr(c_bad[perturb_index], "denominator") else mp.mpf("1e-3")
+        c_bad[perturb_index] = c_bad[perturb_index] + eps
+        n_bad = invert_fn(c_bad)
+        neg_non_integer = sum(1 for v in n_bad.values() if not is_int(v))
+        neg = {"perturbed_term": list(perturb_index),
+               "non_integer_after_perturbation": neg_non_integer,
+               "integrality_broken": neg_non_integer > 0}
+    return dict(model=label, coefficients=len(c), recovered=len(n),
+                all_exact_integers=not non_integer,
+                non_integer_terms=non_integer[:10],
+                max_integer_deviation=max((dev(v) for v in n.values()), default=0.0),
+                reconstruction_residual=float(residual),
+                reconstruction_exact=(residual == 0),
+                negative_control=neg,
+                passed=(not non_integer) and residual == 0
+                and (neg is None or neg["integrality_broken"]))
+
+
+def check_a4_x18():
+    """X18: A4 在 GKZ 独立导出的 y111 上逐项检验, 含负例."""
+    y = EX.yukawa111(14)
+    dmax = DMAX_X18
+
+    def invert(c):
+        out = {}
+        for j in range(1, dmax + 1):
+            for k in range(0, dmax + 1 - j):
+                s = F(0)
+                for m in range(1, j + 1):
+                    if j % m == 0 and k % m == 0:
+                        s += mobius(m) * c.get((j // m, k // m), F(0))
+                out[(j, k)] = s / (j ** 3)
+        return out
+
+    def reconstruct(n):
+        out = {}
+        for (a, b) in y:
+            if (a, b) == (0, 0) or a + b > dmax:
+                continue
+            need = {(a // m, b // m) for m in range(1, a + 1)
+                    if a % m == 0 and b % m == 0}
+            if not need <= set(n):
+                continue
+            s = F(0)
+            for m in range(1, a + 1):
+                if a % m == 0 and b % m == 0:
+                    j, k = a // m, b // m
+                    s += (j ** 3) * n[(j, k)]
+            out[(a, b)] = s
+        return out
+
+    return _a4_residue_report(dict(y), invert, reconstruct,
+                              "X18 y111 from GKZ (x18_exact.yukawa111)",
+                              perturb_index=(3, 0))
+
+
+def check_a4_quintic():
+    """Quintic: A4 在 PF 独立算出的 Yukawa q-级数上逐项检验, 含负例."""
+    nd, ck = Q.instanton_numbers(K=6, dps=300)
+    c = {}
+    for k in range(1, len(ck) + 1):
+        c[(k, 0)] = mp.mpf(mp.nstr(mp.re(ck[k - 1]), 40))
+
+    def invert(cc):
+        out = {}
+        for j in range(1, len(cc) + 1):
+            s = mp.mpf(0)
+            for d in range(1, j + 1):
+                if j % d == 0:
+                    s += mobius(j // d) * cc[(d, 0)]
+            out[(j, 0)] = s / (j ** 3)
+        return out
+
+    def reconstruct(nn):
+        out = {}
+        for (a, _) in c:
+            s = mp.mpf(0)
+            for d in range(1, a + 1):
+                if a % d == 0:
+                    s += (d ** 3) * nn.get((d, 0), mp.mpf(0))
+            out[(a, 0)] = s
+        return out
+
+    # Quintic 走数值 PF 路线(非精确有理), 故整数性用容差判定, 并与文献值比对
+    known = {1: 2875, 2: 609250, 3: 317206375, 4: 242467530000}
+    n_rec = invert(c)
+    devs = {f"{k[0]},{k[1]}": float(abs(v - mp.nint(v)) / max(1, abs(v)))
+            for k, v in n_rec.items()}
+    worst_dev = max(devs.values())
+    lit_err = {f"({d},0)": float(abs(n_rec[(d, 0)] - known[d]) / abs(known[d]))
+               for d in known if (d, 0) in n_rec}
+    # 负例: 对系数做 1e-2 的相对扰动, 被扰动项的文献比对误差必须放大,
+    # 且最大相对整数偏差必须越过容差 (证明该检验具有鉴别力, 而非恒真)
+    c_bad = dict(c)
+    c_bad[(2, 0)] = c_bad[(2, 0)] * (1 + mp.mpf("1e-2"))
+    n_bad = invert(c_bad)
+    bad_lit_err = {f"({d},0)": float(abs(n_bad[(d, 0)] - known[d]) / abs(known[d]))
+                   for d in known if (d, 0) in n_bad}
+    bad_devs = {f"{k[0]},{k[1]}": float(abs(v - mp.nint(v)) / max(1, abs(v)))
+                for k, v in n_bad.items()}
+    # 判据: 扰动后文献比对误差必须越过 1e-3 阈值 (与正向检验同一把尺子)
+    neg_broken = max(bad_lit_err.values()) > 1e-3
+    # reconstruction residual
+    rebuilt = reconstruct(n_rec)
+    residual = max((abs(rebuilt[k] - c[k]) for k in c if k in rebuilt), default=mp.mpf(0))
+    ok = (worst_dev < 1e-3) and (max(lit_err.values()) < 1e-3) and neg_broken
+    return dict(model="Quintic Yukawa q-series from PF (cy_periods.yukawa_q_series)",
+                coefficients=len(c), recovered=len(n_rec),
+                integrality_tolerance=1e-3,
+                all_exact_integers=False,
+                note="Quintic uses the NUMERICAL PF route, so integrality is a near-integer "
+                     "statement, not an exact-rational one; the exact-rational integrality proof "
+                     "is provided by x18_exact.py (Fraction denominators == 1).",
+                max_integer_relative_deviation=worst_dev,
+                per_term_relative_deviation=devs,
+                relative_error_vs_known_literature=lit_err,
+                reconstruction_residual=float(residual),
+                negative_control={"perturbed_term": [2, 0],
+                                  "relative_perturbation": 1e-2,
+                                  "perturbed_term_error_vs_literature_after": bad_lit_err["(2,0)"],
+                                  "max_relative_error_vs_literature_after_perturbation": max(bad_lit_err.values()),
+                                  "max_relative_integer_deviation_after": max(bad_devs.values()),
+                                  "literature_agreement_broken": neg_broken,
+                                  "threshold": 1e-3},
+                recovered_integers={f"{k[0]},{k[1]}": int(mp.nint(v)) for k, v in n_rec.items()},
+                passed=ok)
 
 
 def check_x18_lambert():
@@ -156,7 +373,7 @@ def check_quintic_chain():
     got = [int(mp.nint(mp.re(v))) for v in nd]
     expected = [2875, 609250, 317206375, 242467530000]
     ok = all(abs(float(mp.re(a)) - b) < 1e-3 * b for a, b in zip(nd[:4], expected))
-    # c_k = sum_{d|k} n_d d^3 的定义恒等式
+    # definition identity c_k = sum_{d|k} n_d d^3
     c_ok = True
     for k in range(1, 5):
         c_expected = sum((d ** 3) * expected[d - 1] for d in range(1, k + 1) if k % d == 0)
@@ -172,6 +389,8 @@ def main():
         "quintic": check_quintic_chain(),
         "x8": check_x8_chain(),
         "x18": check_x18_lambert(),
+        "A4_residue_x18": check_a4_x18(),
+        "A4_residue_quintic": check_a4_quintic(),
     }
     all_pass = all(v["passed"] for v in checks.values())
     theorem = {

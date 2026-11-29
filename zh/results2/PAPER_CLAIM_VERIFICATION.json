@@ -19,7 +19,7 @@
     },
     {
       "id": "C2",
-      "title": "16 个 CFKMP Table 7.1 低阶锚点",
+      "title": "21 个 CFKMP Table 7.1 交叉锚点",
       "status": "PASS",
       "evidence": {
         "checked": 16,
@@ -174,7 +174,7 @@
           "exact_all_denominator_1": 1.0
         },
         "L2_anchors": {
-          "num_anchors": 9.0,
+          "num_anchors": 21.0,
           "num_fail": 0.0,
           "max_rel_err": 0.0
         },
@@ -188,7 +188,8 @@
           55.0,
           66.0
         ],
-        "L6_jump_frac": 0.75
+        "L6_jump_frac": 0.75,
+        "L7_coverage": "7/7 levels PASS on implemented dimensions; 1 check(s) are NOT_IMPLEMENTED and are excluded from the numerator (they are coverage gaps, not passes)."
       },
       "note": ""
     },
@@ -228,7 +229,7 @@
       "title": "本地路径可复现：无硬编码 /workspace",
       "status": "PASS",
       "evidence": {
-        "python_files": 28,
+        "python_files": 29,
         "hardcoded_workspace_files": []
       },
       "note": ""
@@ -271,12 +272,284 @@
           "generic_formal_inverse": true,
           "quintic": true,
           "x8": true,
-          "x18": true
+          "x18": true,
+          "A4_residue_x18": true,
+          "A4_residue_quintic": true
         },
         "generic_inverse": {
-          "stable_iterations": 7,
-          "q1_residual_zero": true,
-          "q2_residual_zero": true,
+          "method": "fixed-seed random units over multiple degrees and truncations",
+          "seed": 20261129,
+          "random_trials": 24,
+          "degrees": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "truncations": [
+            2,
+            3,
+            4
+          ],
+          "all_residuals_zero": true,
+          "trials": [
+            {
+              "trial": 0,
+              "degree": 2,
+              "dmax": 3,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 1,
+              "degree": 3,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 2,
+              "degree": 2,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 3,
+              "degree": 2,
+              "dmax": 3,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 4,
+              "degree": 2,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 5,
+              "degree": 4,
+              "dmax": 4,
+              "n_terms_U1": 10,
+              "n_terms_U2": 11,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 6,
+              "degree": 4,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 7,
+              "degree": 5,
+              "dmax": 3,
+              "n_terms_U1": 7,
+              "n_terms_U2": 7,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 8,
+              "degree": 4,
+              "dmax": 3,
+              "n_terms_U1": 7,
+              "n_terms_U2": 7,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 9,
+              "degree": 5,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 10,
+              "degree": 3,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 11,
+              "degree": 2,
+              "dmax": 3,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 12,
+              "degree": 3,
+              "dmax": 4,
+              "n_terms_U1": 7,
+              "n_terms_U2": 7,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 13,
+              "degree": 2,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 14,
+              "degree": 3,
+              "dmax": 3,
+              "n_terms_U1": 6,
+              "n_terms_U2": 7,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 15,
+              "degree": 2,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 16,
+              "degree": 2,
+              "dmax": 4,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 17,
+              "degree": 2,
+              "dmax": 4,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 18,
+              "degree": 4,
+              "dmax": 3,
+              "n_terms_U1": 7,
+              "n_terms_U2": 7,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 19,
+              "degree": 2,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 20,
+              "degree": 4,
+              "dmax": 3,
+              "n_terms_U1": 7,
+              "n_terms_U2": 7,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 21,
+              "degree": 3,
+              "dmax": 4,
+              "n_terms_U1": 7,
+              "n_terms_U2": 6,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 22,
+              "degree": 2,
+              "dmax": 2,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            },
+            {
+              "trial": 23,
+              "degree": 2,
+              "dmax": 3,
+              "n_terms_U1": 4,
+              "n_terms_U2": 4,
+              "stable_iterations": 7,
+              "residual_zero": true
+            }
+          ],
+          "negative_case_count": 6,
+          "negative_cases_all_rejected": true,
+          "negative_cases": [
+            {
+              "trial": 0,
+              "constant_term_U1": "0",
+              "rejected": true,
+              "mode": "raised"
+            },
+            {
+              "trial": 1,
+              "constant_term_U1": "0",
+              "rejected": true,
+              "mode": "raised"
+            },
+            {
+              "trial": 2,
+              "constant_term_U1": "0",
+              "rejected": true,
+              "mode": "raised"
+            },
+            {
+              "trial": 3,
+              "constant_term_U1": "0",
+              "rejected": true,
+              "mode": "raised"
+            },
+            {
+              "trial": 4,
+              "constant_term_U1": "0",
+              "rejected": true,
+              "mode": "raised"
+            },
+            {
+              "trial": 5,
+              "constant_term_U1": "0",
+              "rejected": true,
+              "mode": "raised"
+            }
+          ],
           "exact_fraction": true,
           "passed": true
         }

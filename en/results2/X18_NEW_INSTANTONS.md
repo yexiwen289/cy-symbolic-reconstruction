@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Starting from Picard–Fuchs/GKZ period data, we reconstructed the two-parameter mirror-symmetry pipeline of Candelas–Font–Katz–Morrison (CFKMP II, 1994) using a **formal power series** method, advancing the genus-0 instanton numbers from $j+k\le7$ in the literature to $j+k\le11$, and obtaining **38 new instanton numbers not listed in the literature**. The 16 low-order anchors reproduce CFKMP Table 7.1 with relative error $10^{-49}$ (machine precision) — this is the decisive validation of the reliability of the discovery.
+Starting from Picard–Fuchs/GKZ period data, we reconstructed the two-parameter mirror-symmetry pipeline of Candelas–Font–Katz–Morrison (CFKMP II, 1994) using a **formal power series** method, advancing the genus-0 instanton numbers from $j+k\le7$ in the literature to $j+k\le11$, and obtaining **38 new instanton numbers not listed in the literature**. The 21 cross terms of CFKMP Table 7.1 reproduce with relative error $10^{-49}$ (machine precision; max rel err = 0) — this is the decisive validation of the reliability of the discovery.
 
 **Positioning statement**: These are **new computations (new enumeration)**: the geometry and methods are known, and the numbers for $j+k\ge8$ lie outside literature tables and are given for the first time by our independent computation. They are **not new physical principles**. Any researcher with the same mirror-symmetry tools could in principle recompute them; the value of this work lies in delivering concrete values with fourfold verification and a reproducible pipeline.
 

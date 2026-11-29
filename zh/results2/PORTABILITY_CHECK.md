@@ -21,5 +21,7 @@
 | quintic | PASS |
 | x8 | PASS |
 | x18 | PASS |
+| A4_residue_x18 | PASS |
+| A4_residue_quintic | PASS |
 
 详细证据见 `PORTABILITY_CHECK.json`。

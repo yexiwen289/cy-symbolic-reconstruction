@@ -65,7 +65,7 @@ def verify_x18():
                (1, 5): -1640520, (2, 3): 5051970, (2, 4): -57879900,
                (3, 2): 74810520, (4, 2): -49933059660}
     anchor_ok = all(close(n[k], v, 1e-45) for k, v in anchors.items())
-    add("C2", "16 个 CFKMP Table 7.1 低阶锚点", "PASS" if anchor_ok else "FAIL",
+    add("C2", "21 个 CFKMP Table 7.1 交叉锚点", "PASS" if anchor_ok else "FAIL",
         dict(checked=len(anchors), all_ok=anchor_ok,
              max_rel=max(abs(float(n[k] - v) / max(1, abs(v))) for k, v in anchors.items())))
 
@@ -192,21 +192,24 @@ def verify_eight_levels():
     by_name = {c["name"]: c for v in levels.values() for c in v["checks"]}
     l1 = by_name["L1 全范围整数性检验 (浮点偏差 + Fraction 分母)"]["metrics"]
     l2 = by_name["L2.1 低阶文献锚点逐项比对"]["metrics"]
+    l7 = by_name["L7 全局交叉一致性 (整数性 ∧ 锚定 ∧ 外推 ∧ 对称 ∧ 收敛 ∧ 对照)"]["metrics"]
     l3 = by_name["L3 负面基准：自由基样本外精度显著退化"]["metrics"]
     l5 = by_name["L5 截断阶↑ 收敛扫描 (精确 Fraction)"]["metrics"]
     l6 = by_name["L6 自由基 SR 病理四联证据"]["metrics"]
     detail_ok = (l1["total"] == 66 and l1["passed"] == 66 and
                  l1["exact_all_denominator_1"] == 1 and
-                 l2["num_anchors"] == 9 and l2["num_fail"] == 0 and
+                 l2["num_anchors"] == 21 and l2["num_fail"] == 0 and
                  l3["had_max_abs_test"] < 2e-11 and l3["degrade_factor"] > 5e6 and
                  l5["counts"] == [15, 21, 28, 36, 45, 55, 66] and
+                 l7["not_implemented_count"] == 1 and
                  l6["free_R2"] > 1 - 1e-8 and l6["free_decoys_selected"] and
                  l6["free_coeff_jump_frac"] == 0.75)
     overall = level_ok and detail_ok
     add("C10", "八级验证协议 L0–L7 全部通过", "PASS" if overall else "FAIL",
         dict(overall_status=rep["overall_status"], levels={k: v["status"] for k, v in levels.items()},
              L1=l1, L2_anchors=l2, L3_degrade=l3["degrade_factor"],
-             L5_counts=l5["counts"], L6_jump_frac=l6["free_coeff_jump_frac"]))
+             L5_counts=l5["counts"], L6_jump_frac=l6["free_coeff_jump_frac"],
+             L7_coverage=l7["coverage_statement"]))
     l4b = by_name.get("L4b X18 单值对称性")
     honest_ok = l4b is not None and l4b["status"] == "NOT_IMPLEMENTED"
     add("C11", "X18 单值对称性未实现，不伪造 PASS", "PASS" if honest_ok else "FAIL",

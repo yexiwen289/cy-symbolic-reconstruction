@@ -29,7 +29,8 @@ def compute(dps, dmax, N):
 
 
 def main():
-    dmax = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+    # default matches the paper: 38 new numbers at j+k <= 11 (dmax=11)
+    dmax = int(sys.argv[1]) if len(sys.argv) > 1 else 11
     N = dmax + 3
     print(f"=== 推进 X18 瞬子数到 j+k<={dmax} (文献 Table 7.1 只到 7) ===")
 

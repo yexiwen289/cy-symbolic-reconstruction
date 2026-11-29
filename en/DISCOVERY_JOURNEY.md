@@ -200,7 +200,7 @@ Set $w_i=1/X_i$ (`x18_formal.py` / `x18_discover.py`):
 
 ### 10.5 Result: 38 new instanton numbers
 
-The **16 low-order Table 7.1 anchors were reproduced at machine precision $\sim10^{-49}$**. Examples ($j+k=8$): $n_{1,7}=-245\,635\,200$, $n_{4,4}=-2\,953\,943\,334\,360$, $n_{7,1}=746\,807\,207\,168\,880$. **All four validation checks passed**: low-order anchoring $10^{-49}$; $n_{j,0}=540$ preserved; dps 60 vs 120 difference $4.6\times10^{-31}$; $N=14$ vs 18 difference 0; all exact integers. Commit `25fad69`.
+The **21 cross terms of Table 7.1 were reproduced at machine precision $\sim10^{-49}$ (max rel err = 0)**. Examples ($j+k=8$): $n_{1,7}=-245\,635\,200$, $n_{4,4}=-2\,953\,943\,334\,360$, $n_{7,1}=746\,807\,207\,168\,880$. **All four validation checks passed**: low-order anchoring $10^{-49}$; $n_{j,0}=540$ preserved; dps 60 vs 120 difference $4.6\times10^{-31}$; $N=14$ vs 18 difference 0; all exact integers. Commit `25fad69`.
 
 **Positioning statement** (continuing the scholar's rule): these are **new enumeration, not a new physical principle** — the geometry and method are known; the value lies in delivering fourfold-validated concrete numbers and a **reproducible, portable pipeline**.
 

@@ -8,7 +8,7 @@ Human Scholar + AI Agent Collaboration · 2026
 
 ## Abstract
 
-We propose and validate a methodology centered on **composite-basis anchoring** that reconstructs the Kähler moduli geometry of a Calabi–Yau (CY) threefold from its Picard–Fuchs (PF)/GKZ period data and pushes instanton numbers into regions absent from the published literature. The central insight: **the exact equation that anchors a free feature basis is not unique**. The collinearity crisis is a form of representational redundancy — in the large-volume region Li_k(Q)≈Q makes intra-block features nearly collinear, with condition numbers 10⁶–10⁸; the remedy is to lock collinear features into a single composite basis using an exact physical equation, turning ill-conditioned continuous fitting into well-posed integer recognition. We implement and measure three anchoring equations at different levels: HAE/prepotential (target e^(−K)), Yukawa holomorphy + DVV (targets C₁₁₁, C₁₁₂), and — as a control — the unlocked free basis. All three anchored channels independently recover the same batch of GV integers (integrality deviation 10⁻⁹–10⁻¹¹); the maximum cross-lock difference between the two independent equation paths, HAE and DVV, is 1.444×10⁻⁹; whereas the unlocked free basis has condition number 3.82×10¹⁶ and a rank-aligned maximum relative coefficient jump of 2.00. The second pillar, a **fully formal power-series pipeline** (another instance of representation change), converts the GKZ → periods → mirror map → Yukawa → Möbius chain into algebraic computation over the rationals; with it we obtain 38 instanton numbers of X₁₈(1,1,1,6,9) not listed in the literature (8≤j+k≤11), the 16 low-order anchors reproduce CFKMP 1994 to machine precision, and all results are exact integers; its portability is stated and verified as a **conditional theorem** — GKZ classes satisfying four structural conditions A1–A4 port directly (generic inverse lemma plus the Quintic/X8/X18 representative models). We also establish an **eight-level verification protocol**, all levels passing; the negative control shows that free-basis regression without the physical prior reaches R²≈1 yet produces 10⁷-scale spurious coefficients and decoy features. We state honestly that this work delivers a **new enumeration**, not new physics; integrality in the anchored channels is numerical near-integrality, while the strongest constructive evidence remains the Fraction denominator identically 1; and the engine semantics are not fully formalized in Coq/Lean.
+We propose and validate a methodology centered on **composite-basis anchoring** that reconstructs the Kähler moduli geometry of a Calabi–Yau (CY) threefold from its Picard–Fuchs (PF)/GKZ period data and pushes instanton numbers into regions absent from the published literature. The central insight: **the exact equation that anchors a free feature basis is not unique**. The collinearity crisis is a form of representational redundancy — in the large-volume region Li_k(Q)≈Q makes intra-block features nearly collinear, with condition numbers 10⁶–10⁸; the remedy is to lock collinear features into a single composite basis using an exact physical equation, turning ill-conditioned continuous fitting into well-posed integer recognition. We implement and measure three anchoring equations at different levels: HAE/prepotential (target e^(−K)), Yukawa holomorphy + DVV (targets C₁₁₁, C₁₁₂), and — as a control — the unlocked free basis. All three anchored channels independently recover the same batch of GV integers (integrality deviation 10⁻⁹–10⁻¹¹); the maximum cross-lock difference between the two independent equation paths, HAE and DVV, is 1.444×10⁻⁹; whereas the unlocked free basis has condition number 3.82×10¹⁶ and a rank-aligned maximum relative coefficient jump of 2.00 (the two channels use different design-matrix shapes, 600×9 vs 600×22, so the condition numbers are not directly comparable; see §6.5). The second pillar, a **fully formal power-series pipeline** (another instance of representation change), converts the GKZ → periods → mirror map → Yukawa → Möbius chain into algebraic computation over the rationals; with it we obtain 38 instanton numbers of X₁₈(1,1,1,6,9) not listed in the literature (8≤j+k≤11), the low-order anchors reproduce CFKMP 1994 to machine precision (all 21 cross terms of Table 7.1 hit exactly), and all results are exact integers; its portability is stated and verified as a **conditional theorem** — GKZ classes satisfying four structural conditions A1–A4 port directly (generic inverse lemma plus the Quintic/X8/X18 representative models). We also establish an **eight-level verification protocol**, all levels passing; the negative control shows that free-basis regression without the physical prior reaches R²≈1 yet produces 10⁷-scale spurious coefficients and decoy features. We state honestly that this work delivers a **new enumeration**, not new physics; integrality in the anchored channels is numerical near-integrality, while the strongest constructive evidence remains the Fraction denominator identically 1; and the engine semantics are not fully formalized in Coq/Lean.
 
 > Keywords: Calabi–Yau moduli · Picard–Fuchs equations · composite-basis anchoring · equation redundancy · cross-locking · symbolic regression · holomorphic anomaly equation · Yukawa holomorphy · formal power series · instanton numbers · Möbius inversion
 
@@ -59,6 +59,7 @@ $$D=(1+432w_1)^3-27\cdot432^3 w_1^3w_2$$
 | Precision | higher-order Möbius cancellation needs 80–300 dps | exact rationals + harmonic numbers, no loss |
 | Verifiability | floating output, integrality checked post hoc | output is naturally exact integers |
 | Portability | retune branches/steps per model | GKZ systems satisfying structural conditions A1–A4 are portable; not unconditional for arbitrary GKZ systems |
+| Evidence independence | — | the inversion chain takes pure GKZ data as input; low-order anchors and the n_{j,0} family are external literature; of the 38 entries with j+k>=8 only 4 carry an external constraint, the other 34 have **no external anchor** (see §6.5) |
 
 Its general value must be stated precisely as a **conditional generalization theorem**, not as unconditional portability for every GKZ system. We reduce portability to four checkable structural conditions:
 
@@ -91,13 +92,13 @@ The full 2×2 metric follows from g_{iī}=∂ᵢ∂īK=−∂ᵢ∂īlog E. Alon
 
 ![Figure 1. Two-dimensional profiles of e^(−K), g_{1ī}, and the scalar curvature R (smooth in the large-volume region, no spurious singularities).](../paper_images/fig1.png)
 
-As an application, we insert the reconstructed e^(−K) into the KKLT-type F-term potential V=e^K(g^{iī}DᵢW·conj(DᵢW)−3|W|²), W=W₀+Σᵢe^{2πitᵢ}. The scan exposes three pitfalls: the cross metric must use the same finite-difference scheme as the diagonal entries (else det g<0 and V spuriously explodes); KKLT requires W₀<0 (W₀>0 causes runaway, suppressing instantons to e^(−250) and falsely reporting ΔV=0); and the e^(−K)+ξ truncation loses positivity where ξ dominates, so we take ξ=0. After correction we find stable AdS₄ vacua (all masses positive, gradient ~10⁻¹⁰), with cross instantons monotonically raising the potential by ~3 orders of magnitude as the vacuum moves to small y — the first quantitative comparison of cross-instanton shifts of the energy of stable AdS₄ vacua; the vacua themselves are KKLT-type rediscoveries, and dS uplift is unavailable within this truncation.
+As an application, we insert the reconstructed e^(−K) into the KKLT-type F-term potential V=e^K(g^{iī}DᵢW·conj(DᵢW)−3|W|²), W=W₀+Σᵢe^{2πitᵢ}. The scan exposes three pitfalls: the cross metric must use the same finite-difference scheme as the diagonal entries (else det g<0 and V spuriously explodes); KKLT requires W₀<0 (W₀>0 causes runaway, suppressing instantons to e^(−250) and falsely reporting ΔV=0); and the e^(−K)+ξ truncation loses positivity where ξ dominates, so we take ξ=0. After correction we find stable AdS₄ vacua (all masses positive, gradient ~10⁻¹⁰), with cross instantons monotonically raising the potential by ~3 orders of magnitude as the vacuum moves to small y — to our knowledge, the first quantitative comparison of cross-instanton shifts of the energy of stable AdS₄ vacua; the vacua themselves are KKLT-type rediscoveries, and dS uplift is unavailable within this truncation.
 
 # 4　Result II: 38 new instanton numbers of X₁₈
 
 Target selection was driven by literature checking: the CFKMP II (1994) instanton table for X₁₈(1,1,1,6,9) stops at j+k≤7, and the Huang–Klemm (2015) Jacobi-form table stops at d_E≤6, consistent with that boundary. Thus j+k≥8 is blank in the published literature. The scholar set three hard constraints: low orders must match Table 7.1 digit for digit; doubling dps must converge; and n_{j,0}=540 must continue, with integrality and symmetry as a double sieve.
 
-Using the fully formal power-series pipeline of Pillar II, we push instanton numbers to j+k≤11, obtaining **38 new instanton numbers**. The 16 low-order Table 7.1 anchors reproduce to relative error ~10⁻⁴⁹ (machine precision), the decisive validation of the discovery. Examples (j+k=8):
+Using the fully formal power-series pipeline of Pillar II, we push instanton numbers to j+k≤11, obtaining **38 new instanton numbers**. The 21 cross terms of Table 7.1 reproduce to relative error ~10⁻⁴⁹ (machine precision; all 21 cross terms of Table 7.1 hit exactly), the decisive validation of the discovery. Examples (j+k=8):
 
 | (j,k) | n_{j,k} | (j,k) | n_{j,k} |
 | --- | --- | --- | --- |
@@ -174,20 +175,20 @@ First, column-norm scaling is only a numerical conditioning fix (a switch to a w
 
 # 6　Eight-level verification protocol: preventing a beautiful but wrong fit
 
-To prevent self-deception we formalized verification into an executable, reproducible, machine-checkable eight-level protocol (script verify_levels.py, one-command reproduction ~25 s; evidence in results2/verification/). Each level outputs PASS/FAIL plus metrics and a violation list; a global trust flag is given only if all dimensions pass simultaneously.
+To prevent self-deception we formalized verification into an executable, reproducible, machine-checkable eight-level protocol (script verify_levels.py, one-command reproduction ~25 s; evidence in results2/verification/). Each level outputs PASS/FAIL plus metrics and a violation list; a global trust flag is given only if all **implemented** dimensions pass simultaneously, and checks that are not implemented must be listed explicitly as coverage gaps — not implemented does not mean passed.
 
 | Level | Theme | Key metric | Result |
 | --- | --- | --- | --- |
 | L0 | Algebra & truncation | power-series hand checks all pass; N=8→12 low-order drift 0; HAE ratio 1/(2π) no drift; OMP residual OK | PASS |
 | L1 | Integrality | 66/66 pass; Fraction denominators all 1; HAD max deviation 1.8×10⁻¹⁸ vs free-basis median 0.20 | PASS |
-| L2 | Truth anchoring | 9 literature anchors all hit; 65 exact matches + 1 within precision, 0 significant deviations | PASS |
+| L2 | Truth anchoring | all **21** CFKMP Table 7.1 cross anchors hit (max rel err = 0); 65 exact matches + 1 within precision, 0 significant deviations | PASS |
 | L3 | Out-of-sample | HAD test max err 1.09×10⁻¹¹; free-basis extrapolation error degrades 5.60×10⁶× | PASS |
 | L4 | Monodromy symmetry | n_{j,k}=n_{j,j−k} holds within truncation, 0 violations; X₁₈ symmetry marked NOT_IMPLEMENTED | PASS |
 | L5 | Convergence scan | N=8…14 detected count monotone 15→66, low-order drift 0, exact integers throughout | PASS |
 | L6 | Negative control | free-basis R²≈1, coefficients 1.16×10⁷, 3 decoys selected, 75% coefficient jumps on resampling | PASS |
 | L7 | Cross-consistency lock | all dimensions PASS simultaneously → globally trustworthy | PASS |
 
-*Table 3. Eight-level verification summary: 8/8 PASS.*
+*Table 3. Eight-level verification summary: all 7 implemented dimensions PASS; one further check is NOT_IMPLEMENTED (X18 monodromy symmetry) and is listed explicitly as a **coverage gap**, excluded from the PASS numerator.*
 
 ## 6.1　Integrality (the strongest internal check)
 
@@ -215,11 +216,34 @@ To prevent the paper's numbers from drifting away from the code, we turn every n
 
 The overall verdict is `PASS_WITH_BOUNDARIES`: **14 PASS, 1 conditional pass (CONDITIONAL_PASS), 2 external boundaries (EXTERNAL), 0 failures.** Specifically:
 
-- PASS: directly supported by recomputation or machine evidence — the 38 new X18 numbers and 16 anchors, exact integrality, precision and truncation convergence; the X8 instantons, closed form, metric and monodromy; the KKLT vacua; the three-channel anchoring and free control; the eight-level protocol; the relation-search negative report; path reproducibility and the fact that no formalization files exist in the repository.
+- PASS: directly supported by recomputation or machine evidence — the 38 new X18 numbers and 21 anchors, exact integrality, precision and truncation convergence; the X8 instantons, closed form, metric and monodromy; the KKLT vacua; the three-channel anchoring and free control; the eight-level protocol; the relation-search negative report; path reproducibility and the fact that no formalization files exist in the repository.
 - CONDITIONAL_PASS: the conditional portability theorem of section 2.2 (GKZ classes satisfying A1–A4 are portable), supported by the machine evidence of section 5.4; the theorem does not cover models failing A1–A4.
 - EXTERNAL: the literature gap (requires external literature review) and "new enumeration, not new physics" (an interpretive positioning) — neither is a proposition that code alone can prove.
 
 The value of this layer is that any later change breaking the paper–code consistency makes the script report FAIL immediately, turning "paper–code consistency" into a continuously checkable property rather than a one-off manual cross-check.
+
+## 6.5　Audit of evidence-chain independence and self-certification
+
+To answer the fundamental question of whether the evidence chain certifies itself, we re-classify every checkable claim by **evidence type**, and `independence_audit.py` gives a machine-decidable answer to each (evidence: `results2/INDEPENDENCE_AUDIT.json`).
+
+| Claim | Evidence type | Degree of independence |
+|---|---|---|
+| The **numbers** of the 38 new instantons | Independently derived from the GKZ chain | The inversion chain takes pure GKZ data as input; n is never an input. Integrality is constructive via an independent Fraction engine |
+| The **correctness** of the new numbers | Internal consistency + external anchors | Of the 38 entries with j+k>=8, only **4** (n_{8,0}, n_{9,0}, n_{10,0}, n_{11,0}, members of the n_{j,0}=540 infinite family stated by CFKMP) carry an external constraint; the remaining **34 cross instantons have no external anchor at all**, resting on integrality + two-engine agreement + continuation of the n_{j,0} family |
+| Low-order anchoring | **External anchor** | All 21 cross terms of CFKMP Table 7.1 are hit exactly (max rel err = 0) |
+| "n_{j,0}=540 for all j" | **External literature identity** | CFKMP state this infinite family explicitly (§7.2, tied to the Eisenstein series E_2); it is not an inference of ours |
+| Three-channel cross-locking | Methodology test | CH1 and CH2 **share the sampling set and the truth table used to synthesise the targets**, but differ in target observable, basis functions and fitting code path. It tests "do two different equations recover the same coefficients", **not two independent measurements** |
+| 1.444×10⁻⁹ | Numerical detail | Obtained by subtracting the **un-rounded** float coefficients; rounding first would give exactly 0 |
+| CH0 condition number 3.82×10¹⁶ | Methodology control | CH0 is 600×22 while CH1–CH3 are 600×9, so the condition numbers are **not directly comparable**. The legal statement is "within each channel's own full-rank design, removing the geometric lock worsens conditioning by ~16 orders" |
+| The 10⁶–10⁸ condition number | Order-of-magnitude statement | It refers to the **within-block** 4-feature matrix (Re Li₃, Im Li₂, Re Li₂, Li₁) on the X8 sampling set, measured 10⁶–10⁷ and varying by about two orders over the y-window; it is **not** the full design-matrix condition number |
+| KKLT "first" | Interpretive positioning | No literature-search evidence in the repository; the text now reads "to our knowledge" |
+| The eight-level protocol | Regression guard | Expectations come from literature tables (C2/C5) or from previously delivered files; the latter are **regression guards**, not independent physics tests |
+
+The audit also exposed three **logic and wording gaps**, now fixed:
+
+1. **NOT_IMPLEMENTED weighting**: previously unimplemented items did not count as FAIL while L4 was still recorded as PASS, effectively scoring "not tested" as "passed". `verify_levels.py` now emits an explicit coverage statement: "7/7 implemented dimensions PASS; 1 NOT_IMPLEMENTED check is excluded from the numerator as a coverage gap".
+2. **Anchor count**: L2 previously compared only 9 anchors; it now covers **all 21 cross terms** of CFKMP Table 7.1, with max rel err = 0.
+3. **Generic inverse lemma**: it previously used hand-picked polynomials; it now draws 24 seeded random formal units (across several degrees and truncations) and adds an **invertibility negative case** U_i(0)=0 that must be rejected. A4 is now verified term by term (X18 with the exact rational engine, Quintic with the numerical PF engine plus literature comparison) with a negative control, demonstrating that the test discriminates rather than being tautologically true.
 
 # 7　Negative report on the relation search, and “the equation is the definition”
 
@@ -259,7 +283,7 @@ The value of this body of work is not “new physics” but the following: throu
 | Pillar I: composite-basis anchoring | exact equations lock collinear features into composite bases; HAE is only one — Yukawa holomorphy/DVV and special-geometry bilinearity are also valid anchors; three-channel cross-lock | agent measures, driven by the scholar's “is anchoring only HAE?” challenge |
 | Pillar II: fully formal power series | whole chain algebraized; conditional generalization theorem verified on three representative models; still not unconditional for arbitrary GKZ systems | agent implements, scholar's challenge secures its recognition |
 | Equation-anchoring redundancy (Result III) | three channels cross-lock the same integers (diff 1.444e-9); free control cond 3.82e16, rank-aligned max relative jump 2.00 | scholar's challenge redirects, agent measures |
-| Verification protocol | eight levels, 8/8 PASS, with negative control and honest boundaries | jointly built |
+| Verification protocol | eight levels; 7/7 implemented dimensions PASS plus 1 explicitly listed NOT_IMPLEMENTED coverage gap; negative control and honest boundaries included | jointly built |
 | Cognitive innovation | inverter ≠ discoverer → change problem not method → anchor & extrapolate | scholar-led |
 
 In one sentence: the method is not a discovery machine but an inverter; yet where the literature has not finished computing, an honest, verifiable, boundary-aware inverter can still produce genuinely new numbers.

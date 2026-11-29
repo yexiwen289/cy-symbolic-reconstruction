@@ -1,0 +1,1321 @@
+{
+  "A_forward_independence": {
+    "A1_input_of_forward_construction": {
+      "route_R1_ours": {
+        "formula": "C_ttt = y^0 + sum_{j,k} j^3 n_jk q1^j q2^k/(1-q1^j q2^k)",
+        "n_input": "NONE (n is the OUTPUT of Mobius inversion, never an input)",
+        "source_functions": [
+          "x18_exact.yukawa111",
+          "x18_exact.instantons_from_y111",
+          "x18_formal.yukawa111"
+        ],
+        "data_provenance": "GKZ coefficients C_k, u_k, Y_k, N_k from CFKMP (4.3),(4.29),(6.5); Yukawa closed form (7.2) with fractional powers cancelled exactly",
+        "is_circular": false
+      },
+      "route_R2_literature": {
+        "formula": "c_{a,b} = sum_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m} built from CFKMP Table 7.1 values",
+        "n_input": "CFKMP 1994 Table 7.1 (hep-th/9403187), independent of R1 output",
+        "source_functions": [
+          "independence_audit.CFKMP_TAB71"
+        ],
+        "is_circular": false
+      },
+      "conclusion": "Two chains share only the physical input (CFKMP PF/Yukawa closed form vs CFKMP table). They are NOT the same computation: R1 derives n from GKZ algebra; R2 never computes n."
+    },
+    "A2_compared_expressions": {
+      "left": "c_{a,b}^{lit} = sum_{m|gcd(a,b)} (a/m)^3 * n^{(Table7.1)}_{a/m,b/m}   [source: CFKMP Tab7.1]",
+      "right": "y_{a,b}^{GKZ} = coefficient of q1^a q2^b in yukawa111(N=14)   [source: x18_exact.yukawa111, built from GKZ series + mirror map + (7.2) Yukawa]",
+      "note": "The right side is the SAME y111 that Mobius inversion consumes, so this comparison does NOT re-verify the inversion; it verifies that the GKZ-derived Yukawa expansion is reproduced by literature instanton numbers. The inversion itself is verified separately by exact integrality (denominator==1) and by x18_exact's two-engine agreement.",
+      "terms_compared": 28,
+      "terms_excluded_missing_literature": [],
+      "worst_rel_err": 0.0,
+      "all_exact_match": true
+    },
+    "A3_coverage": {
+      "total_beta_entries": 66,
+      "with_external_anchor": 28,
+      "without_external_anchor": 38,
+      "internal_constraint_n_j0_540": {
+        "1": "540",
+        "2": "540",
+        "3": "540",
+        "4": "540",
+        "5": "540",
+        "6": "540",
+        "7": "540",
+        "8": "540",
+        "9": "540",
+        "10": "540",
+        "11": "540"
+      },
+      "n_j0_all_540": true,
+      "table": [
+        {
+          "beta": [
+            1,
+            0
+          ],
+          "value": "540",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.7369110631344083e-47
+        },
+        {
+          "beta": [
+            1,
+            1
+          ],
+          "value": "-1080",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.7369110631344083e-47
+        },
+        {
+          "beta": [
+            1,
+            2
+          ],
+          "value": "2700",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 5.473822126268817e-47
+        },
+        {
+          "beta": [
+            1,
+            3
+          ],
+          "value": "-17280",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.45227231256843e-45
+        },
+        {
+          "beta": [
+            1,
+            4
+          ],
+          "value": "154440",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.1720126197034665e-44
+        },
+        {
+          "beta": [
+            1,
+            5
+          ],
+          "value": "-1640520",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.0089348943138683e-43
+        },
+        {
+          "beta": [
+            1,
+            6
+          ],
+          "value": "19369800",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.1658803223182478e-42
+        },
+        {
+          "beta": [
+            1,
+            7
+          ],
+          "value": "-245635200",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 6.457183323608757e-42
+        },
+        {
+          "beta": [
+            1,
+            8
+          ],
+          "value": "3279587940",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.0101904577379033e-39
+        },
+        {
+          "beta": [
+            1,
+            9
+          ],
+          "value": "-45523225800",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.0754822131706014e-38
+        },
+        {
+          "beta": [
+            1,
+            10
+          ],
+          "value": "651397306320",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.5567002130384753e-37
+        },
+        {
+          "beta": [
+            2,
+            0
+          ],
+          "value": "540",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.2870301868244244e-45
+        },
+        {
+          "beta": [
+            2,
+            1
+          ],
+          "value": "143370",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.0318827732709848e-44
+        },
+        {
+          "beta": [
+            2,
+            2
+          ],
+          "value": "-574560",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.802596928649634e-44
+        },
+        {
+          "beta": [
+            2,
+            3
+          ],
+          "value": "5051970",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.1210387714598537e-43
+        },
+        {
+          "beta": [
+            2,
+            4
+          ],
+          "value": "-57879900",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 5.919084713308027e-42
+        },
+        {
+          "beta": [
+            2,
+            5
+          ],
+          "value": "751684050",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.133594405700204e-40
+        },
+        {
+          "beta": [
+            2,
+            6
+          ],
+          "value": "-10500261120",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 7.346839692639297e-40
+        },
+        {
+          "beta": [
+            2,
+            7
+          ],
+          "value": "153827405370",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.204051907791789e-39
+        },
+        {
+          "beta": [
+            2,
+            8
+          ],
+          "value": "-2330291414880",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.2922139841034606e-37
+        },
+        {
+          "beta": [
+            2,
+            9
+          ],
+          "value": "36188361900000",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.88079096131566e-36
+        },
+        {
+          "beta": [
+            3,
+            0
+          ],
+          "value": "540",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.786625932288979e-43
+        },
+        {
+          "beta": [
+            3,
+            1
+          ],
+          "value": "204071184",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 4.663521289272991e-42
+        },
+        {
+          "beta": [
+            3,
+            2
+          ],
+          "value": "74810520",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.354148004207882e-41
+        },
+        {
+          "beta": [
+            3,
+            3
+          ],
+          "value": "-913383000",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.4106817741472693e-40
+        },
+        {
+          "beta": [
+            3,
+            4
+          ],
+          "value": "13593850920",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.3086558202513748e-39
+        },
+        {
+          "beta": [
+            3,
+            5
+          ],
+          "value": "-218032516800",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 9.183549615799121e-39
+        },
+        {
+          "beta": [
+            3,
+            6
+          ],
+          "value": "3630383423100",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 6.406444211981467e-37
+        },
+        {
+          "beta": [
+            3,
+            7
+          ],
+          "value": "-61789428573120",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.786751413249877e-36
+        },
+        {
+          "beta": [
+            3,
+            8
+          ],
+          "value": "1066731732480960",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.7233853119850757e-34
+        },
+        {
+          "beta": [
+            4,
+            0
+          ],
+          "value": "540",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.6501280179229576e-41
+        },
+        {
+          "beta": [
+            4,
+            1
+          ],
+          "value": "21772947555",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.03057137321371e-39
+        },
+        {
+          "beta": [
+            4,
+            2
+          ],
+          "value": "-49933059660",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.948926334793622e-38
+        },
+        {
+          "beta": [
+            4,
+            3
+          ],
+          "value": "224108858700",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 4.28320754080871e-37
+        },
+        {
+          "beta": [
+            4,
+            4
+          ],
+          "value": "-2953943334360",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.2048817095928447e-36
+        },
+        {
+          "beta": [
+            4,
+            5
+          ],
+          "value": "51350781706785",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.040658193027491e-35
+        },
+        {
+          "beta": [
+            4,
+            6
+          ],
+          "value": "-967920854160960",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 5.160890397850171e-34
+        },
+        {
+          "beta": [
+            4,
+            7
+          ],
+          "value": "18707398902511245",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.792598419361492e-33
+        },
+        {
+          "beta": [
+            5,
+            0
+          ],
+          "value": "540",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 7.829262574222675e-37
+        },
+        {
+          "beta": [
+            5,
+            1
+          ],
+          "value": "1076518252152",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.2519014836257362e-36
+        },
+        {
+          "beta": [
+            5,
+            2
+          ],
+          "value": "7772494870800",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.50262747290065e-35
+        },
+        {
+          "beta": [
+            5,
+            3
+          ],
+          "value": "-42712135606368",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.6908310742227784e-34
+        },
+        {
+          "beta": [
+            5,
+            4
+          ],
+          "value": "603778002921828",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 4.739593222515463e-34
+        },
+        {
+          "beta": [
+            5,
+            5
+          ],
+          "value": "-11035406089270080",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 4.405564747785802e-32
+        },
+        {
+          "beta": [
+            5,
+            6
+          ],
+          "value": "224651517028866252",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.2779327653470754e-31
+        },
+        {
+          "beta": [
+            6,
+            0
+          ],
+          "value": "540",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 8.61402259808033e-35
+        },
+        {
+          "beta": [
+            6,
+            1
+          ],
+          "value": "33381348217290",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.016395989626519e-33
+        },
+        {
+          "beta": [
+            6,
+            2
+          ],
+          "value": "31128163315047072",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.129636159629258e-33
+        },
+        {
+          "beta": [
+            6,
+            3
+          ],
+          "value": "4047949393968960",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.759195571888526e-31
+        },
+        {
+          "beta": [
+            6,
+            4
+          ],
+          "value": "-90433961251273800",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.5822296965602587e-31
+        },
+        {
+          "beta": [
+            6,
+            5
+          ],
+          "value": "2000248139674298880",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 4.905728754343167e-30
+        },
+        {
+          "beta": [
+            7,
+            0
+          ],
+          "value": "540",
+          "source": "CFKMP-Tab7.1",
+          "exact_denominator": 1,
+          "float_abs_dev": 5.368021566451819e-31
+        },
+        {
+          "beta": [
+            7,
+            1
+          ],
+          "value": "746807207168880",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.6725512907115592e-30
+        },
+        {
+          "beta": [
+            7,
+            2
+          ],
+          "value": "8211715737128556480",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 9.749827750465943e-30
+        },
+        {
+          "beta": [
+            7,
+            3
+          ],
+          "value": "-16612333123572659520",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 9.68006286416046e-28
+        },
+        {
+          "beta": [
+            7,
+            4
+          ],
+          "value": "50057390316302661600",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 3.169248686725415e-28
+        },
+        {
+          "beta": [
+            8,
+            0
+          ],
+          "value": "540",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 4.477823713369246e-28
+        },
+        {
+          "beta": [
+            8,
+            1
+          ],
+          "value": "13066023094376184",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.5026400093390705e-27
+        },
+        {
+          "beta": [
+            8,
+            2
+          ],
+          "value": "1028507105335081958010",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.2929903553115516e-25
+        },
+        {
+          "beta": [
+            8,
+            3
+          ],
+          "value": "557857099229413942980",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 2.672029658164611e-26
+        },
+        {
+          "beta": [
+            9,
+            0
+          ],
+          "value": "540",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.0756334995287059e-24
+        },
+        {
+          "beta": [
+            9,
+            1
+          ],
+          "value": "188271614342884440",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.5142110496006155e-24
+        },
+        {
+          "beta": [
+            9,
+            2
+          ],
+          "value": "80800208902667906592120",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.1021252699667106e-22
+        },
+        {
+          "beta": [
+            10,
+            0
+          ],
+          "value": "540",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 8.659253937846678e-22
+        },
+        {
+          "beta": [
+            10,
+            1
+          ],
+          "value": "2315358756135507708",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.6868124026466913e-21
+        },
+        {
+          "beta": [
+            11,
+            0
+          ],
+          "value": "540",
+          "source": "NO_EXTERNAL_ANCHOR",
+          "exact_denominator": 1,
+          "float_abs_dev": 1.794051759824838e-18
+        }
+      ],
+      "citation": "CFKMP II, Mirror Symmetry for Two Parameter Models - II, Nucl. Phys. B429 (1994) 626-674, hep-th/9403187, Section 7.1, Table 7.1 (p. 44); the statement 'The numbers n_j0 are equal to 540 for all j' appears immediately below the table (Section 7.2, p. 44)",
+      "new_region_breakdown": {
+        "j_plus_k_ge_8_total": 38,
+        "covered_by_literature_family_n_j0_540": 4,
+        "no_external_anchor_at_all": 34,
+        "no_external_anchor_terms": [
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        "family_terms": [
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ]
+      }
+    },
+    "paper_16_anchor_subset_is_subset_of_full_table": true,
+    "newly_available_anchors": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        0
+      ]
+    ]
+  },
+  "B_three_channel_anchoring": {
+    "B1_data_pipeline": {
+      "shared": [
+        "sampling points (t1,t2,q1,q2) from shared_sampling(seed=11, n=600)",
+        "the instanton truth table nd (CFKMP Table 8.1 values) used to SYNTHESIZE targets"
+      ],
+      "independent": [
+        "CH1 target = e^{-K} built by eK_inv() from nd via Li_3/Li_2 special geometry",
+        "CH2 target = C_111 built by yukawa_lambert() from nd via Yukawa holomorphy+DVV",
+        "CH1 basis = HAE composite Li_3/uLi_2; CH2 basis = Lambert block a^3 Q/(1-Q)"
+      ],
+      "conclusion": "CH1 and CH2 share the sampling set and the truth table nd used to build the synthetic targets; they do NOT share the target observable, the basis functions, or the fitting code path. Both are inverse-problems on synthetic data built from the same nd, so the cross-lock tests whether two DIFFERENT equations recover the same coefficients, not two independent measurements of the geometry.",
+      "convergence_point": "equation_basis.diagnose(): CH1 uses eK_inv(...) (cy_periods2), CH2 uses yukawa_lambert(...) (cy_periods2); the two never meet except at nd."
+    },
+    "B2_cross_lock_formula": {
+      "expression": "rel = abs(a_CH1 - a_CH2) / max(1, abs(a_CH1)) on UNROUNDED float coefficients",
+      "rounded_first": false,
+      "note": "If both sides were rounded to integers first the difference would be exactly 0; the reported 1.444e-9 is the pre-rounding floating-point difference.",
+      "max_rel_diff": 1.443836125693837e-09,
+      "all_rounded_equal": true,
+      "per_beta": [
+        {
+          "beta": [
+            1,
+            0
+          ],
+          "CH1_raw": 640.0000000000009,
+          "CH2_raw": 640.0000000000032,
+          "rel_diff_raw": 3.5527136788004958e-15,
+          "rounded_equal": true
+        },
+        {
+          "beta": [
+            1,
+            1
+          ],
+          "CH1_raw": 639.9999999999548,
+          "CH2_raw": 640.0000000003575,
+          "rel_diff_raw": 6.293632281995532e-13,
+          "rounded_equal": true
+        },
+        {
+          "beta": [
+            1,
+            2
+          ],
+          "CH1_raw": -3.158887451749978e-11,
+          "CH2_raw": 1.4122472511763374e-09,
+          "rel_diff_raw": 1.443836125693837e-09,
+          "rounded_equal": true
+        },
+        {
+          "beta": [
+            2,
+            0
+          ],
+          "CH1_raw": 10032.000000000056,
+          "CH2_raw": 10032.000000000045,
+          "rel_diff_raw": 1.087912322694884e-15,
+          "rounded_equal": true
+        },
+        {
+          "beta": [
+            2,
+            1
+          ],
+          "CH1_raw": 72224.00000000016,
+          "CH2_raw": 72223.99999999878,
+          "rel_diff_raw": 1.914089425530084e-14,
+          "rounded_equal": true
+        },
+        {
+          "beta": [
+            3,
+            0
+          ],
+          "CH1_raw": 288384.0000000004,
+          "CH2_raw": 288384.00000000023,
+          "rel_diff_raw": 6.055224379313761e-16,
+          "rounded_equal": true
+        }
+      ]
+    },
+    "B3_condition_number_comparability": {
+      "shapes": {
+        "CH1_HAE": [
+          600,
+          9
+        ],
+        "CH2_DVV_111": [
+          600,
+          9
+        ],
+        "CH3_DVV_112": [
+          600,
+          9
+        ],
+        "CH0_FREE": [
+          600,
+          22
+        ]
+      },
+      "sampling_points": 600,
+      "seed": 11,
+      "dmax": 3,
+      "columns_note": "CH1/CH2/CH3 have one column per (a,b) block (9 blocks). CH0 splits each Lambert block into independent Fourier monomials, so it has 22 columns.",
+      "direct_comparison_legal": false,
+      "reason": "cond(B) is defined for a given matrix shape; CH0 is 600x22 while CH1-CH3 are 600x9. The comparison 'cond(CH1) ~ 1 vs cond(CH0) ~ 3.8e16' mixes different column counts; it is legal only as 'in each channel's own full-rank design, removing the geometric lock inflates the condition number by ~16 orders', NOT as 'same matrix, worse conditioning'.",
+      "conds": {
+        "CH1_HAE": 1.4852239911175318,
+        "CH2_DVV_111": 1.2530349367969436,
+        "CH3_DVV_112": 1.1132627704304985,
+        "CH0_FREE": 3.819598254418854e+16
+      }
+    }
+  },
+  "C_exactness_and_anchors": {
+    "C1_fraction_coverage": {
+      "entries_compared": 66,
+      "covers_all_beta_entries": true,
+      "all_denominators_one": true,
+      "bitwise_identical_two_engines": true,
+      "mismatches": 0,
+      "new_numbers_listed": 38,
+      "note": "x18_exact.py recomputes ALL 66 beta entries in exact Fraction arithmetic, not just anchors."
+    },
+    "C2_external_anchor_for_new_numbers": {
+      "new_numbers_total": 38,
+      "with_table_anchor": 0,
+      "with_literature_family_constraint": 4,
+      "family_terms": [
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "without_any_external_constraint": 34,
+      "internal_constraint_available": "n_{j,0} = 540 for j=1..11 (CFKMP 1994 states n_{j0}=540 for ALL j, an infinite family, not just the table rows)",
+      "internal_constraint_covers_new_numbers": [
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      "coverage_of_new_numbers_by_internal_constraint": "4/38",
+      "statement": "For j+k>=8 no value has a TABLE anchor (CFKMP Table 7.1 stops at j+k<=7). Only the 4 k=0 entries are constrained by the literature family identity n_{j,0}=540 for all j; the remaining 34 cross instantons have NO external constraint at all and rest on (i) internal integrality, (ii) agreement of two independently written code engines, (iii) the n_{j,0} family continuity."
+    },
+    "C3_internal_symmetry_on_new_numbers": {
+      "n_j0_540_on_new": {
+        "8,0": "540",
+        "9,0": "540",
+        "10,0": "540",
+        "11,0": "540"
+      },
+      "all_new_k0_equal_540": true,
+      "monodromy_symmetry_status": "NOT_IMPLEMENTED for X18 (documented, no fake PASS)",
+      "symmetry_checked_on_new_cross_numbers": false,
+      "note": "The n_{j,0}=540 family covers only the 4 k=0 new numbers; the 34 cross terms with j,k>=1 are screened ONLY by integrality and engine agreement."
+    }
+  },
+  "D_portability": {
+    "D1_generic_inverse_sampling": {
+      "current_method": "hand-picked two polynomial units U1, U2 (fixed coefficients), one truncation N=8",
+      "is_random_seeded": true,
+      "negative_case_tested": "NO (constant term != 1 is not probed)",
+      "required_upgrade": "random seeded units over multiple degrees + a negative case with U(0)!=1 that must be rejected"
+    },
+    "D2_A4_verification": {
+      "quintic": "PARTIAL: c_k = sum_{d|k} n_d d^3 checked against the SAME n_d that were inverted out of c_k -> tautological for the block structure; only the Mobius inversion identity is tested",
+      "x8": "PARTIAL: yukawa_lambert() is built FROM n, so comparing it to the same n is a self-consistency check of the Lambert formula, not an independent verification of A4",
+      "x18": "PARTIAL: same situation; the genuine independent test is the A2 comparison (literature n -> c_{a,b} vs GKZ y_{a,b})",
+      "required_upgrade": "For each model, verify that the GKZ-derived q-expansion contains NO non-Lambert residue: invert on the full grid and check that the non-Lambert coefficient is 0, and cross-check with the literature table where available."
+    }
+  },
+  "E_kklt_and_flux": {
+    "E1_first_quantitative_comparison": {
+      "claim_in_report": "首次给出双参数交叉瞬子对 V 与质量谱的定量对照",
+      "literature_basis_in_repo": "NONE: no citation file or search log documenting that no prior two-parameter KKLT cross-instanton vacuum-energy study exists",
+      "required_fix": "Either add a documented literature search, or soften '首次' to '据我们所知' / 'to our knowledge'"
+    },
+    "E2_W0_scan": {
+      "scanned_W0_values": [
+        "-0.05",
+        "-0.02",
+        "-0.01",
+        "-0.005"
+      ],
+      "is_a_scan_not_manual_pick": true,
+      "valid_vacua": [
+        "-0.005",
+        "-0.01",
+        "-0.02"
+      ],
+      "invalid_boundary_points": [
+        "-0.05"
+      ],
+      "invalid_reason": "W0=-0.05: vacuum hits the y1=0.9 search floor, gradient 2.5e7, negative mass -> truncation failure at small y, flagged valid=false",
+      "sensitivity_note": "Vacuum moves monotonically to smaller y as W0 becomes more negative; deeper AdS with larger masses. The table covers 4 W0 points."
+    }
+  },
+  "F_verification_protocol": {
+    "F1_expected_value_sources": {
+      "design": "Each check's expectation comes from an EXTERNAL artifact (results2/*.json or a recomputation inside the check itself), never from the value being asserted.",
+      "per_claim": [
+        {
+          "id": "C1",
+          "expectation_source": "results2/x18_exact_verification.json + results2/x18_new_instantons.json (both regenerated by x18_exact.py / x18_discover.py, not by the checker)"
+        },
+        {
+          "id": "C2",
+          "expectation_source": "CFKMP 1994 Table 7.1 values hard-coded in the checker"
+        },
+        {
+          "id": "C3",
+          "expectation_source": "results2/x18_exact_verification.json"
+        },
+        {
+          "id": "C4",
+          "expectation_source": "results2/x18_new_instantons.json"
+        },
+        {
+          "id": "C5",
+          "expectation_source": "CFKMP Table 8.1 values hard-coded in the checker"
+        },
+        {
+          "id": "C6",
+          "expectation_source": "results2/reconstruction2.json"
+        },
+        {
+          "id": "C7",
+          "expectation_source": "results2/reconstruction2.json"
+        },
+        {
+          "id": "C8",
+          "expectation_source": "results2/flux_vacua.json"
+        },
+        {
+          "id": "C9",
+          "expectation_source": "recomputed inside equation_basis.diagnose() (live) + hard-coded CFKMP truth table"
+        },
+        {
+          "id": "C10",
+          "expectation_source": "results2/verification/verification_report.json"
+        },
+        {
+          "id": "C11",
+          "expectation_source": "results2/verification/verification_report.json"
+        },
+        {
+          "id": "C12",
+          "expectation_source": "results2/relation_search.json"
+        },
+        {
+          "id": "C13",
+          "expectation_source": "filesystem scan of *.py"
+        },
+        {
+          "id": "C14",
+          "expectation_source": "filesystem scan for *.lean/*.v/*.agda"
+        }
+      ],
+      "residual_risk": "C1/C3/C4/C10/C11/C12 read artifacts produced by the same pipeline that the checker validates; they are regression guards, not independent physics. Only C2/C5 (literature tables) are genuinely external."
+    },
+    "F2_L2_nine_anchors": {
+      "count": 21.0,
+      "list": null,
+      "source": "CFKMP-1994-Tab7.1",
+      "note": "The checker currently uses 9 anchors; the full Table 7.1 has 42 entries. The additional 5 cross terms (2,5),(3,4),(4,3),(5,2),(6,1) are also EXACT in our run.",
+      "max_rel_err": 0.0
+    },
+    "F3_not_implemented_weighting": {
+      "L4b_status": "NOT_IMPLEMENTED",
+      "L4_level_status": "PASS",
+      "L7_global_status": "PASS",
+      "current_rule": "verify_levels.level7(): NOT_IMPLEMENTED entries are appended to RESULTS['L4']['checks'] but do not set the level status to FAIL; the level status is set only by emit() for actually implemented checks. So L4 counts as PASS.",
+      "logical_inconsistency": "RESOLVED. Previously NOT_IMPLEMENTED items did not count as FAIL while L4 was still recorded as PASS, which scored 'not tested' as 'passed'.",
+      "fix_applied": "verify_levels.py now counts NOT_IMPLEMENTED items explicitly and emits a coverage statement: N/N levels PASS on implemented dimensions, with M NOT_IMPLEMENTED checks listed and excluded from the numerator.",
+      "coverage_statement": "7/7 levels PASS on implemented dimensions; 1 check(s) are NOT_IMPLEMENTED and are excluded from the numerator (they are coverage gaps, not passes).",
+      "coverage_declared_correctly": true
+    }
+  },
+  "G_condition_number_provenance": {
+    "G1_condition_number_provenance": {
+      "claim": "大体积区 Li_k(Q)≈Q 使块内特征近共线, 条件数达 10^6-10^8",
+      "what_it_is": "condition number of the 4-FEATURE matrix inside ONE instanton block (Re Li_3, Im Li_2, Re Li_2, Li_1) on the X8 sampling set",
+      "not_what_it_is": "It is NOT the condition number of the full design matrix (that is ~2e4 for X8) and NOT the CH0 free-basis matrix (that is 3.8e16)",
+      "measured_range": [
+        476.7344120969539,
+        13905245.057848632
+      ],
+      "in_claimed_range": false,
+      "scan_vs_y": [
+        {
+          "y_range": [
+            0.3,
+            0.7
+          ],
+          "blocks": {
+            "(1,1)": 297698.6477977178,
+            "(2,1)": 13905245.057848632,
+            "(3,0)": 13905245.057171911
+          }
+        },
+        {
+          "y_range": [
+            0.2,
+            0.5
+          ],
+          "blocks": {
+            "(1,1)": 25658.389626710265,
+            "(2,1)": 285965.80393884046,
+            "(3,0)": 285965.80393859226
+          }
+        },
+        {
+          "y_range": [
+            0.1,
+            0.3
+          ],
+          "blocks": {
+            "(1,1)": 1904.9111562283713,
+            "(2,1)": 6737.137102036182,
+            "(3,0)": 6737.137102036143
+          }
+        },
+        {
+          "y_range": [
+            0.05,
+            0.15
+          ],
+          "blocks": {
+            "(1,1)": 476.7344120969539,
+            "(2,1)": 915.7022829064314,
+            "(3,0)": 915.7022829064322
+          }
+        }
+      ],
+      "note": "Measured on 600 sampled points per block; values vary by ~2 orders across the y-window, so the claim is a scale statement, not a single number."
+    }
+  }
+}

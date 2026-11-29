@@ -19,7 +19,7 @@ The anchoring equation is **not unique**: HAE / prepotential (target `e^(−K)`)
 
 1. **X₈(1,1,2,2,2) two-parameter geometric reconstruction**: data generated from the PF equations, Möbius inversion gives `n₀₁=4, n₁₀=n₁₁=640, n₂₀=10032, n₂₁=72224, n₃₀=288384` (consistent with the CFKMP table). A large-volume closed form of `e^(−K)` is given, containing cross polylogarithms and the `u_R ImLi₂ + u_I ReLi₂` axionic combination; the metric is anisotropic and the off-diagonal `g₁₂` is nonzero already classically. A KKLT-type potential scan yields stable AdS₄ vacua, with cross instantons raising the potential energy by about 3 orders of magnitude; no dS uplift within this truncation.
 
-2. **38 new instanton numbers for X₁₈(1,1,1,6,9)**: literature tables stop at `j+k≤7` (CFKMP 1994; Huang–Klemm 2015 also stops at `d_E≤6`). Formal power series push this to `j+k≤11`. Relative error of 16 low-order anchors `~10⁻⁴⁹`; `n_{j,0}=540` continues; maximum relative difference at 60/120 dps `4.59×10⁻³¹`; all 38 new numbers are exact integers. **Positioning: new enumeration, not new physics.**
+2. **38 new instanton numbers for X₁₈(1,1,1,6,9)**: literature tables stop at `j+k≤7` (CFKMP 1994; Huang–Klemm 2015 also stops at `d_E≤6`). Formal power series push this to `j+k≤11`. Relative error of the 21 Table 7.1 cross anchors `~10⁻⁴⁹` (max rel err = 0); `n_{j,0}=540` continues; maximum relative difference at 60/120 dps `4.59×10⁻³¹`; all 38 new numbers are exact integers. **Positioning: new enumeration, not new physics.**
 
 3. **Three-channel cross-locking**: CH1 (HAE), CH2 (DVV `C₁₁₁`), CH3 (DVV `C₁₁₂`) have condition numbers about `1.1–1.5`, integer deviations `10⁻¹¹–10⁻⁹`, and a maximum relative difference CH1↔CH2 of `1.444×10⁻⁹`. With locking removed (free radical), the condition number is `3.82×10¹⁶`, coefficients reach `2.85×10⁸`, and the rank-aligned maximum relative jump is `2.00`. See `paper_images/fig6.png`.
 
@@ -40,7 +40,7 @@ The anchoring equation is **not unique**: HAE / prepotential (target `e^(−K)`)
 | L6 | Negative control: free radical has `R²≈1` yet `10⁷` spurious coefficients, decoy features, and a 75% jump | PASS |
 | L7 | Overall cross-dimension consistency verdict | PASS |
 
-**8/8 PASS**; among these, the only constructive integrality proof is `Fraction` denominator `==1` (zero floating point); the near-integrality of the anchoring channels is numerical evidence.
+**all 7 implemented dimensions PASS**, with one further check (X18 monodromy symmetry) explicitly marked NOT_IMPLEMENTED as a coverage gap and excluded from the PASS numerator; among these, the only constructive integrality proof is `Fraction` denominator `==1` (zero floating point); the near-integrality of the anchoring channels is numerical evidence.
 
 ## Honest Boundaries
 
