@@ -1,0 +1,249 @@
+{
+  "manifold": "X_18(1,1,1,6,9)",
+  "exact_entries": 66,
+  "dmax": 11,
+  "truncation": 14,
+  "yukawa_identity": {
+    "checked": 66,
+    "exact_ok": 66,
+    "mismatch": 0,
+    "examples": []
+  },
+  "symmetry": {
+    "diagonal_equal": 5,
+    "ordered_pairs": 50,
+    "equal": 0,
+    "unequal": 50,
+    "conclusion": "NO SYMMETRY"
+  },
+  "constant_recurrence": {
+    "sequences": 9,
+    "detected": 0,
+    "details": [
+      {
+        "sequence": "row j=1",
+        "length": 10,
+        "best": {
+          "order": 3,
+          "median_rel": 0.05859060002275969,
+          "max_rel": 0.11802240559790486
+        },
+        "detected": false
+      },
+      {
+        "sequence": "row j=2",
+        "length": 9,
+        "best": {
+          "order": 3,
+          "median_rel": 0.029202856451160067,
+          "max_rel": 0.06429925594375381
+        },
+        "detected": false
+      },
+      {
+        "sequence": "row j=3",
+        "length": 8,
+        "best": {
+          "order": 2,
+          "median_rel": 0.16279880345860753,
+          "max_rel": 0.2529642795438031
+        },
+        "detected": false
+      },
+      {
+        "sequence": "row j=4",
+        "length": 7,
+        "best": {
+          "order": 2,
+          "median_rel": 0.17816283617060794,
+          "max_rel": 0.23375062600434093
+        },
+        "detected": false
+      },
+      {
+        "sequence": "row j=5",
+        "length": 6,
+        "best": {
+          "order": 1,
+          "median_rel": 0.997325864297882,
+          "max_rel": 0.9998908125701416
+        },
+        "detected": false
+      },
+      {
+        "sequence": "col k=1",
+        "length": 10,
+        "best": {
+          "order": 1,
+          "median_rel": 2.0566372669022326,
+          "max_rel": 5.899547077352901
+        },
+        "detected": false
+      },
+      {
+        "sequence": "col k=2",
+        "length": 9,
+        "best": {
+          "order": 2,
+          "median_rel": 1.4587932060817719,
+          "max_rel": 2.4276457857202094
+        },
+        "detected": false
+      },
+      {
+        "sequence": "col k=3",
+        "length": 8,
+        "best": {
+          "order": 2,
+          "median_rel": 0.8779055939573466,
+          "max_rel": 1.461213205369433
+        },
+        "detected": false
+      },
+      {
+        "sequence": "col k=4",
+        "length": 7,
+        "best": {
+          "order": 1,
+          "median_rel": 0.21482734528738803,
+          "max_rel": 1.0139559950968877
+        },
+        "detected": false
+      }
+    ],
+    "conclusion": "NO PREDICTIVE RECURRENCE"
+  },
+  "d_finite": {
+    "orders": [
+      1,
+      2,
+      3
+    ],
+    "degrees": [
+      1,
+      2,
+      3
+    ],
+    "sequences": 9,
+    "detected": 0,
+    "details": [
+      {
+        "sequence": "row j=1",
+        "length": 10,
+        "best": {
+          "order": 3,
+          "degree": 1,
+          "median_rel": 0.017895692180397393,
+          "max_rel": 0.046006539318198036
+        },
+        "detected": false
+      },
+      {
+        "sequence": "row j=2",
+        "length": 9,
+        "best": {
+          "order": 3,
+          "degree": 3,
+          "median_rel": 0.00533259587950876,
+          "max_rel": 0.030396697942700137
+        },
+        "detected": false
+      },
+      {
+        "sequence": "row j=3",
+        "length": 8,
+        "best": {
+          "order": 2,
+          "degree": 2,
+          "median_rel": 0.06509701924720633,
+          "max_rel": 0.12986242037818568
+        },
+        "detected": false
+      },
+      {
+        "sequence": "row j=4",
+        "length": 7,
+        "best": {
+          "order": 1,
+          "degree": 1,
+          "median_rel": 0.4244039708869769,
+          "max_rel": 0.43901546257562074
+        },
+        "detected": false
+      },
+      {
+        "sequence": "row j=5",
+        "length": 6,
+        "best": {
+          "order": 1,
+          "degree": 1,
+          "median_rel": 1.1797692675972251,
+          "max_rel": 3.6729034337671003
+        },
+        "detected": false
+      },
+      {
+        "sequence": "col k=1",
+        "length": 10,
+        "best": {
+          "order": 1,
+          "degree": 1,
+          "median_rel": 2.183765101945125,
+          "max_rel": 6.436805007804586
+        },
+        "detected": false
+      },
+      {
+        "sequence": "col k=2",
+        "length": 9,
+        "best": {
+          "order": 1,
+          "degree": 1,
+          "median_rel": 1.5077356817571805,
+          "max_rel": 1.7721332168423019
+        },
+        "detected": false
+      },
+      {
+        "sequence": "col k=3",
+        "length": 8,
+        "best": {
+          "order": 1,
+          "degree": 1,
+          "median_rel": 0.8461935757194767,
+          "max_rel": 0.9283990712627854
+        },
+        "detected": false
+      },
+      {
+        "sequence": "col k=4",
+        "length": 7,
+        "best": {
+          "order": 2,
+          "degree": 1,
+          "median_rel": 0.15520701887458424,
+          "max_rel": 0.7142466782824546
+        },
+        "detected": false
+      }
+    ],
+    "conclusion": "NO D-FINITE FINGERPRINT"
+  },
+  "asymptotic": {
+    "model": "log|n| = A*j + B*k + C*log(j) + D*log(k) + E",
+    "train_points": 21,
+    "test_points": 34,
+    "coefficients": {
+      "A": 4.105057475380245,
+      "B": 3.097797478455928,
+      "C": 2.8847625094149025,
+      "D": -2.978360800694366,
+      "E": -0.5178754668392223
+    },
+    "train_rms": 0.5782311007251428,
+    "oos_median_fold_error": 3.472213843038104,
+    "oos_max_fold_error": 2941.9020200495515,
+    "conclusion": "NO PREDICTIVE POWER"
+  },
+  "positioning": "new enumeration, not new physics; no independent equation found"
+}

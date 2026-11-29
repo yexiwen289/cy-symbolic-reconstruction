@@ -189,7 +189,7 @@ CH2/CH3 的关键是：Yukawa 全纯性强制整列 Fourier 模 q^{am}q^{bm} 的
 
 # 7　关系搜索的否定报告与“方程即定义”
 
-面对“这些瞬子数之间是否有一个方程、若有就是超级突破”的追问，agent 以样本外预测力为唯一判据，对 73 个数据点做了系统检验，结论是一份否定报告：常系数线性递推（10 条序列全失败）、P-recursive/D-finite 指纹（到 r=3,d=3 全失败）、渐近指数律（样本内 rms 0.578，样本外倍数误差约 8.7 倍、最大 3000 倍）、对称性 n_{j,k}=n_{k,j}（64 对不等）均不成立。最危险的假象是渐近拟合给出 A(j)≈3.94≈4, B(k)≈2.00 这类漂亮系数，看似 e^{4j+2k} 增长律，样本外一测就崩——是过拟合，不是规律。
+面对“这些瞬子数之间是否有一个方程、若有就是超级突破”的追问，agent 以样本外预测力为唯一判据，对精确生成的 66 个 X18 瞬子数做了系统检验，结论是一份否定报告：常系数线性递推（9 条非平凡序列全失败）、P-recursive/D-finite 指纹（到 r=3,d=3 全失败）、渐近指数律（样本内 rms 0.578，样本外倍数误差中位 3.47、最大 2941.9）、对称性 n_{j,k}=n_{k,j}（50 对非对角有序对全不等）均不成立。机器证据由 `relation_search.py` 生成，见 `results2/relation_search.json` 与 `results2/RELATION_SEARCH_REPRODUCED.md`。最危险的假象是渐近拟合给出 A(j)≈3.94≈4, B(k)≈2.00 这类漂亮系数，看似 e^{4j+2k} 增长律，样本外一测就崩——是过拟合，不是规律。
 
 唯一严格成立的“方程”恰是定义本身：
 
@@ -232,12 +232,13 @@ $$C_{ttt}=\frac{4}{27}+\sum_{j,k}\frac{j^3 q_1^j q_2^k}{1-q_1^j q_2^k}$$
 > 环境：Python 3.11；依赖 numpy / matplotlib / mpmath / sympy / reportlab / fonttools / cu2qu。
 
 ```
-cd /workspace
+cd zh
 python3.11 x18_formal.py        # 镜像映射 + Yukawa + 瞬子数锚定自检
 python3.11 x18_discover.py 11   # 推进到 j+k≤11，输出 38 个新数
 python3.11 x18_exact.py         # Fraction 零浮点精确整数性证明
 python3.11 x18_symbolic_proof.py# 10 项符号恒等式证明
 python3.11 verify_levels.py     # 八层验证套件，约 25 秒
+python3.11 relation_search.py   # 关系搜索否定报告，输出机器证据
 python3.11 metric_reconstruct2.py # X₈ 度规、曲率、单值群
 python3.11 flux_scan3.py        # KKLT 真空扫描
 python3.11 equation_basis.py    # 三锚定通道交叉锁定 + 自由对照

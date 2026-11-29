@@ -25,7 +25,7 @@ from cy_periods2 import (prepare_instantons, eK_inv, metric_numeric,
                          yukawa_lambert, mobius, polylog_series)
 from symbolic_geometry2 import discover_eK, CrossFeatureLibrary
 
-OUT = "/workspace/results2"
+OUT = "results2"
 os.makedirs(OUT, exist_ok=True)
 
 

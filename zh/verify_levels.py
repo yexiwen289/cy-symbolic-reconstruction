@@ -29,7 +29,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT = "/workspace/results2/verification"
+OUT = "results2/verification"
 os.makedirs(OUT, exist_ok=True)
 
 # --------------------------------------------------------------------------
@@ -294,7 +294,7 @@ def level1():
 
     # ---- 负面基准：自由基 SR 系数的整数偏差分布 ----
     # (1) 用已记录的真实负面对照系数
-    with open("/workspace/results2/negative_control.json") as fh:
+    with open("results2/negative_control.json") as fh:
         nc = json.load(fh)
     free_dev_nc = [abs(c - round(c)) for _, c in nc["spurious_terms"]]
     # (2) 现场跑一次自由基本体，收集更多系数
@@ -596,7 +596,7 @@ def level6():
     free_jump = coeff_jump(free, free2)
 
     # HAE 比例检验（free 模式）：Li3:uLi2 应偏离 1/(2π) 或块被拆散
-    with open("/workspace/results2/negative_control.json") as fh:
+    with open("results2/negative_control.json") as fh:
         nc = json.load(fh)
     decoys_selected = [n for n in free["names"] if "decoy" in n or "Li1" in n or "sqrt" in n]
     # 判据：

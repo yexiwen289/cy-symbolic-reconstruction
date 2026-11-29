@@ -61,6 +61,7 @@ python x18_discover.py 11     # push to j+k<=11, output 38 new numbers
 python x18_exact.py           # Fraction zero-floating-point integrality proof
 python x18_symbolic_proof.py  # proofs of 10 symbolic identities
 python verify_levels.py       # eight-level verification, ~25 s
+python relation_search.py # relation-search negative report (66 exact instantons, JSON/Markdown evidence)
 python metric_reconstruct2.py # X₈ metric, curvature, monodromy
 python flux_scan3.py          # KKLT vacuum scan
 python equation_basis.py      # three-channel anchoring cross-lock + free-radical control

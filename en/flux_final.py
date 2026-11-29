@@ -30,7 +30,7 @@ def Vfun(t1,t2,nd,xi=100.0,h=2e-3,W0=0.1,A1=1.0,A2=1.0,a1=1.0,a2=1.0):
            -K(t1-1j*h,t2+1j*h)+K(t1-1j*h,t2-1j*h))/(4*h*h)
     g12=0.25*Kyy12
     det=g11*g22-g12**2
-    if det <= 0 or not np.all(np.isfinite(det)):
+    if np.any(det <= 0) or not np.all(np.isfinite(det)):
         # Non-positive-definite metric -> meaningless potential; return a large value so the optimizer avoids this region
         return np.full_like(np.real(K0), 1e6, dtype=np.float64)
     # d_i K (Wirtinger) from real first derivatives

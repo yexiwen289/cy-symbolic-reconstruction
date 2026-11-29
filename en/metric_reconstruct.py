@@ -12,7 +12,7 @@ Data flow (each step is strictly derived from the previous one, no fabricated da
       →  factorization / coefficient attribution / cross-validation / extrapolation / monodromy check / visualization
 
 Run:  python3.11 metric_reconstruct.py
-Output:  /workspace/results/
+Output:  results/
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 from cy_periods import (instanton_numbers, mirror_map_mp, yukawa_mp,
                         QuinticMetric, polylog_series, mobius)
 
-RESULTS = "/workspace/results"
+RESULTS = "results"
 os.makedirs(RESULTS, exist_ok=True)
 CACHE = os.path.join(RESULTS, "instanton_numbers.json")
 

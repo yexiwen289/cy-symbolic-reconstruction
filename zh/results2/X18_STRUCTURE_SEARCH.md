@@ -26,10 +26,10 @@ $$C_{ttt}(q_1,q_2)=\frac{4}{27}+\sum_{j,k\ge0} n_{j,k}\,\frac{j^3\,q_1^jq_2^k}{1
 
 | 候选规律 | 样本内 | 样本外 | 判定 |
 |---|---|---|---|
-| 常系数线性递推 $a_{n}=\sum c_i a_{n-i}$ | — | 10 条序列全部失败 | ❌ |
+| 常系数线性递推 $a_{n}=\sum c_i a_{n-i}$ | — | 9 条非平凡序列全部失败 | ❌ |
 | P-recursive（多项式系数递推，D-finite 指纹） | — | $r\le3,d\le3$ 全失败 | ❌ |
-| 渐近指数律 $\ln|n|\approx Aj+Bk+C\ln j+D\ln k+E$ | rms 0.578 | 倍数误差 $\mathrm e^{2.16}\approx8.7$，最大 $\mathrm e^{7.99}\approx3000$ | ❌ 无预测力 |
-| 对称性 $n_{j,k}=n_{k,j}$ | 5 对相等 | 64 对不等 | ❌ |
+| 渐近指数律 $\ln|n|\approx Aj+Bk+C\ln j+D\ln k+E$ | rms 0.578 | 倍数误差中位 3.47，最大 2941.9 | ❌ 无预测力 |
+| 对称性 $n_{j,k}=n_{k,j}$ | 5 对对角相等 | 50 对非对角有序对全不等 | ❌ |
 | 符号律 $(-1)^{j+k+1}$ | $k\ge3$ 严格成立 | $k=1,2$ 有例外 | ⚠️ 部分成立，且不给数值 |
 
 **渐近拟合的诱人假象**：$A(j)\approx3.94\approx4$、$B(k)\approx2.00$ 看起来很"干净"，容易让人以为发现了 $\mathrm e^{4j+2k}$ 型增长律。但样本外一测就崩——相邻比率 $|n_{j+1,k}|/|n_{j,k}|$ 完全不稳定（如 $k=3$ 列在 33 到 4104 之间乱跳），说明这些"干净系数"是过拟合假象，不是真规律。
@@ -52,4 +52,4 @@ $$C_{ttt}(q_1,q_2)=\frac{4}{27}+\sum_{j,k\ge0} n_{j,k}\,\frac{j^3\,q_1^jq_2^k}{1
 
 ---
 
-*数据：`x18_new_instantons.json`（38 个新数）+ CFKMP II Table 7.1（低阶锚点）。检验脚本为临时诊断脚本，结论已固化于此报告。*
+*数据：`x18_exact.py` 精确生成的 66 个 X18 瞬子数（j+k≤11）。本报告的机器证据由 `python relation_search.py` 生成：`results2/relation_search.json` 与 `results2/RELATION_SEARCH_REPRODUCED.md`。*

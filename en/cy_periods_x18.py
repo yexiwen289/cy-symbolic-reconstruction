@@ -270,7 +270,7 @@ if __name__ == '__main__':
         print(f"u_{k} = {u_k(k)}")
     print("\n=== 验证镜像映射反演 (6.7): q1,q2 -> X1,X2 ===")
     # take small q, use leading X ~ -1/q from (6.7) as initial value, Newton inversion
-    for q1t, q2t in [(mp.mpf('0.01'), mp.mpf('0.01')), (mp.mpf('0.02'), mp.mpf('0.005'))]:
+    for q1t, q2t in [(mp.mpf('0.001'), mp.mpf('0.001')), (mp.mpf('0.002'), mp.mpf('0.0005'))]:
         X1, X2 = -1 / q1t, -1 / q2t
         for it in range(30):
             f1, f2 = q_of_X(X1, X2)

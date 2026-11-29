@@ -216,14 +216,14 @@ The agent's answer was a clear dichotomy: **the numbers are new (not found in li
 
 **Scholar's further question**: "Then try to find relationships among these instanton numbers, see if there is an equation that describes them. **If so, that would be a real super-theoretical breakthrough.**"
 
-This carried expectation and a trap — any finite sequence can be "described" by some equation (an interpolating polynomial). The agent used **out-of-sample predictive power** as the sole criterion and systematically tested 73 data points, writing the result in `results2/X18_STRUCTURE_SEARCH.md` (commit `6985c96`) — a **negative report**:
+This carried expectation and a trap — any finite sequence can be "described" by some equation (an interpolating polynomial). The agent used **out-of-sample predictive power** as the sole criterion and systematically tested 66 exactly generated X18 instantons, writing the result in `results2/X18_STRUCTURE_SEARCH.md` (commit `6985c96`) — a **negative report**:
 
 | Candidate law | Result |
 |---|---|
-| Constant-coefficient linear recurrence | ❌ all 10 sequences fail |
+| Constant-coefficient linear recurrence | ❌ all 9 nontrivial sequences fail |
 | P-recursive (D-finite fingerprint) | ❌ all fail up to $r=3,d=3$ |
-| Asymptotic exponential law | ❌ in-sample rms 0.578, out-of-sample multiplicative error ~8.7×, max 3000× |
-| Symmetry $n_{j,k}=n_{k,j}$ | ❌ 64 unequal pairs |
+| Asymptotic exponential law | ❌ in-sample rms 0.578, out-of-sample median multiplicative error 3.47×, max 2941.9× |
+| Symmetry $n_{j,k}=n_{k,j}$ | ❌ all 50 off-diagonal ordered pairs unequal |
 | Sign law $(-1)^{j+k+1}$ | ⚠️ holds for $k\ge3$, exceptions at $k=1,2$, and gives no values |
 
 **The most dangerous illusion was dismantled**: the asymptotic fit gave handsome coefficients $A(j)\approx3.94\approx4$, $B(k)\approx2.00$, suggesting an $\mathrm e^{4j+2k}$ growth law; out-of-sample it collapsed, with adjacent ratios jumping wildly between 33 and 4104 — overfitting, not a law.

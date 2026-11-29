@@ -1,29 +1,29 @@
-# HAD-SR / X18 Instanton Reconstruction 8-Level Verification Report
+# HAD-SR / X18 瞬子重构 8 层校验报告
 
-> Generated at: 2026-11-29 08:39:54  
-> Global verdict: **PASS — All dimensions pass simultaneously; the reconstruction is trustworthy**
+> 生成时间: 2026-11-29 12:13:30  
+> 全局判定: **PASS — 全部维度同时通过，重构可信**
 
-## Overall Verdict Table
+## 判定总表
 
-| Level | Topic | Status | Checks |
+| 层 | 主题 | 状态 | 检查项 |
 |---|---|---|---|
-| L0 | Basic algebra and truncation verification | **PASS** | 7/7 |
-| L1 | Integrality verification (core hallmark of HAD-SR) | **PASS** | 2/2 |
-| L2 | Ground-truth anchoring comparison verification | **PASS** | 2/2 |
-| L3 | Out-of-sample generalization / extrapolation verification | **PASS** | 2/2 |
-| L4 | B-model symmetry / monodromy group constraint verification | **PASS** | 1/2 |
-| L5 | Convergence scan verification | **PASS** | 1/1 |
-| L6 | Dedicated negative-control verification (pathologies of free-radical SR) | **PASS** | 2/2 |
-| L7 | Cross-consistency verification (global locking) | **PASS** | 1/1 |
+| L0 | 基础代数与截断校验 | **PASS** | 7/7 |
+| L1 | 整数性校验 (HAD-SR 核心标识) | **PASS** | 2/2 |
+| L2 | 真值锚定比对校验 | **PASS** | 2/2 |
+| L3 | 样本外泛化 / 外推校验 | **PASS** | 2/2 |
+| L4 | B 模型对称性 / 单值群约束校验 | **PASS** | 1/2 |
+| L5 | 收敛性扫描校验 | **PASS** | 1/1 |
+| L6 | 负面对照专项校验 (自由基 SR 病态) | **PASS** | 2/2 |
+| L7 | 交叉一致性校验 (全局锁死) | **PASS** | 1/1 |
 
-## Level-by-Level Details
+## 逐层明细
 
-### L1 · L1 full-range integrality check (floating-point deviation + Fraction denominator) — PASS
-- Total 66.0, passed 66.0, outliers 0.0
-- Thresholds: low order ε1=1e-09, high order ε2=1e-06, hard cap 0.001
-- Maximum absolute deviation 1.794e-18, maximum relative deviation 3.322e-21
+### L1 · L1 全范围整数性检验 (浮点偏差 + Fraction 分母) — PASS
+- 总数 66.0，通过 66.0，离群 0.0
+- 阈值: 低阶 ε1=1e-09，高阶 ε2=1e-06，硬上限 0.001
+- 最大绝对偏差 1.794e-18，最大相对偏差 3.322e-21
 
-| β=(j,k) | n̂ | nearest integer | |deviation| | relative deviation | exact denominator | PASS |
+| β=(j,k) | n̂ | 最近整数 | |偏差| | 相对偏差 | exact分母 | PASS |
 |---|---|---|---|---|---|---|
 | (1.0,0.0) | 540 | 540.0 | 2.74e-47 | 5.07e-50 | 1.0 | ✓ |
 | (1.0,1.0) | -1080 | -1080.0 | 2.74e-47 | 2.53e-50 | 1.0 | ✓ |
@@ -92,11 +92,11 @@
 | (10.0,1.0) | 2.31536e+18 | 2.3153587561355075e+18 | 1.69e-21 | 7.29e-40 | 1.0 | ✓ |
 | (11.0,0.0) | 540 | 540.0 | 1.79e-18 | 3.32e-21 | 1.0 | ✓ |
 
-### L1 · L1 negative benchmark: free-radical coefficients do not cluster at integers — PASS
-- HAD maximum deviation 1.794e-18 vs free-radical median 0.204
+### L1 · L1 负面基准：自由基系数不聚集整数 — PASS
+- HAD 最大偏差 1.794e-18 vs 自由基中位数 0.204
 
-## L0 · Basic algebra and truncation verification — PASS
-### L0.1a Manual verification of power-series addition/multiplication — PASS
+## L0 · 基础代数与截断校验 — PASS
+### L0.1a 幂级数加法/乘法手算验算 — PASS
 ```json
 {
   "add_exact": 1.0,
@@ -147,7 +147,7 @@
   }
 }
 ```
-### L0.1b Manual verification of variable-substitution compose — PASS
+### L0.1b 变量替换 compose 手算验算 — PASS
 ```json
 {
   "compose_exact": 1.0
@@ -175,7 +175,7 @@
   }
 }
 ```
-### L0.1c invp / exp∘log ring axioms — PASS
+### L0.1c invp / exp∘log 环公理 — PASS
 ```json
 {
   "invp_exact": 1.0,
@@ -226,14 +226,14 @@
   }
 }
 ```
-### L0.1d Low-order coefficients invariant under truncation-order increase (N=8→12) — PASS
+### L0.1d 截断阶提升低阶系数不变 (N=8→12) — PASS
 ```json
 {
   "low_order_coeff_drift": 0.0,
   "max_abs_drift": 0.0
 }
 ```
-### L0.2a Fixed Li3:Li2 ratio of the HAE composite basis, with no drift — PASS
+### L0.2a HAE 复合基 Li3:Li2 固定比例无漂移 — PASS
 ```json
 {
   "c_Li3": 0.016125767216599748,
@@ -243,13 +243,13 @@
   "abs_err": 2.7755575615628914e-17
 }
 ```
-### L0.2b Composite basis distinguishable / no duplicate definitions — PASS
+### L0.2b 复合基可区分 / 无重复定义 — PASS
 ```json
 {
   "num_HAE_blocks": 9.0,
   "expected": 9.0,
   "unique_labels": 1.0,
-  "max_offdiag_cosine": 0.8281723430436838
+  "max_offdiag_cosine": 0.8281723430436837
 }
 ```
 ```json
@@ -267,19 +267,19 @@
   ]
 }
 ```
-### L0.3 Least-squares/OMP training-residual baseline — PASS
+### L0.3 最小二乘/OMP 训练残差基线 — PASS
 ```json
 {
   "r2_train": 1.0,
-  "final_rel_residual": 7.784879485894656e-16,
-  "max_abs_err": 1.7053025658242404e-13,
+  "final_rel_residual": 9.157826973417442e-16,
+  "max_abs_err": 1.9895196601282805e-13,
   "threshold_rel": 1e-08,
   "n_terms_selected": 14.0
 }
 ```
 
-## L2 · Ground-truth anchoring comparison verification — PASS
-### L2.1 Item-by-item comparison of low-order literature anchors — PASS
+## L2 · 真值锚定比对校验 — PASS
+### L2.1 低阶文献锚点逐项比对 — PASS
 ```json
 {
   "num_anchors": 9.0,
@@ -292,7 +292,7 @@
   "failures": []
 }
 ```
-### L2.2 Full-range item-by-item comparison: HAD vs forward exact Möbius — PASS
+### L2.2 全范围 HAD vs 正向精确 Möbius 逐项比对 — PASS
 ```json
 {
   "total": 66.0,
@@ -407,43 +407,43 @@
       "beta": "(3,2)",
       "value": 74810520.0,
       "truth": 74810520.0,
-      "abs_err": 
+      "abs_err
 ```
 
-## L3 · Out-of-sample generalization / extrapolation verification — PASS
-### L3 Out-of-sample extrapolation: HAD maintains machine precision — PASS
+## L3 · 样本外泛化 / 外推校验 — PASS
+### L3 样本外外推：HAD 保持机器精度 — PASS
 ```json
 {
   "had_r2_train": 1.0,
   "had_r2_test": 1.0,
-  "had_max_abs_test": 1.4551915228366852e-11,
+  "had_max_abs_test": 1.0913936421275139e-11,
   "free_r2_train": 0.9999999999999996,
   "free_r2_test": 0.9999999999999999,
-  "free_max_abs_test": 6.106699402153026e-05,
-  "extrap_error_degrade_factor": 4196491.875
+  "free_max_abs_test": 6.106699584051967e-05,
+  "extrap_error_degrade_factor": 5595322.666666667
 }
 ```
 ```json
 {
-  "note": "Training y∈[1.3,2.6], test y∈[4,8]; the test points are not among the regression inputs. The free-radical out-of-sample R²≈1 (no collapse), but the absolute error degrades; see the coefficient/decoy evidence in L6."
+  "note": "训练 y∈[1.3,2.6]，测试 y∈[4,8]，测试点不在回归输入中。自由基样本外 R²≈1(未崩坏)，但绝对误差退化；见 L6 的系数/诱饵证据。"
 }
 ```
-### L3 Negative benchmark: significant degradation of free-radical out-of-sample accuracy — PASS
+### L3 负面基准：自由基样本外精度显著退化 — PASS
 ```json
 {
   "free_r2_train": 0.9999999999999996,
   "free_r2_test": 0.9999999999999999,
   "free_r2_drop": -3.3306690738754696e-16,
-  "had_max_abs_test": 1.4551915228366852e-11,
-  "free_max_abs_test": 6.106699402153026e-05,
-  "degrade_factor": 4196491.875,
-  "honest_note": "The non-collapse of R² is a genuine result; the pathology manifests itself in absolute-error degradation + spurious coefficient values (L6), not something that R² cheating alone could capture."
+  "had_max_abs_test": 1.0913936421275139e-11,
+  "free_max_abs_test": 6.106699584051967e-05,
+  "degrade_factor": 5595322.666666667,
+  "honest_note": "R² 不崩坏是真实结果；病态体现在绝对误差退化 + 系数伪值(L6)，不是 R² 作弊能单独捕捉的。"
 }
 ```
-Figure: level3_extrapolation_residuals.png
+图: level3_extrapolation_residuals.png
 
-## L4 · B-model symmetry / monodromy group constraint verification — PASS
-### L4 Monodromy T_∞ quantum symmetry n_{j,k}=n_{j,j-k} — PASS
+## L4 · B 模型对称性 / 单值群约束校验 — PASS
+### L4 单值群 T_∞ 量子对称性 n_{j,k}=n_{j,j-k} — PASS
 ```json
 {
   "satisfied": 1.0,
@@ -455,18 +455,18 @@ Figure: level3_extrapolation_residuals.png
 ```json
 {
   "violation_list": [],
-  "note": "SL(2,Z) applies to T^2/elliptic curves; the LCS monodromy of this model is a 4x4 Jordan block + a 2x2 block."
+  "note": "SL(2,Z) 适用于 T^2/椭圆曲线; 本模型 LCS 单值是 4x4 Jordan 块 + 2x2 块."
 }
 ```
-### L4b X18 monodromy symmetry — NOT_IMPLEMENTED
+### L4b X18 单值对称性 — NOT_IMPLEMENTED
 ```json
 {
-  "reason": "The monodromy group action of X18(1,1,1,6,9) is not implemented in this code; only X8 has an explicit T_∞: (j,k)->(j,j-k). No fake PASS."
+  "reason": "X18(1,1,1,6,9) 的单值群作用未在本代码实现；仅 X8 有明确 T_∞: (j,k)->(j,j-k)。不伪造 PASS。"
 }
 ```
 
-## L5 · Convergence scan verification — PASS
-### L5 Truncation-order↑ convergence scan (exact Fraction) — PASS
+## L5 · 收敛性扫描校验 — PASS
+### L5 截断阶↑ 收敛扫描 (精确 Fraction) — PASS
 ```json
 {
   "N_scan": [
@@ -501,7 +501,7 @@ Figure: level3_extrapolation_residuals.png
       "num_instantons": 15.0,
       "num_exact_int": 15.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.239
+      "elapsed_sec": 0.175
     },
     {
       "N": 9.0,
@@ -509,7 +509,7 @@ Figure: level3_extrapolation_residuals.png
       "num_instantons": 21.0,
       "num_exact_int": 21.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.442
+      "elapsed_sec": 0.327
     },
     {
       "N": 10.0,
@@ -517,7 +517,7 @@ Figure: level3_extrapolation_residuals.png
       "num_instantons": 28.0,
       "num_exact_int": 28.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.764
+      "elapsed_sec": 0.567
     },
     {
       "N": 11.0,
@@ -525,7 +525,7 @@ Figure: level3_extrapolation_residuals.png
       "num_instantons": 36.0,
       "num_exact_int": 36.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 1.282
+      "elapsed_sec": 0.99
     },
     {
       "N": 12.0,
@@ -533,7 +533,7 @@ Figure: level3_extrapolation_residuals.png
       "num_instantons": 45.0,
       "num_exact_int": 45.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 2.07
+      "elapsed_sec": 1.613
     },
     {
       "N": 13.0,
@@ -541,7 +541,7 @@ Figure: level3_extrapolation_residuals.png
       "num_instantons": 55.0,
       "num_exact_int": 55.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 3.289
+      "elapsed_sec": 2.459
     },
     {
       "N": 14.0,
@@ -549,23 +549,23 @@ Figure: level3_extrapolation_residuals.png
       "num_instantons": 66.0,
       "num_exact_int": 66.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 5.003
+      "elapsed_sec": 3.809
     }
   ]
 }
 ```
-Figure: level5_convergence_scan.png
+图: level5_convergence_scan.png
 
-## L6 · Dedicated negative-control verification (pathologies of free-radical SR) — PASS
-### L6 Fourfold evidence of free-radical SR pathology — PASS
+## L6 · 负面对照专项校验 (自由基 SR 病态) — PASS
+### L6 自由基 SR 病理四联证据 — PASS
 ```json
 {
   "free_R2": 0.9999999999998389,
   "had_R2": 1.0,
-  "free_max_coeff": 11646335.48988562,
-  "had_max_coeff": 288383.9995344153,
-  "free_integ_dev": 0.49608944751313006,
-  "had_integ_dev": 0.0015009204944362864,
+  "free_max_coeff": 11646335.488700498,
+  "had_max_coeff": 288384.00151022314,
+  "free_integ_dev": 0.49608944748644157,
+  "had_integ_dev": 0.0015102231409400702,
   "free_decoys_selected": [
     "|Li1(q1^2q2^0)|",
     "|Li1(q1^1q2^1)|",
@@ -583,10 +583,10 @@ Figure: level5_convergence_scan.png
 ```
 ```json
 {
-  "negative_control_json": "Under the free-radical basis, Li3~Li2~Li1 within the same instanton block are collinear; OMP selects decoys and produces spurious coefficients of order 1e4-1e7; the HAE block prior eliminates this pathology."
+  "negative_control_json": "自由基下同一瞬子块内 Li3~Li2~Li1 共线, OMP 选中诱饵并产生 1e4-1e7 量级伪系数; HAE 块先验消除此病态."
 }
 ```
-### L6 Side-by-side comparison table: HAD-SR vs free radical — PASS
+### L6 并排对比表 HAD-SR vs 自由基 — PASS
 ```json
 {
   "table": [
@@ -597,13 +597,13 @@ Figure: level5_convergence_scan.png
     },
     {
       "metric": "max |coeff|",
-      "had": 288383.9995344153,
-      "free": 11646335.48988562
+      "had": 288384.00151022314,
+      "free": 11646335.488700498
     },
     {
       "metric": "max integer deviation",
-      "had": 0.0015009204944362864,
-      "free": 0.49608944751313006
+      "had": 0.0015102231409400702,
+      "free": 0.49608944748644157
     },
     {
       "metric": "decoy terms selected",
@@ -618,10 +618,10 @@ Figure: level5_convergence_scan.png
   ]
 }
 ```
-Figure: level6_negative_control_compare.png
+图: level6_negative_control_compare.png
 
-## L7 · Cross-consistency verification (global locking) — PASS
-### L7 Global cross-consistency (integrality ∧ anchoring ∧ extrapolation ∧ symmetry ∧ convergence ∧ control) — PASS
+## L7 · 交叉一致性校验 (全局锁死) — PASS
+### L7 全局交叉一致性 (整数性 ∧ 锚定 ∧ 外推 ∧ 对称 ∧ 收敛 ∧ 对照) — PASS
 ```json
 {
   "dimension_status": {
@@ -640,14 +640,14 @@ Figure: level6_negative_control_compare.png
 ```
 ```json
 {
-  "rule": "Trustworthy only when all dimensions PASS simultaneously; failure of any high-level dimension -> the results are questionable"
+  "rule": "仅当全部维度同时 PASS 才判定可信；任一高层失败 -> 结果存疑"
 }
 ```
 
-## Honest Boundaries and Limitations
+## 诚实边界与局限
 
-1. **Ground truth is not from independent experiments**: the L2 low-order anchors are literature values from CFKMP 1994 Table 7.1; the "forward ground truth" of L2/L3/L4 comes from the same CFKMP/GKZ dataset. What they prove is "this pipeline = literature/forward computation", not "the literature values are physically correct".
-2. **The strongest intrinsic check is integrality**: in L1, Fraction denominator==1 is a constructive proof (zero floating point, no rounding), far stronger than floating-point evidence of |n−round(n)|<tol.
-3. **Engine semantics are not fully formalized**: this suite proves code self-consistency and data consistency; it does not prove the entire derivation chain from the defining polynomials in Coq/Lean. The T1–T4 coefficients were transcribed from the original CFKMP paper and cross-checked with sympy.
-4. **X18 monodromy symmetry (L4b) is not implemented**: only X8 has an explicit T_∞ symmetry; no fake PASS — marked as NOT_IMPLEMENTED.
-5. **"New numbers" are a new enumeration, not a new physical principle**: the 38 new numbers (8≤j+k≤11) are a new enumeration in a gap in the literature; the method is a formal implementation of the existing GKZ/Yukawa/Möbius framework.
+1. **真值来源非独立实验**：L2 低阶锚点是 CFKMP 1994 Table 7.1 文献值；L2/L3/L4 的“正向真值”来自同一套 CFKMP/GKZ 数据。它们证明的是“本流水线 = 文献/正向计算”，不是“文献值物理正确”。
+2. **最强内在检验是整数性**：L1 中 Fraction 分母==1 是构造性证明（零浮点、无舍入），比 |n−round(n)|<tol 的浮点证据强得多。
+3. **引擎语义未完全形式化**：本套件证明代码自洽与数据一致，未在 Coq/Lean 中从定义多项式证明整个推导链。T1–T4 系数由 CFKMP 原文转写并经 sympy 交叉核对。
+4. **X18 单值对称性 (L4b) 未实现**：仅 X8 有明确 T_∞ 对称；不伪造 PASS，标记为 NOT_IMPLEMENTED。
+5. **“新数”是 new enumeration 而非新物理原理**：38 个新数（8≤j+k≤11）是文献空白区的新枚举，方法为已有 GKZ/Yukawa/Möbius 框架的形式化实现。

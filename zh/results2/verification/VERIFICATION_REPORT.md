@@ -1,6 +1,6 @@
 # HAD-SR / X18 瞬子重构 8 层校验报告
 
-> 生成时间: 2026-11-29 08:39:54  
+> 生成时间: 2026-11-29 12:13:30  
 > 全局判定: **PASS — 全部维度同时通过，重构可信**
 
 ## 判定总表
@@ -249,7 +249,7 @@
   "num_HAE_blocks": 9.0,
   "expected": 9.0,
   "unique_labels": 1.0,
-  "max_offdiag_cosine": 0.8281723430436838
+  "max_offdiag_cosine": 0.8281723430436837
 }
 ```
 ```json
@@ -271,8 +271,8 @@
 ```json
 {
   "r2_train": 1.0,
-  "final_rel_residual": 7.784879485894656e-16,
-  "max_abs_err": 1.7053025658242404e-13,
+  "final_rel_residual": 9.157826973417442e-16,
+  "max_abs_err": 1.9895196601282805e-13,
   "threshold_rel": 1e-08,
   "n_terms_selected": 14.0
 }
@@ -416,11 +416,11 @@
 {
   "had_r2_train": 1.0,
   "had_r2_test": 1.0,
-  "had_max_abs_test": 1.4551915228366852e-11,
+  "had_max_abs_test": 1.0913936421275139e-11,
   "free_r2_train": 0.9999999999999996,
   "free_r2_test": 0.9999999999999999,
-  "free_max_abs_test": 6.106699402153026e-05,
-  "extrap_error_degrade_factor": 4196491.875
+  "free_max_abs_test": 6.106699584051967e-05,
+  "extrap_error_degrade_factor": 5595322.666666667
 }
 ```
 ```json
@@ -434,9 +434,9 @@
   "free_r2_train": 0.9999999999999996,
   "free_r2_test": 0.9999999999999999,
   "free_r2_drop": -3.3306690738754696e-16,
-  "had_max_abs_test": 1.4551915228366852e-11,
-  "free_max_abs_test": 6.106699402153026e-05,
-  "degrade_factor": 4196491.875,
+  "had_max_abs_test": 1.0913936421275139e-11,
+  "free_max_abs_test": 6.106699584051967e-05,
+  "degrade_factor": 5595322.666666667,
   "honest_note": "R² 不崩坏是真实结果；病态体现在绝对误差退化 + 系数伪值(L6)，不是 R² 作弊能单独捕捉的。"
 }
 ```
@@ -501,7 +501,7 @@
       "num_instantons": 15.0,
       "num_exact_int": 15.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.239
+      "elapsed_sec": 0.175
     },
     {
       "N": 9.0,
@@ -509,7 +509,7 @@
       "num_instantons": 21.0,
       "num_exact_int": 21.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.442
+      "elapsed_sec": 0.327
     },
     {
       "N": 10.0,
@@ -517,7 +517,7 @@
       "num_instantons": 28.0,
       "num_exact_int": 28.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.764
+      "elapsed_sec": 0.567
     },
     {
       "N": 11.0,
@@ -525,7 +525,7 @@
       "num_instantons": 36.0,
       "num_exact_int": 36.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 1.282
+      "elapsed_sec": 0.99
     },
     {
       "N": 12.0,
@@ -533,7 +533,7 @@
       "num_instantons": 45.0,
       "num_exact_int": 45.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 2.07
+      "elapsed_sec": 1.613
     },
     {
       "N": 13.0,
@@ -541,7 +541,7 @@
       "num_instantons": 55.0,
       "num_exact_int": 55.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 3.289
+      "elapsed_sec": 2.459
     },
     {
       "N": 14.0,
@@ -549,7 +549,7 @@
       "num_instantons": 66.0,
       "num_exact_int": 66.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 5.003
+      "elapsed_sec": 3.809
     }
   ]
 }
@@ -562,10 +562,10 @@
 {
   "free_R2": 0.9999999999998389,
   "had_R2": 1.0,
-  "free_max_coeff": 11646335.48988562,
-  "had_max_coeff": 288383.9995344153,
-  "free_integ_dev": 0.49608944751313006,
-  "had_integ_dev": 0.0015009204944362864,
+  "free_max_coeff": 11646335.488700498,
+  "had_max_coeff": 288384.00151022314,
+  "free_integ_dev": 0.49608944748644157,
+  "had_integ_dev": 0.0015102231409400702,
   "free_decoys_selected": [
     "|Li1(q1^2q2^0)|",
     "|Li1(q1^1q2^1)|",
@@ -597,13 +597,13 @@
     },
     {
       "metric": "max |coeff|",
-      "had": 288383.9995344153,
-      "free": 11646335.48988562
+      "had": 288384.00151022314,
+      "free": 11646335.488700498
     },
     {
       "metric": "max integer deviation",
-      "had": 0.0015009204944362864,
-      "free": 0.49608944751313006
+      "had": 0.0015102231409400702,
+      "free": 0.49608944748644157
     },
     {
       "metric": "decoy terms selected",

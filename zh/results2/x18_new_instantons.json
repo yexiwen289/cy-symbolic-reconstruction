@@ -43,6 +43,10 @@
     "11,0": 540
   },
   "convergence_pass": true,
+  "truncation_pass": true,
+  "truncation_N_low": 14,
+  "truncation_N_high": 18,
+  "max_trunc_absdiff": "0.0",
   "max_reldiff": "4.59143e-31",
   "integer_pass": true,
   "anchor_pass": true,

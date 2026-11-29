@@ -29,7 +29,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT = "/workspace/results2/verification"
+OUT = "results2/verification"
 os.makedirs(OUT, exist_ok=True)
 
 # --------------------------------------------------------------------------
@@ -294,7 +294,7 @@ def level1():
 
     # ---- Negative baseline: integer-deviation distribution of free-basis SR coefficients ----
     # (1) Use the recorded real negative-control coefficients
-    with open("/workspace/results2/negative_control.json") as fh:
+    with open("results2/negative_control.json") as fh:
         nc = json.load(fh)
     free_dev_nc = [abs(c - round(c)) for _, c in nc["spurious_terms"]]
     # (2) Run the free-basis model live once to collect more coefficients
@@ -596,7 +596,7 @@ def level6():
     free_jump = coeff_jump(free, free2)
 
     # HAE ratio check (free mode): Li3:uLi2 should deviate from 1/(2π) or the block should be broken apart
-    with open("/workspace/results2/negative_control.json") as fh:
+    with open("results2/negative_control.json") as fh:
         nc = json.load(fh)
     decoys_selected = [n for n in free["names"] if "decoy" in n or "Li1" in n or "sqrt" in n]
     # Criteria:

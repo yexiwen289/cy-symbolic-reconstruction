@@ -12,7 +12,7 @@ metric_reconstruct.py  (最终版)
       →  因式分解 / 系数归因 / 交叉验证 / 外推 / 单值性检查 / 可视化
 
 运行:  python3.11 metric_reconstruct.py
-输出:  /workspace/results/
+输出:  results/
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 from cy_periods import (instanton_numbers, mirror_map_mp, yukawa_mp,
                         QuinticMetric, polylog_series, mobius)
 
-RESULTS = "/workspace/results"
+RESULTS = "results"
 os.makedirs(RESULTS, exist_ok=True)
 CACHE = os.path.join(RESULTS, "instanton_numbers.json")
 
