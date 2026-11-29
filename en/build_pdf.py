@@ -4,6 +4,7 @@ No HTML is involved. Safe to run repeatedly:
     python build_pdf.py PAPER_ZH.md PAPER_ZH.pdf
 """
 
+import os
 import re
 import subprocess
 import sys
@@ -31,9 +32,14 @@ def run(cmd, **kw):
 
 def pandoc_bin():
     exe = shutil_which("pandoc")
-    if not exe:
-        sys.exit("pandoc not found in PATH")
-    return exe
+    if exe:
+        return exe
+    try:
+        import pypandoc
+        return pypandoc.get_pandoc_path()
+    except Exception:
+        pass
+    sys.exit("pandoc not found in PATH and pypandoc is unavailable")
 
 
 def shutil_which(name):
@@ -150,6 +156,8 @@ def prepare_markdown(src: Path) -> Path:
     text = text.replace("<b>", "**").replace("</b>", "**")
     text = re.sub(r"<br\s*/?>", " ", text)
     text = text.replace("\tildeφ", "φ̃")
+    # the build copy lives one level deeper, so its image links need one more parent
+    text = text.replace("](paper_images/", "](../paper_images/")
     dst = BUILD / (src.stem + ".build.md")
     dst.write_text(text, encoding="utf-8")
     return dst
@@ -311,11 +319,11 @@ def main():
             "docx",
             f"--reference-doc={ref}",
             "--resource-path",
-            str(ROOT),
+            f"{ROOT}{os.pathsep}{BUILD}",
             "-o",
             str(docx_out),
         ],
-        cwd=str(ROOT),
+        cwd=str(BUILD),
     )
     postprocess_docx(docx_out)
     export_pdf(docx_out, pdf)

@@ -8,7 +8,7 @@ Human Scholar + AI Agent Collaboration · 2026
 
 ## Abstract
 
-We propose and validate a methodology centered on <b>composite-basis anchoring</b> that reconstructs the Kähler moduli geometry of a Calabi–Yau (CY) threefold from its Picard–Fuchs (PF)/GKZ period data and pushes instanton numbers into regions absent from the published literature. The central insight: <b>the exact equation that anchors a free feature basis is not unique</b>. The collinearity crisis is a form of representational redundancy — in the large-volume region Li_k(Q)≈Q makes intra-block features nearly collinear, with condition numbers 10⁶–10⁸; the remedy is to lock collinear features into a single composite basis using an exact physical equation, turning ill-conditioned continuous fitting into well-posed integer recognition. We implement and measure three anchoring equations at different levels: HAE/prepotential (target e^(−K)), Yukawa holomorphy + DVV (targets C₁₁₁, C₁₁₂), and — as a control — the unlocked free basis. All three anchored channels independently recover the same batch of GV integers (integrality deviation 10⁻⁹–10⁻¹¹); the maximum cross-lock difference between the two independent equation paths, HAE and DVV, is 1.444×10⁻⁹; whereas the unlocked free basis has condition number 3.82×10¹⁶ and a rank-aligned maximum relative coefficient jump of 2.00. The second pillar, a <b>fully formal power-series pipeline</b> (another instance of representation change), converts the GKZ → periods → mirror map → Yukawa → Möbius chain into algebraic computation over the rationals; with it we obtain 38 instanton numbers of X₁₈(1,1,1,6,9) not listed in the literature (8≤j+k≤11), the 16 low-order anchors reproduce CFKMP 1994 to machine precision, and all results are exact integers. We also establish an <b>eight-level verification protocol</b>, all levels passing; the negative control shows that free-basis regression without the physical prior reaches R²≈1 yet produces 10⁷-scale spurious coefficients and decoy features. We state honestly that this work delivers a <b>new enumeration</b>, not new physics; integrality in the anchored channels is numerical near-integrality, while the strongest constructive evidence remains the Fraction denominator identically 1; and the engine semantics are not fully formalized in Coq/Lean.
+We propose and validate a methodology centered on <b>composite-basis anchoring</b> that reconstructs the Kähler moduli geometry of a Calabi–Yau (CY) threefold from its Picard–Fuchs (PF)/GKZ period data and pushes instanton numbers into regions absent from the published literature. The central insight: <b>the exact equation that anchors a free feature basis is not unique</b>. The collinearity crisis is a form of representational redundancy — in the large-volume region Li_k(Q)≈Q makes intra-block features nearly collinear, with condition numbers 10⁶–10⁸; the remedy is to lock collinear features into a single composite basis using an exact physical equation, turning ill-conditioned continuous fitting into well-posed integer recognition. We implement and measure three anchoring equations at different levels: HAE/prepotential (target e^(−K)), Yukawa holomorphy + DVV (targets C₁₁₁, C₁₁₂), and — as a control — the unlocked free basis. All three anchored channels independently recover the same batch of GV integers (integrality deviation 10⁻⁹–10⁻¹¹); the maximum cross-lock difference between the two independent equation paths, HAE and DVV, is 1.444×10⁻⁹; whereas the unlocked free basis has condition number 3.82×10¹⁶ and a rank-aligned maximum relative coefficient jump of 2.00. The second pillar, a <b>fully formal power-series pipeline</b> (another instance of representation change), converts the GKZ → periods → mirror map → Yukawa → Möbius chain into algebraic computation over the rationals; with it we obtain 38 instanton numbers of X₁₈(1,1,1,6,9) not listed in the literature (8≤j+k≤11), the 16 low-order anchors reproduce CFKMP 1994 to machine precision, and all results are exact integers; its portability is stated and verified as a <b>conditional theorem</b> — GKZ classes satisfying four structural conditions A1–A4 port directly (generic inverse lemma plus the Quintic/X8/X18 representative models). We also establish an <b>eight-level verification protocol</b>, all levels passing; the negative control shows that free-basis regression without the physical prior reaches R²≈1 yet produces 10⁷-scale spurious coefficients and decoy features. We state honestly that this work delivers a <b>new enumeration</b>, not new physics; integrality in the anchored channels is numerical near-integrality, while the strongest constructive evidence remains the Fraction denominator identically 1; and the engine semantics are not fully formalized in Coq/Lean.
 
 > Keywords: Calabi–Yau moduli · Picard–Fuchs equations · composite-basis anchoring · equation redundancy · cross-locking · symbolic regression · holomorphic anomaly equation · Yukawa holomorphy · formal power series · instanton numbers · Möbius inversion
 
@@ -60,7 +60,16 @@ $$D=(1+432w_1)^3-27\cdot432^3 w_1^3w_2$$
 | Verifiability | floating output, integrality checked post hoc | output is naturally exact integers |
 | Portability | retune branches/steps per model | GKZ systems satisfying structural conditions A1–A4 are portable; not unconditional for arbitrary GKZ systems |
 
-Its general value: any mirror CY described by a GKZ system (the CFKMP series, CICYs, two-parameter models in the Kreuzer–Skarke list) for which the fundamental period and Yukawa have algebraic expressions can use this pipeline to push instanton numbers into literature-blank regions. It is not a model-specific trick but a general solution to a class of computational problems. The division of labor with Pillar I: composite-basis anchoring solves collinearity in “discovering structure from data”; the formal power series (representation change) solves numerical infeasibility in “generating data from first principles” — corresponding respectively to discovery and generation.
+Its general value must be stated precisely as a **conditional generalization theorem**, not as unconditional portability for every GKZ system. We reduce portability to four checkable structural conditions:
+
+> **Theorem (conditional portability of the formal power-series pipeline)** Let a mirror CY with GKZ system satisfy: A1 the base period is a formal power series in w with nonzero constant term; A2 the mirror map has the form q_i = w_i U_i(w) with U_i(0)=1 and U_i invertible in Q[[w]]; A3 the Yukawa coupling is given by an algebraic expression in w whose denominators are nonzero at the origin; A4 the q-expansion of the Yukawa coupling is an integer linear combination of Lambert blocks q^a q^b/(1-q^a q^b). Then the full GKZ -> period -> mirror map -> Yukawa -> Moebius chain is closed in Q[[q]], needs no per-model retuning of convergence radius or complex branch, and Moebius inversion recovers integer instanton numbers.
+
+The proof has only three steps, all algebraic facts inside the formal power series ring and independent of geometry: A2 turns w_i = q_i U_i(w)^-1 into a fixed-point equation in Q[[q]] whose invertible constant term guarantees a unique solution; A1/A3 keep substitution, composition, inversion and the chain rule closed in Q[[q]]; A4 guarantees that the coefficients invert back to integers via Moebius inversion.
+
+Machine verification is provided by `portability_check.py` (evidence `results2/PORTABILITY_CHECK.json`): first, exact Fraction arithmetic verifies the inverse lemma q_i = w_i U_i(w) has identically zero residual for **arbitrary** formal units U_i satisfying A2 — a model-independent generality check; second, A2-A4 and the inversion closure are verified on three representative models — Quintic (one parameter), X8 (two parameters), and X18 (two parameters, exact Fraction) — all passing.
+
+Our conclusion is therefore: **GKZ systems satisfying A1-A4 are portable**; which concrete models satisfy these conditions must still be checked one by one — that is a premise of the theorem, not part of its conclusion.
+
 
 # 3　Result I: reconstruction of the two-parameter X₈ geometry
 
@@ -144,7 +153,20 @@ Removing the geometric lock (CH0) splits the Lambert block into independent Four
 
 ![Figure 6. Three anchored channels vs the free basis: condition number differs by ~10¹⁶× (left), resampling coefficient jump by ~10¹¹× (right, log axes).](paper_images/fig6.png)
 
-## 5.4　Two honest caveats
+## 5.4　Machine verification of conditional portability
+
+The theorem of section 2.2 requires machine evidence; `portability_check.py` supplies three layers, all passing:
+
+| Check | Content | Result |
+| --- | --- | --- |
+| Generic inverse lemma | For **arbitrary** formal units U_i with constant term 1, the fixed-point solution of w_i=q_i U_i(w)^-1 has identically zero residual | PASS (exact Fraction arithmetic, converged in 7 iterations) |
+| Quintic (one parameter) | PF -> Yukawa -> Lambert -> Moebius chain, low instantons n1=2875, n2=609250, n3=317206375, n4=242467530000 | PASS |
+| X8 (two parameters) | PF -> Lambert -> two-dimensional Moebius chain, n10=n11=640, n20=10032, n21=72224, n30=288384 | PASS |
+| X18 (two parameters, exact) | Under the exact Fraction engine the y111 coefficients equal the Lambert blocks term by term, inverting back to 66 integer instantons | PASS |
+
+The first row is the decisive one: it depends on no specific model, only on the formal structure of A2, and is therefore **model-independent generality evidence**; the following rows show that this structure actually holds for three different geometries. Machine evidence: `results2/PORTABILITY_CHECK.json` and `PORTABILITY_CHECK.md`.
+
+## 5.5　Two honest caveats
 
 First, column-norm scaling is only a numerical conditioning fix (a switch to a well-posed representation) with coefficients restored afterward; the composite basis's internal structure (Li₃:Li₂ = 1/(2π³):1/π², Lambert geometric tower) is fixed throughout by the analytic equation, with no data-estimated ratio parameter. Second, CH3 and CH2 come from the same Yukawa tensor and the same holomorphy equation, differing only in component, so the genuinely independent cross-lock is CH1↔CH2; CH3 is only corroboration. All three integrality deviations are numerical near-integrality; constructive evidence remains solely in the Fraction denominator==1 of §6.1 (see §8 honest boundaries).
 
@@ -187,6 +209,18 @@ A fact worth recording: the free-basis library still spans the same function spa
 
 ![Figure 5. Convergence scan: detected instanton count grows monotonically with truncation order; integrality deviation stays at 0.](paper_images/fig5.png)
 
+## 6.4　Unified machine verification of the paper's claims
+
+To prevent the paper's numbers from drifting away from the code, we turn every numerically checkable core claim into an executable assertion chain. `verify_paper_claims.py` recomputes each one and compares it against the delivered evidence, writing `results2/PAPER_CLAIM_VERIFICATION.json` and `.md`.
+
+The overall verdict is `PASS_WITH_BOUNDARIES`: **14 PASS, 1 conditional pass (CONDITIONAL_PASS), 2 external boundaries (EXTERNAL), 0 failures.** Specifically:
+
+- PASS: directly supported by recomputation or machine evidence — the 38 new X18 numbers and 16 anchors, exact integrality, precision and truncation convergence; the X8 instantons, closed form, metric and monodromy; the KKLT vacua; the three-channel anchoring and free control; the eight-level protocol; the relation-search negative report; path reproducibility and the fact that no formalization files exist in the repository.
+- CONDITIONAL_PASS: the conditional portability theorem of section 2.2 (GKZ classes satisfying A1–A4 are portable), supported by the machine evidence of section 5.4; the theorem does not cover models failing A1–A4.
+- EXTERNAL: the literature gap (requires external literature review) and "new enumeration, not new physics" (an interpretive positioning) — neither is a proposition that code alone can prove.
+
+The value of this layer is that any later change breaking the paper–code consistency makes the script report FAIL immediately, turning "paper–code consistency" into a continuously checkable property rather than a one-off manual cross-check.
+
 # 7　Negative report on the relation search, and “the equation is the definition”
 
 Faced with the question of whether an equation governs these instanton numbers — which would be a “major breakthrough” — the agent used out-of-sample predictive power as the sole criterion and systematically tested 66 exactly generated X18 instantons. The conclusion is a negative report: constant-coefficient linear recurrences (all 9 nontrivial sequences fail), P-recursive / D-finite fingerprints (all fail up to r=3,d=3), asymptotic exponential laws (in-sample rms 0.578, out-of-sample median multiplicative error 3.47×, max 2941.9×), and the symmetry n_{j,k}=n_{k,j} (all 50 off-diagonal ordered pairs unequal) all fail. Machine evidence is generated by `relation_search.py`; see `results2/relation_search.json` and `results2/RELATION_SEARCH_REPRODUCED.md`. The most dangerous illusion was an asymptotic fit giving handsome coefficients A(j)≈3.94≈4, B(k)≈2.00, suggesting an e^{4j+2k} growth law — which collapses out of sample: overfitting, not a law.
@@ -211,6 +245,9 @@ The instanton numbers are precisely its Möbius-inversion coefficients. Just as 
 
 6. <b>Integrality in the anchored channels is numerical near-integrality, not constructive</b>: the HAE/DVV integrality deviations of 10⁻⁹–10⁻¹¹ in §5 are numerical evidence; the only constructive integrality proof in this project remains the Fraction denominator==1 of §6.1. Equation anchoring strengthens <b>cross-validation</b> (different equations yielding the same integers), not constructive strength. CH3 shares CH2's equation, so the truly independent cross-lock is CH1↔CH2.
 
+7. <b>Portability is conditional</b>: the theorem of section 2.2 gives sufficient conditions A1-A4 and is backed by the machine evidence of section 5.4 (the generic inverse lemma plus three representative models). It proves that GKZ classes satisfying A1-A4 are portable, not that every GKZ system is unconditionally portable; which concrete models satisfy the conditions must still be checked one by one.
+
+8. <b>Paper numbers are script-maintained</b>: every numerically checkable conclusion in this paper is recomputed and adjudicated by `verify_paper_claims.py` (14 PASS / 1 CONDITIONAL_PASS / 2 EXTERNAL / 0 FAIL). What still requires external adjudication is the literature gap and the physical positioning: the former needs a literature review, the latter is an interpretive judgment.
 # 9　Conclusion
 
 The value of this body of work is not “new physics” but the following: through a sustained cycle of challenge and verification, a human scholar and an AI agent produced a set of rigorously validated new numbers and jointly established a methodology with two pillars (composite-basis anchoring and the fully formal power-series representation change), together with an eight-level verification protocol that can identify and acknowledge its own boundaries. Every “not achieved” and “mere rediscovery” is written down honestly — in this collaboration such records are not failures but part of the result.
@@ -239,6 +276,7 @@ python3.11 x18_exact.py          # Fraction zero-floating exact integrality proo
 python3.11 x18_symbolic_proof.py # 10 symbolic identity proofs
 python3.11 verify_levels.py      # eight-level verification suite, ~25 s
 python3.11 relation_search.py   # relation-search negative report with machine evidence
+python3.11 portability_check.py # conditional portability theorem A1-A4 + three representative models
 python3.11 verify_paper_claims.py # unified verification of core paper claims
 python3.11 metric_reconstruct2.py # X8 metric, curvature, monodromy
 python3.11 flux_scan3.py         # KKLT vacuum scan
