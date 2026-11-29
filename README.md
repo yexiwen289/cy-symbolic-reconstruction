@@ -2,6 +2,8 @@
 
 论文：[中文版](PAPER_ZH.md) · [英文版](PAPER_EN.md) · [PDF 中](PAPER_ZH.pdf) · [PDF 英](PAPER_EN.pdf)
 
+**语言 / Language**：[中文版 README](README_ZH.md) · [English README](README_EN.md) · [全仓库双语对照 / full bilingual index](LANGUAGE.md)
+
 > **一句话定位**：方法是**反演机而非发现机**——输入已知 CY 的 PF/GKZ 数据，必然反演出其已知瞬子数。价值在于：对文献尚未算完的阶数，用可验证的流水线给出**新枚举**（不是新物理）；并用负面对照说明“高 R² ≠ 发现物理”。
 
 ## 核心方法
