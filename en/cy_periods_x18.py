@@ -1,29 +1,29 @@
 """
-cy_periods_x18.py — X_18(1,1,1,6,9) 双参数 PF 周期、镜像映射、Yukawa
+cy_periods_x18.py — two-parameter PF periods, mirror map, Yukawa for X_18(1,1,1,6,9)
 =====================================================================
-严格来自 CFKMP II (Candelas-Font-Katz-Morrison, hep-th/9403187,
+Strictly from CFKMP II (Candelas-Font-Katz-Morrison, hep-th/9403187,
 Nucl.Phys.B429:626-674, 1994)。
 
-目标: 从 PF 数据生成 Yukawa 的 q-展开系数, 经二维 Möbius 反演得到瞬子数 n_{jk},
-复现 Table 7.1 (j+k<=7) 并推进到文献空白区 j+k>=8。
+Goal: generate Yukawa q-expansion coefficients from PF data and obtain instanton numbers n_{jk} via 2D Möbius inversion,
+reproducing Table 7.1 (j+k<=7) and pushing into the literature-blank region j+k>=8.
 
-关键改写 (本模块的核心技巧):
-  令 X1 = (18 psi)^6/(3 phi), X2 = (3 phi)^3  (CFKMP (6.5))
-  则 u_k(X2) = U_k(phi)/phi^k 是 X2^{-1} 的多项式 (纯有理数系数),
-  同理 \tilde u_k, nu_k 也是 X2^{-1} 的多项式 (系数为有理数+调和数).
-  于是 varpi_0, 镜像映射全是 X1^{-1}, X2^{-1} 的形式幂级数, 无根号, 可高精度数值化.
+Key reformulation (the core trick of this module):
+    let X1 = (18 psi)^6/(3 phi), X2 = (3 phi)^3  (CFKMP (6.5))
+    then u_k(X2) = U_k(phi)/phi^k is a polynomial in X2^{-1} (pure rational coefficients),
+    likewise \tilde u_k and nu_k are polynomials in X2^{-1} (rational + harmonic-number coefficients).
+    Hence varpi_0 and the mirror map are entirely formal power series in X1^{-1}, X2^{-1}, with no radicals and amenable to high-precision numerics.
 """
 from __future__ import annotations
 import functools
 import mpmath as mp
 
 # ---------------------------------------------------------------------------
-# 1. 组合量与调和数
+# 1. composite quantities and harmonic numbers
 # ---------------------------------------------------------------------------
 
 @functools.lru_cache(maxsize=None)
 def H(n):
-    """调和数 H_n = sum_{i=1}^n 1/i, H_0=0, 返回 mp.mpf."""
+    """Harmonic number H_n = sum_{i=1}^n 1/i, H_0=0, return mp.mpf."""
     n = int(n)
     if n <= 0:
         return mp.mpf(0)
@@ -32,14 +32,14 @@ def H(n):
 
 @functools.lru_cache(maxsize=None)
 def Ck(k):
-    """GKZ 系数 (6k)!/(k! (2k)! (3k)!) 的 (-1)^k 倍."""
+    """(-1)^k times the GKZ coefficient (6k)!/(k! (2k)! (3k)!)."""
     k = int(k)
     return (-1) ** k * mp.factorial(6 * k) / (mp.factorial(k) * mp.factorial(2 * k) * mp.factorial(3 * k))
 
 
 # ---------------------------------------------------------------------------
-# 2. u_k, \tilde u_k, nu_k 作为 X2^{-1} 的多项式 (字典: n -> coeff of X2^{-n})
-#    来源: CFKMP (4.3),(4.29),(6.5)
+# 2. u_k, \tilde u_k, nu_k as polynomials in X2^{-1} (dict: n -> coeff of X2^{-n})
+#    source: CFKMP (4.3),(4.29),(6.5)
 # ---------------------------------------------------------------------------
 
 @functools.lru_cache(maxsize=None)
@@ -72,15 +72,15 @@ def Y_k(k):
 
 @functools.lru_cache(maxsize=None)
 def N_k(k):
-    """phi^{-k} N_k, CFKMP (4.29) 最后一行."""
+    """phi^{-k} N_k, last line of CFKMP (4.29)."""
     k = int(k)
     out = {}
-    # 第一和: n=0..floor(k/3)
+    # first sum: n=0..floor(k/3)
     for n in range(0, k // 3 + 1):
         val = (mp.factorial(k) * (-1) ** n * (H(n) - H(k - 3 * n))
                / (mp.factorial(n) ** 3 * mp.factorial(k - 3 * n)))
         out[n] = out.get(n, 0) + val
-    # 第二和: n=floor(k/3)+1..inf, (3n-k-1)!/(n!)^3, 收敛很快
+    # second sum: n=floor(k/3)+1..inf, (3n-k-1)!/(n!)^3, converges fast
     n = k // 3 + 1
     while True:
         val = (mp.factorial(k) * (-1) ** (k + 1) * mp.factorial(3 * n - k - 1)
@@ -95,7 +95,7 @@ def N_k(k):
 
 
 def scale_add(d1, d2, a=1, b=1):
-    """返回 a*d1 + b*d2 (字典合并)."""
+    """Return a*d1 + b*d2 (dict merge)."""
     out = {}
     for n, c in d1.items():
         out[n] = out.get(n, 0) + a * c
@@ -123,14 +123,14 @@ def nu_k(k):
 
 
 # ---------------------------------------------------------------------------
-# 3. 求值: varpi_0(X1,X2) 与镜像映射 q1,q2 (CFKMP (4.2),(6.6))
+# 3. evaluation: varpi_0(X1,X2) and mirror map q1,q2 (CFKMP (4.2),(6.6))
 # ---------------------------------------------------------------------------
 
 def poly_eval_X2(poly, X2, dps=80):
-    """用 poly (n->coeff of X2^{-n}) 在 X2 处求值."""
+    """Evaluate using poly (n->coeff of X2^{-n}) at X2."""
     x2inv = 1 / X2
     total = mp.mpf(0)
-    # 从高次到低次 Horner
+    # Horner from high to low degree
     if not poly:
         return mp.mpf(0)
     nmax = max(poly)
@@ -141,7 +141,7 @@ def poly_eval_X2(poly, X2, dps=80):
 
 
 def varpi0(X1, X2, kmax=40):
-    """基础周期 varpi_0(X1,X2) = sum_k Ck * u_k(X2) / X1^k."""
+    """Fundamental period varpi_0(X1,X2) = sum_k Ck * u_k(X2) / X1^k."""
     x1inv = 1 / X1
     total = mp.mpf(0)
     x1p = mp.mpf(1)
@@ -155,7 +155,7 @@ def varpi0(X1, X2, kmax=40):
 
 
 def q_of_X(X1, X2, kmax=40):
-    """镜像映射 q1,q2 = f(X1,X2), CFKMP (6.6)."""
+    """Mirror map q1,q2 = f(X1,X2), CFKMP (6.6)."""
     w0 = varpi0(X1, X2, kmax)
     x1inv = 1 / X1
     S1 = mp.mpf(0); S2 = mp.mpf(0)
@@ -171,15 +171,15 @@ def q_of_X(X1, X2, kmax=40):
 
 
 # ---------------------------------------------------------------------------
-# 4. Yukawa (CFKMP (7.2) 前的显式公式) + 链式法则到 flat 坐标
+# 4. Yukawa (explicit formula before CFKMP (7.2)) + chain rule to flat coordinates
 # ---------------------------------------------------------------------------
 
 def yukawa_psi_phi(X1, X2, kmax=40):
-    """返回 (y_ppp, y_ppf, y_pff, y_fff) 在 psi,phi 坐标下 (CFKMP 7.2)."""
-    phi = phi_of_X2(X2)                   # (3 phi)^3 = X2, 物理分支
+    """Return (y_ppp, y_ppf, y_pff, y_fff) in psi,phi coordinates (CFKMP 7.2)."""
+    phi = phi_of_X2(X2)                   # (3 phi)^3 = X2, physical branch
     phitilde = phi * (1 + X1 / 864)       # rho^6 = phi X1 / 432, tilde = phi + rho^6/2
     denom = phitilde ** 3 - 1
-    p18 = (3 * phi * X1) ** (mp.mpf(1) / 6)  # 18 psi = (3 phi X1)^{1/6}; phi,X1<0 => 正实
+    p18 = (3 * phi * X1) ** (mp.mpf(1) / 6)  # 18 psi = (3 phi X1)^{1/6}; phi,X1<0 => positive real
     yppp = -1j * p18 ** 15 / (1536 * mp.pi ** 3 * denom)
     yppf = -1j * p18 ** 10 / (128 * mp.pi ** 3 * denom)
     ypff = -3j * p18 ** 5 / (32 * mp.pi ** 3 * denom)
@@ -188,13 +188,13 @@ def yukawa_psi_phi(X1, X2, kmax=40):
 
 
 def yukawa_flat(q1, q2, X1, X2, kmax=40, h=None):
-    """用数值链式法则把 Yukawa 转到 (t1,t2) flat 坐标, 返回 (y111,y112,y122,y222)."""
+    """Numerically chain-rule the Yukawa coupling to (t1,t2) flat coordinates; return (y111,y112,y122,y222)."""
     if h is None:
         h = mp.mpf('1e-20')
     w0 = varpi0(X1, X2, kmax)
 
-    # d ln X_i / d t_a = 2 pi i q_a d ln X_i / d q_a; 用 X(q) 的数值导数
-    # 改为: 先算 dq/dX 的雅可比, 再求逆得 dX/dq
+    # d ln X_i / d t_a = 2 pi i q_a d ln X_i / d q_a; use numerical derivative of X(q)
+    # instead: compute the Jacobian dq/dX first, then invert to get dX/dq
     def jac(qa, qb):
         e = mp.mpf('1e-15') * abs(qa)
         q1p, q2p = q_of_X(X1 + e, X2, kmax)
@@ -217,10 +217,10 @@ def yukawa_flat(q1, q2, X1, X2, kmax=40, h=None):
             qa = q1 if a == 0 else q2
             dX_dt[i, a] = 2 * mp.pi * 1j * qa * Jinv[i, a]
 
-    # d psi/dt_a, d phi/dt_a  via ln 关系
+    # d psi/dt_a, d phi/dt_a  via log relations
     def dpsidt(a):
         return (dX_dt[0, a] / X1 + dX_dt[1, a] / (3 * X2)) / 6 / ((3 * phi(X2)) if False else 1)
-    # 直接: psi = (3 phi X1)^{1/6}/18, ln psi = (ln X1 + (1/3) ln X2)/6 + const
+    # directly: psi = (3 phi X1)^{1/6}/18, ln psi = (ln X1 + (1/3) ln X2)/6 + const
     def dpsidt2(a):
         return (mp.mpf(1) / 6) * (dX_dt[0, a] / X1 + (mp.mpf(1) / 3) * dX_dt[1, a] / X2)  # = dpsi/psi
     def dphidt(a):
@@ -243,16 +243,16 @@ def yukawa_flat(q1, q2, X1, X2, kmax=40, h=None):
                        + ypff * (A[a] * B[b] * B[c] + B[a] * A[b] * B[c] + B[a] * B[b] * A[c])
                        + yfff * B[a] * B[b] * B[c])
                 out.append(val / w0 ** 2)
-    # 顺序: (a,b,c) = (0,0,0),(0,0,1),(0,1,1),(1,1,1)
+    # order: (a,b,c) = (0,0,0),(0,0,1),(0,1,1),(1,1,1)
     return out
 
 
 def phi_of_X2(X2):
-    """取 CFKMP 物理分支: X2<0 (大体积 q>0) 时 phi 为负实根.
-    (3 phi)^3 = X2. 对 X2<0, 三根中取实负根 phi = -|X2/27|^{1/3},
-    对应 rho^6 = -phi > 0 且 arg(phi)=pi (在 (0,2pi/3) 扇形边界的连续延拓)."""
+    """Take the CFKMP physical branch: for X2<0 (large volume q>0), phi is the negative real root.
+    (3 phi)^3 = X2. For X2<0, take the real negative root among three: phi = -|X2/27|^{1/3},
+    corresponding to rho^6 = -phi > 0 and arg(phi)=pi (continuous extension on the boundary of the (0,2pi/3) sector)."""
     if isinstance(X2, mp.mpc) or X2 < 0:
-        # 实负根: (3phi)^3 = X2 < 0  =>  phi = -(|X2|/27)^{1/3}
+        # negative real root: (3phi)^3 = X2 < 0  =>  phi = -(|X2|/27)^{1/3}
         try:
             return -((-X2) / 27) ** (mp.mpf(1) / 3)
         except Exception:
@@ -261,7 +261,7 @@ def phi_of_X2(X2):
 
 
 # ---------------------------------------------------------------------------
-# 5. 自检
+# 5. self-check
 # ---------------------------------------------------------------------------
 if __name__ == '__main__':
     mp.mp.dps = 40
@@ -269,7 +269,7 @@ if __name__ == '__main__':
     for k in [1, 2, 3, 4]:
         print(f"u_{k} = {u_k(k)}")
     print("\n=== 验证镜像映射反演 (6.7): q1,q2 -> X1,X2 ===")
-    # 取小 q, 用 (6.7) 的领头 X ~ -1/q 作初值, Newton 反演
+    # take small q, use leading X ~ -1/q from (6.7) as initial value, Newton inversion
     for q1t, q2t in [(mp.mpf('0.01'), mp.mpf('0.01')), (mp.mpf('0.02'), mp.mpf('0.005'))]:
         X1, X2 = -1 / q1t, -1 / q2t
         for it in range(30):

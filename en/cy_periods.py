@@ -364,7 +364,7 @@ class QuinticMetric:
         lapE = 40.0 * y \
             - (4.0 / np.pi) * np.sum(d ** 2 * n * L1.real, axis=0)
 
-        # 2 pi alpha = beta, 使 ReLi_2 的两项精确抵消
+        # 2 pi alpha = beta, so the two ReLi_2 terms cancel exactly
         dxE = -2.0 * np.pi * self.alpha * np.sum(d * n * L2.imag, axis=0) \
               - 2.0 * np.pi * self.beta * y * np.sum(d ** 2 * n * L1.imag, axis=0)
         dyE = 20.0 * y ** 2 \
@@ -385,8 +385,8 @@ class QuinticMetric:
 
     def scalar_curvature(self, t, h=1e-4, M=40):
         """
-        标量曲率 R = - g^{t tbar} d_t d_tbar log g.
-        用复步长求导: d_t d_tbar = (1/4)(d_x^2+d_y^2), 二阶中心差分.
+        Scalar curvature R = - g^{t tbar} d_t d_tbar log g.
+        Differentiate with complex steps: d_t d_tbar = (1/4)(d_x^2+d_y^2), second-order central difference.
         """
         t = np.asarray(t, dtype=np.complex128)
         g0 = self.metric(t, M)
@@ -399,7 +399,7 @@ class QuinticMetric:
 
 
 # ---------------------------------------------------------------------------
-# 5. 自检
+# 5. Self-check
 # ---------------------------------------------------------------------------
 def _selftest():
     print("=" * 68)

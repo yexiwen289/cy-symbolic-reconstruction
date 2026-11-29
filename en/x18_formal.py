@@ -373,11 +373,11 @@ def mobius(n):
 
 
 def instantons_from_y111(y, dmax):
-    """从 y111 的 q-展开系数反演 n_{jk} (j>=1, k>=0).
+    """Invert n_{jk} from the q-expansion coefficients of y111 (j>=1, k>=0).
     y111 - 9 = sum_{j,k} j^3 n_{jk} q1^j q2^k/(1-q1^j q2^k)
              = sum_{j,k} sum_{m>=1} j^3 n_{jk} q1^{jm} q2^{km}
-    令 c_{a,b} = [q1^a q2^b](y111-9) = sum_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}
-    反演: (j^3 n_{jk}) = sum_{m|gcd(j,k)} mu(m) c_{j/m,k/m}
+    let c_{a,b} = [q1^a q2^b](y111-9) = sum_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}
+    invert: (j^3 n_{jk}) = sum_{m|gcd(j,k)} mu(m) c_{j/m,k/m}
     """
     out = {}
     for j in range(1, dmax + 1):

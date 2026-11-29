@@ -1,37 +1,37 @@
 """
-equation_basis.py — 方程锚定复合基库（方程冗余，而非数值比例拟合）
+equation_basis.py — equation-anchored composite-basis library (equation redundancy, not numerical ratio fitting)
 ====================================================================
 
-核心论断（回应用户纠正）：
-  给自由基做锚点的方程不止 HAE 一个。特殊几何里至少有三个不同层级的精确方程，
-  每个都能把一组共线特征锁定成一个复合基，且三者在同一个物理量（GV 瞬子数）
-  上交叉锁定。所谓"扩大泛用性"应来自这些不同方程的复合基共存为冗余，
-  而不是引入数值估计的比例参数（那会把精确锚定降级为拟合）。
+Core claim (in response to user correction):
+    The equations that can anchor a free basis are not limited to HAE. Special geometry offers at least three distinct exact equations at different levels,
+    each of which locks a group of collinear features into one composite basis, and all three cross-lock on the same physical quantity (GV instanton numbers).
+    "Broader generality" should come from the coexistence of these composite bases as redundancy,
+    not from introducing numerically estimated ratio parameters (which would downgrade exact anchoring to fitting).
 
-三个锚定方程 + 一个自由对照通道（全部共享同一批整数瞬子数 n_{a,b}）：
+Three anchoring equations + one free control channel (all sharing the same batch of integer instanton numbers n_{a,b}):
 
-  [CH1] HAE / 特殊几何 prepotential：
-        目标 e^{-K}，复合基 Phi_{a,b} = Li3/(2pi^3) + (u_R ImLi2+u_I ReLi2)/pi^2
-        Li3 : uLi2 的内部比例 1/(2pi^3) : 1/pi^2 由 HAE 精确锁定（不是估计）。
+    [CH1] HAE / special-geometry prepotential:
+                target e^{-K}, composite basis Phi_{a,b} = Li3/(2pi^3) + (u_R ImLi2+u_I ReLi2)/pi^2
+                the internal Li3 : uLi2 ratio 1/(2pi^3) : 1/pi^2 is locked exactly by HAE (not estimated).
 
-  [CH2] Yukawa 全纯性 d_i C_{ijk}=0 + DVV 倍散：
-        目标 C_{111}，复合基 B_{a,b} = a^3 q1^a q2^b/(1-q1^a q2^b)
-        整列 Fourier 模 q^{am}q^{bm} 的等比系数由全纯性精确锁定。
+    [CH2] Yukawa holomorphy d_i C_{ijk}=0 + DVV multiplicities:
+                target C_{111}, composite basis B_{a,b} = a^3 q1^a q2^b/(1-q1^a q2^b)
+                the geometric-progression coefficients of the whole Fourier tower q^{am}q^{bm} are locked exactly by holomorphy.
 
-  [CH3] 特殊几何 Riemann 双线性 / 交叉导数：
-        目标 C_{112}（mixed Yukawa），复合基 B^112_{a,b} = a^2 b * q1^a q2^b/(1-...)
-        对 e^{-K} 的偏导结构不变，但这是独立于 HAE 的 Yukawa 张量分量。
+    [CH3] special-geometry Riemann bilinearity / cross derivatives:
+                target C_{112} (mixed Yukawa), composite basis B^112_{a,b} = a^2 b * q1^a q2^b/(1-...)
+                same derivative structure of e^{-K}, but a Yukawa tensor component independent of HAE.
 
-  [CH0] 自由对照（负面对照）：
-        把 CH2 的 Lambert 块拆成自由 Fourier 单项 q1^{am}q2^{bm}（无等比锁定），
-        在同一批采样点上回归 —— 量化条件数、伪系数、整数量级崩坏。
+    [CH0] free control (negative control):
+                split the CH2 Lambert block into free Fourier monomials q1^{am}q2^{bm} (no geometric lock),
+                regress on the same sampling points — quantify condition number, spurious coefficients, and integrality breakdown.
 
-硬约束遵守：
-  - 复合基内部比例全部来自方程解析式，没有任何数据估计的 alpha。
-  - 列范数归一化只是数值条件改善（换良态表示），不改内部结构；事后还原真实系数。
-  - 三通道共用同一采样集与截断阶（seed=11, dmax=3, N=600）保证公平。
-  - 整数性证据分两级：三锚定通道报告 |n-round(n)| 数值偏差；构造性证据
-    仍由 x18_exact.py 的 Fraction 分母==1 提供（本项目唯一构造性来源）。
+Compliance with hard constraints:
+    - all internal composite-basis ratios come from analytic equations; no data-estimated alpha.
+    - column-norm scaling is only a numerical conditioning fix (switch to a well-posed representation), does not change internal structure; true coefficients are restored afterwards.
+    - all three channels share the same sampling set and truncation order (seed=11, dmax=3, N=600) for fairness.
+    - integrality evidence has two levels: anchored channels report the numerical |n-round(n)| deviation; constructive evidence
+        is still provided by Fraction denominator==1 in x18_exact.py (the only constructive source in this project).
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ NPTS = 600
 
 
 # ---------------------------------------------------------------------------
-# 采样：三通道 + 自由对照共用
+# sampling: three channels + free control share
 # ---------------------------------------------------------------------------
 def shared_sampling(dmax=DMAX, n=NPTS, seed=SEED, im_lo=0.3, im_hi=0.7):
     rng = np.random.default_rng(seed)
@@ -56,7 +56,7 @@ def shared_sampling(dmax=DMAX, n=NPTS, seed=SEED, im_lo=0.3, im_hi=0.7):
 
 
 def instantons(dmax=DMAX):
-    """统一截断：只用 a+b<=dmax 的瞬子子集，保证 target 与基同截断。"""
+    """Unified truncation: keep only the instanton subset with a+b<=dmax, so target and basis share the same truncation."""
     nd_all = prepare_instantons(dmax=dmax)
     return {k: v for k, v in nd_all.items()
             if k[0] + k[1] <= dmax and not (k[0] == 0 and k[1] == 0)}
@@ -68,19 +68,19 @@ def blocks_of(dmax=DMAX):
 
 
 # ---------------------------------------------------------------------------
-# 数值预处理：仅列范数归一化（换良态表示），不改方程锁定的内部结构
+# numerical preprocessing: column-norm scaling only (switch to a well-posed representation), does not change equation-locked structure
 # ---------------------------------------------------------------------------
 def solve_normalized(B, target):
-    """列范数归一化 -> lstsq -> 还原真实系数。返回 coef, cond, resid。"""
+    """Column-norm scaling -> lstsq -> restore true coefficients. Return coef, cond, resid."""
     ncols = B.shape[1]
     nz = [j for j in range(ncols) if np.max(np.abs(B[:, j])) > 1e-13]
-    Bf = B[:, nz]                      # 过滤后的矩阵（仅用于求解）
+    Bf = B[:, nz]                      # filtered matrix (used only for solving)
     scale = np.linalg.norm(Bf, axis=0)
     scale[scale < 1e-300] = 1.0
     Bn = Bf / scale
     cond = float(np.linalg.cond(Bn))
     coef_s, _, _, _ = np.linalg.lstsq(Bn, target, rcond=None)
-    # coef_full 与原始列同长度（未选列=0）；nz 是原始列索引
+    # coef_full has the same length as the original columns (unselected=0); nz are original column indices
     coef_full = np.zeros(ncols)
     coef_full[nz] = coef_s / scale
     resid = float(np.max(np.abs(Bn @ coef_s - target)))
@@ -88,7 +88,7 @@ def solve_normalized(B, target):
 
 
 # ---------------------------------------------------------------------------
-# [CH1] HAE / prepotential：e^{-K} 通道
+# [CH1] HAE / prepotential: e^{-K} channel
 # ---------------------------------------------------------------------------
 def ch1_hae_basis(t1, t2, dmax=DMAX):
     x1, y1 = t1.real, t1.imag
@@ -100,30 +100,30 @@ def ch1_hae_basis(t1, t2, dmax=DMAX):
         L2 = polylog_series(2, Q, 80)
         L3 = polylog_series(3, Q, 80)
         uR, uI = a * x1 + b * x2, a * y1 + b * y2
-        # HAE 精确锁定比例 1/(2pi^3) : 1/pi^2
+        # HAE locks the exact ratio 1/(2pi^3) : 1/pi^2
         phi = L3.real / (2 * np.pi ** 3) + (uR * L2.imag + uI * L2.real) / np.pi ** 2
         cols.append(phi)
     return np.column_stack(cols)
 
 
 def ch1_hae_target(t1, t2, nd, dmax=DMAX):
-    """e^{-K} 的经典部分 (4/3)(8 y1^3 + 12 y1^2 y2)。"""
+    """Classical part of e^{-K}: (4/3)(8 y1^3 + 12 y1^2 y2)."""
     y1, y2 = t1.imag, t2.imag
     return (4.0 / 3.0) * (8.0 * y1 ** 3 + 12.0 * y1 ** 2 * y2)
 
 
 # ---------------------------------------------------------------------------
-# [CH2] Yukawa 全纯性 + DVV：C111 通道
+# [CH2] Yukawa holomorphy + DVV: C111 channel
 # ---------------------------------------------------------------------------
 def ch2_dvv_basis(q1, q2, dmax=DMAX, weight=(1, 0)):
-    """Lambert 复合基：Q/(1-Q) 乘张量权 a^p b^q。等比 Fourier 模由全纯性锁定。"""
+    """Lambert composite basis: Q/(1-Q) times tensor weight a^p b^q. Geometric Fourier tower locked by holomorphy."""
     p, q = weight
     cols = []
     for a, b in blocks_of(dmax):
         Q = q1 ** a * q2 ** b
         lam = Q / (1 - Q)
         w = (a ** p) * (b ** q)
-        if w == 0:            # 该分量对此通道无贡献（如 (0,1) 对 C111）
+        if w == 0:            # this component contributes nothing to this channel (e.g. (0,1) for C111)
             cols.append(np.zeros_like(lam.real))
         else:
             cols.append((w * lam).real)
@@ -143,13 +143,13 @@ def ch2_dvv_target(q1, q2, nd, dmax=DMAX, weight=(1, 0), classical=8.0):
 
 
 # ---------------------------------------------------------------------------
-# [CH0] 自由对照：把 Lambert 块拆成自由 Fourier 单项（移除方程锁定）
+# [CH0] free control: split Lambert block into free Fourier monomials (remove equation lock)
 # ---------------------------------------------------------------------------
 def ch0_free_basis(q1, q2, dmax=DMAX, mmax=4):
-    """无等比锁定：每个 q1^{am}q2^{bm} 是独立列。这是 CH2 病态表示的对照组。"""
+    """No geometric lock: each q1^{am}q2^{bm} is an independent column. This is the ill-conditioned control for CH2."""
     cols, keys = [], []
     for a, b in blocks_of(dmax):
-        if a == 0:            # a=0 对 C111 无贡献，跳过
+        if a == 0:            # a=0 contributes nothing to C111, skip
             continue
         for m in range(1, mmax + 1):
             if a * m > 8 or b * m > 8:
@@ -160,7 +160,7 @@ def ch0_free_basis(q1, q2, dmax=DMAX, mmax=4):
 
 
 # ---------------------------------------------------------------------------
-# 诊断：三锚定通道交叉锁定 + 自由对照病态量化
+# diagnostics: three anchored channels cross-lock + quantify free-control pathology
 # ---------------------------------------------------------------------------
 @dataclass
 class ChannelResult:
@@ -170,7 +170,7 @@ class ChannelResult:
     cond: float
     resid: float
     recovered: dict = field(default_factory=dict)   # (a,b) -> n
-    missing: list = field(default_factory=list)     # 基中无此通道的列（如 (0,b) for C111）
+    missing: list = field(default_factory=list)     # no column for this channel in the basis (e.g. (0,b) for C111)
 
     @property
     def max_int_dev(self):
@@ -191,7 +191,7 @@ def diagnose(dmax=DMAX, n=NPTS, seed=SEED, mmax=4):
     # ---- CH1 HAE ----
     B1 = ch1_hae_basis(t1, t2, dmax)
     y1 = ch1_hae_target(t1, t2, nd, dmax)
-    # 目标 = e^{-K} 全量（经典 + 瞬子）用真值 nd 生成，回归应复原瞬子系数
+    # target = full e^{-K} (classical + instanton) generated with ground-truth nd; regression should recover instanton coefficients
     from cy_periods2 import eK_inv
     yfull = eK_inv(t1, t2, nd, dmax=dmax)
     c1, nz1, cond1, r1 = solve_normalized(B1, yfull - y1)
@@ -209,7 +209,7 @@ def diagnose(dmax=DMAX, n=NPTS, seed=SEED, mmax=4):
                                         "C_{111}", cond2, r2, rec2)
     out["CH2_DVV_111"]._truth = nd
 
-    # ---- CH3 DVV C112（独立张量分量）----
+    # ---- CH3 DVV C112 (independent tensor component) ----
     B3 = ch2_dvv_basis(q1, q2, dmax, weight=(2, 1))
     # C112 classical = 4 (YUKAWA_CLASSICAL[1])
     t3t = ch2_dvv_target(q1, q2, nd, dmax, weight=(2, 1), classical=4.0) - 4.0
@@ -219,10 +219,10 @@ def diagnose(dmax=DMAX, n=NPTS, seed=SEED, mmax=4):
                                         "C_{112}", cond3, r3, rec3)
     out["CH3_DVV_112"]._truth = nd
 
-    # ---- CH0 自由对照 ----
+    # ---- CH0 free control ----
     B0, keys0 = ch0_free_basis(q1, q2, dmax, mmax)
     c0, nz0, cond0, r0 = solve_normalized(B0, t2t)
-    # 伪系数量级：自由 Fourier 单项的系数不在 GV 整数表内，统计其绝对值分布
+    # magnitude of spurious coefficients: coefficients of free Fourier monomials are outside the GV integer table; summarize |value| distribution
     mags = sorted(np.abs(c0[nz0]))
     out["CH0_FREE"] = {
         "cond": cond0, "resid": r0, "n_cols": len(nz0),
@@ -255,7 +255,7 @@ if __name__ == "__main__":
     print(f"  系数绝对值 中位数 {f['median_abs_coeff']:.4e} 最大 {f['max_abs_coeff']:.4e}")
     print(f"  {f['note']}")
 
-    # 换采样集稳定性：CH2 锚定 vs CH0 自由，同参数不同 seed
+    # resampling stability: CH2 anchored vs CH0 free, same parameters different seed
     print(f"\n=== 换采样集稳定性（seed 11 -> 23，同一批真值）===")
     for seed in [11, 23, 37]:
         r2s, _ = diagnose(seed=seed)
@@ -263,7 +263,7 @@ if __name__ == "__main__":
               f"CH0 cond={r2s['CH0_FREE']['cond']:.2e} "
               f"CH0 max|coeff|={r2s['CH0_FREE']['max_abs_coeff']:.2e}")
 
-    # 交叉锁定：CH1/CH2 共同覆盖的 (a,b) 上逐位比对
+    # cross-lock: digit-by-digit comparison on (a,b) covered by both CH1/CH2
     common = set(res["CH1_HAE"].recovered) & set(res["CH2_DVV_111"].recovered)
     print(f"\n=== 交叉锁定：CH1(HAE) vs CH2(DVV) 共 {len(common)} 个 (a,b) ===")
     worst = 0.0

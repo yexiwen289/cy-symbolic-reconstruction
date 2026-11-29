@@ -176,7 +176,7 @@ import x18_formal as X
 ok_C = True
 for kk in range(0, 9):
     gkz_val = sp.factorial(6 * kk) / (sp.factorial(kk) * sp.factorial(2 * kk) * sp.factorial(3 * kk))
-    code_val = abs(X.Ck(kk))  # 去掉 (-1)^k 约定
+    code_val = abs(X.Ck(kk))  # drop the (-1)^k convention
     if sp.simplify(gkz_val - code_val) != 0:
         ok_C = False
         print(f"    MISMATCH k={kk}: gkz={gkz_val}, code={code_val}")
