@@ -3,7 +3,7 @@
 本仓库包含单参数与双参数 Calabi–Yau 三维流形 Kähler 势、度规、瞬子数的符号重构代码与结果,以及 flux 紧化真空研究。
 
 ## 核心结论
-方法为 **HAE(全纯反常方程)结构先验驱动的符号回归**:把瞬子块的精确系数比硬编码为复合基,将共线性的连续拟合问题降维为整数识别问题。已确认这是**反演机而非发现机**——输出等于输入;新物理需换"文献未算完"的流形(见 `DISCOVERY_JOURNEY.md` §7–8)。
+方法为 **HAE(全纯反常方程)结构先验驱动的符号回归**:把瞬子块的精确系数比硬编码为复合基,将共线性的连续拟合问题降维为整数识别问题。已确认这是**反演机而非发现机**——输出等于输入;新物理需换"文献未算完"的流形(见 `NEW_PHYSICS_STRATEGY.md`)。
 
 ## 代码
 | 文件 | 作用 |
@@ -18,14 +18,8 @@
 - `results/REPORT.md` — 单参数报告
 - `results2/PAPER.md` — 双参数 JHEP 草稿
 - `results2/FLUX_RESULTS.md` — flux 真空与交叉瞬子对照
-- `PAPER_ZH.md` / `PAPER_EN.md` — 方法论与结果论文（中英文对照）
-- `results2/X18_STRUCTURE_SEARCH.md` — 新瞬子数关系搜索的否定报告
-- `results2/X18_NEW_INSTANTONS.md` — X₁₈ 新瞬子数结果
-- `results2/verification/VERIFICATION_REPORT.md` — 八级验证报告
-
-## 复现
-环境：Python 3.11；依赖：numpy、matplotlib、mpmath、sympy、reportlab、fonttools、cu2qu。
-关键命令见 `PAPER_EN.md` 附录 A。
+- `METHODOLOGY.md` — 方法论论文草稿
+- `NEW_PHYSICS_STRATEGY.md` — 新瞬子数战略备忘(经文献核查的候选)
 
 ## 状态
-代码、报告与机器可读验证证据已就绪。
+代码与报告已就绪;推送 GitHub 需要完成 GitHub 连接器授权。

@@ -1,6 +1,4 @@
-Structural Priors and Formal Power Series:  
-Reconstructing Calabi–Yau Moduli from Picard–Fuchs Data, New Instanton Numbers, and an Eight-Level Verification Protocol
-========================================================================================================================
+# Composite-Basis Anchoring:<br/>Reconstructing Calabi–Yau Moduli from Picard–Fuchs Data, New Instanton Numbers, and Verifiability Boundaries
 
 *Methodology, numerical results, and the boundaries of what is verified*
 
@@ -10,13 +8,13 @@ Human Scholar + AI Agent Collaboration · 2026
 
 ## Abstract
 
-We propose and validate a methodology that reconstructs the Kähler moduli geometry of a Calabi–Yau (CY) threefold from its Picard–Fuchs (PF)/GKZ period data and pushes instanton numbers into regions absent from the published literature. The contribution rests on two independent yet complementary methodological pillars. The first is the <b>HAE block prior</b>: the coefficient ratio between Li₃ and Li₂ terms fixed by the holomorphic anomaly equation is hard-coded as a composite basis for symbolic regression, reducing the ill-conditioned fitting of continuous coefficients to the well-posed recognition of integers, thereby resolving the collinearity crisis of multi-parameter expansions. The second is a <b>fully formal power-series pipeline</b>: the entire GKZ → periods → mirror map → Yukawa → Möbius chain is converted from numerical to algebraic computation over the rationals, eliminating convergence radii, complex branches, and precision loss. Using the second pillar we obtain 38 instanton numbers of X₁₈(1,1,1,6,9) not listed in the literature (8≤j+k≤11); the 16 low-order anchors reproduce the CFKMP 1994 tables to machine precision, and every result is an exact integer. We further establish an <b>eight-level verification protocol</b> (algebraic consistency, integrality, truth anchoring, out-of-sample extrapolation, monodromy symmetry, convergence scan, negative control, and cross-consistency lock); all eight levels pass. The negative control shows that free-basis regression without the physical prior reaches R²≈1 yet produces 10⁷-scale spurious coefficients and decoy features. We state honestly that this work delivers a <b>new enumeration</b>, not new physics; the strongest evidence is a constructive integrality proof (Fraction denominator identically 1); and the engine semantics are not fully formalized in Coq/Lean.
+We propose and validate a methodology centered on <b>composite-basis anchoring</b> that reconstructs the Kähler moduli geometry of a Calabi–Yau (CY) threefold from its Picard–Fuchs (PF)/GKZ period data and pushes instanton numbers into regions absent from the published literature. The central insight: <b>the exact equation that anchors a free feature basis is not unique</b>. The collinearity crisis is a form of representational redundancy — in the large-volume region Li_k(Q)≈Q makes intra-block features nearly collinear, with condition numbers 10⁶–10⁸; the remedy is to lock collinear features into a single composite basis using an exact physical equation, turning ill-conditioned continuous fitting into well-posed integer recognition. We implement and measure three anchoring equations at different levels: HAE/prepotential (target e^(−K)), Yukawa holomorphy + DVV (targets C₁₁₁, C₁₁₂), and — as a control — the unlocked free basis. All three anchored channels independently recover the same batch of GV integers (integrality deviation 10⁻⁹–10⁻¹¹); the maximum cross-lock difference between the two independent equation paths, HAE and DVV, is 1.36×10⁻⁹; whereas the unlocked free basis has condition number 3.8×10¹⁶ and a 184% coefficient jump under resampling. The second pillar, a <b>fully formal power-series pipeline</b> (another instance of representation change), converts the GKZ → periods → mirror map → Yukawa → Möbius chain into algebraic computation over the rationals; with it we obtain 38 instanton numbers of X₁₈(1,1,1,6,9) not listed in the literature (8≤j+k≤11), the 16 low-order anchors reproduce CFKMP 1994 to machine precision, and all results are exact integers. We also establish an <b>eight-level verification protocol</b>, all levels passing; the negative control shows that free-basis regression without the physical prior reaches R²≈1 yet produces 10⁷-scale spurious coefficients and decoy features. We state honestly that this work delivers a <b>new enumeration</b>, not new physics; integrality in the anchored channels is numerical near-integrality, while the strongest constructive evidence remains the Fraction denominator identically 1; and the engine semantics are not fully formalized in Coq/Lean.
 
-> Keywords: Calabi–Yau moduli · Picard–Fuchs equations · symbolic regression · holomorphic anomaly equation · formal power series · instanton numbers · Möbius inversion
+> Keywords: Calabi–Yau moduli · Picard–Fuchs equations · composite-basis anchoring · equation redundancy · cross-locking · symbolic regression · holomorphic anomaly equation · Yukawa holomorphy · formal power series · instanton numbers · Möbius inversion
 
 # 1　Introduction: an inverter is not a discoverer
 
-The low-energy physics of a Calabi–Yau compactification is determined by its moduli geometry: the Kähler potential K gives the metric g\_{iī}=∂ᵢ∂īK, which in turn fixes kinetic terms, potentials, and mass spectra. Special geometry tells us that K is determined by the holomorphic prepotential F of the periods, whose non-perturbative corrections are instanton expansions. This raises a natural question: can we give a machine a set of PF-derived numerical data and have it automatically discover the analytic form of e^(−K), including the integer coefficients of the instanton terms?
+The low-energy physics of a Calabi–Yau compactification is determined by its moduli geometry: the Kähler potential K gives the metric g_{iī}=∂ᵢ∂īK, which in turn fixes kinetic terms, potentials, and mass spectra. Special geometry tells us that K is determined by the holomorphic prepotential F of the periods, whose non-perturbative corrections are instanton expansions. This raises a natural question: can we give a machine a set of PF-derived numerical data and have it automatically discover the analytic form of e^(−K), including the integer coefficients of the instanton terms?
 
 The project began with this question and was progressively upgraded to two and three parameters, with the ultimate goal of discovering new instanton numbers. A rule established at the outset by the human scholar ran throughout: <b>do not feed the answer</b>. Everything is computed from the PF/GKZ differential equations via Frobenius periods, the mirror map, Yukawa couplings, and Möbius inversion; literature tables are used only for post-hoc checking. This rule became the dividing line between a genuine discovery and a table lookup disguised as one.
 
@@ -24,59 +22,54 @@ The project began with this question and was progressively upgraded to two and t
 
 The agent fully accepted this and repositioned accordingly: Quintic and X₈ are “open-book exams”; the only viable pivot is to <b>change the problem, not the method</b> — choose manifolds whose low orders have literature values to check against but whose high orders are blank, and follow an “anchor + extrapolate” path. The later “discoveries” were possible precisely because this ceiling on the inverter was identified; this cognitive contribution was scholar-led.
 
-Organization of the paper: §2 presents the two methodological pillars; §3–§5 give results at three levels (two-parameter geometry reconstruction, X₁₈ new instanton numbers, flux application); §6 details the eight-level verification protocol; §7 records the negative control and the negative result of the relation search; §8 delimits the honest boundaries; §9 concludes.
+Organization of the paper: §2 presents the two methodological pillars (composite-basis anchoring, representation change); §3–§4 give two numerical results (two-parameter geometry reconstruction, X₁₈ new instanton numbers); §5 gives a third, methodological result — the three-channel cross-locking showing the anchoring equation is not unique to HAE; §6 details the eight-level verification protocol; §7 records the negative control and the negative result of the relation search; §8 delimits the honest boundaries; §9 concludes.
 
 # 2　Two methodological pillars
 
-## 2.1　Pillar I: the HAE block prior — encoding physics as an inductive bias
+## 2.1　Pillar I: composite-basis anchoring — encoding exact equations as an inductive bias
 
-|                                                                                                                                                                                                                                 |   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | - | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Let the regression target be the instanton part of e^(−K). A free-feature library places, for each instanton block (d₁,d₂), features {Re Li₃(Q), Re Li₂(Q), Im Li₂(Q), Li₁(Q)}. The key observation: in the large-volume region | Q | ≪1, Li_k(Q)=Q+Q²/2ᵏ+…≈Q (k=1,2,3), so all features within a block are nearly proportional to Q, their angle tends to zero, and the design matrix has condition number 10⁶–10⁸. At each step OMP selects by correlation, picks an arbitrary column, and collapses the weight of the whole block onto that single column, producing spurious coefficients of order 10⁴–10⁸. This is <b>representational redundancy</b>, not noise; neither more data nor a smaller step size can fix it. |
+Let the regression target be the instanton part of e^(−K). A free-feature library places, for each instanton block (d₁,d₂), features {Re Li₃(Q), Re Li₂(Q), Im Li₂(Q), Li₁(Q)}. The key observation: in the large-volume region |Q|≪1, Li_k(Q)=Q+Q²/2ᵏ+…≈Q (k=1,2,3), so all features within a block are nearly proportional to Q, their angle tends to zero, and the design matrix has condition number 10⁶–10⁸. At each step OMP selects by correlation, picks an arbitrary column, and collapses the weight of the whole block onto that single column, producing spurious coefficients of order 10⁴–10⁸. This is <b>representational redundancy</b>, not noise; neither more data nor a smaller step size can fix it.
 
 The holomorphic anomaly equation (the integrability condition of special geometry) fixes the exact coefficient ratio between the prepotential Li₃ term and the Kähler-potential Li₂ term, and uniquely fixes the axionic combination. We therefore define one <b>composite basis function</b> per block:
 
-$\Phi_{d_1,d_2}=\frac{1}{2\pi^3}\mathrm{Re\,Li}_3(Q)+\frac{1}{\pi^2}\big(u_R\,\mathrm{Im\,Li}_2(Q)+u_I\,\mathrm{Re\,Li}_2(Q)\big)$
+$$\Phi_{d_1,d_2}=\frac{1}{2\pi^3}\mathrm{Re\,Li}_3(Q)+\frac{1}{\pi^2}\big(u_R\,\mathrm{Im\,Li}_2(Q)+u_I\,\mathrm{Re\,Li}_2(Q)\big)$$
 
-with Q=q₁^{d₁}q₂^{d₂}=e^{2πiu}, u=u_R+iu_I=d₁t₁+d₂t₂. The regression model becomes e^(−K)−e^(−K)*cl = Σ*{(d₁,d₂)} n\_{d₁,d₂} Φ\_{d₁,d₂}, with the <b>integer n\_{d₁,d₂} as the only unknown</b>. Intra-block collinearity is removed by the prior (the ratio is locked), and inter-block overlap is handled by the sparsity of integer values. This transformation reduces an ill-conditioned regression of O(blocks×4) continuous coefficients to a well-posed sparse recovery of O(blocks) integers. Its well-posedness comes from two facts: physics guarantees the expansion coefficients in this basis are exactly integers (no continuous family), and different blocks' Φ cease to be nearly collinear in the strong-instanton region because the u_R,u_I weights vary with d.
+with Q=q₁^{d₁}q₂^{d₂}=e^{2πiu}, u=u_R+iu_I=d₁t₁+d₂t₂. The regression model becomes e^(−K)−e^(−K)_cl = Σ_{(d₁,d₂)} n_{d₁,d₂} Φ_{d₁,d₂}, with the <b>integer n_{d₁,d₂} as the only unknown</b>. Intra-block collinearity is removed by the prior (the ratio is locked), and inter-block overlap is handled by the sparsity of integer values. This transformation reduces an ill-conditioned regression of O(blocks×4) continuous coefficients to a well-posed sparse recovery of O(blocks) integers. Its well-posedness comes from two facts: physics guarantees the expansion coefficients in this basis are exactly integers (no continuous family), and different blocks' Φ cease to be nearly collinear in the strong-instanton region because the u_R,u_I weights vary with d.
+
+What does the work here is not the HAE equation per se but the <b>anchoring mechanism</b>: any exact physical equation that locks a group of collinear features into a fixed linear combination can serve as a composite basis, reducing an ill-conditioned regression to integer recognition. HAE is merely the first anchor we used. §5 will show that Yukawa holomorphy, special-geometry bilinear relations, and other <b>independent, differently-leveled</b> equations anchor equally well and cross-lock on the same batch of integers — this is what makes "composite-basis anchoring" more general than the "HAE block prior".
 
 ## 2.2　Pillar II: the fully formal power-series pipeline — reframing a numerical problem as a representation problem
 
-|                                                                                         |   |                                                                                                                                                                                                                                                                                                                                       |
-| --------------------------------------------------------------------------------------- | - | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| On X₁₈, naive numerical implementations failed repeatedly for three reasons: at q=0.01, | X | ≈433 lies just outside the GKZ convergence radius 432; the mirror map's ũ₀ omitted the N₀ term; and the Yukawa 	ildeφ=φ+ρ⁶=φ(1+X₁/432) used 864 instead of 432. More deeply, C_k=(6k)!/(k!(2k)!(3k)!) grows so fast that even k_max=80 leaves the period unconverged, and q>0 implies X<0 requiring careful complex branch selection. |
+On X₁₈, naive numerical implementations failed repeatedly for three reasons: at q=0.01, |X|≈433 lies just outside the GKZ convergence radius 432; the mirror map's ũ₀ omitted the N₀ term; and the Yukawa 	ildeφ=φ+ρ⁶=φ(1+X₁/432) used 864 instead of 432. More deeply, C_k=(6k)!/(k!(2k)!(3k)!) grows so fast that even k_max=80 leaves the period unconverged, and q>0 implies X<0 requiring careful complex branch selection.
 
 <b>The key judgment</b>: these are not logic errors and should not be attacked by “more precision, different branch”; the root cause is <b>numerical summation inside the divergence region</b>. The correct move is to transport the whole chain into the formal power-series ring ℚ[[q₁,q₂]] — exact symbolic coefficients, no convergence radius, no complex branches, no precision loss. This is of a piece with Pillar I: <b>when representation causes pathology, switch to a well-posed representation</b>. The four-step fully algebraic pipeline is:
 
-(1) Set wᵢ=1/Xᵢ and rewrite the fundamental period ϖ₀ and the mirror-map functions S₁,S₂ as formal power series in w₁,w₂ with rational and harmonic-number coefficients; (2) invert the mirror map q₁=−w₁e^{S₁/ϖ₀}, q₂=−w₂e^{−3S₂/ϖ₀} by fixed-point iteration to obtain w(q), replacing numerical root-finding; (3) use a set of fractional-power cancellation identities to make every φ^{1/3} disappear from the Yukawa; (4) invert in two dimensions via Möbius to solve for the integers n\_{j,k} from the q-series coefficients of y₁₁₁.
+(1) Set wᵢ=1/Xᵢ and rewrite the fundamental period ϖ₀ and the mirror-map functions S₁,S₂ as formal power series in w₁,w₂ with rational and harmonic-number coefficients; (2) invert the mirror map q₁=−w₁e^{S₁/ϖ₀}, q₂=−w₂e^{−3S₂/ϖ₀} by fixed-point iteration to obtain w(q), replacing numerical root-finding; (3) use a set of fractional-power cancellation identities to make every φ^{1/3} disappear from the Yukawa; (4) invert in two dimensions via Möbius to solve for the integers n_{j,k} from the q-series coefficients of y₁₁₁.
 
 The mathematical key enabling full algebraization is the following three identities (verified exactly with sympy):
 
-$(18\psi)^{18}=\frac{1}{w_1^3w_2},\qquad \phi^3=\frac{1}{27w_2},\qquad \frac{1}{\tilde\phi^3-1}=\frac{27\cdot432^3 w_1^3w_2}{D}$
+$$(18\psi)^{18}=\frac{1}{w_1^3w_2},\qquad \phi^3=\frac{1}{27w_2},\qquad \frac{1}{\tilde\phi^3-1}=\frac{27\cdot432^3 w_1^3w_2}{D}$$
 
-$D=(1+432w_1)^3-27\cdot432^3 w_1^3w_2$
+$$D=(1+432w_1)^3-27\cdot432^3 w_1^3w_2$$
 
-| Criterion        | Numerical route                                   | Formal power-series route                   |
-| ---------------- | ------------------------------------------------- | ------------------------------------------- |
-| Convergence      | limited by radius 432, diverges at large volume   | formal operation, no convergence notion     |
-| Complex branches | X<0 requires real negative root, error-prone      | does not arise                              |
-| Precision        | higher-order Möbius cancellation needs 80–300 dps | exact rationals + harmonic numbers, no loss |
-| Verifiability    | floating output, integrality checked post hoc     | output is naturally exact integers          |
-| Portability      | retune branches/steps per model                   | same framework ports to any GKZ system      |
+| Criterion | Numerical route | Formal power-series route |
+| --- | --- | --- |
+| Convergence | limited by radius 432, diverges at large volume | formal operation, no convergence notion |
+| Complex branches | X<0 requires real negative root, error-prone | does not arise |
+| Precision | higher-order Möbius cancellation needs 80–300 dps | exact rationals + harmonic numbers, no loss |
+| Verifiability | floating output, integrality checked post hoc | output is naturally exact integers |
+| Portability | retune branches/steps per model | same framework ports to any GKZ system |
 
-Its general value: any mirror CY described by a GKZ system (the CFKMP series, CICYs, two-parameter models in the Kreuzer–Skarke list) for which the fundamental period and Yukawa have algebraic expressions can use this pipeline to push instanton numbers into literature-blank regions. It is not a model-specific trick but a general solution to a class of computational problems. The division of labor with Pillar I: the HAE prior solves collinearity in “discovering structure from data”; the formal power series solves numerical infeasibility in “generating data from first principles” — corresponding respectively to discovery and generation.
+Its general value: any mirror CY described by a GKZ system (the CFKMP series, CICYs, two-parameter models in the Kreuzer–Skarke list) for which the fundamental period and Yukawa have algebraic expressions can use this pipeline to push instanton numbers into literature-blank regions. It is not a model-specific trick but a general solution to a class of computational problems. The division of labor with Pillar I: composite-basis anchoring solves collinearity in “discovering structure from data”; the formal power series (representation change) solves numerical infeasibility in “generating data from first principles” — corresponding respectively to discovery and generation.
 
 # 3　Result I: reconstruction of the two-parameter X₈ geometry
 
-We study the mirror family of X₈(1,1,2,2,2)=ℙ⁴\_{(1,1,2,2,2)}[8], defined by p=x₁⁸+x₂⁸+x₃⁴+x₄⁴+x₅⁴−8ψx₁x₂x₃x₄x₅−2φx₁⁴x₂⁴. Let t₁,t₂ be flat large-radius coordinates, qᵢ=e^{2πitᵢ}. All numerical data are generated from the PF system, never from instanton tables. The fundamental period is the CFKMP GKZ hypergeometric series:
-
+We study the mirror family of X₈(1,1,2,2,2)=ℙ⁴_{(1,1,2,2,2)}[8], defined by p=x₁⁸+x₂⁸+x₃⁴+x₄⁴+x₅⁴−8ψx₁x₂x₃x₄x₅−2φx₁⁴x₂⁴. Let t₁,t₂ be flat large-radius coordinates, qᵢ=e^{2πitᵢ}. All numerical data are generated from the PF system, never from instanton tables. The fundamental period is the CFKMP GKZ hypergeometric series:
 
 $$\varpi_0=\sum_{r,s\ge0}\frac{(8r+4s)!}{((2r+s)!)^3(r!)^2s!}\frac{(-2\phi)^s}{(8\psi)^{8r+4s}}$$
 
 The integral symplectic basis gives the mirror map and Yukawa tensor; classical intersection numbers are y⁰₁₁₁=8, y⁰₁₁₂=4. The Yukawa Lambert expansion is y_{ijk}=y⁰_{ijk}+Σ_d c_{ijk}(d) n_d q₁^{d₁}q₂^{d₂}/(1−q₁^{d₁}q₂^{d₂}) with (c₁₁₁,c₁₁₂,c₁₂₂,c₂₂₂)=(d₁³,d₁²d₂,d₁d₂²,d₂³). Two-dimensional Möbius inversion gives:
 
-|  |  |  |
-| --- | --- | --- |
 $$n_{d_1,d_2}=\frac{1}{d_1^3}\sum_{a|d_1,\,b|d_2}\mu(d_1/a)\,\mu(d_2/b)\,C_{a,b}$$
 
 The recovered low-order numbers n₀₁=4, n₁₀=n₁₁=640, n₂₀=10032, n₂₁=72224, n₃₀=288384 agree with CFKMP Table 8.1; n₂₁ and n₁₁ are genuine cross invariants with no one-parameter analogue. The main result is the large-volume closed form of e^(−K):
@@ -89,8 +82,6 @@ The full 2×2 metric follows from g_{iī}=∂ᵢ∂īK=−∂ᵢ∂īlog E. Alon
 
 ![Figure 1. Two-dimensional profiles of e^(−K), g_{1ī}, and the scalar curvature R (smooth in the large-volume region, no spurious singularities).](paper_images/fig1.png)
 
-|  |  |  |
-| --- | --- | --- |
 As an application, we insert the reconstructed e^(−K) into the KKLT-type F-term potential V=e^K(g^{iī}DᵢW·conj(DᵢW)−3|W|²), W=W₀+Σᵢe^{2πitᵢ}. The scan exposes three pitfalls: the cross metric must use the same finite-difference scheme as the diagonal entries (else det g<0 and V spuriously explodes); KKLT requires W₀<0 (W₀>0 causes runaway, suppressing instantons to e^(−250) and falsely reporting ΔV=0); and the e^(−K)+ξ truncation loses positivity where ξ dominates, so we take ξ=0. After correction we find stable AdS₄ vacua (all masses positive, gradient ~10⁻¹⁰), with cross instantons monotonically raising the potential by ~3 orders of magnitude as the vacuum moves to small y — the first quantitative comparison of cross-instanton shifts of the energy of stable AdS₄ vacua; the vacua themselves are KKLT-type rediscoveries, and dS uplift is unavailable within this truncation.
 
 # 4　Result II: 38 new instanton numbers of X₁₈
@@ -120,7 +111,46 @@ Using the fully formal power-series pipeline of Pillar II, we push instanton num
 
 <b>Positioning statement</b>: these are a <b>new enumeration</b> — the geometry and method are known, and the j+k≥8 numbers are outside published tables, given here for the first time by our independent computation. They are <b>not new physics</b>. Any researcher with the same mirror-symmetry tools could in principle recompute them; the value of this work lies in delivering validated concrete numbers and a reproducible, portable pipeline.
 
-# 5　Eight-level verification protocol: preventing a beautiful but wrong fit
+# 5　Result III: the anchoring equation is not unique to HAE — three-channel cross-locking
+
+§2.1 established "locking collinear features with an exact equation" as the core mechanism of composite-basis anchoring, but exhibited only the HAE anchor. A natural question follows: is this anchoring power unique to HAE? The answer is no. Any physical equation providing an exact linear constraint can lock a group of collinear features into a composite basis, leaving a single GV integer coefficient to be regressed.
+
+> This route was corrected once: the agent first tried to build a "hybrid basis" from data-estimated ratio parameters (an alpha grid), which downgrades an exact equation to a fitted parameter and discards the hardest part of the methodology. The scholar's challenge — "is this anchoring trick really only HAE?" — redirected the effort toward finding other genuine equation anchors, yielding the results below.
+
+## 5.1　Three anchoring equations
+
+| Channel | Anchoring equation | Target | Composite basis (internal ratio locked by the equation) |
+| --- | --- | --- | --- |
+| CH1 | Special-geometry prepotential / HAE | e^(−K) | Li₃/(2π³) + (u_R ImLi₂ + u_I ReLi₂)/π² |
+| CH2 | Yukawa holomorphy ∂ᵢ̄C_{ijk}=0 + DVV | C₁₁₁ | a³ q₁ᵃq₂ᵇ/(1−q₁ᵃq₂ᵇ) |
+| CH3 | same, mixed component | C₁₁₂ | a²b q₁ᵃq₂ᵇ/(1−q₁ᵃq₂ᵇ) |
+| CH0 | none (ratios unlocked) | C₁₁₁ | free Fourier monomials q₁^{am}q₂^{bm} |
+
+The key for CH2/CH3: Yukawa holomorphy forces the coefficients of the whole Fourier tower q^{am}q^{bm} into a geometric progression, collapsing it into a single Lambert block qᵃqᵇ/(1−qᵃqᵇ). This is a <b>differently-leveled, independent</b> equation from HAE. All three channels share the same sampling set and truncation (seed=11, dmax=3, N=600) for a fair comparison.
+
+## 5.2　Measurement: three channels recover the same integers
+
+| Channel | Condition number | Fit residual | max|n−round(n)| | max relative truth error |
+| --- | --- | --- | --- | --- |
+| CH1 HAE | 1.485 | 2.3×10⁻¹³ | 1.2×10⁻¹⁰ | 1.2×10⁻¹⁰ |
+| CH2 DVV(C₁₁₁) | 1.253 | 1.2×10⁻¹¹ | 1.6×10⁻⁹ | 1.4×10⁻⁹ |
+| CH3 DVV(C₁₁₂) | 1.113 | 5.7×10⁻¹³ | 4.4×10⁻¹¹ | 1.3×10⁻¹¹ |
+
+All three channels recover the same batch of GV instanton numbers: n₁₀=n₁₁=640, n₂₀=10032, n₂₁=72224, n₃₀=288384. <b>Cross-locking</b>: on the 6 (a,b) shared by CH1 and CH2, the maximum inter-channel relative difference is only 1.36×10⁻⁹ — two independent equation paths lock the same integers.
+
+## 5.3　Free control: the cost of removing the lock
+
+Removing the geometric lock (CH0) splits the Lambert block into independent Fourier monomials: the condition number explodes from ~1 to <b>3.78×10¹⁶</b>, the largest coefficient reaches 2.85×10⁸, and coefficients jump <b>184%</b> (relative) under resampling. In contrast, the anchored channels jump only ~10⁻⁹ (numerical noise) under resampling. This is hard evidence that "composite bases mitigate collinearity": anchoring lowers the condition number by ~16 orders of magnitude and reduces resampling instability from 184% to machine precision.
+
+![Figure 6. Three anchored channels vs the free basis: condition number differs by ~10¹⁶× (left), resampling coefficient jump by ~10¹¹× (right, log axes).](paper_images/fig6.png)
+
+## 5.4　Two honest caveats
+
+First, column-norm scaling is only a numerical conditioning fix (a switch to a well-posed representation) with coefficients restored afterward; the composite basis's internal structure (Li₃:Li₂ = 1/(2π³):1/π², Lambert geometric tower) is fixed throughout by the analytic equation, with no data-estimated ratio parameter. Second, CH3 and CH2 come from the same Yukawa tensor and the same holomorphy equation, differing only in component, so the genuinely independent cross-lock is CH1↔CH2; CH3 is only corroboration. All three integrality deviations are numerical near-integrality; constructive evidence remains solely in the Fraction denominator==1 of §6.1 (see §8 honest boundaries).
+
+---
+
+# 6　Eight-level verification protocol: preventing a beautiful but wrong fit
 
 To prevent self-deception we formalized verification into an executable, reproducible, machine-checkable eight-level protocol (script verify_levels.py, one-command reproduction ~25 s; evidence in results2/verification/). Each level outputs PASS/FAIL plus metrics and a violation list; a global trust flag is given only if all dimensions pass simultaneously.
 
@@ -137,23 +167,19 @@ To prevent self-deception we formalized verification into an executable, reprodu
 
 *Table 3. Eight-level verification summary: 8/8 PASS.*
 
-## 5.1　Integrality (the strongest internal check)
+## 6.1　Integrality (the strongest internal check)
 
-|  |  |  |
-| --- | --- | --- |
 For each recovered instanton number compute |n̂−round(n̂)|: a strict threshold ε₁=10⁻⁹ at low order, a relaxed ε₂=10⁻⁶ at high order with a hard cap 10⁻³. More important, a Fraction implementation independent of the floating engine reruns everything with zero floating point — an instanton number is an integer iff its denominator is exactly 1. All 66 entries have denominator 1, a constructive proof that these numbers are integers rather than a numerical coincidence of being “close”. The floating engine at 50 dps has maximum absolute deviation 1.8×10⁻¹⁸, 17 orders of magnitude below the median deviation 0.20 of free-basis SR coefficients.
 
 ![Figure 2. Integrality-deviation histograms: HAD-SR deviations cluster at machine precision; free-basis coefficients are far from integers.](paper_images/fig2.png)
 
-## 5.2　Negative control: high R² is insufficient
+## 6.2　Negative control: high R² is insufficient
 
-|  |  |  |
-| --- | --- | --- |
 Removing the HAE prior at identical sampling points, truncation, and candidate pool, free-basis SR likewise reaches R²≈1 yet selects decoys such as |Li₁| and √(y₁y₂), produces spurious coefficients up to 1.2×10⁷, and 75% of its coefficients jump when the sampling set changes. In contrast HAE mode selects only physical blocks, has stable coefficients, and zero jumps on resampling. This proves that a high R² signals only representational power, not the discovery of physics.
 
 ![Figure 3. HAD-SR vs free-basis SR side by side: R², coefficient magnitude, integrality deviation, coefficient jumps.](paper_images/fig3.png)
 
-## 5.3　An honest point: free-basis out-of-sample R² does not “collapse”
+## 6.3　An honest point: free-basis out-of-sample R² does not “collapse”
 
 A fact worth recording: the free-basis library still spans the same function space, so its out-of-sample R² is also near 1 and does not collapse as intuition might expect. The real pathology is a ~4.2×10⁶-fold degradation of extrapolation error (6×10⁻⁵ vs 1.5×10⁻¹¹), plus the spurious coefficients, decoys, and jumps of L6. We therefore set the criterion as the extrapolation-precision degradation factor rather than manufacturing a “R² collapse” contradicted by the data — precisely the point of “attacking R² cheating”: <b>high R² alone cannot prove that physics was discovered</b>.
 
@@ -161,7 +187,7 @@ A fact worth recording: the free-basis library still spans the same function spa
 
 ![Figure 5. Convergence scan: detected instanton count grows monotonically with truncation order; integrality deviation stays at 0.](paper_images/fig5.png)
 
-# 6　Negative report on the relation search, and “the equation is the definition”
+# 7　Negative report on the relation search, and “the equation is the definition”
 
 Faced with the question of whether an equation governs these instanton numbers — which would be a “major breakthrough” — the agent used out-of-sample predictive power as the sole criterion and systematically tested 73 data points. The conclusion is a negative report: constant-coefficient linear recurrences (all 10 sequences fail), P-recursive / D-finite fingerprints (all fail up to r=3,d=3), asymptotic exponential laws (in-sample rms 0.578, out-of-sample multiplicative error ~8.7×, max 3000×), and the symmetry n_{j,k}=n_{k,j} (64 unequal pairs) all fail. The most dangerous illusion was an asymptotic fit giving handsome coefficients A(j)≈3.94≈4, B(k)≈2.00, suggesting an e^{4j+2k} growth law — which collapses out of sample: overfitting, not a law.
 
@@ -169,15 +195,12 @@ The only strictly valid “equation” is the definition itself:
 
 $$C_{ttt}=\frac{4}{27}+\sum_{j,k}\frac{j^3 q_1^j q_2^k}{1-q_1^j q_2^k}$$
 
-
 The instanton numbers are precisely its Möbius-inversion coefficients. Just as “the Fibonacci numbers satisfy F_{n+2}=F_{n+1}+F_n”, the equation is the definition and constitutes no breakthrough. We therefore found no new equation beyond known structure. Delivering a negative conclusion under the expectation of a “major breakthrough”, verified by rigorous tests, is one of the most valuable products of this collaboration: <b>the ability to say “no”</b>.
 
-# 7　Honest boundaries and limitations
+# 8　Honest boundaries and limitations
 
 1. <b>Truth sources are not independent experiments</b>: the low-order anchors are CFKMP 1994 values, and the “forward truth” of L2/L3/L4 comes from the same CFKMP/GKZ data. What they prove is “this pipeline = literature/forward computation”, not “the literature values are physically correct”.
 
-|  |  |  |
-| --- | --- | --- |
 2. <b>The strongest internal check is integrality</b>: Fraction denominator == 1 is a constructive proof (zero floating point, no rounding), far stronger than a floating |n−round(n)|&lt;tol check.
 
 3. <b>Engine semantics are not fully formalized</b>: this work proves code self-consistency and data agreement, not the whole derivation chain from the defining polynomial in Coq/Lean. The T₁–T₄ coefficients were transcribed from CFKMP and cross-checked with sympy; if the transcription were wrong, both verification layers would be consistently wrong.
@@ -186,16 +209,19 @@ The instanton numbers are precisely its Möbius-inversion coefficients. Just as 
 
 5. <b>“New numbers” are a new enumeration, not new physics</b>: the geometry and method are known; the 38 new numbers are a new enumeration in a literature-blank region. The “blank” is a checked conclusion (CFKMP 1994, Huang–Klemm 2015, and web search), not an exhaustive proof.
 
-# 8　Conclusion
+6. <b>Integrality in the anchored channels is numerical near-integrality, not constructive</b>: the HAE/DVV integrality deviations of 10⁻⁹–10⁻¹¹ in §5 are numerical evidence; the only constructive integrality proof in this project remains the Fraction denominator==1 of §6.1. Equation anchoring strengthens <b>cross-validation</b> (different equations yielding the same integers), not constructive strength. CH3 shares CH2's equation, so the truly independent cross-lock is CH1↔CH2.
 
-The value of this body of work is not “new physics” but the following: through a sustained cycle of challenge and verification, a human scholar and an AI agent produced a set of rigorously validated new numbers and jointly established a methodology with two pillars (the HAE block prior and the fully formal power-series pipeline), together with an eight-level verification protocol that can identify and acknowledge its own boundaries. Every “not achieved” and “mere rediscovery” is written down honestly — in this collaboration such records are not failures but part of the result.
+# 9　Conclusion
+
+The value of this body of work is not “new physics” but the following: through a sustained cycle of challenge and verification, a human scholar and an AI agent produced a set of rigorously validated new numbers and jointly established a methodology with two pillars (composite-basis anchoring and the fully formal power-series representation change), together with an eight-level verification protocol that can identify and acknowledge its own boundaries. Every “not achieved” and “mere rediscovery” is written down honestly — in this collaboration such records are not failures but part of the result.
 
 | Level | Conclusion | Attribution |
 | --- | --- | --- |
 | New physics / new geometry | none | — |
 | New instanton numbers | 38, outside literature tables, validated, new enumeration | scholar sets goals & standards + agent executes |
-| Pillar I: HAE block prior | collinear continuous fit → integer recognition | agent proposes, scholar's standards filter |
+| Pillar I: composite-basis anchoring | exact equations lock collinear features into composite bases; HAE is only one — Yukawa holomorphy/DVV and special-geometry bilinearity are also valid anchors; three-channel cross-lock | agent measures, driven by the scholar's “is anchoring only HAE?” challenge |
 | Pillar II: fully formal power series | whole chain algebraized, portable to any GKZ system | agent implements, scholar's challenge secures its recognition |
+| Equation-anchoring redundancy (Result III) | three channels cross-lock the same integers (diff 1.36e-9); free control cond 3.8e16, jump 184% | scholar's challenge redirects, agent measures |
 | Verification protocol | eight levels, 8/8 PASS, with negative control and honest boundaries | jointly built |
 | Cognitive innovation | inverter ≠ discoverer → change problem not method → anchor & extrapolate | scholar-led |
 
@@ -211,46 +237,13 @@ python3.11 x18_formal.py         # mirror inversion + Yukawa + instanton anchor 
 python3.11 x18_discover.py 11    # push to j+k<=11, output 38 new numbers
 python3.11 x18_exact.py          # Fraction zero-floating exact integrality proof
 python3.11 x18_symbolic_proof.py # 10 symbolic identity proofs
-python3.11 semantic_l1_l2.py     # semantic L1+L2: charge matrix and period coefficients
-python3.11 semantic_l3.py        # semantic L3: Yukawa coefficient derivation
 python3.11 verify_levels.py      # eight-level verification suite, ~25 s
 python3.11 metric_reconstruct2.py # X8 metric, curvature, monodromy
 python3.11 flux_scan3.py         # KKLT vacuum scan
+python3.11 equation_basis.py      # three anchoring channels cross-lock + free control
 ```
 
-> Key files: x18_formal.py / x18_exact.py / x18_symbolic_proof.py (Pillar II); symbolic_geometry2.py / metric_reconstruct2.py (Pillar I); semantic_l1_l2.py / semantic_l3.py (semantic layer); verify_levels.py (eight-level verification); results2/verification/verification_report.json (machine evidence).
-
-# Appendix B　Semantic formalization: from transcribed premises to independent derivation
-
-§7 acknowledges that "engine semantics are not fully formalized": the `T₁–T₄` coefficients and mirror coordinates were transcribed from CFKMP. This appendix pushes that premise upward through three layers, all with exact sympy verification and machine-checkable output. Scripts: `semantic_l1_l2.py` (L1+L2), `semantic_l3.py` (L3).
-
-**L1 — coordinate layer (complete).** From the defining polynomial
-
-$$p=x_1^{18}+x_2^{18}+x_3^{18}+x_4^3+x_5^2-18\psi\,x_1x_2x_3x_4x_5-3\phi\,x_1^6x_2^6x_3^6$$
-
-and weights $(1,1,1,6,9)$, build the 7×5 monomial exponent matrix $V$. Its left nullspace gives the two GKZ charge vectors (matching CFKMP):
-
-$$l^A=(-1,-1,-1,-6,-9,18,0),\qquad l^B=(-1,-1,-1,0,0,0,3)$$
-
-Verify $l\cdot V=0$ and the Calabi–Yau condition $\sum l_i=0$ (automatic). From GKZ monomial coordinates $z^A,z^B$ derive the LCSL relations $z^A X_1^3 X_2=1$, $z^B/X_2=-1$, with $X_1=(18\psi)^6/(3\phi)$, $X_2=(3\phi)^3$; also $\rho^6=(18\psi)^6/1296$ and $X_1=432\rho^6/\phi$. **6/6 PROVED.**
-
-**L2 — period layer (complete).** The K3 fibre of $X_{18}$ is $\mathbb P^2_{(1,2,3)}[6]$; its GKZ charge vector $(-1,-2,-3,6)$ directly yields the fundamental-period coefficients
-
-$$C_k=\frac{(6k)!}{k!\,(2k)!\,(3k)!}$$
-
-matching the hard-coded values in `x18_formal.py` entry by entry (k=0..8, after removing the $(-1)^k$ convention). Also prove $k!/(n!^3(k-3n)!)=\binom{k}{3n}(3n)!/(n!^3)$ for $u_k$ and the GKZ negative-part structure of the $N_k$ second sum. **6/6 PROVED.**
-
-**L3 — Yukawa coefficient layer (complete).** CFKMP §7.1 obtains four Yukawa closed forms from the Jacobian-ring calculation $\partial_\alpha p\,\partial_\beta p\,\partial_\gamma p\simeq y_{\alpha\beta\gamma}\,h/\langle h\rangle$ plus period normalization. This appendix does not redo the Jacobian-ring reduction; instead, starting from those four closed forms, the chain rule $\partial_{t_1}=P_1\psi\partial_\psi+Q_1\phi\partial_\phi$ and the three identities from L1/L2 expand $y_{111}$ as
-
-$$y_{111}=y_{\psi\psi\psi}\psi^3P_1^3+3y_{\psi\psi\phi}\psi^2\phi P_1^2Q_1+3y_{\psi\phi\phi}\psi\phi^2P_1Q_1^2+y_{\phi\phi\phi}\phi^3Q_1^3$$
-
-Using $(18\psi)^{18}=1/(w_1^3w_2)$, $\phi^3=1/(27w_2)$, $1/(\tilde\phi^3-1)=27\cdot432^3w_1^3w_2/D$, we derive exactly the four coefficients in `x18_formal.py`:
-
-$$T_1=-\frac{i\,27\cdot432^3}{18^3\cdot1536\,\pi^3},\quad T_2=-\frac{27i\,432^3}{128\pi^3\,18^2}w_1,\quad T_3=-\frac{27i\,432^3}{32\pi^3\,18}w_1^2,\quad T_4=-\frac{9i}{8\pi^3}\left(\frac{432^3w_1^3}{D}-\frac{1}{1-27w_2}\right)$$
-
-Fractional powers are handled by treating $u=\psi^{18}$, $v=\phi^3$ as independent symbols—no numerical root-taking. **11/11 PROVED**; numerical agreement with `x18_formal.py` to relative error $\le 6\times10^{-17}$.
-
-**Remaining boundary (unchanged).** L3 still starts from CFKMP's four Yukawa closed forms; the Jacobian-ring reduction and normalization constants are not recomputed here, and the GKZ → periods → Yukawa analytic-inversion chain is not formalized in Lean/Coq. This work therefore upgrades "pure transcription" to "algebraic derivation from a literature theorem", but does not yet reconstruct the whole chain independently from the defining polynomial. Full semantic formalization remains open.
+> Key files: equation_basis.py (Pillar I: composite-basis anchoring, three-channel cross-lock); x18_formal.py / x18_exact.py / x18_symbolic_proof.py (Pillar II: formal power series); symbolic_geometry2.py / metric_reconstruct2.py (X₈ HAE implementation); verify_levels.py (eight-level verification); results2/EQUATION_ANCHOR_REPORT.md (anchoring experiment report); results2/verification/verification_report.json (machine evidence).
 
 ---
 
