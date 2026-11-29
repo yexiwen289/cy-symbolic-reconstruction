@@ -62,7 +62,8 @@ python x18_exact.py           # Fraction 零浮点整数性证明
 python x18_symbolic_proof.py  # 10 个符号恒等式证明
 python verify_levels.py       # 八级验证，约 25 秒
 python relation_search.py # 关系搜索否定报告（66 个精确瞬子数，输出 JSON/Markdown 证据）
-python verify_paper_claims.py # 统一核验论文核心结论，输出 PASS/EXTERNAL/FAIL 报告
+python portability_check.py # 条件性可移植性定理与三典型模型验证
+python verify_paper_claims.py # 统一核验论文核心结论，输出 PASS/CONDITIONAL/EXTERNAL/FAIL 报告
 python metric_reconstruct2.py # X₈ 度规、曲率、monodromy
 python flux_scan3.py          # KKLT 真空扫描
 python equation_basis.py      # 三通道锚定交叉锁定 + 自由基对照

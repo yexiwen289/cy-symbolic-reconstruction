@@ -269,7 +269,7 @@ See `results2/EQUATION_ANCHOR_REPORT.md` for details.
 | **New geometry / new invariant theory** | ❌ none | — |
 | **New instanton numbers (numeric)** | ✅ 38, outside literature tables, fourfold validated; positioned as "new enumeration" | scholar sets goals and standards + agent executes |
 | **Methodological pillar 1: composite-basis anchoring** (incl. HAE block prior) | ✅ exact equations lock collinear features into composite bases; collinear continuous fit → integer recognition; anchoring is not unique to HAE (Yukawa holomorphy / DVV also work; three-channel cross-lock) | agent measures; upgraded under the scholar's "not only HAE?" challenge |
-| **Methodological pillar 2: fully formal power-series pipeline** | ✅ entire PF → Yukawa → Möbius chain algebraized; structurally applicable to other GKZ systems, subject to per-model verification | agent implements; scholar's questioning forces correct recognition |
+| **Methodological pillar 2: fully formal power-series pipeline** | ✅ entire PF → Yukawa → Möbius chain algebraized; conditional generalization theorem verified; unconditional portability for arbitrary GKZ systems is not proven | agent implements; scholar's questioning forces correct recognition |
 | **Verification protocol** | ✅ integrality, negative control, extrapolation, symmetry, precision/truncation convergence, out-of-sample criteria | jointly built |
 | **Cognitive innovation** | ✅ "inverter is not a discoverer" → "change the problem, not the method" → anchor and extrapolate into blank regions | **scholar-led** |
 | **Honesty output** | ✅ three-parameter failure, numerical quagmire, negative relation search all recorded honestly | scholar demands + agent executes |

@@ -62,7 +62,8 @@ python x18_exact.py           # Fraction zero-floating-point integrality proof
 python x18_symbolic_proof.py  # proofs of 10 symbolic identities
 python verify_levels.py       # eight-level verification, ~25 s
 python relation_search.py # relation-search negative report (66 exact instantons, JSON/Markdown evidence)
-python verify_paper_claims.py # unified paper-claim verification with PASS/EXTERNAL/FAIL report
+python portability_check.py # conditional portability theorem and three representative models
+python verify_paper_claims.py # unified claim verification with PASS/CONDITIONAL/EXTERNAL/FAIL report
 python metric_reconstruct2.py # X₈ metric, curvature, monodromy
 python flux_scan3.py          # KKLT vacuum scan
 python equation_basis.py      # three-channel anchoring cross-lock + free-radical control

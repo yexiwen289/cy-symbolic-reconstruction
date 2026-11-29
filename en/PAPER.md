@@ -58,7 +58,7 @@ $$D=(1+432w_1)^3-27\cdot432^3 w_1^3w_2$$
 | Complex branches | X<0 requires real negative root, error-prone | does not arise |
 | Precision | higher-order Möbius cancellation needs 80–300 dps | exact rationals + harmonic numbers, no loss |
 | Verifiability | floating output, integrality checked post hoc | output is naturally exact integers |
-| Portability | retune branches/steps per model | the same algebraic framework is structurally applicable to other GKZ systems, subject to per-model derivation and verification |
+| Portability | retune branches/steps per model | GKZ systems satisfying structural conditions A1–A4 are portable; not unconditional for arbitrary GKZ systems |
 
 Its general value: any mirror CY described by a GKZ system (the CFKMP series, CICYs, two-parameter models in the Kreuzer–Skarke list) for which the fundamental period and Yukawa have algebraic expressions can use this pipeline to push instanton numbers into literature-blank regions. It is not a model-specific trick but a general solution to a class of computational problems. The division of labor with Pillar I: composite-basis anchoring solves collinearity in “discovering structure from data”; the formal power series (representation change) solves numerical infeasibility in “generating data from first principles” — corresponding respectively to discovery and generation.
 
@@ -220,7 +220,7 @@ The value of this body of work is not “new physics” but the following: throu
 | New physics / new geometry | none | — |
 | New instanton numbers | 38, outside literature tables, validated, new enumeration | scholar sets goals & standards + agent executes |
 | Pillar I: composite-basis anchoring | exact equations lock collinear features into composite bases; HAE is only one — Yukawa holomorphy/DVV and special-geometry bilinearity are also valid anchors; three-channel cross-lock | agent measures, driven by the scholar's “is anchoring only HAE?” challenge |
-| Pillar II: fully formal power series | whole chain algebraized; structurally applicable to other GKZ systems, subject to per-model verification | agent implements, scholar's challenge secures its recognition |
+| Pillar II: fully formal power series | whole chain algebraized; conditional generalization theorem verified on three representative models; still not unconditional for arbitrary GKZ systems | agent implements, scholar's challenge secures its recognition |
 | Equation-anchoring redundancy (Result III) | three channels cross-lock the same integers (diff 1.444e-9); free control cond 3.82e16, rank-aligned max relative jump 2.00 | scholar's challenge redirects, agent measures |
 | Verification protocol | eight levels, 8/8 PASS, with negative control and honest boundaries | jointly built |
 | Cognitive innovation | inverter ≠ discoverer → change problem not method → anchor & extrapolate | scholar-led |
@@ -247,6 +247,7 @@ python3.11 equation_basis.py      # three anchoring channels cross-lock + free c
 
 > Key files: equation_basis.py (Pillar I: composite-basis anchoring, three-channel cross-lock); x18_formal.py / x18_exact.py / x18_symbolic_proof.py (Pillar II: formal power series); symbolic_geometry2.py / metric_reconstruct2.py (X₈ HAE implementation); verify_levels.py (eight-level verification); results2/EQUATION_ANCHOR_REPORT.md (anchoring experiment report); results2/verification/verification_report.json (machine evidence).
 > Unified verification: `verify_paper_claims.py` writes `results2/PAPER_CLAIM_VERIFICATION.json` / `.md`; code-verifiable claims are PASS, while literature novelty, physical positioning, and cross-model portability are marked EXTERNAL.
+> Portability boundary: `portability_check.py` verifies a conditional generalization theorem (A1–A4) and three representative models (Quintic / X8 / X18); this is not unconditional portability for arbitrary GKZ systems.
 
 ---
 

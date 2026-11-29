@@ -1,6 +1,6 @@
 # HAD-SR / X18 瞬子重构 8 层校验报告
 
-> 生成时间: 2026-11-29 12:36:18  
+> 生成时间: 2026-11-29 13:33:24  
 > 全局判定: **PASS — 全部维度同时通过，重构可信**
 
 ## 判定总表
@@ -501,7 +501,7 @@
       "num_instantons": 15.0,
       "num_exact_int": 15.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.167
+      "elapsed_sec": 0.171
     },
     {
       "N": 9.0,
@@ -509,7 +509,7 @@
       "num_instantons": 21.0,
       "num_exact_int": 21.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.281
+      "elapsed_sec": 0.293
     },
     {
       "N": 10.0,
@@ -517,7 +517,7 @@
       "num_instantons": 28.0,
       "num_exact_int": 28.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.498
+      "elapsed_sec": 0.507
     },
     {
       "N": 11.0,
@@ -525,7 +525,7 @@
       "num_instantons": 36.0,
       "num_exact_int": 36.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.832
+      "elapsed_sec": 0.864
     },
     {
       "N": 12.0,
@@ -533,7 +533,7 @@
       "num_instantons": 45.0,
       "num_exact_int": 45.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 1.355
+      "elapsed_sec": 1.398
     },
     {
       "N": 13.0,
@@ -541,7 +541,7 @@
       "num_instantons": 55.0,
       "num_exact_int": 55.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 2.117
+      "elapsed_sec": 2.244
     },
     {
       "N": 14.0,
@@ -549,7 +549,7 @@
       "num_instantons": 66.0,
       "num_exact_int": 66.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 3.259
+      "elapsed_sec": 3.432
     }
   ]
 }

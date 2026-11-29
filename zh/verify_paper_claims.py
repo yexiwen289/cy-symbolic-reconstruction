@@ -258,9 +258,16 @@ def verify_boundaries():
     add("E2", "新枚举而非新物理", "EXTERNAL",
         dict(code_support="C1–C12 支撑‘新计算’与无独立方程；物理定位仍是解释性判断"),
         "定位声明，不是可由数值代码证明的定理。")
-    add("E3", "形式幂级数框架对其他 GKZ 系统的可移植性", "EXTERNAL",
-        dict(code_support="已在 X18 实现；X8/Quintic 为 PF 层验证，未逐模型实现所有 GKZ"),
-        "论文已改为‘结构可推广，需逐模型推导与验证’。")
+    port = jload("results2/PORTABILITY_CHECK.json")
+    port_ok = port["overall"] == "PASS" and all(
+        v["passed"] for v in port["checks"].values())
+    add("E3", "形式幂级数框架对其他 GKZ 系统的可移植性",
+        "CONDITIONAL_PASS" if port_ok else "FAIL",
+        dict(theorem=port["theorem"]["conclusion"],
+             scope=port["theorem"]["scope"],
+             checks={k: v["passed"] for k, v in port["checks"].items()},
+             generic_inverse=port["checks"]["generic_formal_inverse"]),
+        "满足 A1–A4 的 GKZ 类由条件性泛化定理与三典型模型验证；不是任意 GKZ 无条件可移植。")
 
 
 def main():
@@ -275,16 +282,20 @@ def main():
 
     fails = [c for c in CLAIMS if c["status"] == "FAIL"]
     external = [c for c in CLAIMS if c["status"] == "EXTERNAL"]
-    overall = "FAIL" if fails else ("PASS_WITH_EXTERNAL_BOUNDARIES" if external else "PASS")
+    conditional = [c for c in CLAIMS if c["status"] == "CONDITIONAL_PASS"]
+    overall = ("FAIL" if fails else
+               "PASS_WITH_BOUNDARIES" if external or conditional else "PASS")
     result = dict(overall=overall, code_verifiable_claims=len(CLAIMS) - len(external),
-                  external_claims=len(external), failed_claims=len(fails), claims=CLAIMS)
+                  external_claims=len(external),
+                  conditional_claims=len(conditional),
+                  failed_claims=len(fails), claims=CLAIMS)
     with open(OUT / "PAPER_CLAIM_VERIFICATION.json", "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=2, ensure_ascii=False)
 
     lines = [
         "# 论文核心结论机器核验", "",
         f"总判定：**{overall}**", "",
-        f"代码可核验结论：{result['code_verifiable_claims']}；外部/解释性结论：{len(external)}；失败：{len(fails)}。", "",
+        f"代码可核验结论：{result['code_verifiable_claims']}；条件性结论：{len(conditional)}；外部/解释性结论：{len(external)}；失败：{len(fails)}。", "",
         "| ID | 结论 | 状态 |",
         "|---|---|---|",
     ]
@@ -292,13 +303,15 @@ def main():
         lines.append(f"| {c['id']} | {c['title']} | {c['status']} |")
     lines += ["", "## 说明", "",
               "- `PASS`：由重新计算或交付的机器证据直接支撑。",
-              "- `EXTERNAL`：依赖外部文献、解释性定位或尚未逐模型实现的可移植性；代码不单独证明。",
+              "- `CONDITIONAL_PASS`：条件性泛化定理与典型模型已由代码验证；条件不满足时不可外推。",
+              "- `EXTERNAL`：依赖外部文献或解释性定位；代码不单独证明。",
               "- 详细数值证据见 `PAPER_CLAIM_VERIFICATION.json`。", ""]
     with open(OUT / "PAPER_CLAIM_VERIFICATION.md", "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines))
 
     print("OVERALL:", overall)
     print("PASS:", sum(c["status"] == "PASS" for c in CLAIMS),
+          "CONDITIONAL:", len(conditional),
           "EXTERNAL:", len(external), "FAIL:", len(fails))
     print("saved", OUT / "PAPER_CLAIM_VERIFICATION.json")
 

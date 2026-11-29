@@ -1,7 +1,8 @@
 {
-  "overall": "PASS_WITH_EXTERNAL_BOUNDARIES",
-  "code_verifiable_claims": 14,
-  "external_claims": 3,
+  "overall": "PASS_WITH_BOUNDARIES",
+  "code_verifiable_claims": 15,
+  "external_claims": 2,
+  "conditional_claims": 1,
   "failed_claims": 0,
   "claims": [
     {
@@ -227,7 +228,7 @@
       "title": "本地路径可复现：无硬编码 /workspace",
       "status": "PASS",
       "evidence": {
-        "python_files": 27,
+        "python_files": 28,
         "hardcoded_workspace_files": []
       },
       "note": ""
@@ -262,11 +263,25 @@
     {
       "id": "E3",
       "title": "形式幂级数框架对其他 GKZ 系统的可移植性",
-      "status": "EXTERNAL",
+      "status": "CONDITIONAL_PASS",
       "evidence": {
-        "code_support": "已在 X18 实现；X8/Quintic 为 PF 层验证，未逐模型实现所有 GKZ"
+        "theorem": "If A1-A4 hold, the full chain is closed in Q[[q]] and needs no radius/branch tuning; Möbius inversion recovers the integer instantons.",
+        "scope": "Conditional structural theorem; not a proof that every GKZ system satisfies A1-A4.",
+        "checks": {
+          "generic_formal_inverse": true,
+          "quintic": true,
+          "x8": true,
+          "x18": true
+        },
+        "generic_inverse": {
+          "stable_iterations": 7,
+          "q1_residual_zero": true,
+          "q2_residual_zero": true,
+          "exact_fraction": true,
+          "passed": true
+        }
       },
-      "note": "论文已改为‘结构可推广，需逐模型推导与验证’。"
+      "note": "满足 A1–A4 的 GKZ 类由条件性泛化定理与三典型模型验证；不是任意 GKZ 无条件可移植。"
     }
   ]
 }

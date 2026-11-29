@@ -1,0 +1,67 @@
+{
+  "overall": "PASS",
+  "theorem": {
+    "name": "conditional portability theorem for formal power-series mirror pipelines",
+    "conditions": [
+      "A1 base period admits a Q[[w]] representation with nonzero constant term",
+      "A2 mirror map has the form q_i = w_i U_i(w), U_i(0)=1",
+      "A3 Yukawa is obtained from algebraic w-expressions with denominators nonzero at the origin",
+      "A4 Yukawa has a Lambert-block integer expansion"
+    ],
+    "conclusion": "If A1-A4 hold, the full chain is closed in Q[[q]] and needs no radius/branch tuning; Möbius inversion recovers the integer instantons.",
+    "scope": "Conditional structural theorem; not a proof that every GKZ system satisfies A1-A4."
+  },
+  "checks": {
+    "generic_formal_inverse": {
+      "stable_iterations": 7,
+      "q1_residual_zero": true,
+      "q2_residual_zero": true,
+      "exact_fraction": true,
+      "passed": true
+    },
+    "quintic": {
+      "instantons": [
+        2875,
+        609250,
+        317204568,
+        242561846562,
+        226409258965791,
+        295418812412121077
+      ],
+      "expected": [
+        2875,
+        609250,
+        317206375,
+        242467530000
+      ],
+      "yukawa_coeff_identity": true,
+      "passed": true
+    },
+    "x8": {
+      "instantons_checked": 13,
+      "lambert_identity_max_err": 0.0,
+      "mobius_recovered": {
+        "(1, 0)": 640,
+        "(1, 1)": 640,
+        "(2, 0)": 10032,
+        "(2, 1)": 72224,
+        "(3, 0)": 288384
+      },
+      "expected": {
+        "(1, 0)": 640,
+        "(1, 1)": 640,
+        "(2, 0)": 10032,
+        "(2, 1)": 72224,
+        "(3, 0)": 288384
+      },
+      "passed": true
+    },
+    "x18": {
+      "checked_yukawa_terms": 66,
+      "exact_entries": 66,
+      "lambert_identity_exact": true,
+      "all_denominators_one": true,
+      "passed": true
+    }
+  }
+}

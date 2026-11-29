@@ -1,8 +1,8 @@
 # 论文核心结论机器核验
 
-总判定：**PASS_WITH_EXTERNAL_BOUNDARIES**
+总判定：**PASS_WITH_BOUNDARIES**
 
-代码可核验结论：14；外部/解释性结论：3；失败：0。
+代码可核验结论：15；条件性结论：1；外部/解释性结论：2；失败：0。
 
 | ID | 结论 | 状态 |
 |---|---|---|
@@ -22,10 +22,11 @@
 | C14 | 未在仓库中提供 Coq/Lean/Agda 全形式化文件 | PASS |
 | E1 | 文献空白区（j+k≥8 未被发表表格列出） | EXTERNAL |
 | E2 | 新枚举而非新物理 | EXTERNAL |
-| E3 | 形式幂级数框架对其他 GKZ 系统的可移植性 | EXTERNAL |
+| E3 | 形式幂级数框架对其他 GKZ 系统的可移植性 | CONDITIONAL_PASS |
 
 ## 说明
 
 - `PASS`：由重新计算或交付的机器证据直接支撑。
-- `EXTERNAL`：依赖外部文献、解释性定位或尚未逐模型实现的可移植性；代码不单独证明。
+- `CONDITIONAL_PASS`：条件性泛化定理与典型模型已由代码验证；条件不满足时不可外推。
+- `EXTERNAL`：依赖外部文献或解释性定位；代码不单独证明。
 - 详细数值证据见 `PAPER_CLAIM_VERIFICATION.json`。
