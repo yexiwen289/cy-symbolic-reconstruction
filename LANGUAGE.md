@@ -1,8 +1,8 @@
 # 语言版本说明 / Language Versions
 
-根目录 `README.md` 为**语言切换入口**；全部文本按语言分入 `zh/` 与 `en/` 两个目录，内部同名同构。二进制资产（PDF、DOCX、PNG、JSON、TXT 日志）为语言中立数据，保留在根目录及原有 `results*/`、`build/` 路径。
+根目录只保留 `README.md`（语言切换入口）、`LANGUAGE.md`（索引）与 `.gitignore`；全部代码、文档及所需资产分别装入 `zh/` 与 `en/`，两目录同名同构、可独立使用。
 
-The root `README.md` is a **language switcher**. All text files are organized into `zh/` and `en/` with identical names and structure. Binary assets (PDF, DOCX, PNG, JSON, TXT logs) are language-neutral and remain at the root and in the original `results*/` / `build/` paths.
+The root keeps only `README.md` (language switcher), `LANGUAGE.md` (index), and `.gitignore`. All code, docs, and required assets live inside `zh/` and `en/` with identical names and structure; each directory is self-contained.
 
 ## 约定 / Convention
 

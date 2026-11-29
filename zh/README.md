@@ -1,6 +1,6 @@
 # 复合基锚定：从 Picard–Fuchs 数据重构 Calabi–Yau 模空间
 
-论文：[中文版](PAPER.md) · [英文版](../en/PAPER.md) · [PDF 中](../PAPER_ZH.pdf) · [PDF 英](../PAPER_EN.pdf)
+论文：[中文版](PAPER.md) · [英文版](../en/PAPER.md) · [PDF 中](PAPER_ZH.pdf) · [PDF 英](PAPER_EN.pdf)
 
 **语言 / Language**：[中文版 README](README.md) · [English README](../en/README.md) · [全仓库双语对照 / full bilingual index](../LANGUAGE.md)
 
@@ -55,6 +55,7 @@
 环境：Python 3.11；依赖 `numpy / matplotlib / mpmath / sympy / reportlab / fonttools / cu2qu`。
 
 ```bash
+cd zh
 python x18_formal.py          # 镜像映射反演 + Yukawa + 低阶锚点自检
 python x18_discover.py 11     # 推到 j+k<=11，输出 38 个新数
 python x18_exact.py           # Fraction 零浮点整数性证明

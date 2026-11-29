@@ -1,6 +1,6 @@
 # Composite-Basis Anchoring: Reconstructing Calabi–Yau Moduli Spaces from Picard–Fuchs Data
 
-Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](../PAPER_ZH.pdf) · [PDF EN](../PAPER_EN.pdf)
+Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](PAPER_ZH.pdf) · [PDF EN](PAPER_EN.pdf)
 
 **Language**: [中文版 README](../zh/README.md) · [English README](README.md) · [full bilingual index / 全仓库双语对照](../LANGUAGE.md)
 
@@ -55,6 +55,7 @@ The anchoring equation is **not unique**: HAE / prepotential (target `e^(−K)`)
 Environment: Python 3.11; dependencies `numpy / matplotlib / mpmath / sympy / reportlab / fonttools / cu2qu`.
 
 ```bash
+cd en
 python x18_formal.py          # mirror map inversion + Yukawa + low-order anchor self-check
 python x18_discover.py 11     # push to j+k<=11, output 38 new numbers
 python x18_exact.py           # Fraction zero-floating-point integrality proof
