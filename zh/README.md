@@ -1,10 +1,10 @@
-# 复合基锚定：从 Picard–Fuchs 数据重构 Calabi–Yau 模空间
+# 复合基锚定：从 Picard–Fuchs 数据精确重构 Calabi–Yau 模空间
 
 论文：[中文版](PAPER.md) · [英文版](../en/PAPER.md) · [PDF 中](PAPER_ZH.pdf) · [PDF 英](../en/PAPER_EN.pdf)
 
 **语言 / Language**：[中文版 README](README.md) · [English README](../en/README.md) · [全仓库双语对照 / full bilingual index](../LANGUAGE.md)
 
-> **一句话定位**：方法是**反演机而非发现机**——输入已知 CY 的 PF/GKZ 数据，必然反演出其已知瞬子数。价值在于：对文献尚未算完的阶数，用可验证的流水线给出**新枚举**（不是新物理）；并用负面对照说明“高 R² ≠ 发现物理”。
+> **一句话定位**：方法是**反演机而非发现机**——输入已知 CY 的 PF/GKZ 数据，必然反演出其已知瞬子数。价值在于：对文献尚未算完的阶数，用可验证的精确流水线给出**新枚举**（不是新物理）；并用负面对照说明“高 R² ≠ 发现物理”。
 
 ## 核心方法
 
@@ -19,11 +19,15 @@
 
 1. **X₈(1,1,2,2,2) 双参数几何重构**：从 PF 方程生成数据，Möbius 反演得 `n₀₁=4, n₁₀=n₁₁=640, n₂₀=10032, n₂₁=72224, n₃₀=288384`（与 CFKMP 表一致）。给出大体积区 `e^(−K)` 闭式，含交叉多重对数与 `u_R ImLi₂ + u_I ReLi₂` 轴子组合；度规各向异性，非对角 `g₁₂` 经典非零。KKLT 型势扫描得到稳定 AdS₄ 真空，交叉瞬子使势能上升约 3 个量级；此截断内无法 dS 抬升。
 
-2. **X₁₈(1,1,1,6,9) 的 38 个新瞬子数**：文献表止于 `j+k≤7`（CFKMP 1994；Huang–Klemm 2015 亦止于 `d_E≤6`）。用形式幂级数推到 `j+k≤11`。21 个 Table 7.1 交叉锚点相对误差 `~10⁻⁴⁹`（max rel err = 0）；`n_{j,0}=540` 延续；60/120 dps 最大相对差 `4.59×10⁻³¹`；38 个新数全部为精确整数。**定位：新枚举，非新物理。**
+2. **X₁₈(1,1,1,6,9) 推进到 j+k≤15（N=18），共 92 个数**：文献表止于 `j+k≤7`（CFKMP 1994；Huang–Klemm 2015 亦止于 `d_E≤6`）。结果已全面更新：每层 `d` 个，共 **84 个新交叉数 + 8 个已知 `n_{j,0}=540`**。零浮点 Fraction 引擎给出构造性整数证明：`y₁₁₁` 系数 **172/172**、`n` **120/120** 分母为 1；CFKMP Table 7.1 的 21 个锚点 `Fraction==int` 精确相等；7 素数 CRT 独立核验（模数 `10⁶⁴ > majorant 10^61.93`）0 处不一致。速度：旧 mpmath dps60/120 双跑到 dmax=12 约 28 秒，新精确引擎到 dmax=15 仅 14.3 秒，单素数模引擎 N=18 约 4.6 秒。**定位：新枚举，非新物理。**
 
-3. **三通道交叉锁定**：CH1(HAE)、CH2(DVV `C₁₁₁`)、CH3(DVV `C₁₁₂`) 条件数约 `1.1–1.5`，整数偏差 `10⁻¹¹–10⁻⁹`，CH1↔CH2 最大相对差 `1.444×10⁻⁹`。去掉锁定（自由基）条件数 `3.82×10¹⁶`，系数达 `2.85×10⁸`，秩对齐最大相对跳变 `2.00`。图见 `paper_images/fig6.png`。
+3. **算力墙定位：四条优化路径**：① 稀疏字典 + 总次数截断 + Newton invp 是精确引擎的基础；② F_p+CRT 约 3 倍常数加速、不改指数；③ P-recursive / D-finite 未找到（**0/9**，外样本失败）；④ Yukawa 局部系数提取无捷径。结论：**算力墙是信息依赖 + 多项式指数墙，不是浮点墙**。
 
-4. **关系搜索的负面报告**：常系数线性递推、P-递归/D-有限指纹、渐近指数律、对称性 `n_{j,k}=n_{k,j}` 全部失败；唯一严格成立的“方程”就是 Yukawa 定义本身经 Möbius 反演给出瞬子数。
+4. **严格上界与 Padé 外推**：非负整数 majorant 到 `j+k≤25`（297 条，61 秒），交叉项最大上界 log10：d=16 `50.31`、d=18 `56.89`、d=20 `63.48`、d=25 `79.96`；严格下界仅平凡 ≥1，k=0 恒 540。基于 `j+k≤18` 的 171 项精确数据的 Padé 外推：固定 j 序列稳定——(1,24) log10=`28.6165`、尾数 `4.135`、回测 `1.2×10⁻⁷`，(2,23) `30.6924`，(3,22) `32.5505`，(4,21) `34.2393`，(5,20) `35.7845`；固定 k 仅 k=1 勉强稳定（(24,1) log10≈`30.384`、回测 `2×10⁻⁴`），k≥2 发散。`A=|n|/10^79.96≈10⁻⁵⁰` 不在 `[1,10)`，majorant 上界松约 **50 个数量级**。
+
+5. **三通道交叉锁定**：CH1(HAE)、CH2(DVV `C₁₁₁`)、CH3(DVV `C₁₁₂`) 条件数约 `1.1–1.5`，整数偏差 `10⁻¹¹–10⁻⁹`，CH1↔CH2 最大相对差 `1.444×10⁻⁹`。去掉锁定（自由基）条件数 `3.82×10¹⁶`，系数达 `2.85×10⁸`，秩对齐最大相对跳变 `2.00`。
+
+6. **关系搜索的负面报告**：常系数线性递推、P-递归/D-有限指纹（0/9）、渐近指数律、对称性 `n_{j,k}=n_{k,j}` 全部失败；唯一严格成立的“方程”就是 Yukawa 定义本身经 Möbius 反演给出瞬子数。
 
 ## 验证协议
 
@@ -32,23 +36,24 @@
 | 级别 | 内容 | 结果 |
 |---|---|---|
 | L0 | 代数与截断 | PASS |
-| L1 | 整数性：66/66，`Fraction` 分母全为 1 | PASS |
-| L2 | 文献锚点：9 个全中 | PASS |
+| L1 | 整数性：`y₁₁₁` 172/172、`n` 120/120 `Fraction` 分母全为 1；21 锚点 `Fraction==int`；7 素数 CRT 0 处不一致 | PASS |
+| L2 | 文献锚点：CFKMP Table 7.1 的 21 个全中 | PASS |
 | L3 | 样本外：HAD 误差 `1.09×10⁻¹¹`；自由基外推退化 `5.60×10⁶×` | PASS |
 | L4 | 单一动力学对称性 `n_{j,k}=n_{j,j−k}`（X₁₈ 标记 NOT_IMPLEMENTED） | PASS |
-| L5 | 截断扫描 N=8…14：单调检出、低阶零漂移 | PASS |
+| L5 | 截断扫描：单调检出、低阶零漂移 | PASS |
 | L6 | 负面对照：自由基 `R²≈1` 却有 `10⁷` 伪系数、诱饵特征、75% 跳变 | PASS |
 | L7 | 跨维一致性总判定 | PASS |
 
-**已实现的 7 个维度全部 PASS**，另有 1 项（X₁₈ 单值对称性）显式标为 NOT_IMPLEMENTED 覆盖缺口，不计入 PASS 分子；其中构造性整数证明只有 `Fraction` 分母 `==1`（零浮点），锚定通道的近整数性是数值证据。
+**已实现的 7 个维度全部 PASS**，另有 1 项（X₁₈ 单值对称性）显式标为 NOT_IMPLEMENTED 覆盖缺口，不计入 PASS 分子；其中构造性整数证明只有零浮点 `Fraction` 分母 `==1`（辅以 7 素数 CRT），锚定通道的近整数性是数值证据。
 
 ## 诚实边界
 
 - 低阶真值来自 CFKMP 1994，与前向计算同源；证明的是“本流水线 = 文献/前向计算”，不是文献值的物理正确性。
 - 未做 Coq/Lean 全推导形式化；`T₁–T₄` 系数抄录自 CFKMP 并用 sympy 交叉核验。
 - X₁₈ 的 monodromy 对称性未实现，未伪造 PASS。
-- “38 个新数”是文献空白区的**新枚举**；空白经文献核查，非穷尽性证明。
+- “92 个数”中 84 个交叉数是文献空白区的**新枚举**，8 个是已知 `n_{j,0}=540` 族；空白经文献核查，非穷尽性证明。
 - CH3 与 CH2 同一方程、仅分量不同；真正独立的交叉锁定是 CH1↔CH2。
+- majorant 上界严格但松约 50 个数量级；Padé 外推有回测误差但不是严格界，固定 k 方向 k≥2 发散。
 
 ## 复现
 
@@ -56,34 +61,39 @@
 
 ```bash
 cd zh
-python x18_formal.py          # 镜像映射反演 + Yukawa + 低阶锚点自检
-python x18_discover.py 11     # 推到 j+k<=11，输出 38 个新数
-python x18_exact.py           # Fraction 零浮点整数性证明
-python x18_symbolic_proof.py  # 10 个符号恒等式证明
-python verify_levels.py       # 八级验证，约 25 秒
-python relation_search.py # 关系搜索否定报告（66 个精确瞬子数，输出 JSON/Markdown 证据）
-python portability_check.py # 条件性可移植性定理与三典型模型验证
-python verify_paper_claims.py # 统一核验论文核心结论，输出 PASS/CONDITIONAL/EXTERNAL/FAIL 报告
-python metric_reconstruct2.py # X₈ 度规、曲率、monodromy
-python flux_scan3.py          # KKLT 真空扫描
-python equation_basis.py      # 三通道锚定交叉锁定 + 自由基对照
+python x18_discover.py 15          # 精确推进到 j+k≤15，输出 92 个数
+python x18_fast.py 15              # 精确 Fraction 引擎到 dmax=15（14.3 秒）
+python x18_fast.py 25 --bounds     # 非负整数 majorant 到 j+k≤25（297 条，61 秒）
+python x18_pade.py                 # Padé 外推（基于 j+k≤18 的 171 项精确数据）
+python x18_formal.py               # 镜像映射反演 + Yukawa + 低阶锚点自检
+python x18_exact.py                # Fraction 零浮点整数性证明
+python x18_symbolic_proof.py       # 符号恒等式证明
+python verify_levels.py            # 八级验证，约 25 秒
+python relation_search.py          # 关系搜索否定报告
+python portability_check.py        # 条件性可移植性定理与三典型模型验证
+python verify_paper_claims.py      # 统一核验论文核心结论
+python metric_reconstruct2.py      # X₈ 度规、曲率、monodromy
+python flux_scan3.py               # KKLT 真空扫描
+python equation_basis.py           # 三通道锚定交叉锁定 + 自由基对照
 ```
 
 ## 文件导航
 
 | 路径 | 内容 |
 |---|---|
-| `PAPER_ZH.md` / `PAPER_EN.md` | 论文正文（内容一致，语言不同） |
+| `PAPER.md` / `../en/PAPER.md` | 论文正文（内容一致，语言不同） |
 | `equation_basis.py` | 支柱 I：三种锚定通道、交叉锁定、自由基负面对照 |
 | `x18_formal.py` / `x18_discover.py` / `x18_exact.py` / `x18_symbolic_proof.py` | 支柱 II：形式幂级数、新瞬子数、精确整数性、符号恒等式 |
+| `x18_fast.py` / `x18_pade.py` | 精确与快速引擎、majorant 上界、Padé 外推 |
 | `symbolic_geometry2.py` / `metric_reconstruct2.py` | X₈ 的 HAE 复合基、度规、曲率、对称性 |
 | `cy_periods.py` / `cy_periods2.py` | 单参数 Quintic 与双参数 X₈ 的 PF/Frobenius/镜像映射/Yukawa |
 | `verify_levels.py` | 八级验证套件 |
+| `independence_audit.py` | 证据链独立性与自证性审计 |
 | `flux_*.py` / `finalize_flux.py` | flux 势与 KKLT 真空扫描、有效性判定 |
 | `results/REPORT.md` | 单参数结果报告 |
 | `results2/PAPER.md` | 双参数 JHEP 草稿 |
 | `results2/FLUX_RESULTS.md` | flux 真空与交叉瞬子对照 |
 | `results2/EQUATION_ANCHOR_REPORT.md` | 锚定实验报告 |
-| `results2/x18_new_instantons.json` / `X18_RIGOR.md` | 38 个新数及严格性说明 |
+| `results2/x18_new_instantons.json` / `X18_RIGOR.md` | 新瞬子数及严格性说明 |
 | `results2/verification/` | 八级验证机器证据 |
 | `METHODOLOGY.md` / `DISCOVERY_JOURNEY.md` / `GENERALIZATION_BOUNDARY.md` / `NEW_PHYSICS_STRATEGY.md` | 方法论、发现历程、泛化边界、新物理战略备忘 |
