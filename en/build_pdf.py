@@ -5,7 +5,6 @@ No HTML is involved. Safe to run repeatedly:
 """
 
 import os
-import os
 import re
 import subprocess
 import sys
