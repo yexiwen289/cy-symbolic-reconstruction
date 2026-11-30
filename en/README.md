@@ -60,6 +60,7 @@ python x18_formal.py          # mirror map inversion + Yukawa + low-order anchor
 python x18_discover.py 15     # push to j+k<=15, output 92 new numbers + denominator=1 proof
 python x18_fast.py 15         # modular F_p + CRT independent path
 python x18_fast.py 25 --bounds # rigorous magnitude upper bounds to j+k<=25
+python x18_pade.py             # exact-Fraction Pade extrapolation to j+k=25
 python x18_exact.py           # Fraction zero-floating-point integrality proof
 python x18_symbolic_proof.py  # proofs of 10 symbolic identities
 python verify_levels.py       # eight-level verification, ~25 s
@@ -86,5 +87,6 @@ python equation_basis.py      # three-channel anchoring cross-lock + free-radica
 | `results2/x18_new_instantons.json` / `X18_RIGOR.md` | The 92 new numbers and rigor notes |
 | `results2/X18_OPTIMIZATION_REPORT.md` | Engine optimization and the mathematical wall |
 | `results2/X18_MAGNITUDE_BOUNDS.md` / `x18_bounds.json` | Rigorous magnitude upper bounds through `j+k≤25` |
+| `results2/X18_PADE_EXTRAPOLATION.md` / `x18_pade.py` | Exact-Fraction Pade extrapolation to `j+k=25` |
 | `results2/verification/` | Machine-verifiable evidence for the eight verification levels |
 | `METHODOLOGY.md` / `DISCOVERY_JOURNEY.md` / `GENERALIZATION_BOUNDARY.md` / `NEW_PHYSICS_STRATEGY.md` | Methodology, discovery journey, generalization boundary, new-physics strategy memos |

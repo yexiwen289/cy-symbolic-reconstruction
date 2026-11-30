@@ -114,6 +114,8 @@ Using the optimized formal power-series pipeline of Pillar II, we push instanton
 
 <b>Magnitude-only extension</b>: dropping exact values but keeping a nonnegative integer majorant yields rigorous upper bounds for `|n_{j,k}|` up to `j+k≤25` (297 entries, 61 s). Cross-term maxima grow from `log₁₀≈50.3` at `j+k=16` to `≈80.0` at `j+k=25`; the bounds are about `10¹⁶` looser than the true coefficients. Rigorous lower bounds remain trivial (`|n|≥1` unless nonzeroness is proved), with `n_{j,0}=540` exact. See `results2/X18_MAGNITUDE_BOUNDS.md` and `results2/x18_bounds.json`.
 
+<b>Padé extrapolation</b>: using exact-Fraction data through `j+k≤18` (171 entries), Padé approximants of the fixed-j generating series converge stably: `log₁₀|n_{1,24}| = 28.6165`, `log₁₀|n_{2,23}| = 30.6924`, `log₁₀|n_{3,22}| = 32.5505`, with M=3…7 spread below 0.08 and one-step backtest errors ~10⁻⁷. Fixed-k sequences are stable only for k=1 (`(24,1)`: log₁₀≈30.38, backtest 2×10⁻⁴); k≥2 diverges. The normalized coefficient `A=|n|/10^79.96` is therefore ≈10⁻⁵⁰, not in [1,10): the majorant upper bound is ~50 orders looser than the extrapolated magnitude. See `results2/X18_PADE_EXTRAPOLATION.md`.
+
 <b>Positioning statement</b>: these are a <b>new enumeration</b> — the geometry and method are known, and the j+k≥8 numbers are outside published tables, given here for the first time by our independent computation. They are <b>not new physics</b>. Any researcher with the same mirror-symmetry tools could in principle recompute them; the value of this work lies in delivering validated concrete numbers and a reproducible, portable pipeline.
 
 # 5　Result III: the anchoring equation is not unique to HAE — three-channel cross-locking
