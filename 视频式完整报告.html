@@ -21,6 +21,8 @@ h1{font-size:46px;line-height:1.16;margin:0 0 18px;font-weight:500;letter-spacin
 h1.sm{font-size:38px}
 p{font-size:18px;line-height:1.65;color:var(--dim);margin:0 0 12px}
 .amber{color:var(--amber)}.coral{color:var(--coral)}.jade{color:var(--jade)}.blue{color:var(--blue)}
+.reveal{opacity:0;transform:translateY(15px);transition:opacity .42s ease,transform .42s ease}
+.reveal.in{opacity:1;transform:none}
 .box{border:1px solid var(--line);background:#16161B;padding:18px 20px}
 .box .lab{font-size:12px;color:var(--faint);letter-spacing:.12em;margin-bottom:10px}
 .box .big{font-size:20px;line-height:1.5}
@@ -36,7 +38,7 @@ th{font-size:12px;color:var(--faint);letter-spacing:.08em;font-weight:400}
 td b{color:var(--paper);font-weight:400}
 .bars{display:flex;align-items:flex-end;gap:12px;height:190px;margin-top:16px;border-bottom:1px solid var(--line)}
 .bars .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.bars .col .b{width:100%;background:#4A1B0C;border:1px solid var(--coral);border-bottom:none}
+.bars .col .b{width:100%;background:#4A1B0C;border:1px solid var(--coral);border-bottom:none;transform-origin:bottom;transition:transform .5s ease}
 .bars-lab{display:flex;gap:12px;margin-top:7px}.bars-lab div{flex:1;text-align:center;font-size:13px;color:var(--dim)}
 .certs{display:flex;gap:16px;margin-top:20px}.certs .c{flex:1;border:1px solid var(--line);background:#16161B;padding:15px 17px}
 .certs .c .tag{font-family:Consolas,monospace;font-size:11px;color:var(--amber);letter-spacing:.1em;margin-bottom:9px}
@@ -60,7 +62,7 @@ input[type=range]{flex:1;accent-color:var(--amber)}
 </head>
 <body>
 <div id="stage">
-  <div class="top"><span>视频式完整报告 · CY 符号重建</span><span><b id="sceneNo">01</b> / 12</span></div>
+  <div class="top"><span>视频式完整报告 · X18 瞬子数推进</span><span><b id="sceneNo">01</b> / 12</span></div>
   <div class="rule"></div>
 
   <section class="scene active" data-s="0" data-e="8"><div class="content">
@@ -131,7 +133,7 @@ input[type=range]{flex:1;accent-color:var(--amber)}
     <table>
       <tr><th>路径</th><th>结论</th></tr>
       <tr><td><b>稀疏截断 + Newton invp</b></td><td>常数优化；乘法次数 O(N) → O(log N)</td></tr>
-      <tr><td><b>F_p + 7 素数 CRT</b></td><td>约 3× 常数加速；独立交叉验证</td></tr>
+      <tr><td><b>F_p + 7 素数 CRT</b></td><td>约 3× 常数加速；单素数 N=18 约 4.6s；独立交叉验证</td></tr>
       <tr><td><b>P-recursive 递推</b></td><td class="coral">未找到；0/9 外样本失败</td></tr>
       <tr><td><b>Yukawa 局部系数提取</b></td><td class="coral">无捷径；w(q) 全局耦合</td></tr>
     </table>
@@ -171,7 +173,14 @@ input[type=range]{flex:1;accent-color:var(--amber)}
     <h1 class="sm">A 不在 [1,10)。</h1>
     <p>用户设定的归一化：|n| = A × 10^79.96。<br>Padé 给出的 A 约为 10⁻⁵⁰。</p>
     <div class="split"><div class="box"><div class="lab">为什么</div><div class="big">10^79.96 是 majorant 上界<br>不是紧的渐近主项</div></div><div class="box"><div class="lab">差多少</div><div class="big coral">约 50 个数量级<br>上界远松于真实量级</div></div></div>
-    <p style="margin-top:22px">若要 A∈[1,10) 的紧常数，需要解析奇点/鞍点输入，不能靠拟合 majorant。</p>
+    <table style="margin-top:16px">
+      <tr><th>点</th><th>严格上界 log₁₀|n|</th><th>Padé 估计 log₁₀|n|</th><th>尾数</th><th>回测误差</th></tr>
+      <tr><td><b>(1,24)</b></td><td>79.96（j+k=25 统一上界）</td><td>28.6165</td><td>4.135</td><td>1.2e−7</td></tr>
+      <tr><td><b>(2,23)</b></td><td>79.96</td><td>30.6924</td><td>4.925</td><td>1.0e−7</td></tr>
+      <tr><td><b>(3,22)</b></td><td>79.96</td><td>32.5505</td><td>3.552</td><td>8.2e−8</td></tr>
+      <tr><td><b>(24,1)</b></td><td>79.96</td><td>30.384</td><td>2.421</td><td>2.0e−4</td></tr>
+    </table>
+    <p style="margin-top:14px">若要 A∈[1,10) 的紧常数，需要解析奇点/鞍点输入，不能靠拟合 majorant。</p>
   </div></section>
 
   <section class="scene" data-s="80" data-e="88"><div class="content">
@@ -202,13 +211,19 @@ input[type=range]{flex:1;accent-color:var(--amber)}
 </div>
 <script>
 const scenes=[...document.querySelectorAll('.scene')],dots=document.getElementById('dots'),scrub=document.getElementById('scrub'),clock=document.getElementById('clock'),no=document.getElementById('sceneNo');
-scenes.forEach((_,i)=>{let d=document.createElement('i');d.onclick=()=>{t=scenes[i].dataset.s;draw()};dots.appendChild(d)});
+scenes.forEach((_,i)=>{let d=document.createElement('i');d.onclick=()=>{t=+scenes[i].dataset.s+0.02;draw()};dots.appendChild(d)});
+/* 自动为每幕的子元素赋予错峰出现时间，保留逐项 reveal 动效 */
+scenes.forEach(s=>{[...s.querySelectorAll('.kicker,h1,p,.split,.box,.metrics,table,.bars,.bars-lab,.certs,.tl,.box')].forEach((el,i)=>{el.classList.add('reveal');el.dataset.at=(i*0.42).toFixed(2)})});
 let t=0,playing=false,last=performance.now();
 function fmt(x){let s=Math.floor(x);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function draw(){
   scrub.value=t;
   let idx=scenes.findIndex(s=>+s.dataset.s<=t&&t<+s.dataset.e);if(idx<0)idx=scenes.length-1;
-  scenes.forEach((s,i)=>s.classList.toggle('active',i===idx));
+  scenes.forEach((s,i)=>{
+    s.classList.toggle('active',i===idx);if(i!==idx)return;
+    [...s.querySelectorAll('.reveal')].forEach(el=>el.classList.toggle('in',t>=+s.dataset.s+parseFloat(el.dataset.at||0)));
+    if(i===4){[...s.querySelectorAll('.bars .b')].forEach((b,j)=>b.style.transform='scaleY('+(t>=+s.dataset.s+1.0+j*0.16?1:0)+')')}
+  });
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));
   no.textContent=String(idx+1).padStart(2,'0');clock.textContent=fmt(t)+' / 01:36';
 }
