@@ -1,4 +1,4 @@
-# Composite-Basis Anchoring:<br/>Reconstructing Calabi–Yau Moduli from Picard–Fuchs Data, New Instanton Numbers, and Verifiability Boundaries
+# Composite-Basis Anchoring: Reconstructing Calabi–Yau Moduli from Picard–Fuchs Data, New Instanton Numbers, and Verifiability Boundaries
 
 *Methodology, results, and the boundaries of what is verified*
 
@@ -28,7 +28,9 @@ The holomorphic anomaly equation fixes the exact coefficient ratios within each 
 
 $$\Phi_{d_1,d_2}=\frac{1}{2\pi^3}\mathrm{Re\,Li}_3(Q)+\frac{1}{\pi^2}\big(u_R\,\mathrm{Im\,Li}_2(Q)+u_I\,\mathrm{Re\,Li}_2(Q)\big),$$
 
-with `Q=q₁^{d₁}q₂^{d₂}=e^{2πiu}`, `u=d₁t₁+d₂t₂`. The regression target becomes sparse recovery of **integers** `n_{d₁,d₂}` from the composite basis. Three anchoring equations were tested: CH1 HAE/prepotential, CH2/CH3 Yukawa holomorphy + DVV (`C₁₁₁`, `C₁₁₂`), and CH0 free basis. The two locked channels independently recover the same GV integers; the free control has condition number `3.8×10¹⁶` and a 184% coefficient jump under resampling. Cross-locking on six shared coefficients gives maximum relative difference `1.36×10⁻⁹`. ![Figure 6. Three anchored channels vs free basis.](../paper_images/fig6.png) The X₈ reconstruction (`n₀₁=4`, `n₁₀=n₁₁=640`, `n₂₀=10032`, `n₂₁=72224`, `n₃₀=288384`) agrees with CFKMP Table 8.1; the large-volume `e^(−K)` contains cross polylogarithms and the axionic combination forced by special geometry. The KKLT application finds stable AdS₄ vacua and shows cross instantons raising the potential by ~3 orders of magnitude; this is a rediscovery of KKLT-type vacua, not new physics.
+with `Q=q₁^{d₁}q₂^{d₂}=e^{2πiu}`, `u=d₁t₁+d₂t₂`. The regression target becomes sparse recovery of **integers** `n_{d₁,d₂}` from the composite basis. Three anchoring equations were tested: CH1 HAE/prepotential, CH2/CH3 Yukawa holomorphy + DVV (`C₁₁₁`, `C₁₁₂`), and CH0 free basis. The two locked channels independently recover the same GV integers; the free control has condition number `3.8×10¹⁶` and a 184% coefficient jump under resampling. Cross-locking on six shared coefficients gives maximum relative difference `1.36×10⁻⁹`.
+
+![Figure 6. Three anchored channels versus the free basis.](../paper_images/fig6.png) The X₈ reconstruction (`n₀₁=4`, `n₁₀=n₁₁=640`, `n₂₀=10032`, `n₂₁=72224`, `n₃₀=288384`) agrees with CFKMP Table 8.1; the large-volume `e^(−K)` contains cross polylogarithms and the axionic combination forced by special geometry. The KKLT application finds stable AdS₄ vacua and shows cross instantons raising the potential by ~3 orders of magnitude; this is a rediscovery of KKLT-type vacua, not new physics.
 
 ## 2.2　Fully formal power-series pipeline
 
@@ -41,8 +43,6 @@ Fixed-point iteration inverts to `w(q)`. The Yukawa coupling contains fractional
 $$n_{j,k}=\frac{1}{j^3}\sum_{m\mid\gcd(j,k)}\mu(m)\,c_{j/m,k/m},\qquad c_{a,b}=[q_1^a q_2^b](y_{111}-9).$$
 
 This representation change eliminates convergence radii, complex branches, and precision loss; a conditional portability theorem (A1–A4) covers GKZ models with nonzero base-period constant, invertible mirror map, nonzero Yukawa denominator at the origin, and Lambert integer expansion.
-
-![Figure 1. Two-dimensional profiles of e^(−K), metric and scalar curvature.](../paper_images/fig1.png)
 
 # 3　Result I: 92 new instanton numbers of X₁₈
 
@@ -112,13 +112,15 @@ Fixed-j sequences converge across `M=3…7` (spread <0.08 in `log₁₀` for j=1
 
 # 7　Verification protocol and negative reports
 
+![Figure 1. Two-dimensional profiles of e^(−K), metric and scalar curvature.](../paper_images/fig1.png)
+
 An eight-level protocol is maintained; L4 (X18 monodromy) remains explicitly `NOT_IMPLEMENTED` and is excluded from the pass numerator.
 
 ![Figure 2. Integrality-deviation histograms.](../paper_images/fig2.png)
 
-![Figure 3. HAD-SR vs free-basis SR.](../paper_images/fig3.png)
+![Figure 3. HAD-SR versus free-basis SR.](../paper_images/fig3.png)
 
-![Figure 4. In-sample vs out-of-sample residuals.](../paper_images/fig4.png)
+![Figure 4. In-sample versus out-of-sample residuals.](../paper_images/fig4.png)
 
 ![Figure 5. Convergence scan.](../paper_images/fig5.png) Constructive integrality comes only from Fraction denominator==1; the anchored-channel integrality deviations of `10⁻⁹–10⁻¹¹` are numerical near-integrality. The relation search is a negative report: constant-coefficient recurrences, P-recursive fingerprints up to `r=3,d=3`, asymptotic exponential laws, and the symmetry `n_{j,k}=n_{k,j}` all fail out of sample. The only strictly valid “equation” is the Lambert/Möbius definition itself. Delivering a rigorous “no” under the expectation of a breakthrough is part of the result.
 
