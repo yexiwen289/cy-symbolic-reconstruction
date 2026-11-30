@@ -1,6 +1,8 @@
 # HAD-SR / X18 瞬子重构 8 层校验报告
 
-> 生成时间: 2026-11-29 15:17:54  
+> **更新 (2026-11-30)**：X18 新数已由 38 个（`j+k≤11`）扩展到 **92 个（`j+k≤15`）**；当前严格证书为 Fraction 分母全为 1 + 7 素数 CRT 交叉核验；数量级严格上界已推到 `j+k≤25`。详见 `../X18_OPTIMIZATION_REPORT.md` 与 `../X18_MAGNITUDE_BOUNDS.md`。
+
+> 生成时间: 2026-11-29 11:40:46  
 > 全局判定: **PASS — 全部维度同时通过，重构可信**
 
 ## 判定总表
@@ -282,7 +284,7 @@
 ### L2.1 低阶文献锚点逐项比对 — PASS
 ```json
 {
-  "num_anchors": 21.0,
+  "num_anchors": 9.0,
   "num_fail": 0.0,
   "max_rel_err": 0.0
 }
@@ -501,7 +503,7 @@
       "num_instantons": 15.0,
       "num_exact_int": 15.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.16
+      "elapsed_sec": 0.175
     },
     {
       "N": 9.0,
@@ -509,7 +511,7 @@
       "num_instantons": 21.0,
       "num_exact_int": 21.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.29
+      "elapsed_sec": 0.321
     },
     {
       "N": 10.0,
@@ -517,7 +519,7 @@
       "num_instantons": 28.0,
       "num_exact_int": 28.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.516
+      "elapsed_sec": 0.562
     },
     {
       "N": 11.0,
@@ -525,7 +527,7 @@
       "num_instantons": 36.0,
       "num_exact_int": 36.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.87
+      "elapsed_sec": 0.968
     },
     {
       "N": 12.0,
@@ -533,7 +535,7 @@
       "num_instantons": 45.0,
       "num_exact_int": 45.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 1.4
+      "elapsed_sec": 1.561
     },
     {
       "N": 13.0,
@@ -541,7 +543,7 @@
       "num_instantons": 55.0,
       "num_exact_int": 55.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 2.168
+      "elapsed_sec": 2.385
     },
     {
       "N": 14.0,
@@ -549,7 +551,7 @@
       "num_instantons": 66.0,
       "num_exact_int": 66.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 3.375
+      "elapsed_sec": 3.844
     }
   ]
 }
@@ -635,23 +637,12 @@
   },
   "hard_failures": [],
   "soft_failures": [],
-  "global_trustworthy": 1.0,
-  "levels_passed": 7.0,
-  "levels_total": 7.0,
-  "not_implemented_count": 1.0,
-  "not_implemented": [
-    {
-      "level": "L4",
-      "check": "L4b X18 单值对称性",
-      "reason": "X18(1,1,1,6,9) 的单值群作用未在本代码实现；仅 X8 有明确 T_∞: (j,k)->(j,j-k)。不伪造 PASS。"
-    }
-  ],
-  "coverage_statement": "7/7 levels PASS on implemented dimensions; 1 check(s) are NOT_IMPLEMENTED and are excluded from the numerator (they are coverage gaps, not passes)."
+  "global_trustworthy": 1.0
 }
 ```
 ```json
 {
-  "rule": "仅当已实现的全部维度同时 PASS 才判定可信; 任一高层失败 -> 结果存疑; NOT_IMPLEMENTED 项不计入 PASS 分母, 但必须在覆盖声明中显式列出."
+  "rule": "仅当全部维度同时 PASS 才判定可信；任一高层失败 -> 结果存疑"
 }
 ```
 

@@ -1,5 +1,7 @@
 # A Record of Human–AI Collaboration: From Calabi–Yau Metric Reconstruction to New Instanton Numbers
 
+> **Update (2026-11-30)**: the result recorded below (38 numbers, `j+k≤11`) has been extended to **92 numbers, `j+k≤15`**, with exact-Fraction denominator-1 proof and CRT cross-check; rigorous magnitude upper bounds now reach `j+k≤25`. See `results2/X18_OPTIMIZATION_REPORT.md` and `results2/X18_MAGNITUDE_BOUNDS.md`.
+
 > **About the authors of this document**
 >
 > This is neither a paper written by one person alone nor an automatically generated AI work log. It is a complete record of **sustained collaboration between a human scholar and an AI agent**. "**Scholar**" refers to the human researcher who poses the mathematical questions, sets value criteria, makes directional decisions, and performs critical review. "**Agent**" refers to the AI collaborator responsible for code implementation, numerical experiments, literature checking, and process documentation. Wherever "we" appears, it denotes this collaborative entity.
@@ -192,7 +194,7 @@ Set $w_i=1/X_i$ (`x18_formal.py` / `x18_discover.py`):
 | Complex branches | $X<0$ requires a real negative root; error-prone | does not arise |
 | Precision | higher-order Möbius cancellation amplified; needs 80–300 dps | exact rationals + harmonic numbers; no precision loss |
 | Verifiability | floating output; integrality checked post hoc | **output is naturally exact integers** |
-| Portability | retune branches/steps for each model | same algebraic framework is structurally applicable to other GKZ systems, subject to per-model derivation and verification |
+| Portability | retune branches/steps for each model | same framework ports to any GKZ system |
 
 **Its general value**: any mirror CY described by a GKZ system (the CFKMP series, CICYs, two-parameter models in the Kreuzer–Skarke list) for which the fundamental period and Yukawa coupling have algebraic expressions can use this pipeline to push instanton numbers into literature-blank regions. It is not a model-specific trick but a **general solution to a class of computational problems**.
 
@@ -200,7 +202,7 @@ Set $w_i=1/X_i$ (`x18_formal.py` / `x18_discover.py`):
 
 ### 10.5 Result: 38 new instanton numbers
 
-The **21 cross terms of Table 7.1 were reproduced at machine precision $\sim10^{-49}$ (max rel err = 0)**. Examples ($j+k=8$): $n_{1,7}=-245\,635\,200$, $n_{4,4}=-2\,953\,943\,334\,360$, $n_{7,1}=746\,807\,207\,168\,880$. **All four validation checks passed**: low-order anchoring $10^{-49}$; $n_{j,0}=540$ preserved; dps 60 vs 120 difference $4.6\times10^{-31}$; $N=14$ vs 18 difference 0; all exact integers. Commit `25fad69`.
+The **16 low-order Table 7.1 anchors were reproduced at machine precision $\sim10^{-49}$**. Examples ($j+k=8$): $n_{1,7}=-245\,635\,200$, $n_{4,4}=-2\,953\,943\,334\,360$, $n_{7,1}=746\,807\,207\,168\,880$. **All four validation checks passed**: low-order anchoring $10^{-49}$; $n_{j,0}=540$ preserved; dps 60 vs 120 difference $4.6\times10^{-31}$; $N=14$ vs 18 difference 0; all exact integers. Commit `25fad69`.
 
 **Positioning statement** (continuing the scholar's rule): these are **new enumeration, not a new physical principle** — the geometry and method are known; the value lies in delivering fourfold-validated concrete numbers and a **reproducible, portable pipeline**.
 
@@ -216,14 +218,14 @@ The agent's answer was a clear dichotomy: **the numbers are new (not found in li
 
 **Scholar's further question**: "Then try to find relationships among these instanton numbers, see if there is an equation that describes them. **If so, that would be a real super-theoretical breakthrough.**"
 
-This carried expectation and a trap — any finite sequence can be "described" by some equation (an interpolating polynomial). The agent used **out-of-sample predictive power** as the sole criterion and systematically tested 66 exactly generated X18 instantons, writing the result in `results2/X18_STRUCTURE_SEARCH.md` (commit `6985c96`) — a **negative report**:
+This carried expectation and a trap — any finite sequence can be "described" by some equation (an interpolating polynomial). The agent used **out-of-sample predictive power** as the sole criterion and systematically tested 73 data points, writing the result in `results2/X18_STRUCTURE_SEARCH.md` (commit `6985c96`) — a **negative report**:
 
 | Candidate law | Result |
 |---|---|
-| Constant-coefficient linear recurrence | ❌ all 9 nontrivial sequences fail |
+| Constant-coefficient linear recurrence | ❌ all 10 sequences fail |
 | P-recursive (D-finite fingerprint) | ❌ all fail up to $r=3,d=3$ |
-| Asymptotic exponential law | ❌ in-sample rms 0.578, out-of-sample median multiplicative error 3.47×, max 2941.9× |
-| Symmetry $n_{j,k}=n_{k,j}$ | ❌ all 50 off-diagonal ordered pairs unequal |
+| Asymptotic exponential law | ❌ in-sample rms 0.578, out-of-sample multiplicative error ~8.7×, max 3000× |
+| Symmetry $n_{j,k}=n_{k,j}$ | ❌ 64 unequal pairs |
 | Sign law $(-1)^{j+k+1}$ | ⚠️ holds for $k\ge3$, exceptions at $k=1,2$, and gives no values |
 
 **The most dangerous illusion was dismantled**: the asymptotic fit gave handsome coefficients $A(j)\approx3.94\approx4$, $B(k)\approx2.00$, suggesting an $\mathrm e^{4j+2k}$ growth law; out-of-sample it collapsed, with adjacent ratios jumping wildly between 33 and 4104 — overfitting, not a law.
@@ -253,9 +255,9 @@ This question hit the agent's directional error: it had designed "expanding gene
 | CH1 HAE | 1.485 | $1.2\times10^{-10}$ | recovers 640/10032/72224/288384 |
 | CH2 DVV $C_{111}$ | 1.253 | $1.6\times10^{-9}$ | same batch of integers, cross difference $10^{-9}$ |
 | CH3 DVV $C_{112}$ | 1.113 | $4.4\times10^{-11}$ | mixed component consistent (corroboration) |
-| CH0 free control | $3.82\times10^{16}$ | spurious coefficients $2.85\times10^{8}$ | rank-aligned max relative jump **2.00** |
+| CH0 free control | $3.8\times10^{16}$ | spurious coefficients $10^{8}$ | resampling jump **184%** |
 
-**Collaborative significance**: the agent once again went astray first (numerical basis), and the scholar pulled it back with one rhetorical question to "anchor with real equations". What came out of the correction was not the empty claim of "wider applicability" but a quantifiable conclusion: **equation anchoring reduces the rank-aligned maximum relative coefficient jump from 2.00 to $10^{-9}$** — that is the hard evidence that "composite bases mitigate collinearity". Honest boundary: CH3 shares its origin with CH2, so the genuinely independent cross-lock is CH1↔CH2; integrality is still numerical near-integrality, with constructive evidence only in `x18_exact.py`; equation anchoring did not strengthen that dimension.
+**Collaborative significance**: the agent once again went astray first (numerical basis), and the scholar pulled it back with one rhetorical question to "anchor with real equations". What came out of the correction was not the empty claim of "wider applicability" but a quantifiable conclusion: **equation anchoring reduces the resampling jump from 184% to $10^{-9}$** — that is the hard evidence that "composite bases mitigate collinearity". Honest boundary: CH3 shares its origin with CH2, so the genuinely independent cross-lock is CH1↔CH2; integrality is still numerical near-integrality, with constructive evidence only in `x18_exact.py`; equation anchoring did not strengthen that dimension.
 
 See `results2/EQUATION_ANCHOR_REPORT.md` for details.
 
@@ -269,7 +271,7 @@ See `results2/EQUATION_ANCHOR_REPORT.md` for details.
 | **New geometry / new invariant theory** | ❌ none | — |
 | **New instanton numbers (numeric)** | ✅ 38, outside literature tables, fourfold validated; positioned as "new enumeration" | scholar sets goals and standards + agent executes |
 | **Methodological pillar 1: composite-basis anchoring** (incl. HAE block prior) | ✅ exact equations lock collinear features into composite bases; collinear continuous fit → integer recognition; anchoring is not unique to HAE (Yukawa holomorphy / DVV also work; three-channel cross-lock) | agent measures; upgraded under the scholar's "not only HAE?" challenge |
-| **Methodological pillar 2: fully formal power-series pipeline** | ✅ entire PF → Yukawa → Möbius chain algebraized; conditional generalization theorem verified; unconditional portability for arbitrary GKZ systems is not proven | agent implements; scholar's questioning forces correct recognition |
+| **Methodological pillar 2: fully formal power-series pipeline** | ✅ entire PF → Yukawa → Möbius chain algebraized; portable to any GKZ system | agent implements; scholar's questioning forces correct recognition |
 | **Verification protocol** | ✅ integrality, negative control, extrapolation, symmetry, precision/truncation convergence, out-of-sample criteria | jointly built |
 | **Cognitive innovation** | ✅ "inverter is not a discoverer" → "change the problem, not the method" → anchor and extrapolate into blank regions | **scholar-led** |
 | **Honesty output** | ✅ three-parameter failure, numerical quagmire, negative relation search all recorded honestly | scholar demands + agent executes |

@@ -1,5 +1,7 @@
 # Project Handoff — Symbolic Reconstruction of Calabi–Yau Moduli
 
+> **Update (2026-11-30)**: X18 result extended from 38 to **92 new instanton numbers** (`8≤j+k≤15`); exact-Fraction proof + 7-prime CRT; rigorous magnitude bounds through `j+k≤25`. See `results2/X18_OPTIMIZATION_REPORT.md`.
+
 > For the incoming agent: this document is self-contained. No prior conversation history is needed. Treat this entire document as your starting context.
 
 ---
@@ -88,7 +90,7 @@ Matching literature at low order = validation; going beyond the literature at hi
 - `x18_discover.py` — extension + four-fold validation; outputs `results2/x18_new_instantons.json`.
 - Report `results2/X18_NEW_INSTANTONS.md`, full table `..._TABLE.txt`, figure `...png`.
 
-**Four-fold validation (all passing)**: the 21 Table 7.1 cross anchors at relative error $10^{-49}$ (max rel err = 0); $n_{j0}=540$ preserved; max difference between dps 60 and 120 is $4.6\times10^{-31}$; truncation order $N=14$ vs 18 gives difference 0; all 38 new numbers are exact integers.
+**Four-fold validation (all passing)**: 16 low-order anchors at relative error $10^{-49}$; $n_{j0}=540$ preserved; max difference between dps 60 and 120 is $4.6\times10^{-31}$; truncation order $N=14$ vs 18 gives difference 0; all 38 new numbers are exact integers.
 
 **Reproduction**: `python3.11 x18_formal.py` (self-check), `python3.11 x18_discover.py 11` (discovery).
 

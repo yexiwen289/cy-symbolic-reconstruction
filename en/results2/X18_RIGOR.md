@@ -1,5 +1,7 @@
 # Rigor report on the X18 instanton-number pipeline: what is proved and what is not
 
+> **Update (2026-11-30)**: the strict Fraction layer now covers **92 new numbers** (`8≤j+k≤15`), with 172/172 Yukawa coefficients and 120/120 instanton numbers having denominator 1; an independent 7-prime CRT cross-check has 0 mismatches. Rigorous magnitude upper bounds reach `j+k≤25`. See `X18_OPTIMIZATION_REPORT.md` and `X18_MAGNITUDE_BOUNDS.md`.
+
 > User challenge: the previously so-called "fourfold verification" (dps convergence, near-integrality, anchors, symmetry) was all **floating-point numerical evidence**, constituting neither a mathematical proof nor machine-checkable verification. This report responds to that challenge by upgrading verification to two strict layers and **explicitly delineating the boundary between what is proved and what is not**.
 
 ## 0. Summary of conclusions

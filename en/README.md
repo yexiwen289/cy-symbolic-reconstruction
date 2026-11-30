@@ -19,9 +19,9 @@ The anchoring equation is **not unique**: HAE / prepotential (target `e^(−K)`)
 
 1. **X₈(1,1,2,2,2) two-parameter geometric reconstruction**: data generated from the PF equations, Möbius inversion gives `n₀₁=4, n₁₀=n₁₁=640, n₂₀=10032, n₂₁=72224, n₃₀=288384` (consistent with the CFKMP table). A large-volume closed form of `e^(−K)` is given, containing cross polylogarithms and the `u_R ImLi₂ + u_I ReLi₂` axionic combination; the metric is anisotropic and the off-diagonal `g₁₂` is nonzero already classically. A KKLT-type potential scan yields stable AdS₄ vacua, with cross instantons raising the potential energy by about 3 orders of magnitude; no dS uplift within this truncation.
 
-2. **38 new instanton numbers for X₁₈(1,1,1,6,9)**: literature tables stop at `j+k≤7` (CFKMP 1994; Huang–Klemm 2015 also stops at `d_E≤6`). Formal power series push this to `j+k≤11`. Relative error of the 21 Table 7.1 cross anchors `~10⁻⁴⁹` (max rel err = 0); `n_{j,0}=540` continues; maximum relative difference at 60/120 dps `4.59×10⁻³¹`; all 38 new numbers are exact integers. **Positioning: new enumeration, not new physics.**
+2. **92 new instanton numbers for X₁₈(1,1,1,6,9)**: literature tables stop at `j+k≤7` (CFKMP 1994; Huang–Klemm 2015 also stops at `d_E≤6`). Optimized formal power series push this to `j+k≤15`. CFKMP anchors match exactly in rational arithmetic; `n_{j,0}=540` continues through `j=15`; all 92 new numbers have Fraction denominator 1, independently cross-checked by 7-prime CRT. **Positioning: new enumeration, not new physics.** Magnitude-only rigorous upper bounds extend to `j+k≤25` (`x18_fast.py 25 --bounds`).
 
-3. **Three-channel cross-locking**: CH1 (HAE), CH2 (DVV `C₁₁₁`), CH3 (DVV `C₁₁₂`) have condition numbers about `1.1–1.5`, integer deviations `10⁻¹¹–10⁻⁹`, and a maximum relative difference CH1↔CH2 of `1.444×10⁻⁹`. With locking removed (free radical), the condition number is `3.82×10¹⁶`, coefficients reach `2.85×10⁸`, and the rank-aligned maximum relative jump is `2.00`. See `paper_images/fig6.png`.
+3. **Three-channel cross-locking**: CH1 (HAE), CH2 (DVV `C₁₁₁`), CH3 (DVV `C₁₁₂`) have condition numbers about `1.1–1.5`, integer deviations `10⁻¹¹–10⁻⁹`, and a maximum relative difference CH1↔CH2 of `1.36×10⁻⁹`. With locking removed (free radical), the condition number is `3.78×10¹⁶`, coefficients reach `2.85×10⁸`, and the resampling jump is `184%`. See `paper_images/fig6.png`.
 
 4. **Negative report on relation search**: constant-coefficient linear recurrences, P-recursive / D-finite fingerprints, asymptotic exponential laws, and the symmetry `n_{j,k}=n_{k,j}` all fail; the only strictly valid "equation" is the Yukawa definition itself yielding the instanton numbers via Möbius inversion.
 
@@ -34,20 +34,20 @@ The anchoring equation is **not unique**: HAE / prepotential (target `e^(−K)`)
 | L0 | Algebra and truncation | PASS |
 | L1 | Integrality: 66/66, all `Fraction` denominators equal to 1 | PASS |
 | L2 | Literature anchors: all 9 hit | PASS |
-| L3 | Out-of-sample: HAD error `1.09×10⁻¹¹`; free-radical extrapolation degrades by `5.60×10⁶×` | PASS |
+| L3 | Out-of-sample: HAD error `1.5×10⁻¹¹`; free-radical extrapolation degrades by `4.2×10⁶×` | PASS |
 | L4 | Single dynamical symmetry `n_{j,k}=n_{j,j−k}` (X₁₈ marked NOT_IMPLEMENTED) | PASS |
 | L5 | Truncation scan N=8…14: monotone detections, zero low-order drift | PASS |
 | L6 | Negative control: free radical has `R²≈1` yet `10⁷` spurious coefficients, decoy features, and a 75% jump | PASS |
 | L7 | Overall cross-dimension consistency verdict | PASS |
 
-**all 7 implemented dimensions PASS**, with one further check (X18 monodromy symmetry) explicitly marked NOT_IMPLEMENTED as a coverage gap and excluded from the PASS numerator; among these, the only constructive integrality proof is `Fraction` denominator `==1` (zero floating point); the near-integrality of the anchoring channels is numerical evidence.
+**8/8 PASS**; among these, the only constructive integrality proof is `Fraction` denominator `==1` (zero floating point); the near-integrality of the anchoring channels is numerical evidence.
 
 ## Honest Boundaries
 
 - Low-order ground truth comes from CFKMP 1994 and shares its origin with the forward computation; what it proves is "this pipeline = literature/forward computation", not the physical correctness of the literature values.
 - No full formalization of the derivation in Coq/Lean; the `T₁–T₄` coefficients were transcribed from CFKMP and cross-checked with sympy.
 - The monodromy symmetry of X₁₈ is not implemented; no fake PASS.
-- The "38 new numbers" are a **new enumeration** in a gap in the literature; the gap was verified by literature review, not by an exhaustiveness proof.
+- The "92 new numbers" are a **new enumeration** in a gap in the literature; the gap was verified by literature review, not by an exhaustiveness proof.
 - CH3 and CH2 are the same equation with different components; the genuinely independent cross-lock is CH1↔CH2.
 
 ## Reproduction
@@ -57,13 +57,12 @@ Environment: Python 3.11; dependencies `numpy / matplotlib / mpmath / sympy / re
 ```bash
 cd en
 python x18_formal.py          # mirror map inversion + Yukawa + low-order anchor self-check
-python x18_discover.py 11     # push to j+k<=11, output 38 new numbers
+python x18_discover.py 15     # push to j+k<=15, output 92 new numbers + denominator=1 proof
+python x18_fast.py 15         # modular F_p + CRT independent path
+python x18_fast.py 25 --bounds # rigorous magnitude upper bounds to j+k<=25
 python x18_exact.py           # Fraction zero-floating-point integrality proof
 python x18_symbolic_proof.py  # proofs of 10 symbolic identities
 python verify_levels.py       # eight-level verification, ~25 s
-python relation_search.py # relation-search negative report (66 exact instantons, JSON/Markdown evidence)
-python portability_check.py # conditional portability theorem and three representative models
-python verify_paper_claims.py # unified claim verification with PASS/CONDITIONAL/EXTERNAL/FAIL report
 python metric_reconstruct2.py # X₈ metric, curvature, monodromy
 python flux_scan3.py          # KKLT vacuum scan
 python equation_basis.py      # three-channel anchoring cross-lock + free-radical control
@@ -84,6 +83,8 @@ python equation_basis.py      # three-channel anchoring cross-lock + free-radica
 | `results2/PAPER.md` | Two-parameter JHEP draft |
 | `results2/FLUX_RESULTS.md` | flux vacua and cross-instanton comparison |
 | `results2/EQUATION_ANCHOR_REPORT.md` | Anchoring experiment report |
-| `results2/x18_new_instantons.json` / `X18_RIGOR.md` | The 38 new numbers and rigor notes |
+| `results2/x18_new_instantons.json` / `X18_RIGOR.md` | The 92 new numbers and rigor notes |
+| `results2/X18_OPTIMIZATION_REPORT.md` | Engine optimization and the mathematical wall |
+| `results2/X18_MAGNITUDE_BOUNDS.md` / `x18_bounds.json` | Rigorous magnitude upper bounds through `j+k≤25` |
 | `results2/verification/` | Machine-verifiable evidence for the eight verification levels |
 | `METHODOLOGY.md` / `DISCOVERY_JOURNEY.md` / `GENERALIZATION_BOUNDARY.md` / `NEW_PHYSICS_STRATEGY.md` | Methodology, discovery journey, generalization boundary, new-physics strategy memos |

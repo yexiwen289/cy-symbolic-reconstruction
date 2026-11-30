@@ -1,0 +1,10 @@
+{
+  "N": 18,
+  "primes": 7,
+  "modulus_digits": 64,
+  "majorant_digits": 62,
+  "crt_certified": true,
+  "mismatches": 0,
+  "elapsed": 89.7,
+  "majorant_log10": 61.93
+}
