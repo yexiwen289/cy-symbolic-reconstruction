@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大白话 · X18 瞬子数推到 15</title>
+<style>
+  :root{--ink:#07070A;--panel:#101014;--line:#2A2A31;--paper:#F2EFE8;--dim:#8E8B84;--faint:#5D5B56;--amber:#E8A33D;--coral:#E2604C;--jade:#6FB89A;--blue:#7BA7D4;}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:"Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #stage{width:1280px;height:720px;position:relative;flex:none;background:var(--panel);overflow:hidden;transform-origin:center center}
+  .top{position:absolute;left:56px;right:56px;top:30px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);letter-spacing:.08em;z-index:40}
+  .top b{color:var(--amber);font-weight:400}
+  .rule{position:absolute;left:56px;right:56px;top:66px;height:1px;background:var(--line);z-index:40}
+  .scene{position:absolute;inset:0;padding:98px 72px 82px;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;pointer-events:none;overflow:hidden}
+  .scene.active{opacity:1;transform:none}
+  .content{height:520px;overflow:hidden;position:relative}
+  .kicker{font-size:13px;letter-spacing:.18em;color:var(--amber);margin-bottom:14px}
+  h1{font-size:50px;line-height:1.14;margin:0 0 18px;font-weight:500;letter-spacing:-.02em}
+  h1.sm{font-size:42px}
+  p{font-size:19px;line-height:1.65;color:var(--dim);margin:0}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+  .reveal.in{opacity:1;transform:none}
+  .amber{color:var(--amber)}.coral{color:var(--coral)}.jade{color:var(--jade)}.blue{color:var(--blue)}
+  .note{margin-top:20px;font-size:15px;color:var(--faint)}
+  .box{border:1px solid var(--line);padding:20px 22px;background:#16161B}
+  .box .lab{font-size:13px;color:var(--dim);letter-spacing:.1em;margin-bottom:12px}
+  .box .big{font-size:21px;line-height:1.55}
+  .split{display:flex;align-items:stretch;gap:24px;margin-top:22px}
+  .split .box{flex:1}
+  .arrowbig{font-size:38px;color:var(--amber);align-self:center}
+  .rows{margin-top:18px}
+  .rows div{border-bottom:1px solid var(--line);padding:12px 4px;font-size:19px;color:var(--dim)}
+  .rows div b{color:var(--paper);font-weight:400}
+  .chips{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .chips span{border:1px solid var(--line);padding:10px 15px;font-size:16px;color:var(--dim)}
+  .chips span.on{border-color:var(--amber);color:var(--amber)}
+  .metrics{display:flex;gap:22px;margin-top:22px}
+  .metric{border-left:2px solid var(--amber);padding-left:16px;min-width:180px}
+  .metric .v{font-family:Georgia,serif;font-size:42px;line-height:1}
+  .metric .l{font-size:14px;color:var(--dim);margin-top:9px}
+  .metric.bad .v{color:var(--coral)}.metric.good .v{color:var(--jade)}
+  .metrics-v{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+  .metrics-v .metric .v{font-size:36px}
+  .heatwrap{display:flex;gap:34px;align-items:flex-start;margin-top:14px}
+  .grid{display:grid;grid-template-columns:repeat(15,21px);gap:2px;flex:none}
+  .grid i{width:21px;height:21px;border-radius:2px;background:#1D1D24;transform:scale(.55);opacity:0;transition:background .3s ease,transform .3s ease,opacity .3s ease}
+  .grid i.on{transform:scale(1);opacity:1}
+  .bignum{font-family:Georgia,serif;font-size:36px;line-height:1.35;color:var(--paper);margin-top:18px}
+  .bar{height:8px;background:linear-gradient(90deg,#26215C,#791F1F,#E24B4A,#FAC775);margin-top:22px}
+  .lock{display:flex;gap:16px;margin-top:20px;align-items:flex-start}
+  .lock .tag{width:44px;height:44px;flex:none;border:1px solid var(--amber);color:var(--amber);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:20px}
+  .lock .txt{font-size:19px;line-height:1.55;color:var(--dim);padding-top:4px}
+  .lock .txt b{color:var(--paper);font-weight:400}
+  .beforeafter{display:flex;gap:24px;margin-top:24px;align-items:stretch}
+  .beforeafter .side{flex:1;border:1px solid var(--line);padding:20px 22px;background:#16161B}
+  .beforeafter .side.bad{border-color:#5A2A28}
+  .beforeafter .side.good{border-color:#265442}
+  .beforeafter .side .h{font-size:14px;color:var(--dim);margin-bottom:14px;letter-spacing:.1em}
+  .beforeafter .side .v{font-family:Georgia,serif;font-size:30px;line-height:1.4}
+  .beforeafter .side .d{font-size:15px;color:var(--faint);margin-top:12px;line-height:1.6}
+  .kill{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:880px;margin-top:20px}
+  .kill div{border:1px solid var(--line);padding:14px 18px;font-size:17px;color:var(--dim)}
+  .kill div b{color:var(--coral);font-family:Georgia,serif}
+  .conds{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .conds span{border:1px solid var(--line);padding:12px 15px;font-size:16px;color:var(--dim)}
+  .conds span.on{border-color:var(--amber);color:var(--amber)}
+  .closing{display:flex;gap:26px;margin-top:26px}
+  .closing .col{flex:1;border-top:2px solid var(--line);padding-top:16px}
+  .closing .col h3{font-size:15px;color:var(--amber);font-weight:400;letter-spacing:.06em;margin:0 0 12px}
+  .closing .col p{font-size:16px;line-height:1.65}
+  /* 柱状图 */
+  .bars{display:flex;align-items:flex-end;gap:14px;height:230px;margin-top:18px;border-bottom:1px solid var(--line)}
+  .bars .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bars .col .n{font-family:Georgia,serif;font-size:18px;color:var(--amber);margin-bottom:6px;opacity:0;transition:opacity .4s}
+  .bars .col .n.in{opacity:1}
+  .bars .col .b{width:100%;background:#4A1B0C;border:1px solid #E2604C;border-bottom:none;transform:scaleY(0);transform-origin:bottom;transition:transform .5s ease}
+  .bars .col .b.up{transform:scaleY(1)}
+  .bars-lab{display:flex;gap:14px;margin-top:8px}
+  .bars-lab div{flex:1;text-align:center;font-size:14px;color:var(--dim)}
+  /* 证书卡片 */
+  .certs{display:flex;gap:18px;margin-top:22px}
+  .certs .c{flex:1;border:1px solid var(--line);background:#16161B;padding:16px 18px;position:relative}
+  .certs .c .tag{font-family:Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--amber);margin-bottom:10px}
+  .certs .c.j .tag{color:var(--jade)}.certs .c.b .tag{color:var(--blue)}
+  .certs .c .v{font-family:Georgia,serif;font-size:26px;color:var(--paper);line-height:1.3}
+  .certs .c .d{font-size:14px;color:var(--faint);margin-top:9px;line-height:1.55}
+  /* 对比表 */
+  .cmp{width:100%;border-collapse:collapse;font-size:16px;margin-top:16px}
+  .cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;color:var(--dim)}
+  .cmp th{font-size:13px;color:var(--faint);letter-spacing:.06em;font-weight:400}
+  .cmp td b{color:var(--paper);font-weight:400}
+  /* 时间轴 */
+  .tl{display:flex;gap:0;margin-top:26px;position:relative}
+  .tl:before{content:"";position:absolute;left:10%;right:10%;top:22px;height:2px;background:var(--line)}
+  .tl .t{flex:1;text-align:center;position:relative;z-index:1;padding:0 8px}
+  .tl .t .dot{width:14px;height:14px;border-radius:50%;background:var(--panel);border:3px solid var(--faint);margin:16px auto 12px}
+  .tl .t.hi .dot{border-color:var(--amber);background:var(--amber)}
+  .tl .t .yr{font-size:13px;color:var(--amber);font-family:Georgia,serif}
+  .tl .t .ttl{font-size:19px;color:var(--paper);margin:6px 0}
+  .tl .t .ds{font-size:13px;color:var(--faint);line-height:1.5}
+  .cap{position:absolute;left:72px;right:72px;bottom:30px;font-size:14px;color:var(--faint);border-top:1px solid var(--line);padding-top:12px;z-index:40}
+  #controls{width:1280px;display:flex;align-items:center;gap:14px;margin-top:12px;transform-origin:center center;flex:none}
+  button{background:transparent;border:1px solid var(--line);color:var(--paper);font-family:inherit;font-size:14px;padding:7px 15px;cursor:pointer}
+  button:hover{border-color:var(--amber);color:var(--amber)}
+  input[type=range]{flex:1;accent-color:var(--amber)}
+  #clock{font-family:Georgia,serif;color:var(--dim);font-size:14px;min-width:104px;text-align:right}
+  .dots{display:flex;gap:5px;flex-wrap:wrap;max-width:280px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--faint);cursor:pointer}
+  .dots i.on{background:var(--amber)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top"><span>CY 符号重建 · 大白话版</span><span><b id="sceneNo">01</b> / 18</span></div>
+  <div class="rule"></div>
+
+  <section class="scene" data-s="0" data-e="7"><div class="content">
+    <div class="kicker reveal" data-at="0">01 · 先说我们要干什么</div>
+    <h1 class="reveal" data-at="0.3">我们想数曲线。</h1>
+    <p class="reveal" data-at="0.9">有一种叫 Calabi–Yau 的空间，里面藏着一族族有理曲线。<br>每一族有多少条，是个整数，叫瞬子数。</p>
+    <div class="split reveal" data-at="1.8"><div class="box"><div class="lab">好处</div><div class="big">这些整数是空间的指纹<br>物理里也用得上</div></div><div class="arrowbig">→</div><div class="box"><div class="lab">麻烦</div><div class="big amber">它们不写在表面上<br>藏在一个公式的系数里</div></div></div>
+    <div class="note reveal" data-at="2.8">研究对象：X₁₈(1,1,1,6,9)。文献只算到 j+k=7，我们推到 15。</div>
+  </div></section>
+
+  <section class="scene" data-s="7" data-e="14"><div class="content">
+    <div class="kicker reveal" data-at="0">02 · 理论上不难</div>
+    <h1 class="reveal" data-at="0.3">公式长这样。</h1>
+    <p class="reveal" data-at="1.0">一个常数，加上一堆分数。<br>每个分数前面的系数，就是 j³ 乘以我们要的那个整数。</p>
+    <div class="box reveal" data-at="1.8" style="margin-top:24px"><div class="lab">Yukawa 耦合</div><div class="big" style="font-family:Georgia,serif">4/27　+　Σ　j³ · n(j,k) · q₁ʲq₂ᵏ / (1 − q₁ʲq₂ᵏ)</div></div>
+    <p class="reveal" data-at="2.8" style="margin-top:22px">看起来只要把公式展开，逐项读出系数，除以 j³，整数就出来了。</p>
+    <div class="note reveal" data-at="3.6">但"看起来"三个字，坑死人。</div>
+  </div></section>
+
+  <section class="scene" data-s="14" data-e="21"><div class="content">
+    <div class="kicker reveal" data-at="0">03 · 坑在哪</div>
+    <h1 class="reveal" data-at="0.3">这些分数，长得几乎一模一样。</h1>
+    <p class="reveal" data-at="1.0">当 q 很小的时候，1/(1−q) 约等于 1+q。<br>于是每一项都约等于同一个 q，你分不清谁是谁。</p>
+    <div class="chips reveal" data-at="1.9"><span>n(1,1) · q₁q₂</span><span>n(2,0) · q₁²</span><span>n(1,2) · q₁q₂²</span><span>n(3,1) · q₁³q₂</span></div>
+    <p class="reveal" data-at="2.7" style="margin-top:24px">四个人穿同一件衣服站在你面前。<br>你知道他们贡献了什么总和，但不知道每个人各干了多少。</p>
+    <div class="note reveal" data-at="3.6">这叫共线性。专业说法：设计矩阵的条件数爆炸。</div>
+  </div></section>
+
+  <section class="scene" data-s="21" data-e="28"><div class="content">
+    <div class="kicker reveal" data-at="0">04 · 试一次会怎样</div>
+    <h1 class="reveal" data-at="0.3">让电脑自己拟合，它很"开心"。</h1>
+    <p class="reveal" data-at="1.0">你给它一堆候选块，说：随便挑，凑出这个公式就行。<br>它做到了，而且拟合度 R²≈1，看起来完美。</p>
+    <div class="metrics">
+      <div class="metric bad reveal" data-at="1.9"><div class="v">~1</div><div class="l">拟合度 R²（看着完美）</div></div>
+      <div class="metric bad reveal" data-at="2.4"><div class="v">3.82×10¹⁶</div><div class="l">条件数（正常应该是 1）</div></div>
+      <div class="metric bad reveal" data-at="2.9"><div class="v">2.85×10⁸</div><div class="l">拟合出的伪系数</div></div>
+    </div>
+    <p class="reveal" data-at="3.6" style="margin-top:24px">就像用一把尺子量出身高两亿八千万米。<br>数字很精确，但是假的。</p>
+  </div></section>
+
+  <section class="scene" data-s="28" data-e="35"><div class="content">
+    <div class="kicker reveal" data-at="0">05 · 怎么识破假的</div>
+    <h1 class="reveal" data-at="0.3">换一批数据，它就露馅。</h1>
+    <div class="rows reveal" data-at="1.0">
+      <div><b>01　</b>换一组采样点，系数跳变 <b class="coral">200%</b>（秩对齐最大相对跳变 2.00）</div>
+      <div><b>02　</b>它挑中了 <b class="coral">3 个诱饵</b>——根本不存在的特征</div>
+      <div><b>03　</b>R² 依然接近 1，但答案已经完全变了</div>
+      <div><b>04　</b>块内 4 个特征的条件数也有 <b class="coral">10⁶–10⁷</b></div>
+    </div>
+    <p class="reveal" data-at="2.6" style="margin-top:22px">问题不是数据不够。<br>问题是<span class="amber">我们给了它太多自由</span>——它爱怎么凑就怎么凑。</p>
+    <div class="note reveal" data-at="3.5">这就是共线性灾难：拟合得越好，可能错得越离谱。</div>
+  </div></section>
+
+  <section class="scene" data-s="35" data-e="42"><div class="content">
+    <div class="kicker reveal" data-at="0">06 · 核心解法</div>
+    <h1 class="reveal" data-at="0.3">给模型戴上手铐。</h1>
+    <p class="reveal" data-at="1.0">既然自由太多会造假，那就别让它自由。<br>我们的方法叫<span class="amber">复合约束符号回归</span>——不是让它猜，是规定它只能怎么拼。</p>
+    <div class="split reveal" data-at="1.9">
+      <div class="box"><div class="lab">自由拟合</div><div class="big">随便挑单项<br>系数可以是任何数<br>换样本就变脸</div></div>
+      <div class="arrowbig">→</div>
+      <div class="box"><div class="lab">戴上手铐</div><div class="big amber">只能用物理允许的块<br>块内成员绑在一起<br>结果必须是整数</div></div>
+    </div>
+    <div class="note reveal" data-at="2.9">一句话：把自由度关掉，假答案就进不来。</div>
+  </div></section>
+
+  <section class="scene" data-s="42" data-e="49"><div class="content">
+    <div class="kicker reveal" data-at="0">07 · 第一道锁</div>
+    <h1 class="reveal" data-at="0.3">把倍数绑成一块。</h1>
+    <p class="reveal" data-at="1.0">(j,k) 和 (2j,2k)、(3j,3k) 是同一族曲线的不同倍数。<br>以前把它们当三个独立变量，现在锁成一个整体。</p>
+    <div class="box reveal" data-at="1.9" style="margin-top:20px"><div class="lab">等比锁定</div><div class="big" style="font-family:Georgia,serif">qᵃqᵇ/(1−qᵃqᵇ)　=　Σ　n(j,k) · j³ · (q₁ʲq₂ᵏ)<sup>m</sup></div></div>
+    <p class="reveal" data-at="2.8" style="margin-top:20px">自由度一下砍掉一大半。<br>模型不能再给同一个东西配三套不同的系数。</p>
+    <div class="note reveal" data-at="3.6">这一步，就是条件数从 10¹⁶ 掉下来的开始。</div>
+  </div></section>
+
+  <section class="scene" data-s="49" data-e="56"><div class="content">
+    <div class="kicker reveal" data-at="0">08 · 第二道锁</div>
+    <h1 class="reveal" data-at="0.3">积木必须是真积木。</h1>
+    <p class="reveal" data-at="1.0">不让模型用随便的单项当积木。<br>只能用从几何里推出来的三种真实形状。</p>
+    <div class="lock reveal" data-at="1.8"><div class="tag">1</div><div class="txt"><b>HAE 通道</b>——把特征按双参数的几何块分组</div></div>
+    <div class="lock reveal" data-at="2.3"><div class="tag">2</div><div class="txt"><b>DVV(1,1,1) 通道</b>——用 Yukawa 全纯性给的形状</div></div>
+    <div class="lock reveal" data-at="2.8"><div class="tag">3</div><div class="txt"><b>DVV(1,1,2) 通道</b>——换个权重，再给一种形状</div></div>
+    <div class="note reveal" data-at="3.6">每一块都有物理出处，不是凑数用的。</div>
+  </div></section>
+
+  <section class="scene" data-s="56" data-e="63"><div class="content">
+    <div class="kicker reveal" data-at="0">09 · 第三道锁</div>
+    <h1 class="reveal" data-at="0.3">三把尺子量同一个东西。</h1>
+    <p class="reveal" data-at="1.0">三条通道各自独立算一遍。<br>如果它们撞在同一个答案上，那这个答案多半是真的。</p>
+    <div class="metrics">
+      <div class="metric good reveal" data-at="1.9"><div class="v jade">1.444×10⁻⁹</div><div class="l">CH1 与 CH2 的最大相对差（取整前）</div></div>
+      <div class="metric good reveal" data-at="2.5"><div class="v jade">0</div><div class="l">CFKMP 锚点误差</div></div>
+      <div class="metric good reveal" data-at="3.1"><div class="v jade">540</div><div class="l">n(j,0) 恒等式，全部成立</div></div>
+    </div>
+    <p class="reveal" data-at="3.8" style="margin-top:20px">三条不同的路，走到同一个数。这比"拟合度 1"有说服力得多。</p>
+  </div></section>
+
+  <section class="scene" data-s="63" data-e="70"><div class="content">
+    <div class="kicker reveal" data-at="0">10 · 锁住之后</div>
+    <h1 class="reveal" data-at="0.3">推到 j+k=15，多了 92 个数。</h1>
+    <p class="reveal" data-at="0.9">假答案堵死之后，同一套流程往高处推。<br>文献的表停在 j+k=7，我们先到 11，现在到 15。</p>
+    <div class="bars" id="bars">
+      <div class="col"><div class="n">8</div><div class="b" style="height:53%"></div></div>
+      <div class="col"><div class="n">9</div><div class="b" style="height:60%"></div></div>
+      <div class="col"><div class="n">10</div><div class="b" style="height:67%"></div></div>
+      <div class="col"><div class="n">11</div><div class="b" style="height:73%"></div></div>
+      <div class="col"><div class="n">12</div><div class="b" style="height:80%"></div></div>
+      <div class="col"><div class="n">13</div><div class="b" style="height:87%"></div></div>
+      <div class="col"><div class="n">14</div><div class="b" style="height:93%"></div></div>
+      <div class="col"><div class="n">15</div><div class="b" style="height:100%"></div></div>
+    </div>
+    <div class="bars-lab"><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div></div>
+    <div class="note reveal" data-at="3.4">每一层 j+k=d 就多出 d 个数。8+9+…+15 = 92。</div>
+  </div></section>
+
+  <section class="scene" data-s="70" data-e="77"><div class="content">
+    <div class="kicker reveal" data-at="0">11 · 92 个数是什么</div>
+    <h1 class="reveal" data-at="0.3">84 个新的，8 个老朋友。</h1>
+    <p class="reveal" data-at="0.9">每层最边上那个 k=0 的数，永远是 540。<br>这是文献里已知的无穷族，不算全新。</p>
+    <div class="heatwrap">
+      <div class="grid reveal" id="heat" data-at="1.6"></div>
+      <div class="metrics-v">
+        <div class="metric reveal" data-at="2.5"><div class="v amber">84</div><div class="l">交叉瞬子数（8≤j+k≤15）</div></div>
+        <div class="metric reveal" data-at="3.0"><div class="v">8</div><div class="l">n(j,0)=540（已知族）</div></div>
+        <div class="metric reveal" data-at="3.5"><div class="v jade">10⁴⁴</div><div class="l">最大数 n₁₂,₃ 的量级</div></div>
+      </div>
+    </div>
+    <div class="note reveal" data-at="4.0">颜色越亮数越大。橙框里的，全是以前没人算出来的。</div>
+  </div></section>
+
+  <section class="scene" data-s="77" data-e="84"><div class="content">
+    <div class="kicker reveal" data-at="0">12 · 凭什么信这些数</div>
+    <h1 class="reveal" data-at="0.3">不用小数，用分数。</h1>
+    <p class="reveal" data-at="1.0">以前说"非常接近整数"，这只是数值证据。<br>现在把整条流水线搬进有理数环，一个浮点都不用。</p>
+    <div class="certs">
+      <div class="c j reveal" data-at="1.8"><div class="tag">FRACTION</div><div class="v">172/172</div><div class="d">Yukawa 系数分母全为 1</div></div>
+      <div class="c j reveal" data-at="2.3"><div class="tag">FRACTION</div><div class="v">120/120</div><div class="d">瞬子数分母全为 1</div></div>
+      <div class="c reveal" data-at="2.8"><div class="tag">零浮点</div><div class="v">构造性证明</div><div class="d">分母为 1 是逻辑必然，不是数值巧合</div></div>
+    </div>
+    <p class="reveal" data-at="3.6" style="margin-top:22px">整数性不再靠"看起来像"，而是<span class="amber">算出来就必须是</span>。</p>
+  </div></section>
+
+  <section class="scene" data-s="84" data-e="91"><div class="content">
+    <div class="kicker reveal" data-at="0">13 · 另一把尺子</div>
+    <h1 class="reveal" data-at="0.3">换到模世界里再算一遍。</h1>
+    <p class="reveal" data-at="1.0">把整条流水线放到 7 个素数上，再用中国剩余定理拼回来。<br>两把完全不同的尺子，量的必须是同一个数。</p>
+    <div class="certs">
+      <div class="c b reveal" data-at="1.8"><div class="tag">CRT</div><div class="v">10⁶⁴</div><div class="d">模数，大于上界 10⁶¹·⁹³</div></div>
+      <div class="c b reveal" data-at="2.3"><div class="tag">CRT CERTIFIED</div><div class="v">0 处不一致</div><div class="d">与精确引擎逐项比对</div></div>
+      <div class="c reveal" data-at="2.8"><div class="tag">速度</div><div class="v">4.6 s</div><div class="d">单素数 N=18</div></div>
+    </div>
+    <div class="note reveal" data-at="3.6">CRT 主要价值是独立实现互证；最终证书仍由零浮点 Fraction 运行给出。</div>
+  </div></section>
+
+  <section class="scene" data-s="91" data-e="98"><div class="content">
+    <div class="kicker reveal" data-at="0">14 · 还能往前吗</div>
+    <h1 class="reveal" data-at="0.3">算不精确，也能给个上限。</h1>
+    <p class="reveal" data-at="0.9">放弃精确值，用只增不减的"放大版"运算，给出严格上界。<br>一路推到 j+k=25，297 条，61 秒。</p>
+    <div class="tl">
+      <div class="t"><div class="yr">文献</div><div class="dot"></div><div class="ttl">j+k≤7</div><div class="ds">CFKMP 1994<br>公开表格边界</div></div>
+      <div class="t"><div class="yr">前期</div><div class="dot"></div><div class="ttl">j+k≤11</div><div class="ds">38 个新数</div></div>
+      <div class="t hi"><div class="yr">现在</div><div class="dot"></div><div class="ttl">j+k≤15</div><div class="ds">92 个精确新数<br>Fraction + CRT</div></div>
+      <div class="t"><div class="yr">上界</div><div class="dot"></div><div class="ttl">j+k≤25</div><div class="ds">297 条 · 61 s<br>majorant 上界</div></div>
+      <div class="t"><div class="yr">外推</div><div class="dot"></div><div class="ttl">Padé</div><div class="ds">171 项数据<br>固定 j 稳定</div></div>
+    </div>
+    <div class="note reveal" data-at="3.4">最大交叉项上界：d=16 是 10⁵⁰·³¹，d=20 是 10⁶³·⁴⁸，d=25 是 10⁷⁹·⁹⁶。</div>
+  </div></section>
+
+  <section class="scene" data-s="98" data-e="105"><div class="content">
+    <div class="kicker reveal" data-at="0">15 · 外推试试看</div>
+    <h1 class="sm reveal" data-at="0.3">固定 j 很稳，固定 k 就崩。</h1>
+    <p class="reveal" data-at="0.8">用 j+k≤18 的 171 个精确数做 Padé 外推，去猜 j+k=25。</p>
+    <table class="cmp reveal" data-at="1.5">
+      <tr><th>点</th><th>log₁₀|n| 估计</th><th>尾数</th><th>回测误差</th><th>严格上界 log₁₀</th></tr>
+      <tr><td><b>(1,24)</b></td><td>28.6165</td><td>4.135</td><td>1.2×10⁻⁷</td><td rowspan="5">同一层级统一上界<br>10⁷⁹·⁹⁶（松约 50 个量级）</td></tr>
+      <tr><td><b>(2,23)</b></td><td>30.6924</td><td>4.925</td><td>1.0×10⁻⁷</td></tr>
+      <tr><td><b>(3,22)</b></td><td>32.5505</td><td>3.552</td><td>8.2×10⁻⁸</td></tr>
+      <tr><td><b>(4,21)</b></td><td>34.2393</td><td>1.735</td><td>3.6×10⁻⁷</td></tr>
+      <tr><td><b>(5,20)</b></td><td>35.7845</td><td>6.088</td><td>5.0×10⁻⁶</td></tr>
+      <tr><td><b>(24,1)</b></td><td>30.384</td><td>2.421</td><td>2.0×10⁻⁴</td><td>固定 k 仅此勉强稳定</td></tr>
+    </table>
+    <div class="note reveal" data-at="3.2">k≥2 明显发散，回测误差大，不可作为可靠估计。</div>
+  </div></section>
+
+  <section class="scene" data-s="105" data-e="112"><div class="content">
+    <div class="kicker reveal" data-at="0">16 · 诚实说一句</div>
+    <h1 class="reveal" data-at="0.3">A≈10⁻⁵⁰，不在 [1,10)。</h1>
+    <p class="reveal" data-at="1.0">如果把数写成 A × 10⁷⁹·⁹⁶，Padé 给出的 A 大约是 10⁻⁵⁰。<br>它远远小于 1，不是你期待的那个 1 到 10 之间的尾数。</p>
+    <div class="box reveal" data-at="1.9" style="margin-top:22px"><div class="lab">原因</div><div class="big">10⁷⁹·⁹⁶ 是<span class="coral">严格上界</span>，不是真实量级。<br>它比 Padé 估计松了大约 <b class="coral">50 个数量级</b>。</div></div>
+    <p class="reveal" data-at="2.9" style="margin-top:20px">科学计数法尾数落在 [1,10) 是平凡归一化，<br>那是另一回事，不能混为一谈。</p>
+    <div class="note reveal" data-at="3.7">要拿到紧的渐近主项，得靠解析方法把上界换成紧增长常数。本次没做到。</div>
+  </div></section>
+
+  <section class="scene" data-s="112" data-e="119"><div class="content">
+    <div class="kicker reveal" data-at="0">17 · 有没有捷径</div>
+    <h1 class="reveal" data-at="0.3">四条路，两条改常数，两条走不通。</h1>
+    <div class="kill">
+      <div class="reveal" data-at="1.0">稀疏截断 + Newton invp　<b>有效·常数优化</b></div>
+      <div class="reveal" data-at="1.4">模素数 + CRT　<b>约 3×加速</b></div>
+      <div class="reveal" data-at="1.8">P-recursive 递推　<b>0/9·外样本失败</b></div>
+      <div class="reveal" data-at="2.2">局部系数提取　<b>无局部捷径</b></div>
+    </div>
+    <p class="reveal" data-at="3.0" style="margin-top:22px">墙不是浮点精度不够，而是<span class="amber">信息依赖 + 多项式指数</span>。<br>想直接跳到 100 阶，需要新的递推结构。</p>
+    <div class="note reveal" data-at="3.7">精确引擎 14.3 s，旧 mpmath 双跑 dmax=12 约 28 s。快是快了，但阶数没变。</div>
+  </div></section>
+
+  <section class="scene" data-s="119" data-e="126"><div class="content">
+    <div class="kicker reveal" data-at="0">18 · 收尾</div>
+    <h1 class="reveal" data-at="0.3">一句话记住。</h1>
+    <p class="reveal" data-at="0.9" style="font-size:26px;color:var(--paper)">共线性让答案看起来完美但全是假的。<br><span class="amber">复合约束把自由度关掉，假答案就进不来。</span></p>
+    <div class="metrics">
+      <div class="metric reveal" data-at="1.7"><div class="v">92</div><div class="l">精确新数（j+k≤15）</div></div>
+      <div class="metric reveal" data-at="2.2"><div class="v">0</div><div class="l">CRT 与 Fraction 的不一致处</div></div>
+      <div class="metric reveal" data-at="2.7"><div class="v jade">14.3 s</div><div class="l">精确引擎单核耗时</div></div>
+    </div>
+    <div class="note reveal" data-at="3.4">精确证书 + 独立互证 + 诚实边界，三样都要有。</div>
+  </div></section>
+
+  <div class="cap" id="cap">我们要数的是曲线，藏在一个公式的系数里。</div>
+</div>
+
+<div id="controls"><button id="play">暂停</button><input type="range" id="seek" min="0" max="126" step="0.1" value="0"><div class="dots" id="dots"></div><span id="clock">00:00 / 02:06</span></div>
+
+<script>
+var DATA={"1,0":540,"1,1":-1080,"1,2":2700,"1,3":-17280,"1,4":154440,"1,5":-1640520,"1,6":19369800,"1,7":-245635200,"1,8":3279587940,"1,9":-45523225800,"1,10":651397306320,"1,11":-9551232737280,"1,12":142880428296900,"1,13":-2173470795349560,"1,14":33534886051955700,"2,0":540,"2,1":143370,"2,2":-574560,"2,3":5051970,"2,4":-57879900,"2,5":751684050,"2,6":-10500261120,"2,7":153827405370,"2,8":-2330291414880,"2,9":36188361900000,"2,10":-572844561276960,"2,11":9206650970707050,"2,12":-149806141399335600,"2,13":2462647192097168430,"3,0":540,"3,1":204071184,"3,2":74810520,"3,3":-913383000,"3,4":13593850920,"3,5":-218032516800,"3,6":3630383423100,"3,7":-61789428573120,"3,8":1066731732480960,"3,9":-18598995628773120,"3,10":326633529521223360,"3,11":-5767847554823697600,"3,12":102289349588924124000,"4,0":540,"4,1":21772947555,"4,2":-49933059660,"4,3":224108858700,"4,4":-2953943334360,"4,5":51350781706785,"4,6":-967920854160960,"4,7":18707398902511245,"4,8":-364076788969451700,"4,9":7088681855967798870,"4,10":-137749013892786806640,"4,11":2669314326268289267835,"5,0":540,"5,1":1076518252152,"5,2":7772494870800,"5,3":-42712135606368,"5,4":603778002921828,"5,5":-11035406089270080,"5,6":224651517028866252,"5,7":-4765797079033190400,"5,8":102291970780203585984,"5,9":-2193463789605823093920,"5,10":46748387806415756219700,"6,0":540,"6,1":33381348217290,"6,2":31128163315047072,"6,3":4047949393968960,"6,4":-90433961251273800,"6,5":2000248139674298880,"6,6":-45689218327425589920,"6,7":1064787653240073455400,"6,8":-24962209515122044200840,"6,9":583134606404938803525030,"7,0":540,"7,1":746807207168880,"7,2":8211715737128556480,"7,3":-16612333123572659520,"7,4":50057390316302661600,"7,5":-541531457497667187360,"7,6":10071417619296745378920,"7,7":-230224103349955979141880,"7,8":5628496088993331019557960,"8,0":540,"8,1":13066023094376184,"8,2":1028507105335081958010,"8,3":557857099229413942980,"8,4":-4857031791273654662400,"8,5":105945679633991227534665,"8,6":-2166961512505754757323718,"8,7":49644406496056785000793335,"9,0":540,"9,1":188271614342884440,"9,2":80800208902667906592120,"9,3":12062915300688221340874800,"9,4":-829083736989100822406880,"9,5":-7097825755762445566096920,"9,6":316826046244406834708610600,"10,0":540,"10,1":2315358756135507708,"10,2":4514936832424642664588256,"10,3":5149144917498862220233916106,"10,4":-10175779437823098081549363600,"10,5":25260945106904593043483247120,"11,0":540,"11,1":24938116106611476240,"11,2":193184014251718654753245120,"11,3":1063193518943850079971623540160,"11,4":-1300310651440925498778075902520,"12,0":540,"12,1":239864130530818426395,"12,2":6647845545470135457545077620,"12,3":139672156489451598949772737333455,"13,0":540,"13,1":2091565178888639510880,"13,2":190555378771971459587990398560,"14,0":540,"14,1":16733370446909690729670,"15,0":540};
+var RAMP=["#26215C","#4A1B0C","#791F1F","#A32D2D","#E24B4A","#EF9F27","#FAC775"];
+var CAPS=["我们要数的是曲线，藏在一个公式的系数里。","公式看着简单，拆开就行？","所有项长得一样，电脑分不清。","给它自由，它给你假答案。","换批数据就露馅：跳变 200%。","解法：别让它自由，戴上手铐。","第一道锁：倍数绑成一块。","第二道锁：积木必须来自几何。","第三道锁：三把尺子互相校准。","推到 j+k=15，多了 92 个数。","84 个全新的，8 个是 n(j,0)=540。","零浮点 Fraction：分母为 1 是证明。","7 素数 CRT：另一把独立的尺子。","严格上界推到 j+k=25。","Padé：固定 j 稳定，固定 k 发散。","A≈10⁻⁵⁰，不在 [1,10)。","墙是信息依赖，不是浮点。","约束比算力重要。"];
+var grid=document.getElementById("heat");
+for(var k=14;k>=0;k--){for(var j=1;j<=15;j++){var i=document.createElement("i"),v=DATA[j+","+k];if(v!==undefined){var L=Math.log10(Math.abs(v)),idx=0,edges=[2.7,5.5,8.5,11.5,14.5,17.5,20.5,23.5,26.5,29.5,32.5,35.5,38.5,41.5];while(idx<edges.length-1&&L>edges[idx+1])idx++;i.dataset.c=RAMP[Math.min(idx,RAMP.length-1)];i.dataset.t=((15-j)+(14-k))*0.02;i.style.border=(j+k)>=8?"1px solid #E8A33D":"1px solid #2A2A31";}grid.appendChild(i);}}
+var scenes=[].slice.call(document.querySelectorAll(".scene")),dots=document.getElementById("dots");
+scenes.forEach(function(s,n){var d=document.createElement("i");d.title="场景 "+(n+1);d.onclick=function(){setTime(parseFloat(s.dataset.s)+0.02);};dots.appendChild(d);});
+var DUR=126,t=0,playing=true,last=performance.now(),play=document.getElementById("play"),seek=document.getElementById("seek"),clock=document.getElementById("clock"),no=document.getElementById("sceneNo"),cap=document.getElementById("cap");
+function fmt(x){return String(Math.floor(x/60)).padStart(2,"0")+":"+String(Math.floor(x%60)).padStart(2,"0");}
+function setTime(v){t=Math.max(0,Math.min(DUR,v));draw();}
+function draw(){
+  seek.value=t;clock.textContent=fmt(t)+" / "+fmt(DUR);var active=-1;
+  scenes.forEach(function(s,n){
+    var a=parseFloat(s.dataset.s),b=parseFloat(s.dataset.e),on=t>=a&&t<b;
+    s.classList.toggle("active",on);if(on)active=n;if(!on)return;
+    [].slice.call(s.querySelectorAll(".reveal")).forEach(function(el){el.classList.toggle("in",t>=a+parseFloat(el.dataset.at||0));});
+    if(n===9){var cols=[].slice.call(s.querySelectorAll(".bars .col"));cols.forEach(function(c,i){var up=t>=a+1.4+i*0.18;c.querySelector(".b").classList.toggle("up",up);c.querySelector(".n").classList.toggle("in",up);});}
+    if(n===10){var cells=grid.children;for(var q=0;q<cells.length;q++){var c=cells[q];if(c.dataset.c&&t>=a+1.6+parseFloat(c.dataset.t)){c.style.background=c.dataset.c;c.classList.add("on");}}}
+  });
+  if(active>=0){no.textContent=String(active+1).padStart(2,"0");cap.textContent=CAPS[active];}
+  [].slice.call(dots.children).forEach(function(d,i){d.classList.toggle("on",i===active);});
+}
+function loop(now){var dt=(now-last)/1000;last=now;if(playing){t+=dt;if(t>=DUR)t=0;draw();}requestAnimationFrame(loop);}
+function fit(){var s=Math.min((window.innerWidth-40)/1280,(window.innerHeight-96)/720);document.getElementById("stage").style.transform="scale("+s+")";document.getElementById("controls").style.transform="scale("+s+")";}
+play.onclick=function(){playing=!playing;play.textContent=playing?"暂停":"播放";};
+seek.oninput=function(){setTime(parseFloat(seek.value));};
+window.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();play.click();}if(e.key==="ArrowRight")setTime(t+5);if(e.key==="ArrowLeft")setTime(t-5);});
+window.addEventListener("resize",fit);fit();draw();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
