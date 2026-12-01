@@ -6,6 +6,8 @@
 
 > **一句话定位**：方法是**反演机而非发现机**；但它的符号回归组件已从"回放已知数"升级为"求解器"——把 Yukawa 全纯性锁定的 Lambert 结构写成系数域线性系统 **A n = c**，target 取自纯 GKZ 生成的 y₁₁₁ 系数（**不含任何瞬子数输入**），直接端到端输出瞬子数：92/92 精确匹配，多精度一致。价值在于：对文献尚未算完的阶数给出**新枚举**（不是新物理）；并用负面对照说明"高 R² ≠ 发现物理"、用精度对照说明"浮点墙是表示问题"。
 
+> **三路突破（2026-12-01）**：新增六个实质模块，把本目录有效代码行推过 1 万（**10,004**）。① `cy_families.py`：系数域求解器推广到 quintic/sextic/octic/dectic 四个 one-parameter CY 族（构造性整数 + 文献锚点全 PASS）；② `rigorous_bounds.py`：上界升级为解析收敛半径 + 单调性引理 + 区间算术证书；③ `independent_path.py`：剥皮递推 + Ramanujan 恒等式独立重算，与 Möbius 路径逐项精确相等。辅以 `extension_formal_proofs.py`（sympy 四定理）、`negative_control_audit.py`（负控制/精度墙/OEIS/独立性）、`extension_pipeline.py`（E0..E6 七阶段强耦合，8 契约全 PASS）。详见 [扩展摘要](results2/EXTENSION_SUMMARY.md)。
+
 ## 方法论三件套
 
 | 角色 | 内容 | 输出/证据 |

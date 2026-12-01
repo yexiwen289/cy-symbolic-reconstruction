@@ -16,3 +16,5 @@ All code, docs, and assets live inside `zh/` and `en/` with identical names and 
 > **学术佐证补完（2026-12-01）**：新路线新增纯 Fraction 精确版 `sr_exact_solver.py`（构造性整数证明，120/120 分母为 1）与七层形式化验证 `sr_formal_verification.py`（sympy 符号证明 A⁻¹=Möbius 矩阵与 Lambert 恒等式、7 素数 CRT、target 独立性审计，7/7 PASS）。详见 `results2/SR_FORMAL_VERIFICATION.md`。
 
 > **参数化上界耦合（2026-12-01）**：严格上界已作为 S6 阶段耦合进统一流水线（现 7 阶段），并加精确参数化控制（`--N/--dmax/--bounds-N/--artifacts-dir`）。实测新配置 N=20/dmax=13/bounds-N=24 产出与默认逐项不同的新结果，包络契约 |n|≤bound 两种配置均 0 违反。详见 `results2/PARAMETRIC_BOUNDS.md`。
+
+> **三路突破 + 有效行破万（2026-12-01）**：新增六个实质模块，把 `zh/` 与 `en/` 的有效代码行分别推到 **10,004 / 10,022**。① `cy_families.py` 把系数域求解器推广到 quintic/sextic/octic/dectic 四个 one-parameter CY 族（构造性整数 + 文献锚点全 PASS）；② `rigorous_bounds.py` 把上界升级为解析收敛半径 + 单调性引理 + 区间算术证书；③ `independent_path.py` 用剥皮递推 + Ramanujan 恒等式独立重算，与 Möbius 路径逐项精确相等。辅以 `extension_formal_proofs.py`（sympy 四定理）、`negative_control_audit.py`（负控制/精度墙/OEIS/独立性）、`extension_pipeline.py`（E0..E6 七阶段强耦合，8 契约全 PASS）。详见 `zh/results2/EXTENSION_SUMMARY.md` 与 `en/results2/EXTENSION_SUMMARY.md`。

@@ -1,0 +1,40 @@
+{
+  "bounds": {
+    "dectic": {
+      "radius_ok": true,
+      "z_c": "1/800000",
+      "monotonicity_ok": true,
+      "interval_envelope_ok": true,
+      "e0_envelope_ok": true,
+      "e0_envelope_checked": 6
+    },
+    "octic": {
+      "radius_ok": true,
+      "z_c": "1/65536",
+      "monotonicity_ok": true,
+      "interval_envelope_ok": true,
+      "e0_envelope_ok": true,
+      "e0_envelope_checked": 6
+    },
+    "quintic": {
+      "radius_ok": true,
+      "z_c": "1/3125",
+      "monotonicity_ok": true,
+      "interval_envelope_ok": true,
+      "e0_envelope_ok": true,
+      "e0_envelope_checked": 6
+    },
+    "sextic": {
+      "radius_ok": true,
+      "z_c": "1/11664",
+      "monotonicity_ok": true,
+      "interval_envelope_ok": true,
+      "e0_envelope_ok": true,
+      "e0_envelope_checked": 6
+    }
+  },
+  "all_radius_ok": true,
+  "all_monotonicity_ok": true,
+  "all_interval_ok": true,
+  "all_e0_envelope_ok": true
+}

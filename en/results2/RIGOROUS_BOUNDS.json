@@ -1,0 +1,167 @@
+{
+  "family": "quintic",
+  "label": "X_5 ⊂ P(1,1,1,1,1)",
+  "T1_radius": {
+    "family": "quintic",
+    "degree": 5,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "z_c_inverse": "3125",
+    "z_c": "1/3125",
+    "nmax": 40,
+    "ratio_0": "120",
+    "ratio_last": "8407050120/2825761",
+    "all_bounded_by_limit": true,
+    "monotone_increasing": true,
+    "strictly_below_limit": true,
+    "ratio_test_supremum_le_1": true,
+    "conclusion": "varpi0 收敛半径 >= z_c=1/3125；在 |z|<z_c 内绝对收敛",
+    "theorem": "T1: radius of convergence >= conifold point (Cauchy ratio test)"
+  },
+  "T2_monotonicity": {
+    "family": "quintic",
+    "N": 12,
+    "inputs_controlled": true,
+    "add_monotone": true,
+    "mul_monotone": true,
+    "inv_monotone": true,
+    "all_pass": true,
+    "theorem": "T2: majorant operations (add/mul/inv) preserve coefficientwise |f|<=g"
+  },
+  "T3_interval_envelope": {
+    "family": "quintic",
+    "dmax": 8,
+    "count": 8,
+    "all_certified": true,
+    "all_true_integers": true,
+    "certificates": [
+      {
+        "family": "quintic",
+        "j": 1,
+        "true_n": "2875",
+        "true_is_integer": true,
+        "upper_bound": "2875",
+        "upper_bound_is_integer": true,
+        "slack_interval": [
+          "0",
+          "0"
+        ],
+        "slack_nonnegative_certified": true,
+        "certificate": "IV(2875) - IV(2875) = IV[0, 0], lo>=0 => |n|<=upper",
+        "theorem": "T3: interval-arithmetic envelope certificate (Fraction endpoints)"
+      },
+      {
+        "family": "quintic",
+        "j": 2,
+        "true_n": "609250",
+        "true_is_integer": true,
+        "upper_bound": "2439875/4",
+        "upper_bound_is_integer": false,
+        "slack_interval": [
+          "2875/4",
+          "2875/4"
+        ],
+        "slack_nonnegative_certified": true,
+        "certificate": "IV(2439875/4) - IV(609250) = IV[2875/4, 2875/4], lo>=0 => |n|<=upper",
+        "theorem": "T3: interval-arithmetic envelope certificate (Fraction endpoints)"
+      },
+      {
+        "family": "quintic",
+        "j": 3,
+        "true_n": "317206375",
+        "true_is_integer": true,
+        "upper_bound": "8564577875/27",
+        "upper_bound_is_integer": false,
+        "slack_interval": [
+          "5750/27",
+          "5750/27"
+        ],
+        "slack_nonnegative_certified": true,
+        "certificate": "IV(8564577875/27) - IV(317206375) = IV[5750/27, 5750/27], lo>=0 => |n|<=upper",
+        "theorem": "T3: interval-arithmetic envelope certificate (Fraction endpoints)"
+      },
+      {
+        "family": "quintic",
+        "j": 4,
+        "true_n": "242467530000",
+        "true_is_integer": true,
+        "upper_bound": "15517931676625/64",
+        "upper_bound_is_integer": false,
+        "slack_interval": [
+          "9756625/64",
+          "9756625/64"
+        ],
+        "slack_nonnegative_certified": true,
+        "certificate": "IV(15517931676625/64) - IV(242467530000) = IV[9756625/64, 9756625/64], lo>=0 => |n|<=upper",
+        "theorem": "T3: interval-arithmetic envelope certificate (Fraction endpoints)"
+      },
+      {
+        "family": "quintic",
+        "j": 5,
+        "true_n": "229305888887625",
+        "true_is_integer": true,
+        "upper_bound": "229305888887671",
+        "upper_bound_is_integer": true,
+        "slack_interval": [
+          "46",
+          "46"
+        ],
+        "slack_nonnegative_certified": true,
+        "certificate": "IV(229305888887671) - IV(229305888887625) = IV[46, 46], lo>=0 => |n|<=upper",
+        "theorem": "T3: interval-arithmetic envelope certificate (Fraction endpoints)"
+      },
+      {
+        "family": "quintic",
+        "j": 6,
+        "true_n": "248249742118022000",
+        "true_is_integer": true,
+        "upper_bound": "26810972157315827875/108",
+        "upper_bound_is_integer": false,
+        "slack_interval": [
+          "8569451875/108",
+          "8569451875/108"
+        ],
+        "slack_nonnegative_certified": true,
+        "certificate": "IV(26810972157315827875/108) - IV(248249742118022000) = IV[8569451875/108, 8569451875/108], lo>=0 => |n|<=upper",
+        "theorem": "T3: interval-arithmetic envelope certificate (Fraction endpoints)"
+      },
+      {
+        "family": "quintic",
+        "j": 7,
+        "true_n": "295091050570845659250",
+        "true_is_integer": true,
+        "upper_bound": "101216230345800061128500/343",
+        "upper_bound_is_integer": false,
+        "slack_interval": [
+          "5750/343",
+          "5750/343"
+        ],
+        "slack_nonnegative_certified": true,
+        "certificate": "IV(101216230345800061128500/343) - IV(295091050570845659250) = IV[5750/343, 5750/343], lo>=0 => |n|<=upper",
+        "theorem": "T3: interval-arithmetic envelope certificate (Fraction endpoints)"
+      },
+      {
+        "family": "quintic",
+        "j": 8,
+        "true_n": "375632160937476603550000",
+        "true_is_integer": true,
+        "upper_bound": "48080916600004764219018375/128",
+        "upper_bound_is_integer": false,
+        "slack_interval": [
+          "7758964618375/128",
+          "7758964618375/128"
+        ],
+        "slack_nonnegative_certified": true,
+        "certificate": "IV(48080916600004764219018375/128) - IV(375632160937476603550000) = IV[7758964618375/128, 7758964618375/128], lo>=0 => |n|<=upper",
+        "theorem": "T3: interval-arithmetic envelope certificate (Fraction endpoints)"
+      }
+    ]
+  },
+  "all_theorems_pass": true,
+  "float_parameters": 0
+}

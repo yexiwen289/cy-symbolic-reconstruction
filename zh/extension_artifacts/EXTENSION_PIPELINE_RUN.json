@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "dag": {
+    "stages": 7,
+    "edges": 8,
+    "valid": true,
+    "errors": []
+  },
+  "dmax": 6,
+  "nmax": 40,
+  "contract": {
+    "contracts": {
+      "symbolic_proofs_pass": true,
+      "radius_and_monotonicity_pass": true,
+      "interval_envelope_pass": true,
+      "e0_used_by_bounds_pass": true,
+      "independent_paths_pass": true,
+      "independent_matches_e0_pass": true,
+      "negative_control_pass": true,
+      "e0_integrity_pass": true
+    },
+    "all_pass": true
+  },
+  "stages_run": [
+    "E0_families",
+    "E1_proofs",
+    "E2_bounds",
+    "E3_independent",
+    "E4_audit",
+    "E5_contract",
+    "E6_report"
+  ],
+  "elapsed_sec": 1.41,
+  "float_parameters": 0
+}

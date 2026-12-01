@@ -6,6 +6,8 @@ Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](../zh/PAPER_
 
 > **Positioning**: this is an **inversion machine, not a discovery machine** — but its symbolic-regression component has been upgraded from *replaying known numbers* to a *solver*: write the Yukawa-holomorphy-locked Lambert structure as a coefficient-domain linear system **A n = c**, with the target taken from pure-GKZ y₁₁₁ coefficients (**zero instanton input**), outputting instantons end-to-end. 92/92 exact match, multi-precision consistent. The contribution is verifiable **new enumeration** in literature-blank orders — not new physics.
 
+> **Three breakthroughs (2026-12-01)**: six new substantive modules push this tree's effective code lines past 10k (**10,022**). (1) `cy_families.py`: generalizes the solver to four one-parameter CY families (quintic/sextic/octic/dectic), constructive integrality + literature anchors all PASS; (2) `rigorous_bounds.py`: upgrades bounds to analytic convergence radius + monotonicity lemma + interval-arithmetic certificates; (3) `independent_path.py`: peeling recurrence + Ramanujan identity recompute instantons, exactly equal to the Möbius path term-by-term. Supported by `extension_formal_proofs.py` (four sympy theorems), `negative_control_audit.py` (negative control/precision wall/OEIS/independence), and `extension_pipeline.py` (7-stage E0..E6 forced coupling, 8 contracts all PASS). See [extension summary](results2/EXTENSION_SUMMARY.md).
+
 ## Methodology in three roles
 
 | Role | Content | Output / evidence |

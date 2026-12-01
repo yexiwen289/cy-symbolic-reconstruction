@@ -1,0 +1,38 @@
+{
+  "independent": {
+    "dectic": {
+      "paths_agree": true,
+      "peel_integrality": true,
+      "divisibility_ok": true,
+      "ramanujan_ok": true,
+      "padic_ok": true,
+      "matches_e0": true
+    },
+    "octic": {
+      "paths_agree": true,
+      "peel_integrality": true,
+      "divisibility_ok": true,
+      "ramanujan_ok": true,
+      "padic_ok": true,
+      "matches_e0": true
+    },
+    "quintic": {
+      "paths_agree": true,
+      "peel_integrality": true,
+      "divisibility_ok": true,
+      "ramanujan_ok": true,
+      "padic_ok": true,
+      "matches_e0": true
+    },
+    "sextic": {
+      "paths_agree": true,
+      "peel_integrality": true,
+      "divisibility_ok": true,
+      "ramanujan_ok": true,
+      "padic_ok": true,
+      "matches_e0": true
+    }
+  },
+  "all_paths_agree": true,
+  "all_match_e0": true
+}

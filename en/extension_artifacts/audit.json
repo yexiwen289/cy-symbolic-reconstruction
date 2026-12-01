@@ -1,0 +1,202 @@
+{
+  "sabotage_detected": true,
+  "precision_wall_documented": true,
+  "oeis_crosscheck": true,
+  "independence_audit": true,
+  "all_pass": true,
+  "detail": {
+    "NC1_sabotage": {
+      "test": "NC1 sabotage detection",
+      "family": "quintic",
+      "dmax": 6,
+      "positive_control_clean": true,
+      "sabotages": {
+        "scale_by_2plus_half": {
+          "noninteger_count": 3,
+          "detected": true
+        },
+        "shift_by_third": {
+          "noninteger_count": 1,
+          "detected": true
+        },
+        "deterministic_noise": {
+          "noninteger_count": 6,
+          "detected": true
+        },
+        "drop_q3": {
+          "noninteger_count": 2,
+          "detected": true
+        }
+      },
+      "all_sabotages_detected": true,
+      "pass": true,
+      "note": "阳性对照非整数=0；四组破坏均被检出(非整数>0)，证明构造性整数判据有判别力而非永真"
+    },
+    "NC2_precision_wall": {
+      "test": "NC2 precision wall",
+      "family": "quintic",
+      "dmax": 8,
+      "mantissa_limit_2_53": 9007199254740992,
+      "rows": [
+        {
+          "j": 1,
+          "float_n": 2875.0,
+          "float_dev_from_int": 0.0,
+          "exact_integer": true,
+          "exact_abs_exceeds_2_53": false,
+          "float_round_matches_exact": true
+        },
+        {
+          "j": 2,
+          "float_n": 609250.0,
+          "float_dev_from_int": 0.0,
+          "exact_integer": true,
+          "exact_abs_exceeds_2_53": false,
+          "float_round_matches_exact": true
+        },
+        {
+          "j": 3,
+          "float_n": 317206375.0,
+          "float_dev_from_int": 0.0,
+          "exact_integer": true,
+          "exact_abs_exceeds_2_53": false,
+          "float_round_matches_exact": true
+        },
+        {
+          "j": 4,
+          "float_n": 242467530000.0,
+          "float_dev_from_int": 0.0,
+          "exact_integer": true,
+          "exact_abs_exceeds_2_53": false,
+          "float_round_matches_exact": true
+        },
+        {
+          "j": 5,
+          "float_n": 229305888887625.12,
+          "float_dev_from_int": 0.125,
+          "exact_integer": true,
+          "exact_abs_exceeds_2_53": false,
+          "float_round_matches_exact": true
+        },
+        {
+          "j": 6,
+          "float_n": 2.4824974211802016e+17,
+          "float_dev_from_int": 0.0,
+          "exact_integer": true,
+          "exact_abs_exceeds_2_53": true,
+          "float_round_matches_exact": false
+        },
+        {
+          "j": 7,
+          "float_n": 2.9509105057085243e+20,
+          "float_dev_from_int": 0.0,
+          "exact_integer": true,
+          "exact_abs_exceeds_2_53": true,
+          "float_round_matches_exact": false
+        },
+        {
+          "j": 8,
+          "float_n": 3.7563216093745756e+23,
+          "float_dev_from_int": 0.0,
+          "exact_integer": true,
+          "exact_abs_exceeds_2_53": true,
+          "float_round_matches_exact": false
+        }
+      ],
+      "fraction_all_exact": true,
+      "float_wall_visible": true,
+      "float_round_failures": [
+        6,
+        7,
+        8
+      ],
+      "note": "确定性精度墙：当 |n_j|>2^53 时 IEEE-754 double 尾数无法精确表示该整数（即使 round 也丢失低位）；Fraction 版全程分母=1。本判据不依赖浮点噪声，而是基于尾数位数的硬上限。",
+      "pass": true
+    },
+    "NC3_oeis": {
+      "test": "NC3 OEIS cross-check",
+      "source": "OEIS A096934 / A060041 (Candelas et al. 1991)",
+      "items": 11,
+      "checks": [
+        {
+          "j": 1,
+          "computed": "2875",
+          "oeis": 2875,
+          "exact_equal": true
+        },
+        {
+          "j": 2,
+          "computed": "609250",
+          "oeis": 609250,
+          "exact_equal": true
+        },
+        {
+          "j": 3,
+          "computed": "317206375",
+          "oeis": 317206375,
+          "exact_equal": true
+        },
+        {
+          "j": 4,
+          "computed": "242467530000",
+          "oeis": 242467530000,
+          "exact_equal": true
+        },
+        {
+          "j": 5,
+          "computed": "229305888887625",
+          "oeis": 229305888887625,
+          "exact_equal": true
+        },
+        {
+          "j": 6,
+          "computed": "248249742118022000",
+          "oeis": 248249742118022000,
+          "exact_equal": true
+        },
+        {
+          "j": 7,
+          "computed": "295091050570845659250",
+          "oeis": 295091050570845659250,
+          "exact_equal": true
+        },
+        {
+          "j": 8,
+          "computed": "375632160937476603550000",
+          "oeis": 375632160937476603550000,
+          "exact_equal": true
+        },
+        {
+          "j": 9,
+          "computed": "503840510416985243645106250",
+          "oeis": 503840510416985243645106250,
+          "exact_equal": true
+        },
+        {
+          "j": 10,
+          "computed": "704288164978454686113488249750",
+          "oeis": 704288164978454686113488249750,
+          "exact_equal": true
+        },
+        {
+          "j": 11,
+          "computed": "1017913203569692432490203659468875",
+          "oeis": 1017913203569692432490203659468875,
+          "exact_equal": true
+        }
+      ],
+      "all_exact_equal": true,
+      "pass": true
+    },
+    "NC4_independence": {
+      "test": "NC4 implementation independence audit",
+      "peel_function_has_no_mobius": true,
+      "cross_validate_calls_peel": true,
+      "log_derivative_independent": true,
+      "pass": true,
+      "note": "剥皮递推函数体不含 mobius 调用，对数导数用独立卷积实现，证明路径 B 在代码层未包装路径 A"
+    },
+    "all_pass": true,
+    "float_parameters_in_certificates": 0
+  }
+}
