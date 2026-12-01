@@ -137,6 +137,36 @@ def powp(f, n, N, R):
     return r
 
 
+def geom_sum(f, N, R):
+    """Σ_{n=0}^{N} f^n truncated to total degree N, by divide and conquer.
+
+    With T(M) = Σ_{n=0}^{M-1} f^n (M terms):
+        T(2h)   = T(h)·(1 + f^h)
+        T(2h+1) = T(2h) + f^(2h)
+    so T(N+1) needs only O(log^2 N) multiplications instead of O(N).
+    Truncation is a ring homomorphism, hence this equals the sequential
+    truncated sum coefficient by coefficient.
+    """
+    memo = {0: {}, 1: {(0, 0): R.reduce(1)}}
+
+    def T(M):
+        if M in memo:
+            return memo[M]
+        h = M // 2
+        g = T(h)
+        fh = powp(f, h, N, R)
+        one_plus = addp({(0, 0): R.reduce(1)}, fh, N, R)
+        even = mulp(g, one_plus, N, R)
+        if M % 2 == 0:
+            res = even
+        else:
+            res = addp(even, powp(f, M - 1, N, R), N, R)
+        memo[M] = res
+        return res
+
+    return T(N + 1)
+
+
 def invp(f, N, R):
     """Newton inversion g <- g(2-fg): O(log N) multiplications instead of N."""
     f0 = f.get((0, 0), 0)

@@ -1140,16 +1140,64 @@
   },
   "D_portability": {
     "D1_generic_inverse_sampling": {
-      "current_method": "hand-picked two polynomial units U1, U2 (fixed coefficients), one truncation N=8",
+      "current_method": "fixed-seed random units over multiple degrees and truncations",
       "is_random_seeded": true,
-      "negative_case_tested": "NO (constant term != 1 is not probed)",
-      "required_upgrade": "random seeded units over multiple degrees + a negative case with U(0)!=1 that must be rejected"
+      "seed": 20261129,
+      "random_trials": 24,
+      "degrees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "truncations": [
+        2,
+        3,
+        4
+      ],
+      "all_residuals_zero": true,
+      "negative_case_count": 6,
+      "negative_cases_all_rejected": true,
+      "negative_case_type": "U_i(0)=0 (non-invertible); U_i(0)=1 is normalization, not invertibility"
     },
     "D2_A4_verification": {
-      "quintic": "PARTIAL: c_k = sum_{d|k} n_d d^3 checked against the SAME n_d that were inverted out of c_k -> tautological for the block structure; only the Mobius inversion identity is tested",
-      "x8": "PARTIAL: yukawa_lambert() is built FROM n, so comparing it to the same n is a self-consistency check of the Lambert formula, not an independent verification of A4",
-      "x18": "PARTIAL: same situation; the genuine independent test is the A2 comparison (literature n -> c_{a,b} vs GKZ y_{a,b})",
-      "required_upgrade": "For each model, verify that the GKZ-derived q-expansion contains NO non-Lambert residue: invert on the full grid and check that the non-Lambert coefficient is 0, and cross-check with the literature table where available."
+      "x18": {
+        "coefficients": 106,
+        "all_exact_integers": true,
+        "reconstruction_exact": true,
+        "negative_control": {
+          "perturbed_term": [
+            3,
+            0
+          ],
+          "non_integer_after_perturbation": 3,
+          "integrality_broken": true
+        }
+      },
+      "quintic": {
+        "coefficients": 6,
+        "max_integer_relative_deviation": 3.542149728895588e-08,
+        "relative_error_vs_known_literature": {
+          "(1,0)": 6.560979107585812e-11,
+          "(2,0)": 3.5421498543638395e-08,
+          "(3,0)": 5.6973548509122e-06,
+          "(4,0)": 0.00038898636086534804
+        },
+        "negative_control": {
+          "perturbed_term": [
+            2,
+            0
+          ],
+          "relative_perturbation": 0.01,
+          "perturbed_term_error_vs_literature_after": 0.01000593442158922,
+          "max_relative_error_vs_literature_after_perturbation": 0.01000593442158922,
+          "max_relative_integer_deviation_after": 1.8777457159896487e-07,
+          "literature_agreement_broken": true,
+          "threshold": 0.001
+        },
+        "note": "Quintic uses the NUMERICAL PF route, so integrality is a near-integer statement, not an exact-rational one; the exact-rational integrality proof is provided by x18_exact.py (Fraction denominators == 1)."
+      },
+      "independent_cross_check": "A2 compares literature-n-built coefficients with GKZ-derived y111 (28 terms, max rel err = 0)"
     }
   },
   "E_kklt_and_flux": {

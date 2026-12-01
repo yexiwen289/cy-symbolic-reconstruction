@@ -8,7 +8,7 @@ Human Scholar + AI Agent Collaboration · 2026-11-30
 
 ## Abstract
 
-An inverter is not a discoverer: once the Picard–Fuchs/GKZ data of a known Calabi–Yau threefold are supplied, the mirror-symmetry chain deterministically returns its instanton numbers. We therefore reposition the work as **composite-basis anchoring** plus **new enumeration in literature-blank orders**. Two pillars are validated. (I) In the large-volume region the features inside one instanton block are nearly collinear (`cond ≈ 10⁶–10⁸`); locking them into a single composite basis using an exact physical equation turns ill-conditioned continuous regression into well-conditioned integer recognition. Three independent anchoring equations (HAE/prepotential, Yukawa holomorphy + DVV, and a free-basis control) are compared. (II) A fully formal power-series pipeline over ℚ converts the GKZ → periods → mirror map → Yukawa → Möbius chain into exact algebra. For `X₁₈(1,1,1,6,9)` we advance the instanton numbers from the literature boundary `j+k≤7` to **`j+k≤15`**, obtaining **92 new numbers** (`8≤j+k≤15`; 84 cross instantons plus the known `n_{j,0}=540` family). The integrality certificate is strict: zero-floating-point `Fraction` rerun gives 172/172 Yukawa coefficients and 120/120 instanton numbers with denominator exactly 1; an independent 7-prime modular CRT cross-check has 0 mismatches and a certified uniqueness modulus `10⁶⁴ > 2·10⁶¹·⁹³`. We further give rigorous magnitude upper bounds through `j+k≤25` and exact-Fraction Padé extrapolations to `j+k=25`. The extrapolation shows that the majorant bound is ~50 orders too loose (`A=|n|/10^79.96≈10⁻⁵⁰`, not in `[1,10)`), that fixed-j Padé sequences converge, and that fixed-k sequences largely diverge. The optimization wall is an information-dependency and polynomial-exponent wall, not a floating-point wall. This is a **new enumeration, not new physics**.
+An inverter is not a discoverer: once the Picard–Fuchs/GKZ data of a known Calabi–Yau threefold are supplied, the mirror-symmetry chain deterministically returns its instanton numbers. We therefore reposition the work as **composite-basis anchoring** plus **new enumeration in literature-blank orders**. Two pillars are validated. (I) In the large-volume region the features inside one instanton block are nearly collinear (`cond ≈ 10⁶–10⁸`); locking them into a single composite basis using an exact physical equation turns ill-conditioned continuous regression into well-conditioned integer recognition. Three independent anchoring equations (HAE/prepotential, Yukawa holomorphy + DVV, and a free-basis control) are compared. (II) A fully formal power-series pipeline over ℚ converts the GKZ → periods → mirror map → Yukawa → Möbius chain into exact algebra. For `X₁₈(1,1,1,6,9)` we advance the instanton numbers from the literature boundary `j+k≤7` to **`j+k≤15`**, obtaining **92 new numbers** (`8≤j+k≤15`; 84 cross instantons plus the known `n_{j,0}=540` family). The integrality certificate is strict: zero-floating-point `Fraction` rerun gives 172/172 Yukawa coefficients and 120/120 instanton numbers with denominator exactly 1; an independent 7-prime modular CRT cross-check has 0 mismatches and a certified uniqueness modulus `10⁶⁴ > 2·10⁶¹·⁹³`. We further give rigorous magnitude upper bounds through `j+k≤42`, enabled by an exact Horner-composed, selectively parallel majorant engine (`x18_parallel.py`): two bit-identical optimizations that lower `compose` from `O(N⁶)` to `O(N⁵)` and split large products over 15 cores, together with exact-Fraction Padé extrapolations to `j+k=25`. The extrapolation shows that the majorant bound is ~50 orders too loose (`A=|n|/10^79.96≈10⁻⁵⁰`, not in `[1,10)`), that fixed-j Padé sequences converge, and that fixed-k sequences largely diverge. The optimization wall is an information-dependency and polynomial-exponent wall, not a floating-point wall. This is a **new enumeration, not new physics**.
 
 > Keywords: Calabi–Yau moduli · Picard–Fuchs · composite-basis anchoring · formal power series · instanton numbers · Möbius inversion · modular CRT · Padé extrapolation · verifiability boundaries
 
@@ -75,25 +75,31 @@ We use the exact-Fraction engine (`x18_exact.py`) with truncation `N=18`, i.e. `
 |---|---|
 | Sparse truncation | Already present; Newton `invp` reduces `O(N)` to `O(log N)` multiplications. Constant-factor gain only. |
 | Modular arithmetic + CRT | `x18_fast.py`: F_p series, CRT reconstruction, integer majorant. ~3× constant gain; independent cross-check. Exponent unchanged. |
+| Horner composition | `x18_parallel.py`: `compose(f,g1,g2)=sum_i g1^i*(sum_j c_ij g2^j)` lowers `compose` from `O(N⁶)` to `O(N⁵)`. Truncation is a ring homomorphism, so the result is coefficient-identical. |
+| Selective parallel `mulp` | `x18_parallel.py`: 15-worker persistent process pool; products with `|f|·|g|≥30000` are split across cores. Majorant coefficients are nonnegative integers, so merge order is irrelevant. Bit-identical to the sequential engine. |
 | P-recursive / holonomic recurrence | Not found. 10/10 constant-coefficient and 0/9 polynomial-coefficient candidates fail out of sample; new data do not change this. |
 | Yukawa coefficient localization | No local residue shortcut. `w(q)` is a globally coupled triangular system; extracting `(a,b)` requires all lower-order coefficients. |
 
-The truncated bidegree space has size `~N²/2` (172 terms at N=18). A naive composition costs `O(N⁴)` and fixed-point mirror inversion `O(N)` rounds, giving `O(N⁵)`-class scaling. A Newton mirror-map variant attempted here converged only linearly and was removed. The wall is therefore an **information-dependency wall plus polynomial-exponent wall**, not a floating-point or gcd-reduction wall. See `results2/X18_OPTIMIZATION_REPORT.md`.
+The truncated bidegree space has size `~N²/2` (172 terms at N=18). In the original engine a single sparse `compose` is `O(N⁶)`-class — each of the `O(N²)` terms of `f` triggers a full sparse product — and fixed-point mirror inversion repeats it `O(N)` times. Horner composition lowers `compose` to `O(N⁵)` and selective parallelism lowers the constant factor; both were verified bit-identical to the sequential majorant at `N=8,12,14,16` and with the parallel path forced on at `N=14` (0 mismatches), and all other algebra remains the original `x18_fast.py` code. A Newton mirror-map variant attempted here converged only linearly and was removed. The wall is therefore an **information-dependency wall plus polynomial-exponent wall**, not a floating-point or gcd-reduction wall: these two optimizations lower the exponent and the constant, but do not remove the underlying structural dependency. See `results2/X18_OPTIMIZATION_REPORT.md`.
 
 # 5　Result III: rigorous magnitude bounds beyond the exact frontier
 
-Dropping exact values but retaining a nonnegative integer majorant gives rigorous upper bounds through **`j+k≤25`** (297 entries, 61 s). The majorant replaces each rational input by `ceil(|q|)`, each `1/n!` by `1`, and uses a geometric-series inverse (Newton's `2−fg` is not monotone and is disabled). Then
+Dropping exact values but retaining a nonnegative integer majorant gives rigorous upper bounds through **`j+k≤42`** (875 entries, 182.93 s on 15 workers; machine evidence `results2/x18_bounds_parallel_N42.json`). An earlier sequential run with `x18_fast.py 25 --bounds` reached `j+k≤25` (297 entries, 61 s; `x18_bounds.json`). The majorant replaces each rational input by `ceil(|q|)`, each `1/n!` by `1`, and uses a geometric-series inverse (Newton's `2−fg` is not monotone and is disabled). Then
 
 $$|n_{j,k}|\le\Big\lceil\frac{1}{j^3}\sum_{m\mid\gcd(j,k)}B_{j/m,k/m}\Big\rceil.$$
 
 | `j+k` | max cross-term `log₁₀\|n\|` upper bound | rigorous lower bound |
 |---:|---:|---|
-| 16 | 50.31 | ≥1 (nonzeroness unproved) |
-| 18 | 56.89 | ≥1 |
-| 20 | 63.48 | ≥1 |
-| 25 | 79.96 | ≥1 |
+| 16 | 50.314 | ≥1 (nonzeroness unproved) |
+| 18 | 56.892 | ≥1 |
+| 20 | 63.476 | ≥1 |
+| 25 | 79.961 | ≥1 |
+| 30 | 96.472 | ≥1 |
+| 35 | 113.004 | ≥1 |
+| 40 | 129.552 | ≥1 |
+| 42 | 136.175 | ≥1 |
 
-`k=0` has the exact value 540. The majorant is loose by about `10¹⁶` at N=18. See `results2/X18_MAGNITUDE_BOUNDS.md`.
+The argmax is always `(d−1,1)`; at `j+k=42` the peak is `(41,1)` with a 137-digit rigorous integer upper bound (full value in `results2/X18_MAGNITUDE_BOUNDS.md` and `results2/x18_bounds_parallel_N42.json`). Do not confuse this with the level-max including the trivial `k=0` family: at d=42 that is `log₁₀=137.182` (`n_{j,0}=540` exactly), whereas the meaningful cross-term max is `log₁₀=136.175`. At `N=35` the cross-term peak is `(34,1)` with `log₁₀=113.003` (level-max 114.068; `x18_bounds_parallel_N35.json`, 602 entries, 75.19 s). Extrapolating the `~N⁵` scaling with 15 cores, `N=50` would take ~7–10 min and `N=60` ~25–40 min; these are extrapolations, not measurements. Cross-term nonzeroness remains unproved, so the strict lower bound is still the trivial `|n|≥1`; the majorant is ~50 orders looser than the Padé estimate at d=25 and loose by about `10¹⁶` at N=18. These are rigorous upper bounds, not tight estimates. See `results2/X18_MAGNITUDE_BOUNDS.md`.
 
 # 6　Result IV: Padé extrapolation to `j+k=25`
 
@@ -130,12 +136,12 @@ An eight-level protocol is maintained; L4 (X18 monodromy) remains explicitly `NO
 2. Low-order anchoring assumes the correctness of CFKMP 1994; “literature blank” is retrieval-based, not exhaustive.
 3. X₁₈ monodromy symmetry is not implemented, marked `NOT_IMPLEMENTED`, not a fabricated PASS.
 4. Anchored-channel integrality is numerical; the only constructive proof is the Fraction denominator==1 of §3.
-5. Padé extrapolation is numerical evidence, not a proof; strict lower bounds for cross terms remain trivial.
+5. Padé extrapolation is numerical evidence, not a proof; strict lower bounds for cross terms remain trivial. The Horner/parallel extension is bit-identical to the original majorant, but the majorant itself is only a rigorous *upper* bound: it stays ~50 orders looser than the Padé estimates at d=25, and cross-term nonzeroness (hence any nontrivial lower bound) remains unproved.
 6. This work delivers a new enumeration, not new physics.
 
 # 9　Conclusion
 
-The value is not “new physics” but rigorously validated new numbers plus a reproducible, boundary-aware methodology. Composite-basis anchoring turns ill-conditioned regression into integer recognition; the formal power-series representation change turns a divergent numerical problem into exact algebra; modular CRT provides an independent cross-check; majorant bounds and Padé extrapolation delimit what can be said beyond the exact frontier. Every “not achieved” is written down. In one sentence: the method is an inverter, not a discovery machine; yet where the literature has not finished computing, an honest inverter can still produce genuinely new numbers.
+The value is not “new physics” but rigorously validated new numbers plus a reproducible, boundary-aware methodology. Composite-basis anchoring turns ill-conditioned regression into integer recognition; the formal power-series representation change turns a divergent numerical problem into exact algebra; modular CRT provides an independent cross-check; Horner composition and selective parallelism extend the rigorous majorant frontier from `j+k≤25` to `j+k≤42` without changing a single coefficient; majorant bounds and Padé extrapolation delimit what can be said beyond the exact frontier. Every “not achieved” is written down. In one sentence: the method is an inverter, not a discovery machine; yet where the literature has not finished computing, an honest inverter can still produce genuinely new numbers.
 
 # Appendix A　Reproduction guide
 
@@ -143,13 +149,14 @@ The value is not “new physics” but rigorously validated new numbers plus a r
 cd verification/en
 python x18_discover.py 15        # 92 new numbers + Fraction denominator=1 proof
 python x18_fast.py 15            # modular F_p + CRT independent path
-python x18_fast.py 25 --bounds   # rigorous magnitude upper bounds
+python x18_fast.py 25 --bounds   # sequential majorant bounds (earlier j+k<=25 milestone)
+python x18_parallel.py 42 --json  # parallel majorant bounds to j+k<=42
 python x18_pade.py               # exact-Fraction Padé extrapolation
 python verify_levels.py          # eight-level verification protocol
 python equation_basis.py         # three-channel cross-lock + free control
 ```
 
-Machine evidence: `results2/x18_new_instantons.json`, `x18_fast_results.json`, `x18_bounds.json`, `x18_pade_report.json`, `x18_pade_estimates.json`, and the X18 reports in `results2/`.
+Machine evidence: `results2/x18_new_instantons.json`, `x18_fast_results.json`, `x18_bounds.json`, `results2/x18_bounds_parallel_N35.json`, `results2/x18_bounds_parallel_N42.json`, `x18_pade_report.json`, `x18_pade_estimates.json`, and the X18 reports in `results2/`.
 
 ---
 

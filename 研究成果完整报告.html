@@ -92,7 +92,7 @@ footer a{color:#FAC775;text-decoration:none}
 
 <header>
   <div class="wrap">
-    <div class="tag">完整成果报告 · 2026-11-30 更新</div>
+    <div class="tag">完整成果报告 · 2026-12-01 更新</div>
     <h1>Calabi–Yau 瞬子数的符号重建</h1>
     <p>把共线性灾难下的数值拟合，变成有理数环上的约束代数计算。X₁₈(1,1,1,6,9) 精确推进到 j+k≤15（N=18），新增 92 个数，由零浮点 Fraction 证书与 7 素数 CRT 双重互证；进一步给出严格数量级上界与 Padé 外推，并诚实标出二者的边界。</p>
     <div class="repo">
@@ -120,7 +120,7 @@ footer a{color:#FAC775;text-decoration:none}
     <div class="metric"><div class="v">7 素数</div><div class="l">CRT 模数 10⁶⁴ &gt; majorant 10⁶¹·⁹³</div></div>
     <div class="metric"><div class="v g">0</div><div class="l">7 素数 CRT 与精确引擎的不一致处</div></div>
     <div class="metric"><div class="v">14.3 s</div><div class="l">新精确引擎 dmax=15；旧 mpmath dps60/120 双跑 dmax=12 约 28 s</div></div>
-    <div class="metric"><div class="v a">297 条 / 61 s</div><div class="l">严格数量级上界推进到 j+k ≤ 25</div></div>
+    <div class="metric"><div class="v a">875 条 / 183 s</div><div class="l">严格数量级上界推进到 j+k ≤ 42（15 核并行）</div></div>
     <div class="metric"><div class="v r">A≈10⁻⁵⁰</div><div class="l">归一化常数不在 [1,10)，majorant 上界松约 50 个数量级</div></div>
   </div>
   <div class="callout good"><b>总体判定：</b><code>PASS_WITH_BOUNDARIES</code> — 新增结果由 Fraction 精确证书与 CRT 互证支撑；外部边界（文献空白、物理解释定位）需另行说明，不在代码可单独证明范围内。</div>
@@ -201,7 +201,7 @@ footer a{color:#FAC775;text-decoration:none}
 
 <section id="bounds">
   <h2><span class="n">04</span>严格数量级上界</h2>
-  <p class="lead">放弃精确值后，可用非负整数 majorant 给出严格、零浮点的模长上界，最高算到 j+k≤25。机器证据 <code>x18_bounds.json</code>，共 297 个条目，61 s。</p>
+  <p class="lead">放弃精确值后，可用非负整数 majorant 给出严格、零浮点的模长上界。顺序引擎先到 j+k≤25（297 条，61 s）；加入 Horner 合成 + 15 核并行后推进到 <b>j+k≤42</b>（875 条，183 s）。机器证据 <code>x18_bounds.json</code>、<code>x18_bounds_parallel_N42.json</code>。</p>
   <table>
     <tr><th style="width:120px">阶数 j+k</th><th>交叉项严格上界 log₁₀|n|（最大）</th><th>严格下界</th></tr>
     <tr><td>16</td><td>50.31</td><td>≥1（非零性未证明）</td></tr>
@@ -214,8 +214,13 @@ footer a{color:#FAC775;text-decoration:none}
     <tr><td>23</td><td>73.36</td><td>≥1</td></tr>
     <tr><td>24</td><td>76.66</td><td>≥1</td></tr>
     <tr><td>25</td><td>79.96</td><td>≥1</td></tr>
+    <tr><td>30</td><td>96.47</td><td>≥1</td></tr>
+    <tr><td>35</td><td>113.00</td><td>≥1</td></tr>
+    <tr><td>40</td><td>129.55</td><td>≥1</td></tr>
+    <tr><td><b>42</b></td><td><b>136.18</b></td><td>≥1</td></tr>
   </table>
-  <div class="callout warn"><b>松弛度：</b>N=18 时 majorant 最大上界 log₁₀≈61.93，而真实最大 Yukawa 系数 log₁₀≈46，上界松约 10¹⁶。上界增长约 10<sup>3.29(j+k)</sup>，只能给数量级，不能替代精确值。严格下界仍是平凡的 |n|≥1（交叉项非零性未被证明），k=0 族恒为 540。</div>
+  <div class="callout warn"><b>松弛度：</b>N=18 时 majorant 最大上界 log₁₀≈61.93，而真实最大 Yukawa 系数 log₁₀≈46，上界松约 10¹⁶。上界增长约 10<sup>3.29(j+k)</sup>，只能给数量级，不能替代精确值。严格下界仍是平凡的 |n|≥1（交叉项非零性未被证明），k=0 族恒为 540。d=42 的交叉项最大值在 (41,1)，137 位严格整数上界 <code style="word-break:break-all">14978511778568064765859304579798084248613942669449064252838090218636372597203893876268108359201307199831713673702900839828847929207613723</code>；注意含平凡 k=0 族的层级最大值是 10<sup>137.182</sup>，但 k=0 恒为 540。</div>
+  <div class="callout"><b>新引擎（<code>x18_parallel.py</code>）：</b>两项逐项一致的优化——① Horner 合成把 <code>compose</code> 从 O(N⁶) 降到 O(N⁵)；② 15 进程持久池并行大乘积（|f|·|g|≥30000 才分发）。在 N=8/12/14/16 及强制并行 N=14 均与顺序 majorant 零处不一致。相近成本下阶数前沿几乎翻倍：顺序 N=25 用 61 s，并行 N=35 用 75 s、N=42 用 183 s。</div>
 </section>
 
 <section id="pade">
@@ -237,24 +242,26 @@ footer a{color:#FAC775;text-decoration:none}
 </section>
 
 <section id="timeline">
-  <h2><span class="n">06</span>推进时间轴：11 → 15 → 25 → Padé</h2>
+  <h2><span class="n">06</span>推进时间轴：11 → 15 → 25 → 42 → Padé</h2>
   <p class="lead">从文献边界到 92 个精确新数，再到严格上界与数值外推，每一步的口径与可信度都不同。</p>
   <div class="timeline">
     <div class="tl"><div class="yr">文献</div><div class="dot"></div><div class="ttl">j+k ≤ 7</div><div class="ds">CFKMP 1994 Table 7.1<br>交叉瞬子数的公开边界</div></div>
     <div class="tl"><div class="yr">前期工作</div><div class="dot"></div><div class="ttl">j+k ≤ 11</div><div class="ds">38 个新数（8≤j+k≤11）<br>条件数灾难下的符号重建</div></div>
     <div class="tl hi"><div class="yr">2026-11-30</div><div class="dot"></div><div class="ttl">j+k ≤ 15</div><div class="ds">N=18，92 个精确新数<br>Fraction 172/172 · 120/120</div></div>
-    <div class="tl"><div class="yr">严格上界</div><div class="dot"></div><div class="ttl">j+k ≤ 25</div><div class="ds">297 条 · 61 s<br>majorant 上界，非精确值</div></div>
+    <div class="tl"><div class="yr">严格上界</div><div class="dot"></div><div class="ttl">j+k ≤ 25</div><div class="ds">297 条 · 61 s<br>顺序 majorant</div></div>
+    <div class="tl hi"><div class="yr">并行上界</div><div class="dot"></div><div class="ttl">j+k ≤ 42</div><div class="ds">875 条 · 183 s<br>Horner + 15 核，非精确值</div></div>
     <div class="tl"><div class="yr">外推</div><div class="dot"></div><div class="ttl">Padé → 25</div><div class="ds">171 项 Fraction 数据<br>固定 j 稳定，k≥2 发散</div></div>
   </div>
 </section>
 
 <section id="optimize">
-  <h2><span class="n">07</span>四条优化路径的实测结论</h2>
-  <p class="lead">试图加速或绕过 PF 方程的四条路径，结论是：两条只改常数，两条失败。算力墙是信息依赖 + 多项式指数墙，不是浮点墙。</p>
+  <h2><span class="n">07</span>五条优化路径的实测结论</h2>
+  <p class="lead">试图加速或绕过 PF 方程的五条路径，结论是：三条只改常数（其中 Horner + 并行把上界阶数前沿几乎翻倍），两条失败。算力墙是信息依赖 + 多项式指数墙，不是浮点墙。</p>
   <table>
     <tr><th style="width:200px">路径</th><th>结论</th><th>证据</th></tr>
     <tr><td>稀疏截断 + Newton invp</td><td><span class="pill pass">有效，常数优化</span>　单项耗时下降，指数阶不变</td><td>invp 乘法次数 O(N) → O(log N)；环运算保持稀疏截断</td></tr>
     <tr><td>模素数 + CRT</td><td><span class="pill pass">约 3× 常数加速</span>　主要价值是独立实现互证</td><td>单素数 N=18 约 4.6 s；7 素数 CRT 0 处不一致；模数 10⁶⁴ &gt; 10⁶¹·⁹³</td></tr>
+    <tr><td>Horner 合成 + 15 核并行</td><td><span class="pill pass">上界阶数前沿翻倍</span>　不改变精确值，逐项一致</td><td>compose O(N⁶)→O(N⁵)；并行大乘积；上界 j+k≤25→42（61 s→183 s）；N=8/12/14/16 零处不一致</td></tr>
     <tr><td>P-recursive / 全纯递推</td><td><span class="pill fail">未找到</span>　0/9，外样本失败</td><td>常系数递推 10/10 失败；r≤3,d≤3 的 P-recursive 候选全部失败</td></tr>
     <tr><td>Yukawa 局部系数提取</td><td><span class="pill fail">无局部捷径</span>　理论障碍明确</td><td>镜像映射系数全局耦合的三角系统，目标项依赖所有低阶项与 gcd(j,k) 因子</td></tr>
   </table>
@@ -299,9 +306,10 @@ python x18_discover.py 15       <span class="c"># 精确 Fraction，92 个新数
 python x18_exact.py             <span class="c"># 零浮点重跑：y111 172/172、n 120/120</span>
 python x18_fast.py 15           <span class="c"># 模素数 + CRT 独立实现（单素数约 4.6 s）</span></pre>
   <h3>严格上界与外推</h3>
-  <pre>python x18_fast.py 25 --bounds  <span class="c"># 297 条严格上界，61 s，输出 x18_bounds.json</span>
-python x18_pade.py              <span class="c"># j+k≤18 共 171 项 Fraction 数据的 Padé 外推</span></pre>
-  <div class="callout good"><b>瓶颈：</b>精确引擎 N=18 单核 14.3 s；旧 mpmath dps60/120 双跑在 dmax=12 即约 28 s。严格上界 N=25 单核 61 s。真正瓶颈是信息依赖 + 多项式指数墙，不是浮点精度。</div>
+  <pre>python x18_fast.py 25 --bounds       <span class="c"># 297 条严格上界，61 s，输出 x18_bounds.json</span>
+python x18_parallel.py 42 --json     <span class="c"># Horner + 15 核并行，875 条，183 s，输出 x18_bounds_parallel_N42.json</span>
+python x18_pade.py                   <span class="c"># j+k≤18 共 171 项 Fraction 数据的 Padé 外推</span></pre>
+  <div class="callout good"><b>瓶颈：</b>精确引擎 N=18 单核 14.3 s；旧 mpmath dps60/120 双跑在 dmax=12 即约 28 s。严格上界顺序 N=25 为 61 s，Horner + 15 核并行 N=42 为 183 s（相近成本下阶数前沿几乎翻倍）。按 ~N⁵ 外推，N=50 约 7–10 分钟、N=60 约 25–40 分钟。真正瓶颈是信息依赖 + 多项式指数墙，不是浮点精度。</div>
 </section>
 
 <section id="repo">
@@ -318,7 +326,7 @@ python x18_pade.py              <span class="c"># j+k≤18 共 171 项 Fraction 
 </div>
 
 <footer><div class="wrap">
-  报告更新于 2026-11-30 · 所有数字取自仓库内机器证据 · 核心证据：<code style="background:#2A2A2F;color:#FAC775">x18_new_instantons.json</code> · <code style="background:#2A2A2F;color:#FAC775">x18_bounds.json</code> · <code style="background:#2A2A2F;color:#FAC775">x18_pade_estimates.json</code>
+  报告更新于 2026-12-01 · 所有数字取自仓库内机器证据 · 核心证据：<code style="background:#2A2A2F;color:#FAC775">x18_new_instantons.json</code> · <code style="background:#2A2A2F;color:#FAC775">x18_bounds_parallel_N42.json</code> · <code style="background:#2A2A2F;color:#FAC775">x18_pade_estimates.json</code>
 </div></footer>
 
 </body>

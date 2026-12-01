@@ -128,12 +128,13 @@ input[type=range]{flex:1;accent-color:var(--amber)}
   </div></section>
 
   <section class="scene" data-s="48" data-e="56"><div class="content">
-    <div class="kicker">07 · 优化：四条路径</div>
-    <h1 class="sm">能加速，但没有阶跃。</h1>
+    <div class="kicker">07 · 优化：五条路径</div>
+    <h1 class="sm">能加速，上界阶数几乎翻倍。</h1>
     <table>
       <tr><th>路径</th><th>结论</th></tr>
       <tr><td><b>稀疏截断 + Newton invp</b></td><td>常数优化；乘法次数 O(N) → O(log N)</td></tr>
       <tr><td><b>F_p + 7 素数 CRT</b></td><td>约 3× 常数加速；单素数 N=18 约 4.6s；独立交叉验证</td></tr>
+      <tr><td><b>Horner 合成 + 15 核并行</b></td><td>compose O(N⁶)→O(N⁵)；上界 j+k≤25→42，183 s；逐项一致</td></tr>
       <tr><td><b>P-recursive 递推</b></td><td class="coral">未找到；0/9 外样本失败</td></tr>
       <tr><td><b>Yukawa 局部系数提取</b></td><td class="coral">无捷径；w(q) 全局耦合</td></tr>
     </table>
@@ -142,16 +143,19 @@ input[type=range]{flex:1;accent-color:var(--amber)}
 
   <section class="scene" data-s="56" data-e="64"><div class="content">
     <div class="kicker">08 · 放弃精确值之后</div>
-    <h1 class="sm">严格上界可以推到 j+k≤25。</h1>
-    <p>非负整数 majorant：297 条，61 秒，全程整数。</p>
+    <h1 class="sm">严格上界可以推到 j+k≤42。</h1>
+    <p>非负整数 majorant：先 297 条 / 61 秒（顺序），Horner 合成 + 15 核并行后 875 条 / 183 秒，全程整数。</p>
     <table>
       <tr><th>阶数</th><th>交叉项最大 log₁₀|n| 上界</th><th>严格下界</th></tr>
       <tr><td><b>16</b></td><td>50.31</td><td>≥1（非零未证）</td></tr>
       <tr><td><b>18</b></td><td>56.89</td><td>≥1</td></tr>
       <tr><td><b>20</b></td><td>63.48</td><td>≥1</td></tr>
       <tr><td><b>25</b></td><td>79.96</td><td>≥1</td></tr>
+      <tr><td><b>30</b></td><td>96.47</td><td>≥1</td></tr>
+      <tr><td><b>35</b></td><td>113.00</td><td>≥1</td></tr>
+      <tr><td><b>42</b></td><td>136.18</td><td>≥1</td></tr>
     </table>
-    <p style="margin-top:18px">上界松约 10¹⁶；k=0 恒为 540。</p>
+    <p style="margin-top:18px">上界松约 10¹⁶；k=0 恒为 540。d=42 最大值在 (41,1)，137 位整数上界 10¹³⁶·¹⁷⁵。</p>
   </div></section>
 
   <section class="scene" data-s="64" data-e="72"><div class="content">
@@ -189,7 +193,8 @@ input[type=range]{flex:1;accent-color:var(--amber)}
     <div class="tl">
       <div class="t"><div class="yr">旧</div><div class="dot"></div><div class="ttl">38 个数</div><div class="ds">j+k≤11<br>mpmath 双跑</div></div>
       <div class="t hi"><div class="yr">现在</div><div class="dot"></div><div class="ttl">92 个数</div><div class="ds">j+k≤15<br>Fraction + CRT</div></div>
-      <div class="t"><div class="yr">界</div><div class="dot"></div><div class="ttl">j+k≤25</div><div class="ds">majorant<br>严格上界</div></div>
+      <div class="t"><div class="yr">界</div><div class="dot"></div><div class="ttl">j+k≤25</div><div class="ds">顺序 majorant<br>297 条 / 61 s</div></div>
+      <div class="t hi"><div class="yr">并行界</div><div class="dot"></div><div class="ttl">j+k≤42</div><div class="ds">Horner + 15 核<br>875 条 / 183 s</div></div>
       <div class="t"><div class="yr">估计</div><div class="dot"></div><div class="ttl">j+k=25</div><div class="ds">Padé 外推<br>数值证据</div></div>
     </div>
     <p style="margin-top:30px">算力墙仍在：信息依赖 + 多项式指数。新物理没有出现，新枚举是真实的。</p>
@@ -199,7 +204,7 @@ input[type=range]{flex:1;accent-color:var(--amber)}
     <div class="kicker">12 · 收束</div>
     <h1>一句话总结。</h1>
     <p>方法不是发现机器，而是反演器。<br>但在文献还没算完的地方，一个诚实、可验证、知道边界的反演器，仍能产出真正的新数。</p>
-    <div class="box" style="margin-top:24px"><div class="lab">复现</div><div class="big" style="font-family:Consolas,monospace;font-size:17px">python x18_discover.py 15<br>python x18_fast.py 25 --bounds<br>python x18_pade.py</div></div>
+    <div class="box" style="margin-top:24px"><div class="lab">复现</div><div class="big" style="font-family:Consolas,monospace;font-size:17px">python x18_discover.py 15<br>python x18_parallel.py 42 --json<br>python x18_pade.py</div></div>
   </div></section>
 
   <div class="cap">数据：verification/en/results2 · 精确证明、CRT 核验、严格上界与 Padé 外推均可机器复现</div>
