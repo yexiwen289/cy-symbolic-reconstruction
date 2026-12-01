@@ -31,6 +31,19 @@
                 而不再各自调用 prepare_instantons()。
   S5 present    成果呈现（relation_search / render_magnitude_field / build_pdf）
                 consumes: [instantons.json, verification.json]  produces: presentation.json
+  S6 bounds     参数化严格上界（parametric_bounds / x18_fast / x18_parallel / x18_pade）
+                consumes: [instantons.json]              produces: bounds.json
+                关键耦合点：验证 |n_{j,k}| <= bound_{j,k}，上界是对主链产物的
+                严格数学约束；上界 N 完全参数化，能算新配置而非快照回放。
+
+参数化控制（不止于复现）
+------------------------
+  所有阶段的关键参数由 PipelineConfig 统一控制，CLI/函数均可传入：
+    --N 18           Yukawa/周期截断阶（S1）
+    --dmax 15        系数域求解阶（S2）
+    --bounds-N 18    严格上界截断阶（S6）
+    --bounds-start 8 上界起始度
+  换一组参数即产出一组**新结果**，流水线不再是固定快照回放。
 
 诚实边界
 --------
@@ -38,12 +51,15 @@
      一条可复现流水线；不是把物理上无关的东西硬拼成 import。
   2. flux 消费瞬子数有真实物理依据（KKLT 超势非微扰修正 = 瞬子项），
      semantic 溯源是主链前提的形式化，二者本就是主链节点。
-  3. S5 的 build_pdf 仅登记（本交付不含 PDF 构建），保留为 DAG 末端可选节点。
+  3. S6 上界用严格非负整数 majorant，上界包络 |n|<=bound 是可检验约束；
+     但上界本身松约 50 个数量级，不是紧界。
+  4. S5 的 build_pdf 仅登记（本交付不含 PDF 构建），保留为 DAG 末端可选节点。
 """
 import json
 import os
 import sys
 import time
+import argparse
 from collections import OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,6 +70,47 @@ os.makedirs(ART, exist_ok=True)
 def _frac_to_int(v):
     """Fraction/int -> int（仅用于产物序列化）。"""
     return int(v)
+
+
+# ---------------------------------------------------------------------------
+# 参数化控制：所有阶段的关键参数集中管理，CLI / 函数调用均可覆盖
+# ---------------------------------------------------------------------------
+class PipelineConfig:
+    """流水线参数配置。默认值=已验证基线；换参数即算新配置，而非快照回放。"""
+
+    def __init__(self, N=18, dmax=15, bounds_N=None, bounds_start=8,
+                 verify=True, fast=False, artifacts_dir=None):
+        self.N = N                                  # S1 Yukawa/周期截断阶
+        self.dmax = dmax                            # S2 系数域求解阶
+        self.bounds_N = bounds_N if bounds_N is not None else N  # S6 上界阶
+        self.bounds_start = bounds_start            # S6 上界起始度
+        self.verify = verify                        # 是否跑 S3 形式化验证
+        self.fast = fast                            # 快速模式（--no-verify 别名）
+        self.artifacts_dir = artifacts_dir          # 产物目录（None=默认 pipeline_artifacts）
+
+    @classmethod
+    def from_args(cls, argv=None):
+        p = argparse.ArgumentParser(description="参数化统一流水线（上界已耦合）")
+        p.add_argument("--N", type=int, default=18, help="Yukawa/周期截断阶（默认 18）")
+        p.add_argument("--dmax", type=int, default=15, help="系数域求解阶（默认 15）")
+        p.add_argument("--bounds-N", type=int, default=None,
+                       help="严格上界截断阶（默认与 N 相同）")
+        p.add_argument("--bounds-start", type=int, default=8, help="上界起始度（默认 8）")
+        p.add_argument("--no-verify", action="store_true", help="跳过 S3 形式化验证")
+        p.add_argument("--bounds-only", action="store_true",
+                       help="只跑 S6 上界（需已存在 instantons.json）")
+        p.add_argument("--artifacts-dir", type=str, default=None,
+                       help="产物目录（默认 pipeline_artifacts；可用它隔离不同配置）")
+        a = p.parse_args(argv)
+        return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
+                   bounds_start=a.bounds_start,
+                   verify=not a.no_verify and not a.bounds_only,
+                   fast=a.no_verify, artifacts_dir=a.artifacts_dir)
+
+    def as_dict(self):
+        return {"N": self.N, "dmax": self.dmax, "bounds_N": self.bounds_N,
+                "bounds_start": self.bounds_start, "verify": self.verify,
+                "fast": self.fast, "artifacts_dir": self.artifacts_dir}
 
 
 # ---------------------------------------------------------------------------
@@ -79,7 +136,7 @@ STAGES = OrderedDict([
     ("S2_solve", {
         "label": "系数域求解（主引擎）",
         "modules": ["sr_exact_solver.py", "sr_coefficient_solver.py", "x18_discover.py",
-                    "x18_fast.py", "x18_parallel.py", "x18_interval.py", "x18_pade.py"],
+                    "x18_interval.py"],
         "consumes": ["yukawa.json"],
         "produces": ["instantons.json"],
         "runner": "stage_solve",
@@ -108,6 +165,13 @@ STAGES = OrderedDict([
         "consumes": ["instantons.json", "verification.json"],
         "produces": ["presentation.json"],
         "runner": "stage_present",
+    }),
+    ("S6_bounds", {
+        "label": "参数化严格上界（可算新配置）",
+        "modules": ["parametric_bounds.py", "x18_fast.py", "x18_parallel.py", "x18_pade.py"],
+        "consumes": ["instantons.json"],
+        "produces": ["bounds.json"],
+        "runner": "stage_bounds",
     }),
 ])
 
@@ -165,7 +229,7 @@ def validate_dag():
 # ---------------------------------------------------------------------------
 # 阶段实现：只通过 artifacts 传递数据（强制耦合）
 # ---------------------------------------------------------------------------
-def stage_premises():
+def stage_premises(cfg):
     """S0：前提溯源。检查 semantic 阶段产物存在，登记前提来源。"""
     sem_md = os.path.join(HERE, "results2", "X18_RIGOR.md")
     data = {
@@ -179,12 +243,12 @@ def stage_premises():
     return data
 
 
-def stage_periods():
-    """S1：消费 premises，生成 y111 系数（精确 Fraction -> 整数）。"""
+def stage_periods(cfg):
+    """S1：消费 premises，生成 y111 系数（精确 Fraction -> 整数）。N 由配置控制。"""
     pre = read_artifact("premises.json")
     sys.path.insert(0, HERE)
     import x18_exact as E
-    N = 18
+    N = cfg.N
     y = E.yukawa111(N)
     coeffs = {"%d,%d" % k: _frac_to_int(v) for k, v in y.items() if v.denominator == 1}
     data = {
@@ -199,14 +263,14 @@ def stage_periods():
     return {k: data[k] for k in ("stage", "consumes_premises", "N", "num_coeffs", "all_integer")}
 
 
-def stage_solve():
-    """S2：消费 yukawa，从纯 GKZ 系数精确求解瞬子数。"""
+def stage_solve(cfg):
+    """S2：消费 yukawa，从纯 GKZ 系数精确求解瞬子数。dmax 由配置控制。"""
     yart = read_artifact("yukawa.json")
     sys.path.insert(0, HERE)
     import x18_exact as E
     import sr_exact_solver as S
     y = E.yukawa111(yart["N"])
-    n, rep = S.solve_and_certify(N=yart["N"], dmax=15)
+    n, rep = S.solve_and_certify(N=yart["N"], dmax=cfg.dmax)
     inst = {"%d,%d" % k: _frac_to_int(v) for k, v in n.items()}
     data = {
         "stage": "S2_solve",
@@ -220,7 +284,7 @@ def stage_solve():
                                  "constructive_integrality", "num_unknowns")}
 
 
-def stage_verify():
+def stage_verify(cfg):
     """S3：消费 yukawa + instantons，运行形式化验证套件。"""
     read_artifact("yukawa.json")
     inst = read_artifact("instantons.json")
@@ -240,7 +304,7 @@ def stage_verify():
     return data
 
 
-def stage_apply():
+def stage_apply(cfg):
     """S4：消费 instantons，把主链瞬子数喂给 KKLT flux 势能（真实耦合点）。"""
     inst_art = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
@@ -286,7 +350,7 @@ def stage_apply():
     return data
 
 
-def stage_present():
+def stage_present(cfg):
     """S5：消费 instantons + verification，登记呈现层。"""
     inst = read_artifact("instantons.json")
     ver = read_artifact("verification.json")
@@ -302,6 +366,32 @@ def stage_present():
     return data
 
 
+def stage_bounds(cfg):
+    """S6：消费 instantons，参数化算严格上界并验证包络契约 |n|<=bound。
+
+    上界 N 由配置控制（--bounds-N），能算新配置；包络检验把上界与实际
+    瞬子数真实缝合——上界是对主链产物的严格数学约束，而非旁挂快照。
+    """
+    inst_art = read_artifact("instantons.json")
+    sys.path.insert(0, HERE)
+    import parametric_bounds as PB
+    bounds = PB.compute_bounds(cfg.bounds_N, cfg.bounds_start)
+    env = PB.envelope_check(bounds, inst_art["instantons"])
+    data = PB.public_report(bounds, env)
+    data.update({
+        "stage": "S6_bounds",
+        "consumes_instantons": inst_art["stage"],
+        "parameterized": True,
+        "input_params": {"bounds_N": cfg.bounds_N, "bounds_start": cfg.bounds_start},
+    })
+    # 包络契约违反 -> 阶段 FAIL（真实耦合约束）
+    if not env["all_satisfied"]:
+        raise RuntimeError("上界包络契约违反 %d 项: %s" %
+                           (env["violations"], env["violation_detail"][:3]))
+    write_artifact("bounds.json", data)
+    return data
+
+
 RUNNERS = {
     "stage_premises": stage_premises,
     "stage_periods": stage_periods,
@@ -309,15 +399,23 @@ RUNNERS = {
     "stage_verify": stage_verify,
     "stage_apply": stage_apply,
     "stage_present": stage_present,
+    "stage_bounds": stage_bounds,
 }
 
 
-def run_all(verify=True):
-    """端到端执行整条流水线；verify=False 时跳过耗时的 S3。"""
+def run_all(cfg=None, bounds_only=False):
+    """端到端执行整条流水线。cfg=None 用默认配置；bounds_only 只跑 S6。"""
+    global ART
+    cfg = cfg or PipelineConfig()
+    if cfg.artifacts_dir:
+        ART = cfg.artifacts_dir if os.path.isabs(cfg.artifacts_dir) else os.path.join(HERE, cfg.artifacts_dir)
+        os.makedirs(ART, exist_ok=True)
     dag = validate_dag()
     print("=" * 72)
-    print("统一流水线：6 条路线强制耦合为一条数据依赖链")
+    print("参数化统一流水线：%d 阶段强制耦合，上界已纳入" % len(STAGES))
     print("=" * 72)
+    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s" %
+          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify))
     print("  DAG 校验: %s (%d 阶段, %d 模块登记)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
     if not dag["ok"]:
@@ -326,8 +424,11 @@ def run_all(verify=True):
         return False
     t0 = time.time()
     results = OrderedDict()
-    for stage, spec in STAGES.items():
-        if stage == "S3_verify" and not verify:
+    stages = STAGES.items()
+    if bounds_only:
+        stages = [(k, v) for k, v in stages if k == "S6_bounds"]
+    for stage, spec in stages:
+        if stage == "S3_verify" and not cfg.verify:
             # 仍写出占位产物，保证下游依赖满足；按 PASS 计入（显式标记 skipped）
             write_artifact("verification.json", {"stage": "S3_verify", "skipped": True})
             print("  [SKIP] %-16s %s (占位产物已写)" % (stage, spec["label"]))
@@ -335,24 +436,25 @@ def run_all(verify=True):
             continue
         t = time.time()
         try:
-            RUNNERS[spec["runner"]]()
+            RUNNERS[spec["runner"]](cfg)
             print("  [PASS] %-16s %-22s (%.1fs)" % (stage, spec["label"], time.time()-t))
             results[stage] = True
         except Exception as exc:  # noqa: BLE001
             print("  [FAIL] %-16s %s: %s" % (stage, type(exc).__name__, exc))
             results[stage] = False
             break
-    ok = all(v is not False for v in results.values()) and len(results) == len(STAGES)
+    ok = all(v is not False for v in results.values()) and len(results) == len(list(stages))
     print("=" * 72)
     print("  PIPELINE:", "PASS — 所有阶段经数据契约耦合，产物逐阶段流转" if ok else "FAIL")
     print("  elapsed %.1fs, artifacts -> %s" % (time.time()-t0, ART))
     print("=" * 72)
     with open(artifact_path("PIPELINE_RUN.json"), "w") as f:
-        json.dump({"dag": dag, "results": results, "all_pass": ok}, f,
-                  indent=2, ensure_ascii=False)
+        json.dump({"dag": dag, "results": results, "all_pass": ok,
+                   "config": cfg.as_dict()}, f, indent=2, ensure_ascii=False)
     return ok
 
 
 if __name__ == "__main__":
-    verify = "--no-verify" not in sys.argv
-    sys.exit(0 if run_all(verify=verify) else 1)
+    cfg = PipelineConfig.from_args()
+    bounds_only = "--bounds-only" in sys.argv
+    sys.exit(0 if run_all(cfg, bounds_only=bounds_only) else 1)

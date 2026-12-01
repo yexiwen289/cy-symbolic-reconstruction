@@ -18,14 +18,16 @@
 
 ## 统一流水线：分散路线已强制耦合
 
-仓库的 37 个模块不再是散点。`unified_pipeline.py` 用数据契约 + 阶段 DAG 把它们串成一条链：
-S0 语义层前提溯源 → S1 周期/Yukawa → S2 系数域求解 → S3 形式化验证 → S4 KKLT flux 应用 → S5 成果呈现。
-阶段间只通过 `pipeline_artifacts/` 的产物传递数据，下游缺上游产物即 FAIL；DAG 校验保证 37 模块 0 孤儿、0 悬空依赖。
+仓库的 38 个模块不再是散点。`unified_pipeline.py` 用数据契约 + 阶段 DAG 把它们串成一条链：
+S0 语义层前提溯源 → S1 周期/Yukawa → S2 系数域求解 → S3 形式化验证 → S4 KKLT flux 应用 → S5 成果呈现 → **S6 参数化严格上界**。
+阶段间只通过 `pipeline_artifacts/` 的产物传递数据，下游缺上游产物即 FAIL；DAG 校验保证 38 模块 0 孤儿、0 悬空依赖。
 
-- **一键复现**：`python unified_pipeline.py`（端到端约 153 秒，含七层形式化验证）；快速模式 `--no-verify` 约 66 秒。
-- **关键耦合证据**：S4 的 KKLT 势 `Vfun(t1,t2,nd)` 的瞬子输入 `nd` 来自 S2 产物，不再各自取数——这是真实物理依赖（KKLT 超势非微扰修正 = 瞬子项），非表面 import。
+- **一键复现**：`python unified_pipeline.py`（端到端约 163 秒，含七层形式化验证）；快速模式 `--no-verify` 约 69 秒。
+- **参数化控制（不止于复现）**：`--N / --dmax / --bounds-N / --bounds-start / --artifacts-dir` 全部可控，换参数即算**新配置**。实测 `--N 20 --dmax 13 --bounds-N 24` 产出：yukawa 172→211、瞬子 120→91、上界 143→272 项、峰值 58→77.8 数量级，与默认逐项不同；两个配置在隔离目录运行，产物互不覆盖。
+- **上界已耦合**：S6 消费 S2 瞬子数，用严格非负整数 majorant 算上界并验证包络契约 **|n|≤bound**（默认 120 项 / 新配置 91 项，均 0 违反），违反即 FAIL——上界是对主链产物的真实数学约束，非旁挂快照。
+- **关键耦合证据**：S4 的 KKLT 势 `Vfun(t1,t2,nd)` 的瞬子输入 `nd` 来自 S2 产物，不再各自取数——真实物理依赖（KKLT 超势非微扰修正 = 瞬子项）。
 - **发现散点**：DAG 校验曾揪出未登记的 `cy_periods_x18.py`，已归入 S1——这正是强制耦合的价值。
-- 机器证据：`results2/UNIFIED_PIPELINE.md`、`pipeline_artifacts/PIPELINE_RUN.json`（dag.ok=true，6/6 阶段 PASS）。
+- 机器证据：`results2/UNIFIED_PIPELINE.md`、`results2/PARAMETRIC_BOUNDS.md`/`.json`、`pipeline_artifacts/PIPELINE_RUN.json`（dag.ok=true，7/7 阶段 PASS）+ `pipeline_artifacts_N20/PIPELINE_RUN.json`（新配置）。
 
 ## 主要结果
 
@@ -89,7 +91,8 @@ python portability_check.py        # 条件性可移植性定理与三典型模�
 python verify_paper_claims.py      # 统一核验论文核心结论
 python metric_reconstruct2.py      # X₈ 度规、曲率、monodromy
 python flux_scan3.py               # KKLT 真空扫描
-python unified_pipeline.py         # 一键端到端：6 阶段强制耦合流水线（约 153 秒）
+python unified_pipeline.py         # 一键端到端：7 阶段强制耦合流水线（约 163 秒）
+python unified_pipeline.py --N 20 --dmax 13 --bounds-N 24 --artifacts-dir pipeline_artifacts_N20 --no-verify  # 新配置
 python sr_coefficient_solver.py    # 数值版：系数域锚定求解，纯 GKZ 端到端输出 92 个数（约 25 秒）
 python sr_exact_solver.py          # 精确版：纯 Fraction 构造性整数证明（约 22 秒）
 python sr_formal_verification.py   # 七层形式化验证：sympy 符号证明 + CRT + 独立性审计（约 90 秒）
@@ -105,7 +108,8 @@ python equation_basis.py           # 采样域三通道交叉锁定 + 自由基�
 |---|---|
 | `PAPER.md` / `../en/PAPER.md` | 论文正文（内容一致，语言不同） |
 | `sr_coefficient_solver.py` | 数值版主引擎：系数域锚定求解，从纯 GKZ y₁₁₁ 端到端输出瞬子数 |
-| `unified_pipeline.py` | **统一编排**：6 阶段数据契约 DAG，把 37 模块强制耦合为一条链 |
+| `unified_pipeline.py` | **统一编排**：7 阶段数据契约 DAG，参数化控制（N/dmax/bounds-N），把 38 模块强制耦合为一条链 |
+| `parametric_bounds.py` | 参数化严格上界（S6）：MajorRing 非负整数 majorant + 包络契约 |n|≤bound |
 | `sr_exact_solver.py` | **精确版主引擎：纯 Fraction 构造性整数证明**（本文核心，零浮点） |
 | `sr_formal_verification.py` | **七层形式化验证**：sympy 符号恒等式 + 构造性整数 + CRT + 独立性审计 |
 | `equation_basis.py` | 诊断工具：采样域三种锚定通道、交叉锁定、自由基负面对照 |

@@ -1,15 +1,16 @@
 {
   "dag": {
-    "stages": 6,
+    "stages": 7,
     "produced_artifacts": [
       "application.json",
+      "bounds.json",
       "instantons.json",
       "premises.json",
       "presentation.json",
       "verification.json",
       "yukawa.json"
     ],
-    "registered_modules": 37,
+    "registered_modules": 38,
     "unregistered_modules": [],
     "problems": [],
     "ok": true
@@ -20,7 +21,17 @@
     "S2_solve": true,
     "S3_verify": true,
     "S4_apply": true,
-    "S5_present": true
+    "S5_present": true,
+    "S6_bounds": true
   },
-  "all_pass": true
+  "all_pass": true,
+  "config": {
+    "N": 18,
+    "dmax": 15,
+    "bounds_N": 18,
+    "bounds_start": 8,
+    "verify": true,
+    "fast": false,
+    "artifacts_dir": null
+  }
 }

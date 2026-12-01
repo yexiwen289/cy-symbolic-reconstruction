@@ -1,0 +1,12 @@
+{
+  "stage": "S5_present",
+  "consumes_instantons": "S2_solve",
+  "consumes_verification": "S3_verify",
+  "num_numbers": 91,
+  "presentation_modules": [
+    "relation_search.py",
+    "render_magnitude_field.py",
+    "build_pdf.py"
+  ],
+  "note": "build_pdf 仅登记为可选末端节点（本交付不含 PDF）"
+}

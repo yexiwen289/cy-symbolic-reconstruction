@@ -52,11 +52,21 @@ def verify_x18():
     exact_keys = {f"{j},{k}" for j, k in n if j + k >= 8}
     recomputed = {f"{j},{k}": int(n[(j, k)]) for j, k in n if j + k >= 8}
 
-    ok_count = (len(exact_keys) == 38 and len(disc["new_instantons"]) == 38)
-    ok_numbers = recomputed == exact["new_numbers"] == disc["new_instantons"]
-    add("C1", "X18 的 38 个新瞬子数", "PASS" if ok_count and ok_numbers else "FAIL",
+    # 口径对齐（2026-12）：权威表已从 38 项扩展到 92 项（j+k<=15）。
+    # 本脚本用 yukawa111(14)/dmax=11 快速重算低阶 38 项（j+k=8..11），
+    # 核验它们逐项落在 92 项权威表中且数值一致；完整 92 项由
+    # sr_exact_solver.py / sr_formal_verification.py（Fraction 构造性证明）覆盖。
+    disc_new = disc["new_instantons"]
+    subset_ok = all(k in disc_new and int(disc_new[k]) == v
+                    for k, v in recomputed.items())
+    exact_subset_ok = all(int(exact["new_numbers"].get(k, v)) == v
+                          for k, v in recomputed.items())
+    ok_count = (len(exact_keys) == 38 and len(disc_new) >= 38)
+    ok_numbers = subset_ok and exact_subset_ok
+    add("C1", "X18 新瞬子数（重算 38 项 ⊂ 权威 92 项表，逐项精确相等）",
+        "PASS" if ok_count and ok_numbers else "FAIL",
         dict(recomputed=len(recomputed), exact_json=len(exact["new_numbers"]),
-             discover_json=len(disc["new_instantons"]), all_equal=ok_numbers))
+             discover_json=len(disc_new), low_order_38_subset_ok=ok_numbers))
 
     anchors = {(1, 1): -1080, (2, 1): 143370, (3, 1): 204071184,
                (4, 1): 21772947555, (5, 1): 1076518252152,

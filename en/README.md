@@ -18,20 +18,28 @@ Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](../zh/PAPER_
 
 ## Unified pipeline: scattered routes are now force-coupled
 
-The 37 modules are no longer scatter. `unified_pipeline.py` chains them via a data contract + stage DAG:
+The 38 modules are no longer scatter. `unified_pipeline.py` chains them via a data contract + stage DAG:
 S0 semantic premise provenance -> S1 periods/Yukawa -> S2 coefficient-domain solver -> S3 formal
-verification -> S4 KKLT flux application -> S5 presentation. Stages exchange data only through
-artifacts in `pipeline_artifacts/`; a downstream stage FAILs without its upstream artifact; the DAG
-check guarantees 37 modules, 0 orphans, 0 dangling dependencies.
+verification -> S4 KKLT flux application -> S5 presentation -> **S6 parametric rigorous bounds**. Stages
+exchange data only through artifacts in `pipeline_artifacts/`; a downstream stage FAILs without its
+upstream artifact; the DAG check guarantees 38 modules, 0 orphans, 0 dangling dependencies.
 
-- **One-command reproduce**: `python unified_pipeline.py` (~153 s end-to-end incl. 7-level formal
-  verification); quick mode `--no-verify` ~66 s.
+- **One-command reproduce**: `python unified_pipeline.py` (~163 s end-to-end incl. 7-level formal
+  verification); quick mode `--no-verify` ~69 s.
+- **Parameter control (beyond replay)**: `--N / --dmax / --bounds-N / --bounds-start /
+  --artifacts-dir` are all controllable; changing them computes a **new configuration**. Tested
+  `--N 20 --dmax 13 --bounds-N 24`: yukawa 172->211, instantons 120->91, bounds 143->272 entries,
+  peak magnitude 58->77.8 — every artifact differs from the default; two configs run in isolated
+  directories without overwriting each other.
+- **Bounds now coupled**: S6 consumes S2 instantons, computes rigorous bounds via a nonnegative-integer
+  majorant, and verifies the envelope contract **|n|<=bound** (default 120 items / new config 91 items,
+  both 0 violations); a violation FAILs the stage — a real mathematical constraint on main-chain
+  output, not a side snapshot.
 - **Key coupling evidence**: S4's KKLT potential `Vfun(t1,t2,nd)` takes its instanton input `nd` from
-  the S2 artifact, no longer fetching independently — a genuine physical dependency (the KKLT
-  superpotential non-perturbative correction IS the instanton term), not a superficial import.
-- **Scatter found**: the DAG check exposed unregistered `cy_periods_x18.py`, now assigned to S1 —
-  exactly the value of forced coupling.
-- Evidence: `results2/UNIFIED_PIPELINE.md`, `pipeline_artifacts/PIPELINE_RUN.json` (dag.ok=true, 6/6 PASS).
+  the S2 artifact — a genuine physical dependency, not a superficial import.
+- **Scatter found**: the DAG check exposed unregistered `cy_periods_x18.py`, now assigned to S1.
+- Evidence: `results2/UNIFIED_PIPELINE.md`, `results2/PARAMETRIC_BOUNDS.md`/`.json`,
+  `pipeline_artifacts/PIPELINE_RUN.json` (dag.ok=true, 7/7 PASS) + `pipeline_artifacts_N20/PIPELINE_RUN.json`.
 
 ## Main results
 
@@ -74,7 +82,8 @@ python x18_parallel.py 42 --json   # parallel majorant bounds to j+k<=42
 python x18_pade.py                # exact-Fraction Padé extrapolation
 python x18_exact.py               # zero-floating-point integrality proof
 python verify_levels.py           # eight-level verification
-python unified_pipeline.py         # one-command end-to-end: 6-stage force-coupled pipeline (~153 s)
+python unified_pipeline.py         # one-command end-to-end: 7-stage force-coupled pipeline (~163 s)
+python unified_pipeline.py --N 20 --dmax 13 --bounds-N 24 --artifacts-dir pipeline_artifacts_N20 --no-verify  # new config
 python sr_coefficient_solver.py   # numerical: coefficient-domain solver, 92 instantons from pure GKZ (~25 s)
 python sr_exact_solver.py         # exact: pure-Fraction constructive integrality proof (~22 s)
 python sr_formal_verification.py  # 7-level formal verification: sympy + CRT + independence audit (~90 s)
@@ -87,7 +96,8 @@ python equation_basis.py          # sampling-domain three-channel cross-lock + f
 |---|---|
 | `PAPER.md` | Main paper (English); `../zh/PAPER.md` Chinese edition |
 | `sr_coefficient_solver.py` | Numerical engine: coefficient-domain anchored solving, instantons from pure GKZ y111 |
-| `unified_pipeline.py` | **Unified orchestration**: 6-stage data-contract DAG force-coupling all 37 modules |
+| `unified_pipeline.py` | **Unified orchestration**: 7-stage data-contract DAG, parameterized (N/dmax/bounds-N), force-coupling all 38 modules |
+| `parametric_bounds.py` | Parametric rigorous bounds (S6): MajorRing nonnegative-integer majorant + envelope contract |n|<=bound |
 | `sr_exact_solver.py` | **Exact engine: pure-Fraction constructive integrality proof** (core, zero float) |
 | `sr_formal_verification.py` | **7-level formal verification**: sympy symbolic identities + constructive integrality + CRT + independence audit |
 | `equation_basis.py` | Diagnostics: sampling-domain three-channel cross-lock and free control |

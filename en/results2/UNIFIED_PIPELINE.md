@@ -12,7 +12,7 @@ through a shared artifact directory `pipeline_artifacts/`; each stage declares c
 a downstream stage FAILs if an upstream artifact is missing. Coupling is a **checkable file
 dependency**, not superficial imports.
 
-## Six-stage DAG (6 routes -> one chain)
+## Seven-stage DAG (7 routes -> one chain)
 
 | Stage | Route | Consumes | Produces |
 |---|---|---|---|
@@ -22,10 +22,11 @@ dependency**, not superficial imports.
 | S3 verify | Formal verification (sr_formal_verification / verify_levels / portability_check / independence_audit / x18_symbolic_proof / verify_paper_claims / equation_basis) | yukawa + instantons | verification.json (7/7 PASS) |
 | S4 apply | KKLT flux application (9 flux_* modules) | instantons | application.json |
 | S5 present | Presentation (relation_search / render_magnitude_field / build_pdf) | instantons + verification | presentation.json |
+| **S6 bounds** | **Parametric rigorous bounds (parametric_bounds / x18_fast / x18_parallel / x18_pade)** | instantons | bounds.json (with |n|<=bound envelope check) |
 
 ## Hard evidence of forced coupling
 
-1. **DAG check**: 6 stages, all 37 modules registered, 0 orphans, 0 dangling dependencies
+1. **DAG check**: 7 stages, all 38 modules registered, 0 orphans, 0 dangling dependencies
    (`dag.ok=true` in `PIPELINE_RUN.json`). The check exposed `cy_periods_x18.py` as unregistered —
    exactly the kind of scatter forced coupling finds; now assigned to S1.
 2. **Artifact flow**: every artifact records the upstream stage it consumes, e.g.
@@ -34,7 +35,13 @@ dependency**, not superficial imports.
    (`nd_from_pipeline=8`, `eK_at_sample=48.42`), instead of each module calling `prepare_instantons()`.
    This is a genuine physical dependency — the non-perturbative correction to the KKLT superpotential IS the instanton term.
 4. **End-to-end PASS**: `python unified_pipeline.py` runs all 6 stages (including S3's 7-level formal
-   verification) in 153 s.
+   verification) in 163 s.
+5. **Parameter control + bounds coupling (this round)**: `PipelineConfig` makes N/dmax/bounds-N/start
+   fully controllable; S6 bounds consume S2 instantons and verify the |n|<=bound envelope contract
+   (default 120 items / new config 91 items, both 0 violations). Tested new config
+   N=20/dmax=13/bounds-N=24 produces artifacts differing item-wise from the default (yukawa 172->211,
+   instantons 120->91, bounds 143->272 entries, peak 58->77.8) — proving new results, not replay.
+   See `PARAMETRIC_BOUNDS.md`.
 
 ## Coupling implementation (honest note)
 

@@ -7,13 +7,13 @@
   "claims": [
     {
       "id": "C1",
-      "title": "X18 的 38 个新瞬子数",
+      "title": "X18 new instantons (recomputed 38 terms subset of 92-term authority, exact match)",
       "status": "PASS",
       "evidence": {
         "recomputed": 38,
         "exact_json": 38,
-        "discover_json": 38,
-        "all_equal": true
+        "discover_json": 92,
+        "low_order_38_subset_ok": true
       },
       "note": ""
     },
@@ -45,12 +45,12 @@
       "title": "X18 精度、截断阶与 n_{j,0}=540 收敛",
       "status": "PASS",
       "evidence": {
-        "max_reldiff_60_120": "4.59143e-31",
+        "max_reldiff_60_120": 4.59143e-31,
         "convergence": true,
         "truncation": true,
         "N_low": 14,
         "N_high": 18,
-        "max_trunc_absdiff": "0.0",
+        "max_trunc_absdiff": 0.0,
         "n_j0": true
       },
       "note": ""
@@ -134,15 +134,15 @@
       "evidence": {
         "condition_numbers": [
           1.4852239911175318,
-          1.2530349367969436,
-          1.1132627704304985
+          1.2530349367969429,
+          1.1132627704304987
         ],
         "recovered_integers": true,
-        "CH1_CH2_max_rel": 1.443836125693837e-09,
-        "free_cond": 3.819598254418854e+16,
-        "free_max_abs_coeff": 285029426.6734282,
-        "free_rank_aligned_max_rel_jump": 2.0001742197149794,
-        "CH2_max_int_dev_across_seeds": 1.4122472511763374e-09
+        "CH1_CH2_max_rel": 1.363672794521374e-09,
+        "free_cond": 3.781732913888762e+16,
+        "free_max_abs_coeff": 285029426.6897316,
+        "free_rank_aligned_max_rel_jump": 2.0001742199295287,
+        "CH2_max_int_dev_across_seeds": 1.5861587598919868e-09
       },
       "note": ""
     },
@@ -229,7 +229,7 @@
       "title": "本地路径可复现：无硬编码 /workspace",
       "status": "PASS",
       "evidence": {
-        "python_files": 29,
+        "python_files": 38,
         "hardcoded_workspace_files": []
       },
       "note": ""

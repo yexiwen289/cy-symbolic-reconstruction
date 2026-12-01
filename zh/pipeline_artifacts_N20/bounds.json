@@ -1,0 +1,2496 @@
+{
+  "N": 24,
+  "start": 8,
+  "scope": "8<=j+k<=24",
+  "entries": 272,
+  "method": "nonnegative integer majorant; |y_{a,b}|<=B_{a,b}; |n_{j,k}|<=ceil(sum_{m|gcd(j,k)} B_{j/m,k/m}/j^3)",
+  "max_log10_upper": 77.844,
+  "peak_cross_term": "23,1",
+  "peak_upper_digits": 77,
+  "level_max_log10_upper": {
+    "8": 25.647,
+    "9": 28.868,
+    "10": 32.099,
+    "11": 35.339,
+    "12": 38.585,
+    "13": 41.838,
+    "14": 45.096,
+    "15": 48.358,
+    "16": 51.623,
+    "17": 54.892,
+    "18": 58.164,
+    "19": 61.439,
+    "20": 64.716,
+    "21": 67.995,
+    "22": 71.276,
+    "23": 74.559,
+    "24": 77.844
+  },
+  "elapsed": 23.73,
+  "rows": {
+    "1,7": {
+      "j": 1,
+      "k": 7,
+      "degree": 8,
+      "log10_upper": 14.697,
+      "upper_digits": 15,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,8": {
+      "j": 1,
+      "k": 8,
+      "degree": 9,
+      "log10_upper": 16.297,
+      "upper_digits": 17,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,9": {
+      "j": 1,
+      "k": 9,
+      "degree": 10,
+      "log10_upper": 17.901,
+      "upper_digits": 18,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,10": {
+      "j": 1,
+      "k": 10,
+      "degree": 11,
+      "log10_upper": 19.507,
+      "upper_digits": 20,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,11": {
+      "j": 1,
+      "k": 11,
+      "degree": 12,
+      "log10_upper": 21.116,
+      "upper_digits": 22,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,12": {
+      "j": 1,
+      "k": 12,
+      "degree": 13,
+      "log10_upper": 22.727,
+      "upper_digits": 23,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,13": {
+      "j": 1,
+      "k": 13,
+      "degree": 14,
+      "log10_upper": 24.34,
+      "upper_digits": 25,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,14": {
+      "j": 1,
+      "k": 14,
+      "degree": 15,
+      "log10_upper": 25.954,
+      "upper_digits": 26,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,15": {
+      "j": 1,
+      "k": 15,
+      "degree": 16,
+      "log10_upper": 27.569,
+      "upper_digits": 28,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,16": {
+      "j": 1,
+      "k": 16,
+      "degree": 17,
+      "log10_upper": 29.185,
+      "upper_digits": 30,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,17": {
+      "j": 1,
+      "k": 17,
+      "degree": 18,
+      "log10_upper": 30.803,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,18": {
+      "j": 1,
+      "k": 18,
+      "degree": 19,
+      "log10_upper": 32.421,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,19": {
+      "j": 1,
+      "k": 19,
+      "degree": 20,
+      "log10_upper": 34.039,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,20": {
+      "j": 1,
+      "k": 20,
+      "degree": 21,
+      "log10_upper": 35.659,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,21": {
+      "j": 1,
+      "k": 21,
+      "degree": 22,
+      "log10_upper": 37.279,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,22": {
+      "j": 1,
+      "k": 22,
+      "degree": 23,
+      "log10_upper": 38.899,
+      "upper_digits": 39,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "1,23": {
+      "j": 1,
+      "k": 23,
+      "degree": 24,
+      "log10_upper": 40.153,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,6": {
+      "j": 2,
+      "k": 6,
+      "degree": 8,
+      "log10_upper": 16.131,
+      "upper_digits": 17,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,7": {
+      "j": 2,
+      "k": 7,
+      "degree": 9,
+      "log10_upper": 17.75,
+      "upper_digits": 18,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,8": {
+      "j": 2,
+      "k": 8,
+      "degree": 10,
+      "log10_upper": 19.372,
+      "upper_digits": 20,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,9": {
+      "j": 2,
+      "k": 9,
+      "degree": 11,
+      "log10_upper": 20.997,
+      "upper_digits": 21,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,10": {
+      "j": 2,
+      "k": 10,
+      "degree": 12,
+      "log10_upper": 22.623,
+      "upper_digits": 23,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,11": {
+      "j": 2,
+      "k": 11,
+      "degree": 13,
+      "log10_upper": 24.25,
+      "upper_digits": 25,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,12": {
+      "j": 2,
+      "k": 12,
+      "degree": 14,
+      "log10_upper": 25.878,
+      "upper_digits": 26,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,13": {
+      "j": 2,
+      "k": 13,
+      "degree": 15,
+      "log10_upper": 27.508,
+      "upper_digits": 28,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,14": {
+      "j": 2,
+      "k": 14,
+      "degree": 16,
+      "log10_upper": 29.137,
+      "upper_digits": 30,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,15": {
+      "j": 2,
+      "k": 15,
+      "degree": 17,
+      "log10_upper": 30.768,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,16": {
+      "j": 2,
+      "k": 16,
+      "degree": 18,
+      "log10_upper": 32.398,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,17": {
+      "j": 2,
+      "k": 17,
+      "degree": 19,
+      "log10_upper": 34.029,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,18": {
+      "j": 2,
+      "k": 18,
+      "degree": 20,
+      "log10_upper": 35.661,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,19": {
+      "j": 2,
+      "k": 19,
+      "degree": 21,
+      "log10_upper": 37.292,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,20": {
+      "j": 2,
+      "k": 20,
+      "degree": 22,
+      "log10_upper": 38.924,
+      "upper_digits": 39,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,21": {
+      "j": 2,
+      "k": 21,
+      "degree": 23,
+      "log10_upper": 40.556,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,22": {
+      "j": 2,
+      "k": 22,
+      "degree": 24,
+      "log10_upper": 41.987,
+      "upper_digits": 42,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,5": {
+      "j": 3,
+      "k": 5,
+      "degree": 8,
+      "log10_upper": 17.711,
+      "upper_digits": 18,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,6": {
+      "j": 3,
+      "k": 6,
+      "degree": 9,
+      "log10_upper": 19.345,
+      "upper_digits": 20,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,7": {
+      "j": 3,
+      "k": 7,
+      "degree": 10,
+      "log10_upper": 20.983,
+      "upper_digits": 21,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,8": {
+      "j": 3,
+      "k": 8,
+      "degree": 11,
+      "log10_upper": 22.622,
+      "upper_digits": 23,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,9": {
+      "j": 3,
+      "k": 9,
+      "degree": 12,
+      "log10_upper": 24.263,
+      "upper_digits": 25,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,10": {
+      "j": 3,
+      "k": 10,
+      "degree": 13,
+      "log10_upper": 25.905,
+      "upper_digits": 26,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,11": {
+      "j": 3,
+      "k": 11,
+      "degree": 14,
+      "log10_upper": 27.547,
+      "upper_digits": 28,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,12": {
+      "j": 3,
+      "k": 12,
+      "degree": 15,
+      "log10_upper": 29.189,
+      "upper_digits": 30,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,13": {
+      "j": 3,
+      "k": 13,
+      "degree": 16,
+      "log10_upper": 30.831,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,14": {
+      "j": 3,
+      "k": 14,
+      "degree": 17,
+      "log10_upper": 32.474,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,15": {
+      "j": 3,
+      "k": 15,
+      "degree": 18,
+      "log10_upper": 34.117,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,16": {
+      "j": 3,
+      "k": 16,
+      "degree": 19,
+      "log10_upper": 35.76,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,17": {
+      "j": 3,
+      "k": 17,
+      "degree": 20,
+      "log10_upper": 37.402,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,18": {
+      "j": 3,
+      "k": 18,
+      "degree": 21,
+      "log10_upper": 39.045,
+      "upper_digits": 40,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,19": {
+      "j": 3,
+      "k": 19,
+      "degree": 22,
+      "log10_upper": 40.687,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,20": {
+      "j": 3,
+      "k": 20,
+      "degree": 23,
+      "log10_upper": 42.329,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,21": {
+      "j": 3,
+      "k": 21,
+      "degree": 24,
+      "log10_upper": 43.85,
+      "upper_digits": 44,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,4": {
+      "j": 4,
+      "k": 4,
+      "degree": 8,
+      "log10_upper": 19.321,
+      "upper_digits": 20,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,5": {
+      "j": 4,
+      "k": 5,
+      "degree": 9,
+      "log10_upper": 20.969,
+      "upper_digits": 21,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,6": {
+      "j": 4,
+      "k": 6,
+      "degree": 10,
+      "log10_upper": 22.62,
+      "upper_digits": 23,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,7": {
+      "j": 4,
+      "k": 7,
+      "degree": 11,
+      "log10_upper": 24.273,
+      "upper_digits": 25,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,8": {
+      "j": 4,
+      "k": 8,
+      "degree": 12,
+      "log10_upper": 25.927,
+      "upper_digits": 26,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,9": {
+      "j": 4,
+      "k": 9,
+      "degree": 13,
+      "log10_upper": 27.581,
+      "upper_digits": 28,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,10": {
+      "j": 4,
+      "k": 10,
+      "degree": 14,
+      "log10_upper": 29.236,
+      "upper_digits": 30,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,11": {
+      "j": 4,
+      "k": 11,
+      "degree": 15,
+      "log10_upper": 30.89,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,12": {
+      "j": 4,
+      "k": 12,
+      "degree": 16,
+      "log10_upper": 32.544,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,13": {
+      "j": 4,
+      "k": 13,
+      "degree": 17,
+      "log10_upper": 34.198,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,14": {
+      "j": 4,
+      "k": 14,
+      "degree": 18,
+      "log10_upper": 35.852,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,15": {
+      "j": 4,
+      "k": 15,
+      "degree": 19,
+      "log10_upper": 37.505,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,16": {
+      "j": 4,
+      "k": 16,
+      "degree": 20,
+      "log10_upper": 39.158,
+      "upper_digits": 40,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,17": {
+      "j": 4,
+      "k": 17,
+      "degree": 21,
+      "log10_upper": 40.811,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,18": {
+      "j": 4,
+      "k": 18,
+      "degree": 22,
+      "log10_upper": 42.463,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,19": {
+      "j": 4,
+      "k": 19,
+      "degree": 23,
+      "log10_upper": 44.115,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,20": {
+      "j": 4,
+      "k": 20,
+      "degree": 24,
+      "log10_upper": 45.689,
+      "upper_digits": 46,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,3": {
+      "j": 5,
+      "k": 3,
+      "degree": 8,
+      "log10_upper": 20.935,
+      "upper_digits": 21,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,4": {
+      "j": 5,
+      "k": 4,
+      "degree": 9,
+      "log10_upper": 22.594,
+      "upper_digits": 23,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,5": {
+      "j": 5,
+      "k": 5,
+      "degree": 10,
+      "log10_upper": 24.257,
+      "upper_digits": 25,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,6": {
+      "j": 5,
+      "k": 6,
+      "degree": 11,
+      "log10_upper": 25.922,
+      "upper_digits": 26,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,7": {
+      "j": 5,
+      "k": 7,
+      "degree": 12,
+      "log10_upper": 27.588,
+      "upper_digits": 28,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,8": {
+      "j": 5,
+      "k": 8,
+      "degree": 13,
+      "log10_upper": 29.254,
+      "upper_digits": 30,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,9": {
+      "j": 5,
+      "k": 9,
+      "degree": 14,
+      "log10_upper": 30.92,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,10": {
+      "j": 5,
+      "k": 10,
+      "degree": 15,
+      "log10_upper": 32.586,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,11": {
+      "j": 5,
+      "k": 11,
+      "degree": 16,
+      "log10_upper": 34.251,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,12": {
+      "j": 5,
+      "k": 12,
+      "degree": 17,
+      "log10_upper": 35.916,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,13": {
+      "j": 5,
+      "k": 13,
+      "degree": 18,
+      "log10_upper": 37.58,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,14": {
+      "j": 5,
+      "k": 14,
+      "degree": 19,
+      "log10_upper": 39.243,
+      "upper_digits": 40,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,15": {
+      "j": 5,
+      "k": 15,
+      "degree": 20,
+      "log10_upper": 40.905,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,16": {
+      "j": 5,
+      "k": 16,
+      "degree": 21,
+      "log10_upper": 42.567,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,17": {
+      "j": 5,
+      "k": 17,
+      "degree": 22,
+      "log10_upper": 44.229,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,18": {
+      "j": 5,
+      "k": 18,
+      "degree": 23,
+      "log10_upper": 45.89,
+      "upper_digits": 46,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,19": {
+      "j": 5,
+      "k": 19,
+      "degree": 24,
+      "log10_upper": 47.498,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,2": {
+      "j": 6,
+      "k": 2,
+      "degree": 8,
+      "log10_upper": 22.541,
+      "upper_digits": 23,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,3": {
+      "j": 6,
+      "k": 3,
+      "degree": 9,
+      "log10_upper": 24.209,
+      "upper_digits": 25,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,4": {
+      "j": 6,
+      "k": 4,
+      "degree": 10,
+      "log10_upper": 25.884,
+      "upper_digits": 26,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,5": {
+      "j": 6,
+      "k": 5,
+      "degree": 11,
+      "log10_upper": 27.56,
+      "upper_digits": 28,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,6": {
+      "j": 6,
+      "k": 6,
+      "degree": 12,
+      "log10_upper": 29.238,
+      "upper_digits": 30,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,7": {
+      "j": 6,
+      "k": 7,
+      "degree": 13,
+      "log10_upper": 30.915,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,8": {
+      "j": 6,
+      "k": 8,
+      "degree": 14,
+      "log10_upper": 32.592,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,9": {
+      "j": 6,
+      "k": 9,
+      "degree": 15,
+      "log10_upper": 34.269,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,10": {
+      "j": 6,
+      "k": 10,
+      "degree": 16,
+      "log10_upper": 35.944,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,11": {
+      "j": 6,
+      "k": 11,
+      "degree": 17,
+      "log10_upper": 37.619,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,12": {
+      "j": 6,
+      "k": 12,
+      "degree": 18,
+      "log10_upper": 39.292,
+      "upper_digits": 40,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,13": {
+      "j": 6,
+      "k": 13,
+      "degree": 19,
+      "log10_upper": 40.965,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,14": {
+      "j": 6,
+      "k": 14,
+      "degree": 20,
+      "log10_upper": 42.637,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,15": {
+      "j": 6,
+      "k": 15,
+      "degree": 21,
+      "log10_upper": 44.307,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,16": {
+      "j": 6,
+      "k": 16,
+      "degree": 22,
+      "log10_upper": 45.978,
+      "upper_digits": 46,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,17": {
+      "j": 6,
+      "k": 17,
+      "degree": 23,
+      "log10_upper": 47.647,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,18": {
+      "j": 6,
+      "k": 18,
+      "degree": 24,
+      "log10_upper": 49.28,
+      "upper_digits": 50,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,1": {
+      "j": 7,
+      "k": 1,
+      "degree": 8,
+      "log10_upper": 24.129,
+      "upper_digits": 25,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,2": {
+      "j": 7,
+      "k": 2,
+      "degree": 9,
+      "log10_upper": 25.81,
+      "upper_digits": 26,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,3": {
+      "j": 7,
+      "k": 3,
+      "degree": 10,
+      "log10_upper": 27.495,
+      "upper_digits": 28,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,4": {
+      "j": 7,
+      "k": 4,
+      "degree": 11,
+      "log10_upper": 29.184,
+      "upper_digits": 30,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,5": {
+      "j": 7,
+      "k": 5,
+      "degree": 12,
+      "log10_upper": 30.873,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,6": {
+      "j": 7,
+      "k": 6,
+      "degree": 13,
+      "log10_upper": 32.561,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,7": {
+      "j": 7,
+      "k": 7,
+      "degree": 14,
+      "log10_upper": 34.249,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,8": {
+      "j": 7,
+      "k": 8,
+      "degree": 15,
+      "log10_upper": 35.935,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,9": {
+      "j": 7,
+      "k": 9,
+      "degree": 16,
+      "log10_upper": 37.621,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,10": {
+      "j": 7,
+      "k": 10,
+      "degree": 17,
+      "log10_upper": 39.305,
+      "upper_digits": 40,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,11": {
+      "j": 7,
+      "k": 11,
+      "degree": 18,
+      "log10_upper": 40.988,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,12": {
+      "j": 7,
+      "k": 12,
+      "degree": 19,
+      "log10_upper": 42.67,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,13": {
+      "j": 7,
+      "k": 13,
+      "degree": 20,
+      "log10_upper": 44.35,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,14": {
+      "j": 7,
+      "k": 14,
+      "degree": 21,
+      "log10_upper": 46.03,
+      "upper_digits": 47,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,15": {
+      "j": 7,
+      "k": 15,
+      "degree": 22,
+      "log10_upper": 47.708,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,16": {
+      "j": 7,
+      "k": 16,
+      "degree": 23,
+      "log10_upper": 49.385,
+      "upper_digits": 50,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,17": {
+      "j": 7,
+      "k": 17,
+      "degree": 24,
+      "log10_upper": 51.037,
+      "upper_digits": 52,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,0": {
+      "j": 8,
+      "k": 0,
+      "degree": 8,
+      "log10_upper": 25.647,
+      "upper_digits": 26,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "8,1": {
+      "j": 8,
+      "k": 1,
+      "degree": 9,
+      "log10_upper": 27.383,
+      "upper_digits": 28,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,2": {
+      "j": 8,
+      "k": 2,
+      "degree": 10,
+      "log10_upper": 29.087,
+      "upper_digits": 30,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,3": {
+      "j": 8,
+      "k": 3,
+      "degree": 11,
+      "log10_upper": 30.789,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,4": {
+      "j": 8,
+      "k": 4,
+      "degree": 12,
+      "log10_upper": 32.49,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,5": {
+      "j": 8,
+      "k": 5,
+      "degree": 13,
+      "log10_upper": 34.19,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,6": {
+      "j": 8,
+      "k": 6,
+      "degree": 14,
+      "log10_upper": 35.889,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,7": {
+      "j": 8,
+      "k": 7,
+      "degree": 15,
+      "log10_upper": 37.586,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,8": {
+      "j": 8,
+      "k": 8,
+      "degree": 16,
+      "log10_upper": 39.281,
+      "upper_digits": 40,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,9": {
+      "j": 8,
+      "k": 9,
+      "degree": 17,
+      "log10_upper": 40.974,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,10": {
+      "j": 8,
+      "k": 10,
+      "degree": 18,
+      "log10_upper": 42.667,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,11": {
+      "j": 8,
+      "k": 11,
+      "degree": 19,
+      "log10_upper": 44.357,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,12": {
+      "j": 8,
+      "k": 12,
+      "degree": 20,
+      "log10_upper": 46.046,
+      "upper_digits": 47,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,13": {
+      "j": 8,
+      "k": 13,
+      "degree": 21,
+      "log10_upper": 47.734,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,14": {
+      "j": 8,
+      "k": 14,
+      "degree": 22,
+      "log10_upper": 49.42,
+      "upper_digits": 50,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,15": {
+      "j": 8,
+      "k": 15,
+      "degree": 23,
+      "log10_upper": 51.105,
+      "upper_digits": 52,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,16": {
+      "j": 8,
+      "k": 16,
+      "degree": 24,
+      "log10_upper": 52.772,
+      "upper_digits": 53,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,0": {
+      "j": 9,
+      "k": 0,
+      "degree": 9,
+      "log10_upper": 28.868,
+      "upper_digits": 29,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "9,1": {
+      "j": 9,
+      "k": 1,
+      "degree": 10,
+      "log10_upper": 30.645,
+      "upper_digits": 31,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,2": {
+      "j": 9,
+      "k": 2,
+      "degree": 11,
+      "log10_upper": 32.372,
+      "upper_digits": 33,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,3": {
+      "j": 9,
+      "k": 3,
+      "degree": 12,
+      "log10_upper": 34.088,
+      "upper_digits": 35,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,4": {
+      "j": 9,
+      "k": 4,
+      "degree": 13,
+      "log10_upper": 35.801,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,5": {
+      "j": 9,
+      "k": 5,
+      "degree": 14,
+      "log10_upper": 37.511,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,6": {
+      "j": 9,
+      "k": 6,
+      "degree": 15,
+      "log10_upper": 39.219,
+      "upper_digits": 40,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,7": {
+      "j": 9,
+      "k": 7,
+      "degree": 16,
+      "log10_upper": 40.924,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,8": {
+      "j": 9,
+      "k": 8,
+      "degree": 17,
+      "log10_upper": 42.627,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,9": {
+      "j": 9,
+      "k": 9,
+      "degree": 18,
+      "log10_upper": 44.328,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,10": {
+      "j": 9,
+      "k": 10,
+      "degree": 19,
+      "log10_upper": 46.028,
+      "upper_digits": 47,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,11": {
+      "j": 9,
+      "k": 11,
+      "degree": 20,
+      "log10_upper": 47.725,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,12": {
+      "j": 9,
+      "k": 12,
+      "degree": 21,
+      "log10_upper": 49.421,
+      "upper_digits": 50,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,13": {
+      "j": 9,
+      "k": 13,
+      "degree": 22,
+      "log10_upper": 51.115,
+      "upper_digits": 52,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,14": {
+      "j": 9,
+      "k": 14,
+      "degree": 23,
+      "log10_upper": 52.808,
+      "upper_digits": 53,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "9,15": {
+      "j": 9,
+      "k": 15,
+      "degree": 24,
+      "log10_upper": 54.487,
+      "upper_digits": 55,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,0": {
+      "j": 10,
+      "k": 0,
+      "degree": 10,
+      "log10_upper": 32.099,
+      "upper_digits": 33,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "10,1": {
+      "j": 10,
+      "k": 1,
+      "degree": 11,
+      "log10_upper": 33.913,
+      "upper_digits": 34,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,2": {
+      "j": 10,
+      "k": 2,
+      "degree": 12,
+      "log10_upper": 35.661,
+      "upper_digits": 36,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,3": {
+      "j": 10,
+      "k": 3,
+      "degree": 13,
+      "log10_upper": 37.391,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,4": {
+      "j": 10,
+      "k": 4,
+      "degree": 14,
+      "log10_upper": 39.115,
+      "upper_digits": 40,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,5": {
+      "j": 10,
+      "k": 5,
+      "degree": 15,
+      "log10_upper": 40.835,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,6": {
+      "j": 10,
+      "k": 6,
+      "degree": 16,
+      "log10_upper": 42.551,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,7": {
+      "j": 10,
+      "k": 7,
+      "degree": 17,
+      "log10_upper": 44.264,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,8": {
+      "j": 10,
+      "k": 8,
+      "degree": 18,
+      "log10_upper": 45.974,
+      "upper_digits": 46,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,9": {
+      "j": 10,
+      "k": 9,
+      "degree": 19,
+      "log10_upper": 47.682,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,10": {
+      "j": 10,
+      "k": 10,
+      "degree": 20,
+      "log10_upper": 49.388,
+      "upper_digits": 50,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,11": {
+      "j": 10,
+      "k": 11,
+      "degree": 21,
+      "log10_upper": 51.092,
+      "upper_digits": 52,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,12": {
+      "j": 10,
+      "k": 12,
+      "degree": 22,
+      "log10_upper": 52.794,
+      "upper_digits": 53,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,13": {
+      "j": 10,
+      "k": 13,
+      "degree": 23,
+      "log10_upper": 54.494,
+      "upper_digits": 55,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "10,14": {
+      "j": 10,
+      "k": 14,
+      "degree": 24,
+      "log10_upper": 56.183,
+      "upper_digits": 57,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,0": {
+      "j": 11,
+      "k": 0,
+      "degree": 11,
+      "log10_upper": 35.339,
+      "upper_digits": 36,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "11,1": {
+      "j": 11,
+      "k": 1,
+      "degree": 12,
+      "log10_upper": 37.187,
+      "upper_digits": 38,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,2": {
+      "j": 11,
+      "k": 2,
+      "degree": 13,
+      "log10_upper": 38.953,
+      "upper_digits": 39,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,3": {
+      "j": 11,
+      "k": 3,
+      "degree": 14,
+      "log10_upper": 40.697,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,4": {
+      "j": 11,
+      "k": 4,
+      "degree": 15,
+      "log10_upper": 42.431,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,5": {
+      "j": 11,
+      "k": 5,
+      "degree": 16,
+      "log10_upper": 44.16,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,6": {
+      "j": 11,
+      "k": 6,
+      "degree": 17,
+      "log10_upper": 45.883,
+      "upper_digits": 46,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,7": {
+      "j": 11,
+      "k": 7,
+      "degree": 18,
+      "log10_upper": 47.604,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,8": {
+      "j": 11,
+      "k": 8,
+      "degree": 19,
+      "log10_upper": 49.321,
+      "upper_digits": 50,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,9": {
+      "j": 11,
+      "k": 9,
+      "degree": 20,
+      "log10_upper": 51.035,
+      "upper_digits": 52,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,10": {
+      "j": 11,
+      "k": 10,
+      "degree": 21,
+      "log10_upper": 52.747,
+      "upper_digits": 53,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,11": {
+      "j": 11,
+      "k": 11,
+      "degree": 22,
+      "log10_upper": 54.457,
+      "upper_digits": 55,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,12": {
+      "j": 11,
+      "k": 12,
+      "degree": 23,
+      "log10_upper": 56.164,
+      "upper_digits": 57,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "11,13": {
+      "j": 11,
+      "k": 13,
+      "degree": 24,
+      "log10_upper": 57.863,
+      "upper_digits": 58,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,0": {
+      "j": 12,
+      "k": 0,
+      "degree": 12,
+      "log10_upper": 38.585,
+      "upper_digits": 39,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "12,1": {
+      "j": 12,
+      "k": 1,
+      "degree": 13,
+      "log10_upper": 40.464,
+      "upper_digits": 41,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,2": {
+      "j": 12,
+      "k": 2,
+      "degree": 14,
+      "log10_upper": 42.249,
+      "upper_digits": 43,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,3": {
+      "j": 12,
+      "k": 3,
+      "degree": 15,
+      "log10_upper": 44.005,
+      "upper_digits": 45,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,4": {
+      "j": 12,
+      "k": 4,
+      "degree": 16,
+      "log10_upper": 45.749,
+      "upper_digits": 46,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,5": {
+      "j": 12,
+      "k": 5,
+      "degree": 17,
+      "log10_upper": 47.486,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,6": {
+      "j": 12,
+      "k": 6,
+      "degree": 18,
+      "log10_upper": 49.217,
+      "upper_digits": 50,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,7": {
+      "j": 12,
+      "k": 7,
+      "degree": 19,
+      "log10_upper": 50.943,
+      "upper_digits": 51,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,8": {
+      "j": 12,
+      "k": 8,
+      "degree": 20,
+      "log10_upper": 52.667,
+      "upper_digits": 53,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,9": {
+      "j": 12,
+      "k": 9,
+      "degree": 21,
+      "log10_upper": 54.387,
+      "upper_digits": 55,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,10": {
+      "j": 12,
+      "k": 10,
+      "degree": 22,
+      "log10_upper": 56.105,
+      "upper_digits": 57,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,11": {
+      "j": 12,
+      "k": 11,
+      "degree": 23,
+      "log10_upper": 57.82,
+      "upper_digits": 58,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "12,12": {
+      "j": 12,
+      "k": 12,
+      "degree": 24,
+      "log10_upper": 59.528,
+      "upper_digits": 60,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,0": {
+      "j": 13,
+      "k": 0,
+      "degree": 13,
+      "log10_upper": 41.838,
+      "upper_digits": 42,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "13,1": {
+      "j": 13,
+      "k": 1,
+      "degree": 14,
+      "log10_upper": 43.745,
+      "upper_digits": 44,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,2": {
+      "j": 13,
+      "k": 2,
+      "degree": 15,
+      "log10_upper": 45.546,
+      "upper_digits": 46,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,3": {
+      "j": 13,
+      "k": 3,
+      "degree": 16,
+      "log10_upper": 47.315,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,4": {
+      "j": 13,
+      "k": 4,
+      "degree": 17,
+      "log10_upper": 49.068,
+      "upper_digits": 50,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,5": {
+      "j": 13,
+      "k": 5,
+      "degree": 18,
+      "log10_upper": 50.812,
+      "upper_digits": 51,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,6": {
+      "j": 13,
+      "k": 6,
+      "degree": 19,
+      "log10_upper": 52.55,
+      "upper_digits": 53,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,7": {
+      "j": 13,
+      "k": 7,
+      "degree": 20,
+      "log10_upper": 54.283,
+      "upper_digits": 55,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,8": {
+      "j": 13,
+      "k": 8,
+      "degree": 21,
+      "log10_upper": 56.013,
+      "upper_digits": 57,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,9": {
+      "j": 13,
+      "k": 9,
+      "degree": 22,
+      "log10_upper": 57.738,
+      "upper_digits": 58,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,10": {
+      "j": 13,
+      "k": 10,
+      "degree": 23,
+      "log10_upper": 59.461,
+      "upper_digits": 60,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "13,11": {
+      "j": 13,
+      "k": 11,
+      "degree": 24,
+      "log10_upper": 61.178,
+      "upper_digits": 62,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,0": {
+      "j": 14,
+      "k": 0,
+      "degree": 14,
+      "log10_upper": 45.096,
+      "upper_digits": 46,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "14,1": {
+      "j": 14,
+      "k": 1,
+      "degree": 15,
+      "log10_upper": 47.028,
+      "upper_digits": 48,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,2": {
+      "j": 14,
+      "k": 2,
+      "degree": 16,
+      "log10_upper": 48.846,
+      "upper_digits": 49,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,3": {
+      "j": 14,
+      "k": 3,
+      "degree": 17,
+      "log10_upper": 50.626,
+      "upper_digits": 51,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,4": {
+      "j": 14,
+      "k": 4,
+      "degree": 18,
+      "log10_upper": 52.388,
+      "upper_digits": 53,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,5": {
+      "j": 14,
+      "k": 5,
+      "degree": 19,
+      "log10_upper": 54.139,
+      "upper_digits": 55,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,6": {
+      "j": 14,
+      "k": 6,
+      "degree": 20,
+      "log10_upper": 55.884,
+      "upper_digits": 56,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,7": {
+      "j": 14,
+      "k": 7,
+      "degree": 21,
+      "log10_upper": 57.623,
+      "upper_digits": 58,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,8": {
+      "j": 14,
+      "k": 8,
+      "degree": 22,
+      "log10_upper": 59.358,
+      "upper_digits": 60,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,9": {
+      "j": 14,
+      "k": 9,
+      "degree": 23,
+      "log10_upper": 61.089,
+      "upper_digits": 62,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "14,10": {
+      "j": 14,
+      "k": 10,
+      "degree": 24,
+      "log10_upper": 62.813,
+      "upper_digits": 63,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,0": {
+      "j": 15,
+      "k": 0,
+      "degree": 15,
+      "log10_upper": 48.358,
+      "upper_digits": 49,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "15,1": {
+      "j": 15,
+      "k": 1,
+      "degree": 16,
+      "log10_upper": 50.314,
+      "upper_digits": 51,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,2": {
+      "j": 15,
+      "k": 2,
+      "degree": 17,
+      "log10_upper": 52.147,
+      "upper_digits": 53,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,3": {
+      "j": 15,
+      "k": 3,
+      "degree": 18,
+      "log10_upper": 53.938,
+      "upper_digits": 54,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,4": {
+      "j": 15,
+      "k": 4,
+      "degree": 19,
+      "log10_upper": 55.708,
+      "upper_digits": 56,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,5": {
+      "j": 15,
+      "k": 5,
+      "degree": 20,
+      "log10_upper": 57.467,
+      "upper_digits": 58,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,6": {
+      "j": 15,
+      "k": 6,
+      "degree": 21,
+      "log10_upper": 59.218,
+      "upper_digits": 60,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,7": {
+      "j": 15,
+      "k": 7,
+      "degree": 22,
+      "log10_upper": 60.962,
+      "upper_digits": 61,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,8": {
+      "j": 15,
+      "k": 8,
+      "degree": 23,
+      "log10_upper": 62.702,
+      "upper_digits": 63,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "15,9": {
+      "j": 15,
+      "k": 9,
+      "degree": 24,
+      "log10_upper": 64.436,
+      "upper_digits": 65,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "16,0": {
+      "j": 16,
+      "k": 0,
+      "degree": 16,
+      "log10_upper": 51.623,
+      "upper_digits": 52,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "16,1": {
+      "j": 16,
+      "k": 1,
+      "degree": 17,
+      "log10_upper": 53.602,
+      "upper_digits": 54,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "16,2": {
+      "j": 16,
+      "k": 2,
+      "degree": 18,
+      "log10_upper": 55.45,
+      "upper_digits": 56,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "16,3": {
+      "j": 16,
+      "k": 3,
+      "degree": 19,
+      "log10_upper": 57.251,
+      "upper_digits": 58,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "16,4": {
+      "j": 16,
+      "k": 4,
+      "degree": 20,
+      "log10_upper": 59.029,
+      "upper_digits": 60,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "16,5": {
+      "j": 16,
+      "k": 5,
+      "degree": 21,
+      "log10_upper": 60.795,
+      "upper_digits": 61,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "16,6": {
+      "j": 16,
+      "k": 6,
+      "degree": 22,
+      "log10_upper": 62.551,
+      "upper_digits": 63,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "16,7": {
+      "j": 16,
+      "k": 7,
+      "degree": 23,
+      "log10_upper": 64.302,
+      "upper_digits": 65,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "16,8": {
+      "j": 16,
+      "k": 8,
+      "degree": 24,
+      "log10_upper": 66.044,
+      "upper_digits": 67,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "17,0": {
+      "j": 17,
+      "k": 0,
+      "degree": 17,
+      "log10_upper": 54.892,
+      "upper_digits": 55,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "17,1": {
+      "j": 17,
+      "k": 1,
+      "degree": 18,
+      "log10_upper": 56.892,
+      "upper_digits": 57,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "17,2": {
+      "j": 17,
+      "k": 2,
+      "degree": 19,
+      "log10_upper": 58.753,
+      "upper_digits": 59,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "17,3": {
+      "j": 17,
+      "k": 3,
+      "degree": 20,
+      "log10_upper": 60.564,
+      "upper_digits": 61,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "17,4": {
+      "j": 17,
+      "k": 4,
+      "degree": 21,
+      "log10_upper": 62.351,
+      "upper_digits": 63,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "17,5": {
+      "j": 17,
+      "k": 5,
+      "degree": 22,
+      "log10_upper": 64.123,
+      "upper_digits": 65,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "17,6": {
+      "j": 17,
+      "k": 6,
+      "degree": 23,
+      "log10_upper": 65.885,
+      "upper_digits": 66,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "17,7": {
+      "j": 17,
+      "k": 7,
+      "degree": 24,
+      "log10_upper": 67.639,
+      "upper_digits": 68,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "18,0": {
+      "j": 18,
+      "k": 0,
+      "degree": 18,
+      "log10_upper": 58.164,
+      "upper_digits": 59,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "18,1": {
+      "j": 18,
+      "k": 1,
+      "degree": 19,
+      "log10_upper": 60.183,
+      "upper_digits": 61,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "18,2": {
+      "j": 18,
+      "k": 2,
+      "degree": 20,
+      "log10_upper": 62.058,
+      "upper_digits": 63,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "18,3": {
+      "j": 18,
+      "k": 3,
+      "degree": 21,
+      "log10_upper": 63.879,
+      "upper_digits": 64,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "18,4": {
+      "j": 18,
+      "k": 4,
+      "degree": 22,
+      "log10_upper": 65.673,
+      "upper_digits": 66,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "18,5": {
+      "j": 18,
+      "k": 5,
+      "degree": 23,
+      "log10_upper": 67.451,
+      "upper_digits": 68,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "18,6": {
+      "j": 18,
+      "k": 6,
+      "degree": 24,
+      "log10_upper": 69.218,
+      "upper_digits": 70,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "19,0": {
+      "j": 19,
+      "k": 0,
+      "degree": 19,
+      "log10_upper": 61.439,
+      "upper_digits": 62,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "19,1": {
+      "j": 19,
+      "k": 1,
+      "degree": 20,
+      "log10_upper": 63.476,
+      "upper_digits": 64,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "19,2": {
+      "j": 19,
+      "k": 2,
+      "degree": 21,
+      "log10_upper": 65.364,
+      "upper_digits": 66,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "19,3": {
+      "j": 19,
+      "k": 3,
+      "degree": 22,
+      "log10_upper": 67.194,
+      "upper_digits": 68,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "19,4": {
+      "j": 19,
+      "k": 4,
+      "degree": 23,
+      "log10_upper": 68.995,
+      "upper_digits": 69,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "19,5": {
+      "j": 19,
+      "k": 5,
+      "degree": 24,
+      "log10_upper": 70.778,
+      "upper_digits": 71,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "20,0": {
+      "j": 20,
+      "k": 0,
+      "degree": 20,
+      "log10_upper": 64.716,
+      "upper_digits": 65,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "20,1": {
+      "j": 20,
+      "k": 1,
+      "degree": 21,
+      "log10_upper": 66.771,
+      "upper_digits": 67,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "20,2": {
+      "j": 20,
+      "k": 2,
+      "degree": 22,
+      "log10_upper": 68.67,
+      "upper_digits": 69,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "20,3": {
+      "j": 20,
+      "k": 3,
+      "degree": 23,
+      "log10_upper": 70.51,
+      "upper_digits": 71,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "20,4": {
+      "j": 20,
+      "k": 4,
+      "degree": 24,
+      "log10_upper": 72.317,
+      "upper_digits": 73,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "21,0": {
+      "j": 21,
+      "k": 0,
+      "degree": 21,
+      "log10_upper": 67.995,
+      "upper_digits": 68,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "21,1": {
+      "j": 21,
+      "k": 1,
+      "degree": 22,
+      "log10_upper": 70.067,
+      "upper_digits": 71,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "21,2": {
+      "j": 21,
+      "k": 2,
+      "degree": 23,
+      "log10_upper": 71.978,
+      "upper_digits": 72,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "21,3": {
+      "j": 21,
+      "k": 3,
+      "degree": 24,
+      "log10_upper": 73.825,
+      "upper_digits": 74,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "22,0": {
+      "j": 22,
+      "k": 0,
+      "degree": 22,
+      "log10_upper": 71.276,
+      "upper_digits": 72,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "22,1": {
+      "j": 22,
+      "k": 1,
+      "degree": 23,
+      "log10_upper": 73.364,
+      "upper_digits": 74,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "22,2": {
+      "j": 22,
+      "k": 2,
+      "degree": 24,
+      "log10_upper": 75.286,
+      "upper_digits": 76,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "23,0": {
+      "j": 23,
+      "k": 0,
+      "degree": 23,
+      "log10_upper": 74.559,
+      "upper_digits": 75,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    },
+    "23,1": {
+      "j": 23,
+      "k": 1,
+      "degree": 24,
+      "log10_upper": 76.661,
+      "upper_digits": 77,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "24,0": {
+      "j": 24,
+      "k": 0,
+      "degree": 24,
+      "log10_upper": 77.844,
+      "upper_digits": 78,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    }
+  },
+  "envelope_check": {
+    "checked": 91,
+    "violations": 0,
+    "all_satisfied": true,
+    "violation_detail": [],
+    "tightest_key": "1,0",
+    "tightest_ratio_absn_over_bound": 0.020747,
+    "contract": "|n_{j,k}| <= bound_{j,k} (rigorous integer majorant)"
+  },
+  "stage": "S6_bounds",
+  "consumes_instantons": "S2_solve",
+  "parameterized": true,
+  "input_params": {
+    "bounds_N": 24,
+    "bounds_start": 8
+  }
+}

@@ -7,13 +7,13 @@
   "claims": [
     {
       "id": "C1",
-      "title": "X18 的 38 个新瞬子数",
+      "title": "X18 新瞬子数（重算 38 项 ⊂ 权威 92 项表，逐项精确相等）",
       "status": "PASS",
       "evidence": {
         "recomputed": 38,
         "exact_json": 38,
-        "discover_json": 38,
-        "all_equal": true
+        "discover_json": 92,
+        "low_order_38_subset_ok": true
       },
       "note": ""
     },
@@ -45,12 +45,12 @@
       "title": "X18 精度、截断阶与 n_{j,0}=540 收敛",
       "status": "PASS",
       "evidence": {
-        "max_reldiff_60_120": "4.59143e-31",
+        "max_reldiff_60_120": 4.59143e-31,
         "convergence": true,
         "truncation": true,
         "N_low": 14,
         "N_high": 18,
-        "max_trunc_absdiff": "0.0",
+        "max_trunc_absdiff": 0.0,
         "n_j0": true
       },
       "note": ""
@@ -229,7 +229,7 @@
       "title": "本地路径可复现：无硬编码 /workspace",
       "status": "PASS",
       "evidence": {
-        "python_files": 37,
+        "python_files": 39,
         "hardcoded_workspace_files": []
       },
       "note": ""

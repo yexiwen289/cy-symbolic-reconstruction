@@ -10,7 +10,7 @@
 `pipeline_artifacts/` 传递数据；每个阶段声明 consumes/produces；下游若上游产物缺失即 FAIL。
 耦合是**可检验的文件依赖**，不是表面 import。
 
-## 六阶段 DAG（6 条路线 → 一条链）
+## 七阶段 DAG（7 条路线 → 一条链）
 
 | 阶段 | 路线 | 消费 | 产出 |
 |---|---|---|---|
@@ -20,17 +20,19 @@
 | S3 verify | 形式化验证（sr_formal_verification / verify_levels / portability_check / independence_audit / x18_symbolic_proof / verify_paper_claims / equation_basis） | yukawa + instantons | verification.json（7/7 PASS） |
 | S4 apply | KKLT flux 应用（flux_* 9 模块） | instantons | application.json |
 | S5 present | 成果呈现（relation_search / render_magnitude_field / build_pdf） | instantons + verification | presentation.json |
+| **S6 bounds** | **参数化严格上界（parametric_bounds / x18_fast / x18_parallel / x18_pade）** | instantons | bounds.json（含 |n|≤bound 包络检验） |
 
 ## 强制耦合的硬证据
 
-1. **DAG 校验**：6 阶段、37 模块全部登记、0 孤儿、0 悬空依赖（`PIPELINE_RUN.json` 的 `dag.ok=true`）。
+1. **DAG 校验**：7 阶段、38 模块全部登记、0 孤儿、0 悬空依赖（`PIPELINE_RUN.json` 的 `dag.ok=true`）。
    校验曾暴露 `cy_periods_x18.py` 未登记——正是强制耦合发现的散点，已归入 S1。
 2. **产物逐阶段流转**：每个产物记录消费的上游阶段，如 `instantons.json.consumes_yukawa=S1_periods`、
    `application.json.consumes_instantons=S2_solve`。
 3. **关键物理耦合点**：S4 的 KKLT 势能 `Vfun(t1,t2,nd)` 的输入 `nd` 来自 S2 产物
    （`nd_from_pipeline=8`，`eK_at_sample=48.42`），不再各自调用 `prepare_instantons()`。
    这是真实物理依赖——KKLT 超势的非微扰修正就是瞬子项。
-4. **端到端 PASS**：`python unified_pipeline.py` 跑通全部 6 阶段（含 S3 七层形式化验证），153 秒。
+4. **端到端 PASS**：`python unified_pipeline.py` 跑通全部 7 阶段（含 S3 七层形式化验证），163 秒。
+5. **参数化控制 + 上界耦合（本轮新增）**：`PipelineConfig` 让 N/dmax/bounds-N/start 全可控；S6 上界消费 S2 瞬子数并验证包络契约 |n|≤bound（默认 120 项 / 新配置 91 项均 0 违反）。实测新配置 N=20/dmax=13/bounds-N=24 产出与默认逐项不同（yukawa 172→211、瞬子 120→91、上界 143→272 项、峰值 58→77.8 数量级），证明能算新结果而非快照回放。详见 `PARAMETRIC_BOUNDS.md`。
 
 ## 耦合实现方式（诚实说明）
 

@@ -1,0 +1,65 @@
+{
+  "title": "参数化严格上界耦合进流水线 + 精确参数化控制",
+  "stages": 7,
+  "registered_modules": 38,
+  "dag_ok": true,
+  "default_run": {
+    "N": 18,
+    "dmax": 15,
+    "bounds_N": 18,
+    "bounds_start": 8,
+    "verify": true,
+    "fast": false,
+    "artifacts_dir": null
+  },
+  "new_config_run": {
+    "N": 20,
+    "dmax": 13,
+    "bounds_N": 24,
+    "bounds_start": 8,
+    "verify": false,
+    "fast": true,
+    "artifacts_dir": "pipeline_artifacts_N20"
+  },
+  "default_all_pass": true,
+  "new_config_all_pass": true,
+  "comparison": {
+    "yukawa_coeffs": {
+      "default": 172,
+      "new": 211
+    },
+    "instantons": {
+      "default": 120,
+      "new": 91
+    },
+    "bounds_entries": {
+      "default": 143,
+      "new": 272
+    },
+    "bounds_max_log10": {
+      "default": 58.163,
+      "new": 77.844
+    },
+    "bounds_peak": {
+      "default": "17,1",
+      "new": "23,1"
+    }
+  },
+  "envelope_contract": {
+    "default": {
+      "checked": 120,
+      "violations": 0,
+      "all_satisfied": true
+    },
+    "new": {
+      "checked": 91,
+      "violations": 0,
+      "all_satisfied": true
+    },
+    "statement": "|n_{j,k}| <= bound_{j,k}; 上界是对 S2 主链产物的严格数学约束"
+  },
+  "coupling": {
+    "mechanism": "S6 消费 instantons.json，用 parametric_bounds.compute_bounds(bounds_N) 算上界，envelope_check 验证包络；违反即 FAIL",
+    "not_snapshot": "N/dmax/bounds_N 全参数化，换参产出新结果，非固定快照回放"
+  }
+}

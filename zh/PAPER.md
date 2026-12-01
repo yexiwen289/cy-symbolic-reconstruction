@@ -417,19 +417,28 @@ $$C_{ttt}=\frac{4}{27}+\sum_{j,k}\frac{j^3 q_1^j q_2^k}{1-q_1^j q_2^k}$$
 
 ## 12.1　工程组织：分散路线统一为一条流水线
 
-本项目的 37 个模块曾看似分散为多条独立路线。我们并未删除或回避它们，而是用 `unified_pipeline.py`
+本项目的 38 个模块曾看似分散为多条独立路线。我们并未删除或回避它们，而是用 `unified_pipeline.py`
 建立**数据契约 + 阶段 DAG**，强制耦合为一条可复现链：S0 语义层前提溯源（`semantic_l1_l2`/`semantic_l3`，
 从定义多项式独立推导 GKZ 电荷、基础周期系数与 Yukawa T1–T4，是主链前提的形式化）→ S1 周期/Yukawa
 （`x18_formal`/`x18_exact`/`cy_periods*`/`symbolic_geometry*`/`metric_reconstruct*`）→ S2 系数域求解主引擎
 （`sr_exact`/`sr_coefficient`/`x18_*` 引擎族）→ S3 形式化验证与审计（七层验证、八层协议、可移植性、
-独立性、符号证明）→ S4 KKLT flux 应用 → S5 成果呈现。
+独立性、符号证明）→ S4 KKLT flux 应用 → S5 成果呈现 → **S6 参数化严格上界**。
 
 耦合由**可检验的文件依赖**保证：阶段间只通过 `pipeline_artifacts/` 产物传递数据，下游缺上游产物即 FAIL；
-DAG 校验保证 37 模块 0 孤儿、0 悬空依赖（校验曾揪出未登记的 `cy_periods_x18.py`，已归入 S1）。最关键的
-物理耦合点在 S4：KKLT 势 `Vfun(t1,t2,nd)` 的瞬子输入 `nd` 来自 S2 产物而非各自取数——KKLT 超势的
-非微扰修正本就是瞬子项，这是真实物理依赖，不是表面 import。`python unified_pipeline.py` 一键跑通
-六阶段（含七层形式化验证，约 153 秒），证据见 `results2/UNIFIED_PIPELINE.md` 与
-`pipeline_artifacts/PIPELINE_RUN.json`（dag.ok=true，6/6 PASS）。
+DAG 校验保证 38 模块 0 孤儿、0 悬空依赖（校验曾揪出未登记的 `cy_periods_x18.py`，已归入 S1）。两个关键
+耦合点：S4 的 KKLT 势 `Vfun(t1,t2,nd)` 的瞬子输入 `nd` 来自 S2 产物而非各自取数（KKLT 超势非微扰修正本就是
+瞬子项，真实物理依赖）；S6 消费 S2 瞬子数，用严格非负整数 majorant 算上界并验证**包络契约
+**$$|n_{j,k}|\le\mathrm{bound}_{j,k}=\lceil\sum_{m|\gcd(j,k)}B_{j/m,k/m}/j^3\rceil$$——上界是对主链产物的严格
+数学约束，违反即 FAIL（默认 120 项、新配置 91 项均 0 违反），而非旁挂快照。
+
+**流水线参数化控制（不止于复现）**：`PipelineConfig` 统一控制 `--N / --dmax / --bounds-N /
+--bounds-start / --artifacts-dir`，换参数即算新配置。实测默认 N=18/dmax=15/bounds-N=18 与新配置
+N=20/dmax=13/bounds-N=24：yukawa 系数 172→211、瞬子数 120→91、上界 143→272 项、峰值 58.2→77.8 数量级
+（17,1→23,1），两个配置在隔离目录运行、产物逐项不同——证明流水线能算新结果，不是固定回放。上界单测
+N=16/18/20/24 数量级 51.6/58.2/64.7/77.8 随 N 单调增长，包络始终 0 违反。上界严格但松约 50 个数量级，
+交叉项非零性未证。`python unified_pipeline.py` 一键跑通七阶段（含七层形式化验证，约 163 秒），证据见
+`results2/UNIFIED_PIPELINE.md`、`results2/PARAMETRIC_BOUNDS.md`/`.json` 与两个 `PIPELINE_RUN.json`
+（dag.ok=true，7/7 PASS）。
 
 这批工作的价值不在于"发现了新物理"，而在于：人类学者与 AI agent 通过持续的质疑—验证循环，完成了三次定位升级——**反演机不是发现机**（换题目不换方法）、**锚定方程不止一个**（复合基锚定的一般性）、**回放机不是求解器**（SR 从诊断工具升级为从纯 GKZ 数据端到端输出瞬子数的产出引擎）——第三次升级随后补完了学术佐证（数值近整数→Fraction 构造性整数证明 + 七层形式化验证）——并产出一批经严格验证的新数值、一套三件套方法论与一套能识别并承认自身边界的八层验证协议。每一处"没做到"和"只是重发现"都被如实写明——在这套协作里，那不是失败记录，而是成果的一部分。
 
