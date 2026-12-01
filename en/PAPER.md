@@ -99,7 +99,13 @@ $$|n_{j,k}|\le\Big\lceil\frac{1}{j^3}\sum_{m\mid\gcd(j,k)}B_{j/m,k/m}\Big\rceil.
 | 40 | 129.552 | ≥1 |
 | 42 | 136.175 | ≥1 |
 
-The argmax is always `(d−1,1)`; at `j+k=42` the peak is `(41,1)` with a 137-digit rigorous integer upper bound (full value in `results2/X18_MAGNITUDE_BOUNDS.md` and `results2/x18_bounds_parallel_N42.json`). Do not confuse this with the level-max including the trivial `k=0` family: at d=42 that is `log₁₀=137.182` (`n_{j,0}=540` exactly), whereas the meaningful cross-term max is `log₁₀=136.175`. At `N=35` the cross-term peak is `(34,1)` with `log₁₀=113.003` (level-max 114.068; `x18_bounds_parallel_N35.json`, 602 entries, 75.19 s). Extrapolating the `~N⁵` scaling with 15 cores, `N=50` would take ~7–10 min and `N=60` ~25–40 min; these are extrapolations, not measurements. Cross-term nonzeroness remains unproved, so the strict lower bound is still the trivial `|n|≥1`; the majorant is ~50 orders looser than the Padé estimate at d=25 and loose by about `10¹⁶` at N=18. These are rigorous upper bounds, not tight estimates. See `results2/X18_MAGNITUDE_BOUNDS.md`.
+The argmax is always `(d−1,1)`; at `j+k=42` the peak is `(41,1)` with a 137-digit rigorous integer upper bound:
+
+```
+14978511778568064765859304579798084248613942669449064252838090218636372597203893876268108359201307199831713673702900839828847929207613723
+```
+
+Do not confuse this with the level-max including the trivial `k=0` family: at d=42 that is `log₁₀=137.182` (`n_{j,0}=540` exactly), whereas the meaningful cross-term max is `log₁₀=136.175`. At `N=35` the cross-term peak is `(34,1)` with `log₁₀=113.003` (level-max 114.068; `x18_bounds_parallel_N35.json`, 602 entries, 75.19 s). Extrapolating the `~N⁵` scaling with 15 cores, `N=50` would take ~7–10 min and `N=60` ~25–40 min; these are extrapolations, not measurements. Cross-term nonzeroness remains unproved, so the strict lower bound is still the trivial `|n|≥1`; the majorant is ~50 orders looser than the Padé estimate at d=25 and loose by about `10¹⁶` at N=18. These are rigorous upper bounds, not tight estimates. See `results2/X18_MAGNITUDE_BOUNDS.md`.
 
 # 6　Result IV: Padé extrapolation to `j+k=25`
 
