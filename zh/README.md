@@ -1,21 +1,24 @@
-# 复合基锚定：从 Picard–Fuchs 数据精确重构 Calabi–Yau 模空间
+# 系数域锚定求解：让符号回归从纯 GKZ 数据输出瞬子数
 
 论文：[中文版](PAPER.md) · [英文版](../en/PAPER.md) · [PDF 中](PAPER_ZH.pdf) · [PDF 英](../en/PAPER_EN.pdf)
 
 **语言 / Language**：[中文版 README](README.md) · [English README](../en/README.md) · [全仓库双语对照 / full bilingual index](../LANGUAGE.md)
 
-> **一句话定位**：方法是**反演机而非发现机**——输入已知 CY 的 PF/GKZ 数据，必然反演出其已知瞬子数。价值在于：对文献尚未算完的阶数，用可验证的精确流水线给出**新枚举**（不是新物理）；并用负面对照说明“高 R² ≠ 发现物理”。
+> **一句话定位**：方法是**反演机而非发现机**；但它的符号回归组件已从"回放已知数"升级为"求解器"——把 Yukawa 全纯性锁定的 Lambert 结构写成系数域线性系统 **A n = c**，target 取自纯 GKZ 生成的 y₁₁₁ 系数（**不含任何瞬子数输入**），直接端到端输出瞬子数：92/92 精确匹配，多精度一致。价值在于：对文献尚未算完的阶数给出**新枚举**（不是新物理）；并用负面对照说明"高 R² ≠ 发现物理"、用精度对照说明"浮点墙是表示问题"。
 
-## 核心方法
+## 方法论三件套
 
-| 支柱 | 解决的问题 | 做法 |
+| 角色 | 内容 | 输出/证据 |
 |---|---|---|
-| **I. 复合基锚定** | 大体积区 `Li_k(Q)≈Q`，同一瞬子块内特征近共线，条件数 `10⁶–10⁸`，自由回归产生 `10⁴–10⁸` 级伪系数 | 用**精确物理方程**锁定块内系数比，把多个共线特征压成单个复合基；待回归量只剩整数 GV 数，病态连续拟合变为良态整数识别 |
-| **II. 形式幂级数流水线** | X₁₈ 上 GKZ 收敛半径 432、复数分支、高精度抵消导致数值路线失败 | 把 GKZ → 周期 → 镜像映射 → Yukawa → Möbius 反演整条链搬进 `ℚ[[q₁,q₂]]`：有理数精确运算，无收敛半径、无分支、无精度损失 |
+| **主引擎：系数域锚定求解** | 把 Yukawa 全纯性+DVV 锁定的 Lambert 等比结构写成 $c_{a,b}=\sum_{m|gcd}(a/m)^3 n_{a/m,b/m}$ 的下三角系统 A n=c；target 是纯 GKZ 的 y₁₁₁ 系数，无瞬子数输入 | **SR 真正输出瞬子数**：120 未知量，92/92 匹配，max rel err 3.2e-39，整数偏差 1.7e-36；60/80/120 dps 一致；double 失败 12 项（表示问题） |
+| **诊断工具：采样域 SR** | HAE 的 Li₃/Li₂ 复合基、DVV 的 Lambert 块；用已知 n 造 target 拟合回来，验证可识别性 | 三通道 cond ~1.1–1.5、CH1↔CH2 差 1.4e-9；自由对照 cond 3.8e16、伪系数 2.85e8、跳变 2.00 → "高 R² ≠ 物理" |
+| **数据生成器：全形式幂级数** | GKZ→周期→镜像映射→Yukawa→Möbius 整条链搬进 ℚ[[q₁,q₂]]，无收敛半径/复分支/精度损失 | 零浮点 Fraction 引擎：y₁₁₁ 172/172、n 120/120 分母为 1；21 锚点精确；7 素数 CRT 0 处不一致；条件性可移植定理 A1–A4 |
 
-锚定方程**不唯一**：HAE / 预势（目标 `e^(−K)`）、Yukawa 全纯性 + DVV（目标 `C₁₁₁`、`C₁₁₂`）都能独立锚定同一批整数。起作用的是“用精确方程锁共线特征”的机制，不是 HAE 本身。
+**关键区分**：先前采样域 SR 的 target 是由已知瞬子数 n 构造的，本质是自洽回放，只能验证"锚定基下整数良态可恢复"，不能算未知数。系数域求解把 target 换成不含瞬子数的纯 GKZ 数据，SR 才从诊断工具变成产出引擎。它与 Möbius 反演数学等价，贡献是方法论定位升级（回放机→求解器），不是新物理公式。
 
 ## 主要结果
+
+0. **核心：系数域锚定求解器**（`sr_coefficient_solver.py`）——SR 从纯 GKZ 的 y₁₁₁ 系数端到端输出瞬子数，92/92 精确匹配（max rel err 3.2e-39），整数偏差 1.7e-36，60/80/120 dps 三精度一致；double 精度因 n 达 1e29 有 12 项出错（最大误差 1e13），证明精度墙是表示问题而非物理问题。系数域目前只实现 C₁₁₁ 通道，HAE/C₁₁₂ 标 NOT_IMPLEMENTED；采样域三通道交叉锁定仍是独立证据。机器证据 `results2/SR_COEFFICIENT_SOLVER.md`/`.json`。
 
 1. **X₈(1,1,2,2,2) 双参数几何重构**：从 PF 方程生成数据，Möbius 反演得 `n₀₁=4, n₁₀=n₁₁=640, n₂₀=10032, n₂₁=72224, n₃₀=288384`（与 CFKMP 表一致）。给出大体积区 `e^(−K)` 闭式，含交叉多重对数与 `u_R ImLi₂ + u_I ReLi₂` 轴子组合；度规各向异性，非对角 `g₁₂` 经典非零。KKLT 型势扫描得到稳定 AdS₄ 真空，交叉瞬子使势能上升约 3 个量级；此截断内无法 dS 抬升。
 
@@ -75,18 +78,20 @@ python portability_check.py        # 条件性可移植性定理与三典型模�
 python verify_paper_claims.py      # 统一核验论文核心结论
 python metric_reconstruct2.py      # X₈ 度规、曲率、monodromy
 python flux_scan3.py               # KKLT 真空扫描
-python equation_basis.py           # 三通道锚定交叉锁定 + 自由基对照
+python sr_coefficient_solver.py    # 核心：系数域锚定求解，纯 GKZ 端到端输出 92 个数（约 25 秒）
+python equation_basis.py           # 采样域三通道交叉锁定 + 自由基对照（诊断）
 ```
 
-> 并行引擎位置：`x18_parallel.py` 当前位于 `../en/x18_parallel.py`（相对 `zh/`）；从 `zh/` 运行时用 `python ../en/x18_parallel.py 42 --json`，或在 `en/` 目录下直接运行上面给出的原命令。
-> 机器证据：`results2/x18_bounds_parallel_N35.json`（N=35，602 条，75.19 秒）与 `results2/x18_bounds_parallel_N42.json`（N=42，875 条，182.93 秒，15 进程，12387 次并行调用、185805 任务、127 次 compose）；两个证据文件现位于 `../en/results2/`。
+> 并行引擎 `x18_parallel.py` 现已在 `zh/` 与 `en/` 各有副本，两个目录可独立运行。
+> 机器证据：`results2/x18_bounds_parallel_N35.json`（N=35，602 条，75.19 秒）与 `results2/x18_bounds_parallel_N42.json`（N=42，875 条，182.93 秒，15 进程，12387 次并行调用、185805 任务、127 次 compose）；两个证据文件现已在 `zh/results2/` 与 `en/results2/` 各有副本。
 
 ## 文件导航
 
 | 路径 | 内容 |
 |---|---|
 | `PAPER.md` / `../en/PAPER.md` | 论文正文（内容一致，语言不同） |
-| `equation_basis.py` | 支柱 I：三种锚定通道、交叉锁定、自由基负面对照 |
+| `sr_coefficient_solver.py` | **主引擎：系数域锚定求解**，从纯 GKZ y₁₁₁ 端到端输出瞬子数（本文核心） |
+| `equation_basis.py` | 诊断工具：采样域三种锚定通道、交叉锁定、自由基负面对照 |
 | `x18_formal.py` / `x18_discover.py` / `x18_exact.py` / `x18_symbolic_proof.py` | 支柱 II：形式幂级数、新瞬子数、精确整数性、符号恒等式 |
 | `x18_fast.py` / `x18_parallel.py` / `x18_pade.py` | 精确与快速引擎、Horner + 并行 majorant 上界、Padé 外推 |
 | `symbolic_geometry2.py` / `metric_reconstruct2.py` | X₈ 的 HAE 复合基、度规、曲率、对称性 |
@@ -97,7 +102,8 @@ python equation_basis.py           # 三通道锚定交叉锁定 + 自由基对�
 | `results/REPORT.md` | 单参数结果报告 |
 | `results2/PAPER.md` | 双参数 JHEP 草稿 |
 | `results2/FLUX_RESULTS.md` | flux 真空与交叉瞬子对照 |
-| `results2/EQUATION_ANCHOR_REPORT.md` | 锚定实验报告 |
+| `results2/SR_COEFFICIENT_SOLVER.md` / `.json` | **核心结果机器证据**：92/92 精确匹配、多精度一致性、double 失败 12 项、三通道 NOT_IMPLEMENTED 边界 |
+| `results2/EQUATION_ANCHOR_REPORT.md` | 采样域锚定实验报告 |
 | `results2/x18_new_instantons.json` / `X18_RIGOR.md` | 新瞬子数及严格性说明 |
 | `results2/verification/` | 八级验证机器证据 |
 | `METHODOLOGY.md` / `DISCOVERY_JOURNEY.md` / `GENERALIZATION_BOUNDARY.md` / `NEW_PHYSICS_STRATEGY.md` | 方法论、发现历程、泛化边界、新物理战略备忘 |

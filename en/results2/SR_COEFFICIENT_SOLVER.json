@@ -1,0 +1,43 @@
+{
+  "title": "系数域锚定求解：SR 从纯 GKZ 数据端到端输出瞬子数",
+  "core_finding": "SR 可以在系数域直接输出瞬子数，而非采样域的自洽回放",
+  "method": {
+    "name": "coefficient-domain anchored linear solve",
+    "anchor_equation": "Yukawa holomorphy + DVV (Lambert geometric structure)",
+    "linear_system": "c_{a,b} = sum_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}  =>  A n = c",
+    "target_source": "yukawa111(N) q-series coefficients, PURE GKZ, zero instanton input",
+    "difference_from_sampling_SR": "equation_basis.py builds target from known nd (replay); here target from GKZ only (genuine output)"
+  },
+  "verification": {
+    "dmax": 15,
+    "N": 18,
+    "dps": 80,
+    "num_unknowns": 120,
+    "truth_items": 92,
+    "max_rel_err_vs_truth": 3.16293e-39,
+    "max_integer_deviation": 1.70798e-36,
+    "all_integer": true,
+    "y111_gen_sec": 25.0
+  },
+  "precision_critical": {
+    "dps_80": "92/92 exact match, integer deviation 1.7e-36",
+    "double_precision": "12 wrong terms at dmax=15, max error 1e13 (float loses low digits for n~1e29)",
+    "lesson": "precision wall is a representation problem, not a physics problem"
+  },
+  "honest_boundaries": [
+    "Mathematically equivalent to Moebius inversion; not a new physical formula",
+    "Contribution: restate inversion as linear identification in an anchored basis, portable framework",
+    "Still an inversion machine: y111 comes from GKZ, geometry/method known",
+    "Integrality evidence depends on high-precision setting (80 dps)"
+  ],
+  "multiprecision_consistency": {
+    "60_vs_80": 1.58e-15,
+    "80_vs_120": 9e-36,
+    "60_dps_max_int_dev": 1.58e-15
+  },
+  "coefficient_domain_channels": {
+    "C111": "PASS (92/92 exact)",
+    "HAE": "NOT_IMPLEMENTED (needs coefficient-domain e^{-K})",
+    "C112": "NOT_IMPLEMENTED (needs formal-power-series y112; only numerical yukawa_flat exists)"
+  }
+}

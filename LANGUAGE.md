@@ -1,6 +1,6 @@
 # 语言版本说明 / Language Versions
 
-根目录只保留 `README.md`（语言切换入口）、`LANGUAGE.md`（索引）与 `.gitignore`；全部代码、文档及所需资产分别装入 `zh/` 与 `en/`，两目录同名同构、可独立使用。
+根目录只保留 `README.md`（语言切换入口）、`LANGUAGE.md`（索引）与 `.gitignore`；全部代码、文档及所需资产分别装入 `zh/` 与 `en/`，两目录同名同构、可独立使用（2026-12-01 已核验：核心引擎与全部结果文件在两目录各有副本，仅语言 PDF 文件名不同）。
 
 The root keeps only `README.md` (language switcher), `LANGUAGE.md` (index), and `.gitignore`. All code, docs, and required assets live inside `zh/` and `en/` with identical names and structure; each directory is self-contained.
 
@@ -29,6 +29,7 @@ The root keeps only `README.md` (language switcher), `LANGUAGE.md` (index), and 
 | `zh/METHODOLOGY.md` | `en/METHODOLOGY.md` |
 | `zh/NEW_PHYSICS_STRATEGY.md` | `en/NEW_PHYSICS_STRATEGY.md` |
 | `zh/results/REPORT.md` | `en/results/REPORT.md` |
+| `zh/results2/SR_COEFFICIENT_SOLVER.md` | `en/results2/SR_COEFFICIENT_SOLVER.md` |
 | `zh/results2/EQUATION_ANCHOR_REPORT.md` | `en/results2/EQUATION_ANCHOR_REPORT.md` |
 | `zh/results2/FLUX_RESULTS.md` | `en/results2/FLUX_RESULTS.md` |
 | `zh/results2/PAPER.md` | `en/results2/PAPER.md` |
@@ -41,4 +42,4 @@ The root keeps only `README.md` (language switcher), `LANGUAGE.md` (index), and 
 
 `zh/<name>.py` ↔ `en/<name>.py`：
 
-`build_pdf`, `cy_periods`, `cy_periods2`, `cy_periods_x18`, `equation_basis`, `finalize_flux`, `flux_final`, `flux_final_run`, `flux_light`, `flux_plot3`, `flux_scan3`, `flux_vacua`, `flux_vacua2`, `flux_vacua_run`, `metric_reconstruct`, `metric_reconstruct2`, `semantic_l1_l2`, `semantic_l3`, `symbolic_geometry`, `symbolic_geometry2`, `verify_levels`, `x18_discover`, `x18_exact`, `x18_formal`, `x18_symbolic_proof`.
+`sr_coefficient_solver` (core engine), `build_pdf`, `cy_periods`, `cy_periods2`, `cy_periods_x18`, `equation_basis`, `finalize_flux`, `flux_final`, `flux_final_run`, `flux_light`, `flux_plot3`, `flux_scan3`, `flux_vacua`, `flux_vacua2`, `flux_vacua_run`, `metric_reconstruct`, `metric_reconstruct2`, `semantic_l1_l2`, `semantic_l3`, `symbolic_geometry`, `symbolic_geometry2`, `verify_levels`, `x18_discover`, `x18_exact`, `x18_fast`, `x18_formal`, `x18_interval`, `x18_pade`, `x18_parallel`, `x18_symbolic_proof`.

@@ -1,19 +1,24 @@
-# Composite-Basis Anchoring: Reconstructing Calabi–Yau Moduli from Picard–Fuchs Data
+# Coefficient-Domain Anchored Solving: Turning Symbolic Regression into an Instanton-Number Solver
 
 Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](../zh/PAPER_ZH.pdf) · [PDF EN](PAPER_EN.pdf)
 
 **Language**: [中文版 README](../zh/README.md) · [English README](README.md) · [bilingual index](../LANGUAGE.md)
 
-> **Positioning**: this is an **inversion machine, not a discovery machine**. Given complete PF/GKZ data of a known CY, the chain deterministically returns its instanton numbers. The contribution is a verifiable **new enumeration** in literature-blank orders, strict integrality certificates, and honest boundaries — not new physics.
+> **Positioning**: this is an **inversion machine, not a discovery machine** — but its symbolic-regression component has been upgraded from *replaying known numbers* to a *solver*: write the Yukawa-holomorphy-locked Lambert structure as a coefficient-domain linear system **A n = c**, with the target taken from pure-GKZ y₁₁₁ coefficients (**zero instanton input**), outputting instantons end-to-end. 92/92 exact match, multi-precision consistent. The contribution is verifiable **new enumeration** in literature-blank orders — not new physics.
 
-## Two pillars
+## Methodology in three roles
 
-| Pillar | Problem solved | Approach |
+| Role | Content | Output / evidence |
 |---|---|---|
-| **I. Composite-basis anchoring** | In the large-volume region `Li_k(Q)≈Q`, features inside one instanton block are nearly collinear (`cond 10⁶–10⁸`); free regression produces spurious `10⁴–10⁸` coefficients | Lock exact physical equations (HAE, Yukawa holomorphy + DVV) into one composite basis per block; regress only the integer GV number |
-| **II. Formal power-series pipeline** | On X₁₈, convergence radius 432, complex branches, and high-precision cancellations break numerical summation | Move GKZ → periods → mirror map → Yukawa → Möbius into `ℚ[[q₁,q₂]]`: exact rational arithmetic, no radius/branches/precision loss |
+| **Engine: coefficient-domain anchored solving** | Write the Yukawa-holomorphy+DVV Lambert geometric structure as the lower-triangular system `c_{a,b}=Σ_{m|gcd}(a/m)³ n_{a/m,b/m}`, i.e. `A n = c`; target is pure-GKZ y₁₁₁ coefficients, no instanton input | **SR genuinely outputs instantons**: 120 unknowns, 92/92 match, max rel err 3.2e-39, integer dev 1.7e-36; 60/80/120 dps agree; double fails 12 terms (representation issue) |
+| **Diagnostics: sampling-domain SR** | HAE Li₃/Li₂ composite basis, DVV Lambert blocks; target built from known n and fitted back, testing identifiability | Three channels cond ~1.1–1.5, CH1↔CH2 diff 1.4e-9; free control cond 3.8e16, spurious 2.85e8, jump 2.00 → "high R² ≠ physics" |
+| **Generator: formal power series** | GKZ → periods → mirror map → Yukawa → Möbius all in ℚ[[q₁,q₂]], no radius/branch/precision loss | Zero-float Fraction: y₁₁₁ 172/172, n 120/120 denom 1; 21 anchors exact; 7-prime CRT 0 mismatches; conditional portability theorem A1–A4 |
 
-The anchoring equation is not unique: CH1 (HAE/`e^(−K)`), CH2/CH3 (DVV/`C₁₁₁`,`C₁₁₂`) independently recover the same integers; CH0 free basis has `cond 3.8×10¹⁶` and a 184% resampling jump.
+**Key distinction**: the old sampling-domain SR target was built from known n — a self-consistency replay that verifies identifiability but cannot compute unknowns. The coefficient-domain solver swaps in a target free of instanton numbers, upgrading SR from diagnostics to a production engine. Mathematically equivalent to Möbius inversion; the contribution is a methodological repositioning (replay → solver), not a new physical formula.
+
+## Main results
+
+0. **Core: coefficient-domain anchored solver** (`sr_coefficient_solver.py`) — SR outputs instantons end-to-end from pure-GKZ y₁₁₁ coefficients, 92/92 exact (max rel err 3.2e-39), integer dev 1.7e-36, 60/80/120 dps consistent; double precision fails 12 terms because n reaches 1e29 (max error 1e13), proving the precision wall is a representation problem. Only the C₁₁₁ channel is implemented in the coefficient domain; HAE/C₁₁₂ are NOT_IMPLEMENTED; sampling-domain three-channel locking remains independent evidence. Evidence: `results2/SR_COEFFICIENT_SOLVER.md`/`.json`.
 
 ## Main results
 
@@ -52,7 +57,8 @@ python x18_parallel.py 42 --json   # parallel majorant bounds to j+k<=42
 python x18_pade.py                # exact-Fraction Padé extrapolation
 python x18_exact.py               # zero-floating-point integrality proof
 python verify_levels.py           # eight-level verification
-python equation_basis.py          # three-channel cross-lock + free control
+python sr_coefficient_solver.py   # CORE: coefficient-domain solver, 92 instantons from pure GKZ (~25 s)
+python equation_basis.py          # sampling-domain three-channel cross-lock + free control (diagnostics)
 ```
 
 ## File guide
@@ -60,7 +66,8 @@ python equation_basis.py          # three-channel cross-lock + free control
 | Path | Content |
 |---|---|
 | `PAPER.md` | Main paper (English); `../zh/PAPER.md` Chinese edition |
-| `equation_basis.py` | Pillar I: anchoring cross-lock and free control |
+| `sr_coefficient_solver.py` | **Engine: coefficient-domain anchored solving**, instantons from pure GKZ y111 (core) |
+| `equation_basis.py` | Diagnostics: sampling-domain three-channel cross-lock and free control |
 | `x18_formal.py`, `x18_exact.py`, `x18_fast.py`, `x18_parallel.py`, `x18_discover.py`, `x18_pade.py` | Pillar II: formal series, exact proof, modular CRT, parallel majorant bounds, Padé |
 | `verify_levels.py` | Eight-level verification suite |
 | `results2/x18_new_instantons.json` | 92 new numbers + denominator-1 certificate |
