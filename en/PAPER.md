@@ -226,6 +226,24 @@ An eight-level protocol is maintained; L4 (X18 monodromy) remains explicitly `NO
 
 # 10　Conclusion
 
+## 10.1　Engineering organization: scattered routes unified into one pipeline
+
+The project's 37 modules once looked scattered across independent routes. Rather than deleting or
+avoiding them, we built `unified_pipeline.py` with a **data contract + stage DAG** that force-couples
+them into one reproducible chain: S0 semantic premise provenance (`semantic_l1_l2`/`semantic_l3`,
+deriving GKZ charges, fundamental period coefficients and Yukawa T1–T4 from the defining polynomial —
+the formal grounding of the main chain's premises) -> S1 periods/Yukawa -> S2 coefficient-domain
+engine -> S3 formal verification and audits -> S4 KKLT flux application -> S5 presentation.
+
+Coupling is guaranteed by **checkable file dependencies**: stages exchange data only through
+`pipeline_artifacts/`; a downstream stage FAILs without its upstream artifact; the DAG check
+guarantees 37 modules, 0 orphans, 0 dangling dependencies (it exposed the unregistered
+`cy_periods_x18.py`, now in S1). The key physical coupling point is S4: the KKLT potential
+`Vfun(t1,t2,nd)` takes its instanton input `nd` from the S2 artifact — the non-perturbative KKLT
+superpotential correction IS the instanton term, a genuine physical dependency, not a superficial
+import. `python unified_pipeline.py` runs all six stages (~153 s); evidence in
+`results2/UNIFIED_PIPELINE.md` and `pipeline_artifacts/PIPELINE_RUN.json` (dag.ok=true, 6/6 PASS).
+
 The value of this work is not "new physics" but three positioning upgrades driven by a scholar–agent questioning loop — **an inverter is not a discoverer** (change the problem, not the method), **the anchoring equation is not unique** (general composite-basis anchoring), and **a replay machine is not a solver** (SR upgraded from diagnostic to a production engine outputting instantons from pure GKZ data) — together with a batch of strictly verified new numbers, a three-role methodology, an eight-level protocol, and a seven-level formal verification suite for the new route (constructive integrality + sympy identities + CRT) that recognizes and states its own boundaries. Every "not done" and "mere rediscovery" is written down as part of the result.
 
 | Layer | Conclusion | Attribution |

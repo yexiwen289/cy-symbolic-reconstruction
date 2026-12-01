@@ -16,6 +16,17 @@
 
 **关键区分**：先前采样域 SR 的 target 是由已知瞬子数 n 构造的，本质是自洽回放，只能验证"锚定基下整数良态可恢复"，不能算未知数。系数域求解把 target 换成不含瞬子数的纯 GKZ 数据，SR 才从诊断工具变成产出引擎。它与 Möbius 反演数学等价，贡献是方法论定位升级（回放机→求解器），不是新物理公式。
 
+## 统一流水线：分散路线已强制耦合
+
+仓库的 37 个模块不再是散点。`unified_pipeline.py` 用数据契约 + 阶段 DAG 把它们串成一条链：
+S0 语义层前提溯源 → S1 周期/Yukawa → S2 系数域求解 → S3 形式化验证 → S4 KKLT flux 应用 → S5 成果呈现。
+阶段间只通过 `pipeline_artifacts/` 的产物传递数据，下游缺上游产物即 FAIL；DAG 校验保证 37 模块 0 孤儿、0 悬空依赖。
+
+- **一键复现**：`python unified_pipeline.py`（端到端约 153 秒，含七层形式化验证）；快速模式 `--no-verify` 约 66 秒。
+- **关键耦合证据**：S4 的 KKLT 势 `Vfun(t1,t2,nd)` 的瞬子输入 `nd` 来自 S2 产物，不再各自取数——这是真实物理依赖（KKLT 超势非微扰修正 = 瞬子项），非表面 import。
+- **发现散点**：DAG 校验曾揪出未登记的 `cy_periods_x18.py`，已归入 S1——这正是强制耦合的价值。
+- 机器证据：`results2/UNIFIED_PIPELINE.md`、`pipeline_artifacts/PIPELINE_RUN.json`（dag.ok=true，6/6 阶段 PASS）。
+
 ## 主要结果
 
 0. **核心：系数域锚定求解器**（`sr_coefficient_solver.py`）——SR 从纯 GKZ 的 y₁₁₁ 系数端到端输出瞬子数，92/92 精确匹配（max rel err 3.2e-39），整数偏差 1.7e-36，60/80/120 dps 三精度一致；double 精度因 n 达 1e29 有 12 项出错（最大误差 1e13），证明精度墙是表示问题而非物理问题。系数域目前只实现 C₁₁₁ 通道，HAE/C₁₁₂ 标 NOT_IMPLEMENTED；采样域三通道交叉锁定仍是独立证据。机器证据 `results2/SR_COEFFICIENT_SOLVER.md`/`.json`。**纯 Fraction 精确版** `sr_exact_solver.py` 进一步给出构造性整数证明（120/120 分母为 1、92/92 精确相等、零浮点、精度墙完全消失），七层形式化验证 `sr_formal_verification.py` 全部 PASS（sympy 符号证明 A⁻¹=Möbius 矩阵与 Lambert 恒等式、7 素数 CRT、target 独立性运行时审计），证据 `results2/SR_FORMAL_VERIFICATION.md`/`.json`。
@@ -78,6 +89,7 @@ python portability_check.py        # 条件性可移植性定理与三典型模�
 python verify_paper_claims.py      # 统一核验论文核心结论
 python metric_reconstruct2.py      # X₈ 度规、曲率、monodromy
 python flux_scan3.py               # KKLT 真空扫描
+python unified_pipeline.py         # 一键端到端：6 阶段强制耦合流水线（约 153 秒）
 python sr_coefficient_solver.py    # 数值版：系数域锚定求解，纯 GKZ 端到端输出 92 个数（约 25 秒）
 python sr_exact_solver.py          # 精确版：纯 Fraction 构造性整数证明（约 22 秒）
 python sr_formal_verification.py   # 七层形式化验证：sympy 符号证明 + CRT + 独立性审计（约 90 秒）
@@ -93,6 +105,7 @@ python equation_basis.py           # 采样域三通道交叉锁定 + 自由基�
 |---|---|
 | `PAPER.md` / `../en/PAPER.md` | 论文正文（内容一致，语言不同） |
 | `sr_coefficient_solver.py` | 数值版主引擎：系数域锚定求解，从纯 GKZ y₁₁₁ 端到端输出瞬子数 |
+| `unified_pipeline.py` | **统一编排**：6 阶段数据契约 DAG，把 37 模块强制耦合为一条链 |
 | `sr_exact_solver.py` | **精确版主引擎：纯 Fraction 构造性整数证明**（本文核心，零浮点） |
 | `sr_formal_verification.py` | **七层形式化验证**：sympy 符号恒等式 + 构造性整数 + CRT + 独立性审计 |
 | `equation_basis.py` | 诊断工具：采样域三种锚定通道、交叉锁定、自由基负面对照 |

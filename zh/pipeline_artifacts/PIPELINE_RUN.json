@@ -1,0 +1,26 @@
+{
+  "dag": {
+    "stages": 6,
+    "produced_artifacts": [
+      "application.json",
+      "instantons.json",
+      "premises.json",
+      "presentation.json",
+      "verification.json",
+      "yukawa.json"
+    ],
+    "registered_modules": 37,
+    "unregistered_modules": [],
+    "problems": [],
+    "ok": true
+  },
+  "results": {
+    "S0_premises": true,
+    "S1_periods": true,
+    "S2_solve": true,
+    "S3_verify": true,
+    "S4_apply": true,
+    "S5_present": true
+  },
+  "all_pass": true
+}

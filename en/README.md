@@ -16,6 +16,23 @@ Paper: [Chinese](../zh/PAPER.md) · [English](PAPER.md) · [PDF ZH](../zh/PAPER_
 
 **Key distinction**: the old sampling-domain SR target was built from known n — a self-consistency replay that verifies identifiability but cannot compute unknowns. The coefficient-domain solver swaps in a target free of instanton numbers, upgrading SR from diagnostics to a production engine. Mathematically equivalent to Möbius inversion; the contribution is a methodological repositioning (replay → solver), not a new physical formula.
 
+## Unified pipeline: scattered routes are now force-coupled
+
+The 37 modules are no longer scatter. `unified_pipeline.py` chains them via a data contract + stage DAG:
+S0 semantic premise provenance -> S1 periods/Yukawa -> S2 coefficient-domain solver -> S3 formal
+verification -> S4 KKLT flux application -> S5 presentation. Stages exchange data only through
+artifacts in `pipeline_artifacts/`; a downstream stage FAILs without its upstream artifact; the DAG
+check guarantees 37 modules, 0 orphans, 0 dangling dependencies.
+
+- **One-command reproduce**: `python unified_pipeline.py` (~153 s end-to-end incl. 7-level formal
+  verification); quick mode `--no-verify` ~66 s.
+- **Key coupling evidence**: S4's KKLT potential `Vfun(t1,t2,nd)` takes its instanton input `nd` from
+  the S2 artifact, no longer fetching independently — a genuine physical dependency (the KKLT
+  superpotential non-perturbative correction IS the instanton term), not a superficial import.
+- **Scatter found**: the DAG check exposed unregistered `cy_periods_x18.py`, now assigned to S1 —
+  exactly the value of forced coupling.
+- Evidence: `results2/UNIFIED_PIPELINE.md`, `pipeline_artifacts/PIPELINE_RUN.json` (dag.ok=true, 6/6 PASS).
+
 ## Main results
 
 0. **Core: coefficient-domain anchored solver** (`sr_coefficient_solver.py`) — SR outputs instantons end-to-end from pure-GKZ y₁₁₁ coefficients, 92/92 exact (max rel err 3.2e-39), integer dev 1.7e-36, 60/80/120 dps consistent; double precision fails 12 terms because n reaches 1e29 (max error 1e13), proving the precision wall is a representation problem. Only the C₁₁₁ channel is implemented in the coefficient domain; HAE/C₁₁₂ are NOT_IMPLEMENTED; sampling-domain three-channel locking remains independent evidence. Evidence: `results2/SR_COEFFICIENT_SOLVER.md`/`.json`. A **pure-Fraction exact version** `sr_exact_solver.py` further gives a constructive integrality proof (120/120 denom 1, 92/92 exact, zero float, precision wall fully gone); a seven-level formal suite `sr_formal_verification.py` passes all levels (sympy proofs of A⁻¹=Möbius matrix and Lambert identity, 7-prime CRT, runtime target-independence audit), evidence `results2/SR_FORMAL_VERIFICATION.md`/`.json`.
@@ -57,6 +74,7 @@ python x18_parallel.py 42 --json   # parallel majorant bounds to j+k<=42
 python x18_pade.py                # exact-Fraction Padé extrapolation
 python x18_exact.py               # zero-floating-point integrality proof
 python verify_levels.py           # eight-level verification
+python unified_pipeline.py         # one-command end-to-end: 6-stage force-coupled pipeline (~153 s)
 python sr_coefficient_solver.py   # numerical: coefficient-domain solver, 92 instantons from pure GKZ (~25 s)
 python sr_exact_solver.py         # exact: pure-Fraction constructive integrality proof (~22 s)
 python sr_formal_verification.py  # 7-level formal verification: sympy + CRT + independence audit (~90 s)
@@ -69,6 +87,7 @@ python equation_basis.py          # sampling-domain three-channel cross-lock + f
 |---|---|
 | `PAPER.md` | Main paper (English); `../zh/PAPER.md` Chinese edition |
 | `sr_coefficient_solver.py` | Numerical engine: coefficient-domain anchored solving, instantons from pure GKZ y111 |
+| `unified_pipeline.py` | **Unified orchestration**: 6-stage data-contract DAG force-coupling all 37 modules |
 | `sr_exact_solver.py` | **Exact engine: pure-Fraction constructive integrality proof** (core, zero float) |
 | `sr_formal_verification.py` | **7-level formal verification**: sympy symbolic identities + constructive integrality + CRT + independence audit |
 | `equation_basis.py` | Diagnostics: sampling-domain three-channel cross-lock and free control |

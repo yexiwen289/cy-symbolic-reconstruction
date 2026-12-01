@@ -1,0 +1,7 @@
+{
+  "stage": "S3_verify",
+  "consumes_yukawa": true,
+  "consumes_instantons": "S2_solve",
+  "formal_verification_all_pass": true,
+  "levels": 7
+}
