@@ -12,3 +12,5 @@
 All code, docs, and assets live inside `zh/` and `en/` with identical names and structure; each is self-contained. The root keeps only this switcher, the index, and `.gitignore`. See [LANGUAGE.md](LANGUAGE.md) for the full index.
 
 > **核心结果（2026-12）**：符号回归从采样域的"自洽回放"升级为系数域的"端到端求解器"——`sr_coefficient_solver.py` 从纯 GKZ 的 y₁₁₁ 系数解 A n = c，输出 92/92 精确匹配的瞬子数。详见各语言 README 与论文 §5/§4。
+
+> **学术佐证补完（2026-12-01）**：新路线新增纯 Fraction 精确版 `sr_exact_solver.py`（构造性整数证明，120/120 分母为 1）与七层形式化验证 `sr_formal_verification.py`（sympy 符号证明 A⁻¹=Möbius 矩阵与 Lambert 恒等式、7 素数 CRT、target 独立性审计，7/7 PASS）。详见 `results2/SR_FORMAL_VERIFICATION.md`。

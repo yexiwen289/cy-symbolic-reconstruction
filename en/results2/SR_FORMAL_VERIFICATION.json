@@ -1,0 +1,43 @@
+{
+  "title": "系数域锚定求解 · 形式化验证套件",
+  "method": "symbolic (sympy Rational) + exact (Fraction) + finite-field (CRT) + dependency audit",
+  "levels": [
+    {
+      "name": "L1 sympy: A inverse = Mobius matrix",
+      "pass": true,
+      "detail": "dmax=6, 21x21, A·M=I: True, M·A=I: True"
+    },
+    {
+      "name": "L2 sympy: Lambert geometric identity",
+      "pass": true,
+      "detail": "符号恒等式检验 21 行, 失配 0: []"
+    },
+    {
+      "name": "L3 exact: anchored matrix invertible",
+      "pass": true,
+      "detail": "下三角=True, 对角元 j³=True, 未知量=120, 非奇异=True"
+    },
+    {
+      "name": "L4 exact: constructive integrality",
+      "pass": true,
+      "detail": "y111 非整数系数=0, n 非整数=0/120, 零浮点=True"
+    },
+    {
+      "name": "L5 exact: three-way equality",
+      "pass": true,
+      "detail": "线性解=Möbius: True (失配 0), 线性解=权威表: 92/92 Fraction 精确相等"
+    },
+    {
+      "name": "L6 finite-field CRT consistency",
+      "pass": true,
+      "detail": "素数 7 个, mod-p 独立求解逐项比对 147 次, 失配 0"
+    },
+    {
+      "name": "L7 target independence audit",
+      "pass": true,
+      "detail": "源码无 instanton/mobius 依赖=True, 运行时 monkeypatch 后 y111 仍正确=True"
+    }
+  ],
+  "all_pass": true,
+  "elapsed_sec": 90.12
+}

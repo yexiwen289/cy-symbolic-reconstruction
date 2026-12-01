@@ -18,7 +18,7 @@
 
 ## 主要结果
 
-0. **核心：系数域锚定求解器**（`sr_coefficient_solver.py`）——SR 从纯 GKZ 的 y₁₁₁ 系数端到端输出瞬子数，92/92 精确匹配（max rel err 3.2e-39），整数偏差 1.7e-36，60/80/120 dps 三精度一致；double 精度因 n 达 1e29 有 12 项出错（最大误差 1e13），证明精度墙是表示问题而非物理问题。系数域目前只实现 C₁₁₁ 通道，HAE/C₁₁₂ 标 NOT_IMPLEMENTED；采样域三通道交叉锁定仍是独立证据。机器证据 `results2/SR_COEFFICIENT_SOLVER.md`/`.json`。
+0. **核心：系数域锚定求解器**（`sr_coefficient_solver.py`）——SR 从纯 GKZ 的 y₁₁₁ 系数端到端输出瞬子数，92/92 精确匹配（max rel err 3.2e-39），整数偏差 1.7e-36，60/80/120 dps 三精度一致；double 精度因 n 达 1e29 有 12 项出错（最大误差 1e13），证明精度墙是表示问题而非物理问题。系数域目前只实现 C₁₁₁ 通道，HAE/C₁₁₂ 标 NOT_IMPLEMENTED；采样域三通道交叉锁定仍是独立证据。机器证据 `results2/SR_COEFFICIENT_SOLVER.md`/`.json`。**纯 Fraction 精确版** `sr_exact_solver.py` 进一步给出构造性整数证明（120/120 分母为 1、92/92 精确相等、零浮点、精度墙完全消失），七层形式化验证 `sr_formal_verification.py` 全部 PASS（sympy 符号证明 A⁻¹=Möbius 矩阵与 Lambert 恒等式、7 素数 CRT、target 独立性运行时审计），证据 `results2/SR_FORMAL_VERIFICATION.md`/`.json`。
 
 1. **X₈(1,1,2,2,2) 双参数几何重构**：从 PF 方程生成数据，Möbius 反演得 `n₀₁=4, n₁₀=n₁₁=640, n₂₀=10032, n₂₁=72224, n₃₀=288384`（与 CFKMP 表一致）。给出大体积区 `e^(−K)` 闭式，含交叉多重对数与 `u_R ImLi₂ + u_I ReLi₂` 轴子组合；度规各向异性，非对角 `g₁₂` 经典非零。KKLT 型势扫描得到稳定 AdS₄ 真空，交叉瞬子使势能上升约 3 个量级；此截断内无法 dS 抬升。
 
@@ -78,7 +78,9 @@ python portability_check.py        # 条件性可移植性定理与三典型模�
 python verify_paper_claims.py      # 统一核验论文核心结论
 python metric_reconstruct2.py      # X₈ 度规、曲率、monodromy
 python flux_scan3.py               # KKLT 真空扫描
-python sr_coefficient_solver.py    # 核心：系数域锚定求解，纯 GKZ 端到端输出 92 个数（约 25 秒）
+python sr_coefficient_solver.py    # 数值版：系数域锚定求解，纯 GKZ 端到端输出 92 个数（约 25 秒）
+python sr_exact_solver.py          # 精确版：纯 Fraction 构造性整数证明（约 22 秒）
+python sr_formal_verification.py   # 七层形式化验证：sympy 符号证明 + CRT + 独立性审计（约 90 秒）
 python equation_basis.py           # 采样域三通道交叉锁定 + 自由基对照（诊断）
 ```
 
@@ -90,7 +92,9 @@ python equation_basis.py           # 采样域三通道交叉锁定 + 自由基�
 | 路径 | 内容 |
 |---|---|
 | `PAPER.md` / `../en/PAPER.md` | 论文正文（内容一致，语言不同） |
-| `sr_coefficient_solver.py` | **主引擎：系数域锚定求解**，从纯 GKZ y₁₁₁ 端到端输出瞬子数（本文核心） |
+| `sr_coefficient_solver.py` | 数值版主引擎：系数域锚定求解，从纯 GKZ y₁₁₁ 端到端输出瞬子数 |
+| `sr_exact_solver.py` | **精确版主引擎：纯 Fraction 构造性整数证明**（本文核心，零浮点） |
+| `sr_formal_verification.py` | **七层形式化验证**：sympy 符号恒等式 + 构造性整数 + CRT + 独立性审计 |
 | `equation_basis.py` | 诊断工具：采样域三种锚定通道、交叉锁定、自由基负面对照 |
 | `x18_formal.py` / `x18_discover.py` / `x18_exact.py` / `x18_symbolic_proof.py` | 支柱 II：形式幂级数、新瞬子数、精确整数性、符号恒等式 |
 | `x18_fast.py` / `x18_parallel.py` / `x18_pade.py` | 精确与快速引擎、Horner + 并行 majorant 上界、Padé 外推 |
@@ -102,7 +106,8 @@ python equation_basis.py           # 采样域三通道交叉锁定 + 自由基�
 | `results/REPORT.md` | 单参数结果报告 |
 | `results2/PAPER.md` | 双参数 JHEP 草稿 |
 | `results2/FLUX_RESULTS.md` | flux 真空与交叉瞬子对照 |
-| `results2/SR_COEFFICIENT_SOLVER.md` / `.json` | **核心结果机器证据**：92/92 精确匹配、多精度一致性、double 失败 12 项、三通道 NOT_IMPLEMENTED 边界 |
+| `results2/SR_COEFFICIENT_SOLVER.md` / `.json` | 数值版机器证据：92/92 匹配、多精度一致性、double 失败 12 项 |
+| `results2/SR_FORMAL_VERIFICATION.md` / `.json` | **形式化验证机器证据**：构造性整数、sympy 符号证明、7 素数 CRT、独立性审计，7/7 PASS |
 | `results2/EQUATION_ANCHOR_REPORT.md` | 采样域锚定实验报告 |
 | `results2/x18_new_instantons.json` / `X18_RIGOR.md` | 新瞬子数及严格性说明 |
 | `results2/verification/` | 八级验证机器证据 |

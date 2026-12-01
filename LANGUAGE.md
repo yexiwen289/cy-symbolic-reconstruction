@@ -30,6 +30,7 @@ The root keeps only `README.md` (language switcher), `LANGUAGE.md` (index), and 
 | `zh/NEW_PHYSICS_STRATEGY.md` | `en/NEW_PHYSICS_STRATEGY.md` |
 | `zh/results/REPORT.md` | `en/results/REPORT.md` |
 | `zh/results2/SR_COEFFICIENT_SOLVER.md` | `en/results2/SR_COEFFICIENT_SOLVER.md` |
+| `zh/results2/SR_FORMAL_VERIFICATION.md` | `en/results2/SR_FORMAL_VERIFICATION.md` |
 | `zh/results2/EQUATION_ANCHOR_REPORT.md` | `en/results2/EQUATION_ANCHOR_REPORT.md` |
 | `zh/results2/FLUX_RESULTS.md` | `en/results2/FLUX_RESULTS.md` |
 | `zh/results2/PAPER.md` | `en/results2/PAPER.md` |
@@ -42,4 +43,4 @@ The root keeps only `README.md` (language switcher), `LANGUAGE.md` (index), and 
 
 `zh/<name>.py` ↔ `en/<name>.py`：
 
-`sr_coefficient_solver` (core engine), `build_pdf`, `cy_periods`, `cy_periods2`, `cy_periods_x18`, `equation_basis`, `finalize_flux`, `flux_final`, `flux_final_run`, `flux_light`, `flux_plot3`, `flux_scan3`, `flux_vacua`, `flux_vacua2`, `flux_vacua_run`, `metric_reconstruct`, `metric_reconstruct2`, `semantic_l1_l2`, `semantic_l3`, `symbolic_geometry`, `symbolic_geometry2`, `verify_levels`, `x18_discover`, `x18_exact`, `x18_fast`, `x18_formal`, `x18_interval`, `x18_pade`, `x18_parallel`, `x18_symbolic_proof`.
+`sr_coefficient_solver` (numerical engine), `sr_exact_solver` (exact engine), `sr_formal_verification` (formal verification suite), `build_pdf`, `cy_periods`, `cy_periods2`, `cy_periods_x18`, `equation_basis`, `finalize_flux`, `flux_final`, `flux_final_run`, `flux_light`, `flux_plot3`, `flux_scan3`, `flux_vacua`, `flux_vacua2`, `flux_vacua_run`, `metric_reconstruct`, `metric_reconstruct2`, `semantic_l1_l2`, `semantic_l3`, `symbolic_geometry`, `symbolic_geometry2`, `verify_levels`, `x18_discover`, `x18_exact`, `x18_fast`, `x18_formal`, `x18_interval`, `x18_pade`, `x18_parallel`, `x18_symbolic_proof`.
