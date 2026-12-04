@@ -229,7 +229,7 @@
       "title": "本地路径可复现：无硬编码 /workspace",
       "status": "PASS",
       "evidence": {
-        "python_files": 45,
+        "python_files": 49,
         "hardcoded_workspace_files": []
       },
       "note": ""

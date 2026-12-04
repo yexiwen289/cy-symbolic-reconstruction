@@ -1,16 +1,17 @@
 {
   "dag": {
-    "stages": 7,
+    "stages": 8,
     "produced_artifacts": [
       "application.json",
       "bounds.json",
       "instantons.json",
+      "morphology.json",
       "premises.json",
       "presentation.json",
       "verification.json",
       "yukawa.json"
     ],
-    "registered_modules": 38,
+    "registered_modules": 48,
     "unregistered_modules": [],
     "problems": [],
     "ok": true
@@ -22,7 +23,8 @@
     "S3_verify": true,
     "S4_apply": true,
     "S5_present": true,
-    "S6_bounds": true
+    "S6_bounds": true,
+    "S7_morphology": true
   },
   "all_pass": true,
   "config": {

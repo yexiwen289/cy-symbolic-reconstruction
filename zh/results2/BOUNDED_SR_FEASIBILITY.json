@@ -1,0 +1,107 @@
+{
+  "module": "bounded_sr",
+  "purpose": "精确整数上界反向融入 HAESR 的可行性审计",
+  "family_check": {
+    "detected_instanton_family": "X18",
+    "bound_engine_family": "X18",
+    "fingerprint_n10": 540,
+    "aligned": true
+  },
+  "suite": {
+    "dmax": 3,
+    "family": "X18",
+    "scenarios": {
+      "S1_clean": {
+        "max_abs_delta_free_vs_bound": 0.0,
+        "constraint_activated": false,
+        "free_violations": 0,
+        "bound_violations": 0,
+        "free_max_rel_err": 5.78960747656378e-14,
+        "bound_max_rel_err": 5.78960747656378e-14,
+        "gain_factor": 1.0
+      },
+      "S2_outliers": {
+        "amp_1": {
+          "max_abs_delta_free_vs_bound": 0.0,
+          "constraint_activated": false,
+          "free_violations": 0,
+          "bound_violations": 0,
+          "free_max_rel_err": 22.000959216246468,
+          "bound_max_rel_err": 22.000959216246468,
+          "gain_factor": 1.0,
+          "outlier_points": 60,
+          "outlier_amp": 1.0
+        },
+        "amp_10": {
+          "max_abs_delta_free_vs_bound": 0.0,
+          "constraint_activated": false,
+          "free_violations": 0,
+          "bound_violations": 0,
+          "free_max_rel_err": 220.00959216246508,
+          "bound_max_rel_err": 220.00959216246508,
+          "gain_factor": 1.0,
+          "outlier_points": 60,
+          "outlier_amp": 10.0
+        },
+        "amp_100": {
+          "max_abs_delta_free_vs_bound": 0.0,
+          "constraint_activated": false,
+          "free_violations": 0,
+          "bound_violations": 0,
+          "free_max_rel_err": 2200.0959216246524,
+          "bound_max_rel_err": 2200.0959216246524,
+          "gain_factor": 1.0,
+          "outlier_points": 60,
+          "outlier_amp": 100.0
+        },
+        "amp_1000": {
+          "max_abs_delta_free_vs_bound": 6437947.9038429065,
+          "constraint_activated": true,
+          "free_violations": 3,
+          "bound_violations": 0,
+          "free_max_rel_err": 22000.959216246505,
+          "bound_max_rel_err": 22008.708389601554,
+          "gain_factor": 0.9996479042196447,
+          "outlier_points": 60,
+          "outlier_amp": 1000.0
+        }
+      },
+      "S3_oracle_tight": {
+        "max_abs_delta_free_vs_bound": 1341652.990384292,
+        "constraint_activated": true,
+        "free_violations": 5,
+        "bound_violations": 0,
+        "free_max_rel_err": 2200.0959216246524,
+        "bound_max_rel_err": 2.05,
+        "gain_factor": 1073.217522743733,
+        "oracle_note": "紧界用真值构造，仅作思想实验：证明'界足够紧时融入有效'，非可用先验——真实场景拿不到真值。"
+      },
+      "S4_negative_bound": {
+        "bound_max_rel_err_under_wrong_bound": 1.5,
+        "free_max_rel_err_clean": 5.78960747656378e-14,
+        "note": "若错误界使误差显著上升，说明约束真在起作用（判据非永真）。",
+        "degraded": true
+      }
+    }
+  },
+  "verdict": {
+    "branch": "2B",
+    "recommendation": "记录壁垒（上界过松不激活），不替换主求解器；作为诊断模块接入流水线",
+    "mathematically_feasible": true,
+    "majorant_activates_on_clean_data": false,
+    "majorant_max_gain_on_outliers": 1.0,
+    "oracle_tight_bound_gain": 1073.217522743733,
+    "median_bound_to_truth_ratio": 1898.8898870056496,
+    "negative_control_degraded": true,
+    "bottleneck": "当前 Majorant 上界过松（中位比值 1899x），作为硬约束不激活；非数学不可能。",
+    "honest_limit": "紧界 oracle 用真值构造，只证明潜力；真实场景无法获得紧界，故不声称已解决。"
+  },
+  "contract": {
+    "family_alignment_pass": true,
+    "feasibility_verdict": "2B",
+    "math_feasible": true,
+    "majorant_usable_as_constraint": false,
+    "negative_control_pass": true,
+    "no_mainline_replacement": true
+  }
+}

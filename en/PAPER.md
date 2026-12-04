@@ -14,6 +14,61 @@ Around this main line stand three verified supporting results: (1) a **fully for
 
 > Keywords: Calabi–Yau moduli · symbolic regression · coefficient-domain anchored solving · composite-basis anchoring · Picard–Fuchs/GKZ · Yukawa holomorphy · formal power series · instanton numbers · Möbius inversion · identifiability · precision wall · constructive integrality · formal verification · CRT
 
+
+---
+
+# 14　System Closure: The Role of Bounds, Wrapping Morphologies, and Honest Boundaries (2026-12 Addendum)
+
+This chapter records a rigorous adjudication of three tasks. One succeeded; two
+closed with negative results — and documenting negatives is itself part of
+verifiability.
+
+## 14.1　Can rigorous bounds be integrated into HAESR? — Branch 2B (no mainline replacement)
+
+**Question**: exact values c integrate into HAESR as the target of $An=c$; can the
+homologous exact integer bounds B also integrate? **Key clarification**:
+`x18_exact.yukawa111` (Fraction ring) and `x18_fast.yukawa111(..., MajorRing())`
+are **two ring instantiations of the same algebraic formula** — identical symbolic
+skeleton, 79 coefficients all satisfying $|c|\le B$ with zero violations. So they
+are homologous; but the **integration sites differ**: exact c enters the
+*determination end* ($An=c$ right-hand side), bounds B can only enter the
+*verification end* ($|n|\le B$ constraint). `bounded_sr.py` measures four scenarios
+on the same X18 family: on clean data the constraint is inactive (gain 0); on
+outliers x1–x1000 gain ~1.00×; with a tight bound (1.05×truth, oracle thought
+experiment) gain reaches **392×**. Root cause: current Majorant bounds are too
+loose — median looseness **1899×**. A negative control (0.5×truth) is detected.
+**Conclusion (2B)**: mathematically feasible but ineffective as a regression
+constraint; not a mainline replacement, repurposed as a *verifiable interval
+certificate* (S6 envelope). Evidence: `results2/BOUNDED_SR_FEASIBILITY.json`.
+
+## 14.2　What does each instanton number represent? — Wrapping morphology decoding (success)
+
+**Question** (PI clarification): the goal is not global topology but "the wrapping
+morphology behind each number". Under Gopakumar–Vafa, $n_{j,k}$ counts BPS states
+on curve class $[C]=j[C_1]+k[C_2]$. `wrapping_morphology.py` decodes each number into
+three layers: (1) lattice/volume $j t_1+k t_2$; (2) tensor weights
+$(j^3,j^2k,jk^2,k^3)$; (3) covering tower $Q/(1-Q)=\sum_{m\ge1}Q^m$.
+**Completeness**: reconstructing $y_{111}$ from morphologies alone matches the
+pure-GKZ closed form 79/79 (standalone) and 121/121 (in-pipeline, dmax=15), exact
+Fraction equality — not circular (n from the solver, y from GKZ). sympy verifies
+the tower identity; a negative control (doubling one weight) is detected.
+92 morphologies wired into S7 with an interactive atlas `wrapping_morphology.html`.
+
+## 14.3　HAESR → global moduli topology? — Branch 4C (skipped per instruction)
+
+Global topology (Hodge numbers) requires extra input; finite-order GV invariants do
+not uniquely determine it. Per PI instruction 4C, skipped immediately. This differs
+from 14.2: wrapping morphology is the standard geometric interpretation of GV
+invariants (achievable, achieved); global topology reconstruction is information-
+incomplete.
+
+## 14.4　Pipeline and textbook
+
+- Main pipeline extended to **8 stages** (new S7_morphology); DAG validation 0 orphans;
+  both `zh/` and `en/` DAGs pass. Full run PASS (202s).
+- New textbook `TEXTBOOK/` (12 chapters + appendix), beginner to advanced, read-only.
+
+
 ---
 
 # 1　Inverter, replay machine, and solver

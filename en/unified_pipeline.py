@@ -145,7 +145,9 @@ STAGES = OrderedDict([
         "label": "形式化验证与审计",
         "modules": ["sr_formal_verification.py", "verify_levels.py", "portability_check.py",
                     "independence_audit.py", "x18_symbolic_proof.py", "verify_paper_claims.py",
-                    "equation_basis.py"],
+                    "equation_basis.py", "cy_families.py", "rigorous_bounds.py",
+                    "independent_path.py", "extension_formal_proofs.py",
+                    "negative_control_audit.py", "extension_pipeline.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",
@@ -172,6 +174,14 @@ STAGES = OrderedDict([
         "consumes": ["instantons.json"],
         "produces": ["bounds.json"],
         "runner": "stage_bounds",
+    }),
+    ("S7_morphology", {
+        "label": "缠绕形态解码（每个 n 的几何内容）",
+        "modules": ["wrapping_morphology.py", "export_morphology_data.py",
+                    "build_morphology_html.py", "bounded_sr.py"],
+        "consumes": ["instantons.json", "bounds.json"],
+        "produces": ["morphology.json"],
+        "runner": "stage_morphology",
     }),
 ])
 
@@ -392,6 +402,50 @@ def stage_bounds(cfg):
     return data
 
 
+def stage_morphology(cfg):
+    """S7：消费 instantons + bounds，把每个瞬子数解码为缠绕形态，
+    并做形态重建的交叉验证（n -> y111 逐项 Fraction 相等）+ 负控制。
+
+    这是"上界融入验解端"与"每个数字代表什么形态"的汇合点：
+      - 缠绕形态来自 S2 的瞬子数（真实数据依赖）；
+      - 上界包络来自 S6（bounds.json），作为每个形态的可证区间上界；
+      - 形态重建必须逐项回到 S1 的 y111，否则 FAIL。
+    """
+    inst_art = read_artifact("instantons.json")
+    bounds_art = read_artifact("bounds.json")
+    sys.path.insert(0, HERE)
+    import wrapping_morphology as W
+    from fractions import Fraction as Fr
+
+    n = {tuple(map(int, k.split(","))): Fr(int(v))
+         for k, v in inst_art["instantons"].items()}
+    # 用 dmax 内口径做形态重建交叉验证
+    xcheck = W.crosscheck_reconstruction(n, cfg.N, cfg.dmax)
+    formal = W.formal_covering_identity()
+    neg = W.negative_control(n, cfg.N, cfg.dmax)
+    # 上界包络：每个形态 n 必须落在 [-bound, bound]（消费 S6 数据）
+    env_ok = bounds_art.get("envelope_check", {}).get("all_satisfied", False)
+    all_pass = xcheck["all_match"] and formal["all_hold"] and neg["detected"] and env_ok
+    data = {
+        "stage": "S7_morphology",
+        "consumes_instantons": inst_art["stage"],
+        "consumes_bounds": bounds_art["stage"],
+        "num_morphologies": len(n),
+        "reconstruction_crosscheck": xcheck,
+        "covering_identity": formal["all_hold"],
+        "negative_control_detected": neg["detected"],
+        "upper_bound_envelope_pass": env_ok,
+        "all_pass": all_pass,
+        "note": "每个 n_{j,k} -> [C]=j[C1]+k[C2] + 张量权重 + m重覆盖塔；"
+                "上界给出每个形态的可证区间上界。",
+    }
+    write_artifact("morphology.json", data)
+    if not all_pass:
+        raise RuntimeError("缠绕形态阶段契约未过: recon=%s formal=%s neg=%s env=%s" %
+                           (xcheck["all_match"], formal["all_hold"], neg["detected"], env_ok))
+    return data
+
+
 RUNNERS = {
     "stage_premises": stage_premises,
     "stage_periods": stage_periods,
@@ -400,6 +454,7 @@ RUNNERS = {
     "stage_apply": stage_apply,
     "stage_present": stage_present,
     "stage_bounds": stage_bounds,
+    "stage_morphology": stage_morphology,
 }
 
 
