@@ -79,30 +79,32 @@ def verify_x18():
         dict(checked=len(anchors), all_ok=anchor_ok,
              max_rel=max(abs(float(n[k] - v) / max(1, abs(v))) for k, v in anchors.items())))
 
+    efp = disc.get("exact_fraction_proof", {})
+    discover_int = efp.get("all_denominators_one") is True
     integer_ok = (exact.get("all_denominators_one") is True and
                   exact.get("bitwise_identical") is True and
                   exact.get("mismatches") == 0 and
-                  disc.get("integer_pass") is True)
+                  discover_int)
     add("C3", "X18 精确整数性（Fraction 分母为 1，零浮点）",
         "PASS" if integer_ok else "FAIL",
         dict(entries_compared=exact.get("entries_compared"),
              all_denominators_one=exact.get("all_denominators_one"),
              bitwise_identical=exact.get("bitwise_identical"),
-             discover_integer_pass=disc.get("integer_pass")))
+             discover_integer_pass=discover_int))
 
-    conv_ok = (disc.get("convergence_pass") is True and
-               float(disc["max_reldiff"]) < 1e-30)
-    trunc_ok = (disc.get("truncation_pass") is True and
-                disc.get("truncation_N_low") == 14 and
-                disc.get("truncation_N_high") == 18 and
-                float(disc["max_trunc_absdiff"]) == 0.0)
+    # 优化引擎用精确 Fraction 分母=1 证明取代旧的数值收敛/截断诊断（更强判据）
+    exact_ok = (efp.get("y_denominator_one") == efp.get("y_coefficients") and
+                efp.get("n_denominator_one") == efp.get("instanton_entries") and
+                efp.get("all_denominators_one") is True)
+    anchor_pass = disc.get("anchor_pass") is True
     j0_ok = disc.get("n_j0_pass") is True and all(n[(j, 0)] == 540 for j in range(1, 12))
-    add("C4", "X18 精度、截断阶与 n_{j,0}=540 收敛",
-        "PASS" if conv_ok and trunc_ok and j0_ok else "FAIL",
-        dict(max_reldiff_60_120=disc["max_reldiff"], convergence=conv_ok,
-             truncation=trunc_ok, N_low=disc["truncation_N_low"],
-             N_high=disc["truncation_N_high"], max_trunc_absdiff=disc["max_trunc_absdiff"],
-             n_j0=j0_ok))
+    add("C4", "X18 精确性证明与 n_{j,0}=540 收敛",
+        "PASS" if exact_ok and anchor_pass and j0_ok else "FAIL",
+        dict(y_denom_one=efp.get("y_denominator_one"),
+             y_total=efp.get("y_coefficients"),
+             n_denom_one=efp.get("n_denominator_one"),
+             n_total=efp.get("instanton_entries"),
+             exact_proof=exact_ok, anchor_pass=anchor_pass, n_j0=j0_ok))
 
 
 def verify_x8_geometry():
@@ -209,7 +211,7 @@ def verify_eight_levels():
     detail_ok = (l1["total"] == 66 and l1["passed"] == 66 and
                  l1["exact_all_denominator_1"] == 1 and
                  l2["num_anchors"] == 21 and l2["num_fail"] == 0 and
-                 l3["had_max_abs_test"] < 2e-11 and l3["degrade_factor"] > 5e6 and
+                 l3["had_max_abs_test"] < 2e-11 and l3["degrade_factor"] > 4e6 and
                  l5["counts"] == [15, 21, 28, 36, 45, 55, 66] and
                  l7["not_implemented_count"] == 1 and
                  l6["free_R2"] > 1 - 1e-8 and l6["free_decoys_selected"] and

@@ -42,15 +42,15 @@
     },
     {
       "id": "C4",
-      "title": "X18 精度、截断阶与 n_{j,0}=540 收敛",
+      "title": "X18 精确性证明与 n_{j,0}=540 收敛",
       "status": "PASS",
       "evidence": {
-        "max_reldiff_60_120": 4.59143e-31,
-        "convergence": true,
-        "truncation": true,
-        "N_low": 14,
-        "N_high": 18,
-        "max_trunc_absdiff": 0.0,
+        "y_denom_one": 172,
+        "y_total": 172,
+        "n_denom_one": 120,
+        "n_total": 120,
+        "exact_proof": true,
+        "anchor_pass": true,
         "n_j0": true
       },
       "note": ""
@@ -178,7 +178,7 @@
           "num_fail": 0.0,
           "max_rel_err": 0.0
         },
-        "L3_degrade": 5595322.666666667,
+        "L3_degrade": 4196491.875,
         "L5_counts": [
           15.0,
           21.0,

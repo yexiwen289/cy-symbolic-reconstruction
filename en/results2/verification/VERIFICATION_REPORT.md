@@ -1,8 +1,6 @@
 # HAD-SR / X18 瞬子重构 8 层校验报告
 
-> **更新 (2026-12-01)**：X18 新数已由 38 个（`j+k≤11`）扩展到 **92 个（`j+k≤15`）**；当前严格证书为 Fraction 分母全为 1 + 7 素数 CRT 交叉核验；数量级严格上界经 Horner 合成 + 15 核并行已推到 `j+k≤42`（交叉项峰值 (41,1) 的 137 位整数上界）。详见 `../X18_OPTIMIZATION_REPORT.md` 与 `../X18_MAGNITUDE_BOUNDS.md`。
-
-> 生成时间: 2026-11-29 11:40:46  
+> 生成时间: 2026-12-05 08:58:40  
 > 全局判定: **PASS — 全部维度同时通过，重构可信**
 
 ## 判定总表
@@ -251,7 +249,7 @@
   "num_HAE_blocks": 9.0,
   "expected": 9.0,
   "unique_labels": 1.0,
-  "max_offdiag_cosine": 0.8281723430436837
+  "max_offdiag_cosine": 0.8281723430436838
 }
 ```
 ```json
@@ -273,8 +271,8 @@
 ```json
 {
   "r2_train": 1.0,
-  "final_rel_residual": 9.157826973417442e-16,
-  "max_abs_err": 1.9895196601282805e-13,
+  "final_rel_residual": 7.784879485894656e-16,
+  "max_abs_err": 1.7053025658242404e-13,
   "threshold_rel": 1e-08,
   "n_terms_selected": 14.0
 }
@@ -284,7 +282,7 @@
 ### L2.1 低阶文献锚点逐项比对 — PASS
 ```json
 {
-  "num_anchors": 9.0,
+  "num_anchors": 21.0,
   "num_fail": 0.0,
   "max_rel_err": 0.0
 }
@@ -418,11 +416,11 @@
 {
   "had_r2_train": 1.0,
   "had_r2_test": 1.0,
-  "had_max_abs_test": 1.0913936421275139e-11,
+  "had_max_abs_test": 1.4551915228366852e-11,
   "free_r2_train": 0.9999999999999996,
   "free_r2_test": 0.9999999999999999,
-  "free_max_abs_test": 6.106699584051967e-05,
-  "extrap_error_degrade_factor": 5595322.666666667
+  "free_max_abs_test": 6.106699402153026e-05,
+  "extrap_error_degrade_factor": 4196491.875
 }
 ```
 ```json
@@ -436,9 +434,9 @@
   "free_r2_train": 0.9999999999999996,
   "free_r2_test": 0.9999999999999999,
   "free_r2_drop": -3.3306690738754696e-16,
-  "had_max_abs_test": 1.0913936421275139e-11,
-  "free_max_abs_test": 6.106699584051967e-05,
-  "degrade_factor": 5595322.666666667,
+  "had_max_abs_test": 1.4551915228366852e-11,
+  "free_max_abs_test": 6.106699402153026e-05,
+  "degrade_factor": 4196491.875,
   "honest_note": "R² 不崩坏是真实结果；病态体现在绝对误差退化 + 系数伪值(L6)，不是 R² 作弊能单独捕捉的。"
 }
 ```
@@ -503,7 +501,7 @@
       "num_instantons": 15.0,
       "num_exact_int": 15.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.175
+      "elapsed_sec": 0.248
     },
     {
       "N": 9.0,
@@ -511,7 +509,7 @@
       "num_instantons": 21.0,
       "num_exact_int": 21.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.321
+      "elapsed_sec": 0.485
     },
     {
       "N": 10.0,
@@ -519,7 +517,7 @@
       "num_instantons": 28.0,
       "num_exact_int": 28.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.562
+      "elapsed_sec": 0.826
     },
     {
       "N": 11.0,
@@ -527,7 +525,7 @@
       "num_instantons": 36.0,
       "num_exact_int": 36.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 0.968
+      "elapsed_sec": 1.342
     },
     {
       "N": 12.0,
@@ -535,7 +533,7 @@
       "num_instantons": 45.0,
       "num_exact_int": 45.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 1.561
+      "elapsed_sec": 2.136
     },
     {
       "N": 13.0,
@@ -543,7 +541,7 @@
       "num_instantons": 55.0,
       "num_exact_int": 55.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 2.385
+      "elapsed_sec": 3.488
     },
     {
       "N": 14.0,
@@ -551,7 +549,7 @@
       "num_instantons": 66.0,
       "num_exact_int": 66.0,
       "num_non_int": 0.0,
-      "elapsed_sec": 3.844
+      "elapsed_sec": 5.133
     }
   ]
 }
@@ -564,10 +562,10 @@
 {
   "free_R2": 0.9999999999998389,
   "had_R2": 1.0,
-  "free_max_coeff": 11646335.488700498,
-  "had_max_coeff": 288384.00151022314,
-  "free_integ_dev": 0.49608944748644157,
-  "had_integ_dev": 0.0015102231409400702,
+  "free_max_coeff": 11646335.48988562,
+  "had_max_coeff": 288383.9995344153,
+  "free_integ_dev": 0.49608944751313006,
+  "had_integ_dev": 0.0015009204944362864,
   "free_decoys_selected": [
     "|Li1(q1^2q2^0)|",
     "|Li1(q1^1q2^1)|",
@@ -599,13 +597,13 @@
     },
     {
       "metric": "max |coeff|",
-      "had": 288384.00151022314,
-      "free": 11646335.488700498
+      "had": 288383.9995344153,
+      "free": 11646335.48988562
     },
     {
       "metric": "max integer deviation",
-      "had": 0.0015102231409400702,
-      "free": 0.49608944748644157
+      "had": 0.0015009204944362864,
+      "free": 0.49608944751313006
     },
     {
       "metric": "decoy terms selected",
@@ -637,12 +635,23 @@
   },
   "hard_failures": [],
   "soft_failures": [],
-  "global_trustworthy": 1.0
+  "global_trustworthy": 1.0,
+  "levels_passed": 7.0,
+  "levels_total": 7.0,
+  "not_implemented_count": 1.0,
+  "not_implemented": [
+    {
+      "level": "L4",
+      "check": "L4b X18 单值对称性",
+      "reason": "X18(1,1,1,6,9) 的单值群作用未在本代码实现；仅 X8 有明确 T_∞: (j,k)->(j,j-k)。不伪造 PASS。"
+    }
+  ],
+  "coverage_statement": "7/7 levels PASS on implemented dimensions; 1 check(s) are NOT_IMPLEMENTED and are excluded from the numerator (they are coverage gaps, not passes)."
 }
 ```
 ```json
 {
-  "rule": "仅当全部维度同时 PASS 才判定可信；任一高层失败 -> 结果存疑"
+  "rule": "仅当已实现的全部维度同时 PASS 才判定可信; 任一高层失败 -> 结果存疑; NOT_IMPLEMENTED 项不计入 PASS 分母, 但必须在覆盖声明中显式列出."
 }
 ```
 

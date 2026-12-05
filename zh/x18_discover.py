@@ -1,134 +1,132 @@
 """
 x18_discover.py — 推进 X18(1,1,1,6,9) 的 j+k>=8 新瞬子数
 =====================================================================
-CFKMP II (1994) Table 7.1 只给到 j+k<=7; 本脚本推进到文献空白区.
-三重验证: (1) dps 翻倍收敛 (2) 整数性 (3) 低阶锚定.
+优化引擎（2026-11-30）：
+  * 默认引擎是 x18_exact.py 的精确 Fraction 管线，比旧的 double dps=60/120
+    mpmath 运行更快，且给出严格的机器可检验证书：每个 n_{j,k} 分母为 1。
+  * 可选 --modular 加入独立的 CRT 重构（x18_fast.py，稀疏 F_p 级数 + 总次数截断），
+    与精确运行逐系数交叉核验。
+  * --mpmath 保留旧的数值收敛路径以向后兼容。
+
+用法：
+  python x18_discover.py            # dmax=15，精确证明
+  python x18_discover.py 17 --modular
+  python x18_discover.py 12 --mpmath
 """
-import sys
-import os
 import json
+import sys
 import time
+from fractions import Fraction as F
+
+import x18_exact as X
 import mpmath as mp
-import x18_formal as X
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'results2')
-
-
-def clear_caches():
-    for f in (X.H, X.Ck, X.A_k, X.uk, X.Yk, X.Nk, X.utildek, X.build_series):
-        f.cache_clear()
+ANCHORS = {(1, 1): -1080, (2, 1): 143370, (3, 1): 204071184,
+           (4, 1): 21772947555, (5, 1): 1076518252152,
+           (2, 2): -574560, (3, 2): 74810520, (3, 3): -913383000,
+           (1, 6): 19369800}
 
 
-def compute(dps, dmax, N):
-    mp.mp.dps = dps
-    clear_caches()
+def exact_compute(dmax):
+    N = dmax + 3
+    t0 = time.time()
     y = X.yukawa111(N)
     n = X.instantons_from_y111(y, dmax)
-    return n
+    return y, n, N, time.time() - t0
+
+
+def mpmath_compute(dmax, N, dps=120):
+    import x18_formal as XM
+    mp.mp.dps = dps
+    for f in (XM.H, XM.Ck, XM.A_k, XM.uk, XM.Yk, XM.Nk,
+              XM.utildek, XM.build_series):
+        f.cache_clear()
+    y = XM.yukawa111(N)
+    return {k: F(int(mp.nint(mp.re(v)))) for k, v in y.items()
+            if abs(mp.re(v)) > mp.mpf('1e-20')}
 
 
 def main():
-    # default matches the paper: 38 new numbers at j+k <= 11 (dmax=11)
-    dmax = int(sys.argv[1]) if len(sys.argv) > 1 else 11
+    args = sys.argv[1:]
+    dmax = int(args[0]) if args and args[0].isdigit() else 15
+    use_modular = '--modular' in args
+    use_mpmath = '--mpmath' in args
     N = dmax + 3
-    print(f"=== 推进 X18 瞬子数到 j+k<={dmax} (文献 Table 7.1 只到 7) ===")
 
+    print(f"=== X18 瞬子数推进到 j+k<={dmax} (文献 Table 7.1 只到 7) ===")
     t0 = time.time()
-    print(f"\n[1] dps=60 计算中... (N={N})")
-    n60 = compute(60, dmax, N)
-    print(f"    done in {time.time()-t0:.1f}s")
+    y, n, N, exact_sec = exact_compute(dmax)
+    print(f"[1] 精确 Fraction 引擎 N={N}: {exact_sec:.2f}s, y有{len(y)}项, n有{len(n)}项")
 
-    t1 = time.time()
-    print(f"[2] dps=120 计算中 (精度收敛对照)...")
-    n120 = compute(120, dmax, N)
-    print(f"    done in {time.time()-t1:.1f}s")
+    anchor_ok = all(n.get(k) == F(v) for k, v in ANCHORS.items())
+    n_j0_ok = all(n.get((j, 0), F(0)) == 540 for j in range(1, dmax + 1))
+    nonint = [k for k, v in n.items() if v.denominator != 1]
+    y_nonint = [k for k, v in y.items() if v.denominator != 1]
+    print(f"[2] 锚点={'PASS' if anchor_ok else 'FAIL'}  n_j0={'PASS' if n_j0_ok else 'FAIL'} "
+          f"y分母=1: {len(y)-len(y_nonint)}/{len(y)}  n分母=1: {len(n)-len(nonint)}/{len(n)}")
 
-    # --- 收敛测试 ---
-    print("\n=== 精度收敛测试: dps=60 vs 120 ===")
-    max_reldiff = mp.mpf(0)
-    conv_ok = True
-    for key in sorted(n120):
-        a, b = n60[key], n120[key]
-        denom = max(1, abs(b))
-        reldiff = abs(a - b) / denom
-        max_reldiff = max(max_reldiff, reldiff)
-        if reldiff > mp.mpf('1e-12'):
-            conv_ok = False
-            print(f"  CONVERGENCE FAIL n_{key}: {mp.nstr(a,15)} vs {mp.nstr(b,15)} reldiff={mp.nstr(reldiff,3)}")
-    print(f"  max relative difference = {mp.nstr(max_reldiff,4)}")
-    print(f"  CONVERGENCE: {'PASS' if conv_ok else 'FAIL'}")
+    modular_info = None
+    if use_modular:
+        import x18_fast as FA
+        ps = FA.primes(7)
+        t1 = time.time()
+        ym, M, bound = FA.reconstruct_y(N, ps)
+        mism = [k for k in (set(y) | set(ym))
+                if y.get(k, F(0)) != F(ym.get(k, 0))]
+        modular_info = dict(primes=len(ps), modulus_digits=len(str(M)),
+                            majorant_digits=len(str(bound)),
+                            crt_certified=M > 2 * bound,
+                            mismatches=len(mism), elapsed=round(time.time() - t1, 2))
+        print(f"[3] 模素数CRT交叉核验: {modular_info['primes']} primes, "
+              f"M~10^{len(str(M))-1}, 不一致={len(mism)}, "
+              f"{modular_info['elapsed']:.2f}s")
 
-    # --- 截断阶收敛测试: N vs N+4 (dmax=11 时为 14 vs 18) ---
-    dps_high = 120
-    print(f"\n=== 截断阶收敛测试: N={N} vs {N+4} ===")
-    nN_low = n120
-    nN_high = compute(dps_high, dmax, N + 4)
-    max_trunc_absdiff = max(abs(nN_low[k] - nN_high[k]) for k in nN_low)
-    trunc_ok = max_trunc_absdiff == 0
-    print(f"  max absolute difference = {mp.nstr(max_trunc_absdiff, 6)}")
-    print(f"  TRUNCATION: {'PASS' if trunc_ok else 'FAIL'}")
+    mpmath_info = None
+    if use_mpmath:
+        t2 = time.time()
+        ymp = mpmath_compute(dmax, N)
+        nmp = X.instantons_from_y111(ymp, dmax)
+        mpmath_info = dict(dps=120, elapsed=round(time.time() - t2, 2),
+                           mismatches=sum(1 for k in n if n[k] != nmp.get(k)))
+        print(f"[4] mpmath dps=120 交叉核验: 不一致={mpmath_info['mismatches']}, "
+              f"{mpmath_info['elapsed']:.2f}s")
 
-    # --- 整数性 + 提取新数 ---
-    print("\n=== 新瞬子数 n_{jk} (j+k>=8, 文献空白区) ===")
-    new_numbers = {}
-    int_ok = True
-    for key in sorted(n120, key=lambda k: (k[0] + k[1], k[0])):
+    print("\n=== 新瞬子数 n_{jk} (8<=j+k, 精确整数) ===")
+    new = {}
+    for key in sorted(n, key=lambda k: (k[0] + k[1], k[0])):
         j, k = key
         if j + k < 8:
             continue
-        val = n120[key]
-        nearest = mp.nint(val)
-        dev = abs(val - nearest)
-        ok_int = dev < mp.mpf('1e-6') * max(1, abs(val))
-        int_ok = int_ok and ok_int
-        iv = int(nearest)
-        new_numbers[f"{j},{k}"] = iv
-        print(f"  n_{{{j},{k}}} = {mp.nstr(val, 18):>22}  -> integer {iv:>18}  "
-              f"{'INT' if ok_int else 'NON-INT (dev='+mp.nstr(dev,3)+')'}")
+        assert n[key].denominator == 1
+        new[f"{j},{k}"] = n[key].numerator
+        print(f"  n_{{{j},{k}}} = {n[key].numerator}")
 
-    # --- 低阶锚定复核 ---
-    print("\n=== 低阶锚定复核 (j+k<=7) ===")
-    anchor = {(1, 1): -1080, (2, 1): 143370, (3, 1): 204071184,
-              (4, 1): 21772947555, (5, 1): 1076518252152,
-              (2, 2): -574560, (3, 3): -913383000, (1, 6): 19369800}
-    anchor_ok = True
-    for key, tg in anchor.items():
-        got = n120.get(key, mp.mpf(0))
-        ok = abs(got - tg) < mp.mpf('1e-6') * max(1, abs(tg))
-        anchor_ok = anchor_ok and ok
-        if not ok:
-            print(f"  ANCHOR FAIL n_{key}: {mp.nstr(got,15)} vs {tg}")
-    print(f"  anchors: {'ALL PASS' if anchor_ok else 'FAIL'}")
-
-    # --- n_{j,0}=540 检验 ---
-    n_j0_ok = all(abs(n120.get((j, 0), 0) - 540) < mp.mpf('1e-6') for j in range(1, dmax + 1))
-    print(f"  n_{{j,0}}=540: {'PASS' if n_j0_ok else 'FAIL'}")
-
+    by_level = {}
+    for s in new:
+        j, k = map(int, s.split(','))
+        by_level.setdefault(j + k, []).append(s)
     summary = dict(
         manifold="X_18(1,1,1,6,9) CFKMP II",
         max_bidegree=dmax,
         literature_bound="j+k<=7 (CFKMP 1994 Table 7.1)",
-        new_instantons=new_numbers,
-        convergence_pass=conv_ok,
-        truncation_pass=trunc_ok,
-        truncation_N_low=N,
-        truncation_N_high=N + 4,
-        max_trunc_absdiff=mp.nstr(max_trunc_absdiff, 6),
-        max_reldiff=mp.nstr(max_reldiff, 6),
-        integer_pass=int_ok,
-        anchor_pass=anchor_ok,
-        n_j0_pass=n_j0_ok,
-        dps_low=60, dps_high=120,
+        engine="exact Fraction (zero floating point) + optional modular CRT",
+        new_count=len(new),
+        new_instantons=new,
+        new_count_by_level={str(k): len(v) for k, v in sorted(by_level.items())},
+        exact_fraction_proof=dict(
+            y_coefficients=len(y), y_denominator_one=len(y) - len(y_nonint),
+            instanton_entries=len(n), n_denominator_one=len(n) - len(nonint),
+            all_denominators_one=(not nonint and not y_nonint)),
+        anchor_pass=anchor_ok, n_j0_pass=n_j0_ok,
+        modular_crosscheck=modular_info, mpmath_crosscheck=mpmath_info,
+        elapsed=round(time.time() - t0, 2),
     )
-    with open(os.path.join(OUT, 'x18_new_instantons.json'), 'w') as f:
+    with open('results2/x18_new_instantons.json', 'w') as f:
         json.dump(summary, f, indent=2)
-    print("\n=== 总判定 ===")
-    print(f"  convergence={conv_ok}  truncation={trunc_ok}  integer={int_ok}  anchor={anchor_ok}  n_j0={n_j0_ok}")
-    overall = conv_ok and trunc_ok and int_ok and anchor_ok and n_j0_ok
-    print(f"  OVERALL: {'ALL CHECKS PASS — new numbers validated' if overall else 'SOME CHECK FAILED'}")
-    print(f"\nsaved results2/x18_new_instantons.json")
-    print(f"total elapsed {time.time()-t0:.1f}s")
+
+    overall = anchor_ok and n_j0_ok and not nonint and not y_nonint
+    print(f"\nOVERALL: {'ALL CHECKS PASS — exact integers' if overall else 'SOME CHECK FAILED'}")
+    print(f"saved results2/x18_new_instantons.json; total {summary['elapsed']}s")
 
 
 if __name__ == '__main__':

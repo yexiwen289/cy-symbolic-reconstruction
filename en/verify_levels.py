@@ -685,7 +685,8 @@ def level7():
           "coverage_statement": f"{sum(1 for L in dims if dims[L] == 'PASS')}/{len(dims)} levels PASS on "
                                f"implemented dimensions; {len(not_impl)} check(s) are NOT_IMPLEMENTED and are "
                                f"excluded from the numerator (they are coverage gaps, not passes)."},
-         {"rule": "仅当已实现的全部维度同时 PASS 才判定可信; 任一高层失败 -> 结果存疑; NOT_IMPLEMENTED 项不计入 PASS 分母, 但必须在覆盖声明中显式列出."})
+         {"rule": "仅当已实现的全部维度同时 PASS 才判定可信; 任一高层失败 -> 结果存疑; "
+                  "NOT_IMPLEMENTED 项不计入 PASS 分母, 但必须在覆盖声明中显式列出."})
 
 
 # ==========================================================================
