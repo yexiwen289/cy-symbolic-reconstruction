@@ -2,7 +2,7 @@
 
 *Methodology, results, and the boundaries of what is verified*
 
-Human Scholar + AI Agent Collaboration · 2026-11-30
+This paper was completed through the collaboration of a scholar and an Agent.
 
 ---
 
@@ -16,7 +16,7 @@ An inverter is not a discoverer: once the Picard–Fuchs/GKZ data of a known Cal
 
 # 1　The inverter ceiling
 
-Special geometry determines the Kähler potential `K` from the holomorphic prepotential `F`, whose non-perturbative corrections are instanton expansions. The chain “known geometry → GKZ → Frobenius periods → Yukawa coefficients → Möbius inversion → instanton numbers” is lossless and deterministic: with complete input, an inverter necessarily returns the original answer. The only viable route to genuinely new numbers is to **change the problem**: choose a manifold whose low orders are anchored in the literature but whose higher orders are blank. We select `X₁₈(1,1,1,6,9)`; CFKMP II (1994) Table 7.1 stops at `j+k≤7`, and Huang–Klemm (2015) stops at `d_E≤6`. The scholar rule was “do not feed the answer”: literature tables are used only post hoc.
+Special geometry determines the Kähler potential `K` from the holomorphic prepotential `F`, whose non-perturbative corrections are instanton expansions. The chain “known geometry → GKZ → Frobenius periods → Yukawa coefficients → Möbius inversion → instanton numbers” is lossless and deterministic: with complete input, an inverter necessarily returns the original answer. The only viable route to genuinely new numbers is to **change the problem**: choose a manifold whose low orders are anchored in the literature but whose higher orders are blank. We select `X₁₈(1,1,1,6,9)`; CFKMP II (1994) Table 7.1 stops at `j+k≤7`, and Huang–Klemm (2015) stops at `d_E≤6`. Our rule was “do not feed the answer”: literature tables are used only post hoc.
 
 # 2　Two methodological pillars
 
@@ -166,4 +166,4 @@ Machine evidence: `results2/x18_new_instantons.json`, `x18_fast_results.json`, `
 
 ---
 
-> This paper was written through human-scholar + AI-agent collaboration; all facts and numbers were cross-checked against the deliverables. Chinese and English editions are identical in content and differ only in language.
+> This paper was completed through the collaboration of a scholar and an Agent.

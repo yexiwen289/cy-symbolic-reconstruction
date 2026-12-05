@@ -2,7 +2,7 @@
 
 *Methodology, results, and the boundaries of what is verified*
 
-Human Scholar + AI Agent Collaboration · 2026-11-30
+This paper was completed through the collaboration of a scholar and an Agent.
 
 ---
 
@@ -43,7 +43,7 @@ certificate* (S6 envelope). Evidence: `results2/BOUNDED_SR_FEASIBILITY.json`.
 
 ## 14.2　What does each instanton number represent? — Wrapping morphology decoding (success)
 
-**Question** (PI clarification): the goal is not global topology but "the wrapping
+**Question** (our clarification): the goal is not global topology but "the wrapping
 morphology behind each number". Under Gopakumar–Vafa, $n_{j,k}$ counts BPS states
 on curve class $[C]=j[C_1]+k[C_2]$. `wrapping_morphology.py` decodes each number into
 three layers: (1) lattice/volume $j t_1+k t_2$; (2) tensor weights
@@ -57,7 +57,7 @@ the tower identity; a negative control (doubling one weight) is detected.
 ## 14.3　HAESR → global moduli topology? — Branch 4C (skipped per instruction)
 
 Global topology (Hodge numbers) requires extra input; finite-order GV invariants do
-not uniquely determine it. Per PI instruction 4C, skipped immediately. This differs
+not uniquely determine it. Per our judgment 4C, skipped immediately. This differs
 from 14.2: wrapping morphology is the standard geometric interpretation of GV
 invariants (achievable, achieved); global topology reconstruction is information-
 incomplete.
@@ -99,11 +99,11 @@ Section 4.3 already noted qualitatively that "the precision wall is a representa
 
 Special geometry determines the Kähler potential `K` from the holomorphic prepotential `F`, whose non-perturbative corrections are instanton expansions. The chain "known geometry → GKZ → Frobenius periods → Yukawa → Möbius inversion → instanton numbers" is lossless and deterministic: an inverter necessarily returns its input. This project underwent three positioning upgrades, each triggered by a critical question.
 
-> **Upgrade 1: an inverter is not a discoverer.** The scholar noted the bijection between instanton numbers and PF data. Quintic and X₈ are "open-book exams"; the only viable route is to **change the problem, not the method** — pick a manifold with literature-anchored low orders and blank high orders (`X₁₈`). Scholar-led cognitive contribution.
+> **Upgrade 1: an inverter is not a discoverer.** We noted the bijection between instanton numbers and PF data. Quintic and X₈ are "open-book exams"; the only viable route is to **change the problem, not the method** — pick a manifold with literature-anchored low orders and blank high orders (`X₁₈`). This cognitive contribution is ours.
 
-> **Upgrade 2: the anchoring equation is not unique.** The scholar asked "is HAE the only one?". Yukawa holomorphy + DVV Lambert blocks and the HAE Li₃/Li₂ composite basis both lock the same integers, cross-agreeing to `1.4×10⁻⁹`, upgrading "HAE block prior" to general "composite-basis anchoring".
+> **Upgrade 2: the anchoring equation is not unique.** We asked "is HAE the only one?". Yukawa holomorphy + DVV Lambert blocks and the HAE Li₃/Li₂ composite basis both lock the same integers, cross-agreeing to `1.4×10⁻⁹`, upgrading "HAE block prior" to general "composite-basis anchoring".
 
-> **Upgrade 3 (this paper's main line): a replay machine is not a solver.** Asking "what does your SR actually output?" exposed that sampling-domain SR builds its target from known n and fits n back — it validates identifiability, it cannot compute unknowns. The genuine output requires a target independent of known instantons. Our core result: move anchoring to the **coefficient domain**, take the target from pure-GKZ y₁₁₁ coefficients, and solve `A n = c` to output instantons directly — SR becomes a production engine.
+> **Upgrade 3 (this paper's main line): a replay machine is not a solver.** We asked "what does SR actually output?" and this exposed that sampling-domain SR builds its target from known n and fits n back — it validates identifiability, it cannot compute unknowns. The genuine output requires a target independent of known instantons. Our core result: move anchoring to the **coefficient domain**, take the target from pure-GKZ y₁₁₁ coefficients, and solve `A n = c` to output instantons directly — SR becomes a production engine.
 
 Organization: §2 reframes the methodology as three roles (coefficient-domain solver = engine, sampling-domain SR = diagnostics, formal power series = data generator); §3 gives X₁₈ enumeration; §4 is the core coefficient-domain solver result; §5–§6 give engine optimization and magnitude bounds; §7 gives verification and negative reports; §8 honest boundaries; §9 conclusion.
 
@@ -337,20 +337,20 @@ nonzero-ness unproven. `python unified_pipeline.py` runs all seven stages (~163 
 `results2/UNIFIED_PIPELINE.md`, `results2/PARAMETRIC_BOUNDS.md`/`.json`, and two `PIPELINE_RUN.json`
 (dag.ok=true, 7/7 PASS).
 
-The value of this work is not "new physics" but three positioning upgrades driven by a scholar–agent questioning loop — **an inverter is not a discoverer** (change the problem, not the method), **the anchoring equation is not unique** (general composite-basis anchoring), and **a replay machine is not a solver** (SR upgraded from diagnostic to a production engine outputting instantons from pure GKZ data) — together with a batch of strictly verified new numbers, a three-role methodology, an eight-level protocol, and a seven-level formal verification suite for the new route (constructive integrality + sympy identities + CRT) that recognizes and states its own boundaries. Every "not done" and "mere rediscovery" is written down as part of the result.
+The value of this work is not "new physics" but three positioning upgrades driven by our questioning–verification loop — **an inverter is not a discoverer** (change the problem, not the method), **the anchoring equation is not unique** (general composite-basis anchoring), and **a replay machine is not a solver** (SR upgraded from diagnostic to a production engine outputting instantons from pure GKZ data) — together with a batch of strictly verified new numbers, a three-role methodology, an eight-level protocol, and a seven-level formal verification suite for the new route (constructive integrality + sympy identities + CRT) that recognizes and states its own boundaries. Every "not done" and "mere rediscovery" is written down as part of the result.
 
-| Layer | Conclusion | Attribution |
-| --- | --- | --- |
-| New physical principle / geometry | None | — |
-| **Engine: coefficient-domain anchored solving** | SR solves `A n = c` from pure-GKZ y₁₁₁ coefficients, 92/92 exact, multi-precision consistent; precision wall is representation; exact Fraction version gives constructive integrality (120/120 denominator 1) | agent implemented, driven by scholar's "what does SR output?" |
-| New instanton numbers | 92 (84 new cross + 8 known `n_{j,0}=540`), `j+k≤15`, zero-float constructive verification | scholar set targets/standards + agent executed |
-| Diagnostics: sampling-domain SR | three-channel cross-locking (cond ~1.1–1.5, CH1↔CH2 `1.4e-9`); free control cond `3.8e16`, spurious `2.85e8` → "high R² ≠ physics" | agent measured, scholar question drove upgrade |
-| Generator: formal power series | whole chain algebraized; conditional portability verified on 3 models; Fraction engine 14.3 s to `dmax=15` | agent implemented |
-| Optimization wall | information-dependency + polynomial-exponent, not floating-point; F_p+CRT constant-only, P-recursive 0/9 | four-path evaluation |
-| Magnitude & extrapolation | majorant to `j+k≤42` (137-digit bound, ~50 orders loose); Padé fixed-j stable, fixed-k mostly divergent | boundary analysis on exact data |
-| Verification protocol | eight levels; 7 implemented dimensions PASS, 1 explicit NOT_IMPLEMENTED gap | co-built |
-| **New-route formal verification** | 7/7 PASS: sympy proofs of A⁻¹=Möbius and Lambert identity, constructive integrality, three-way equality, 7-prime CRT (147 comparisons), runtime target-independence audit | agent implemented, driven by scholar's "genuine formal verification" requirement |
-| Cognitive innovation | inverter ≠ discoverer → change problem → anchoring fills gap → replay ≠ solver | scholar-led |
+| Layer | Conclusion |
+| --- | --- |
+| New physical principle / geometry | None |
+| **Engine: coefficient-domain anchored solving** | SR solves `A n = c` from pure-GKZ y₁₁₁ coefficients, 92/92 exact, multi-precision consistent; precision wall is representation; exact Fraction version gives constructive integrality (120/120 denominator 1) |
+| New instanton numbers | 92 (84 new cross + 8 known `n_{j,0}=540`), `j+k≤15`, zero-float constructive verification |
+| Diagnostics: sampling-domain SR | three-channel cross-locking (cond ~1.1–1.5, CH1↔CH2 `1.4e-9`); free control cond `3.8e16`, spurious `2.85e8` → "high R² ≠ physics" |
+| Generator: formal power series | whole chain algebraized; conditional portability verified on 3 models; Fraction engine 14.3 s to `dmax=15` |
+| Optimization wall | information-dependency + polynomial-exponent, not floating-point; F_p+CRT constant-only, P-recursive 0/9 |
+| Magnitude & extrapolation | majorant to `j+k≤42` (137-digit bound, ~50 orders loose); Padé fixed-j stable, fixed-k mostly divergent |
+| Verification protocol | eight levels; 7 implemented dimensions PASS, 1 explicit NOT_IMPLEMENTED gap |
+| **New-route formal verification** | 7/7 PASS: sympy proofs of A⁻¹=Möbius and Lambert identity, constructive integrality, three-way equality, 7-prime CRT (147 comparisons), runtime target-independence audit |
+| Cognitive innovation | inverter ≠ discoverer → change problem → anchoring fills gap → replay ≠ solver |
 
 In one line: **the method is an inverter, not a discoverer — but its SR component can be upgraded from "replaying known numbers" to "solving unknowns from pure GKZ data"**; where the literature has not finished computing, an honest, checkable, boundary-aware solver still produces genuinely new numbers.
 
@@ -371,4 +371,4 @@ Machine evidence: `results2/x18_new_instantons.json`, `x18_fast_results.json`, `
 
 ---
 
-> This paper was written through human-scholar + AI-agent collaboration; all facts and numbers were cross-checked against the deliverables. Chinese and English editions are identical in content and differ only in language.
+> This paper was completed through the collaboration of a scholar and an Agent.
