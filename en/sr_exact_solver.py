@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""系数域锚定求解器 —— 纯精确 Fraction 版（构造性整数证明）。
+"""Coefficient-domain anchored solver -- pure exact Fraction version (constructive integrality proof).
 
-与 sr_coefficient_solver.py（mpmath 数值版）的区别：
-  数值版：target = mpmath y111 系数，80 dps  lu_solve，整数性为数值近整数 1.7e-36。
-  本模块：target = x18_exact 的 Fraction y111 系数（分母==1），A 为整数矩阵，
-          用 Fraction 高斯消元精确求解，n 的每个分母必须为 1 —— 构造性整数证明，
-          零浮点、零 dps 参数，彻底消除精度墙。
+Difference from sr_coefficient_solver.py (the mpmath numerical version):
+  Numerical version: target = mpmath y111 coefficient, 80 dps lu_solve, integrality is numerical near-integer 1.7e-36.
+  This module: target = the Fraction y111 coefficient from x18_exact (denominator==1), A is an integer matrix,
+          solved exactly by Fraction Gaussian elimination; every denominator of n must be 1 -- a constructive integrality proof,
+          with zero floating point and zero dps parameters, completely eliminating the precision wall.
 
-数学结构（A 的构造由 Yukawa 全纯性 + DVV 锁定，无数据估计参数）：
+Mathematical structure (the construction of A is locked by Yukawa holomorphy + DVV, with no data-estimated parameters):
   y111 - 9 = sum_{j,k} j^3 n_{j,k} Q_{jk}/(1-Q_{jk}),  Q_{jk}=q1^j q2^k
   => c_{a,b} = [q1^a q2^b](y111-9) = sum_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}
-  写成 A n = c：A[(j,k),(j/m,k/m)] += (j/m)^3,  c[(j,k)] = [q1^j q2^k](y111-9)。
-  这是下三角整数系统；其逆恰为 Möbius 反演矩阵（由 sr_formal_verification.py
-  以 sympy 符号证明 A·M = I）。
+  Written as A n = c: A[(j,k),(j/m,k/m)] += (j/m)^3,  c[(j,k)] = [q1^j q2^k](y111-9).
+  This is a lower-triangular integer system; its inverse is exactly the Möbius inversion matrix (sr_formal_verification.py
+  proves A·M = I symbolically with sympy).
 
-诚实边界：
-  1. 与 Möbius 反演数学等价，不是新物理公式；贡献是把反演重述为锚定基下的
-     精确线性识别，并给出构造性整数证书。
-  2. y111 来自 GKZ 数据，仍是反演机而非发现机。
-  3. target 的精确整数性来自 x18_exact 的 Fraction 引擎（零浮点）。
+Honest boundaries:
+  1. Mathematically equivalent to Möbius inversion, not a new physical formula; the contribution is to restate the inversion as
+     exact linear identification in the anchored basis and to give a constructive integrality certificate.
+  2. y111 comes from GKZ data; this is still an inversion machine, not a discovery machine.
+  3. The exact integrality of the target comes from the Fraction engine of x18_exact (zero floating point).
 """
 from fractions import Fraction as F
 
@@ -27,16 +27,16 @@ import x18_exact as E
 
 
 def keys_for(dmax):
-    """未知量 (j,k) 的指标集：j>=1, k>=0, j+k<=dmax。"""
+    """Index set of unknowns (j,k): j>=1, k>=0, j+k<=dmax."""
     return [(j, k) for j in range(1, dmax + 1)
             for k in range(0, dmax + 1) if j + k <= dmax]
 
 
 def build_exact_system(y, dmax):
-    """用精确整数构造锚定系统 A n = c。
+    """Construct the anchored system A n = c with exact integers.
 
-    返回 (keys, A, c)：A 为 list[list[Fraction]]（实际全为整数），
-    c 为 list[Fraction]（取自 Fraction y111 系数）。
+    Returns (keys, A, c): A is list[list[Fraction]] (in fact all integers),
+    c is list[Fraction] (taken from the Fraction y111 coefficients).
     """
     keys = keys_for(dmax)
     idx = {key: i for i, key in enumerate(keys)}
@@ -55,16 +55,16 @@ def build_exact_system(y, dmax):
 
 
 def solve_exact(A, c):
-    """Fraction 高斯-约当消元，精确求解 A n = c（无主元扰动、无精度损失）。
+    """Exact Fraction Gauss-Jordan elimination solving A n = c (no pivot perturbation, no loss of precision).
 
-    返回 n 列表（Fraction）。若 A 奇异则抛 ValueError。
+    Returns the list n (Fraction). Raises ValueError if A is singular.
     """
     m = len(c)
-    # 增广矩阵：A | c
+    # Augmented matrix: A | c
     aug = [list(A[i]) + [c[i]] for i in range(m)]
     col = 0
     for row in range(m):
-        # 选主元（本系统下三角，对角 (j,k) 对应 j^3 != 0）
+        # Pivot selection (this system is lower triangular; the diagonal entry (j,k) corresponds to j^3 != 0)
         piv = None
         for r in range(row, m):
             if aug[r][col] != 0:
@@ -84,9 +84,9 @@ def solve_exact(A, c):
 
 
 def solve_and_certify(N=18, dmax=15):
-    """端到端：纯 GKZ 的 Fraction y111 -> 精确求解 -> 整数证书。
+    """End-to-end: pure GKZ Fraction y111 -> exact solve -> integrality certificate.
 
-    返回 (n_dict, report_dict)。n_dict 的键为 (j,k)，值为 Fraction。
+    Returns (n_dict, report_dict). Keys of n_dict are (j,k), values are Fraction.
     """
     y = E.yukawa111(N)
     keys, A, c = build_exact_system(y, dmax)
@@ -107,7 +107,7 @@ def solve_and_certify(N=18, dmax=15):
 
 
 def mobius_matches(n_exact, dmax):
-    """交叉核对：精确线性解 == x18_exact 的 Möbius 反演（逐项 Fraction 相等）。"""
+    """Cross-check: exact linear solution == Möbius inversion of x18_exact (termwise Fraction equality)."""
     y = E.yukawa111(dmax + 3)
     n_mob = E.instantons_from_y111(y, dmax)
     bad = [key for key in n_exact if n_exact[key] != n_mob.get(key)]
@@ -124,7 +124,7 @@ if __name__ == "__main__":
     rep["elapsed_sec"] = round(time.time() - t0, 2)
 
     here = os.path.dirname(os.path.abspath(__file__))
-    truth_path = os.path.join(here, "..", "en", "results2", "x18_new_instantons.json")
+    truth_path = os.path.join(here, "results2", "x18_new_instantons.json")
     if not os.path.exists(truth_path):
         truth_path = os.path.join(here, "results2", "x18_new_instantons.json")
     truth = json.load(open(truth_path))["new_instantons"]

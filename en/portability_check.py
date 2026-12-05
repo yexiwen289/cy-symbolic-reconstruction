@@ -65,7 +65,7 @@ def mobius(n: int) -> int:
 
 
 def _random_unit(rng, degree, dmax):
-    """随机生成 U(w) with U(0)=1, 其余系数为随机有理数."""
+    """Randomly generate U(w) with U(0)=1 and all other coefficients random rationals."""
     out = {(0, 0): F(1)}
     for i in range(1, dmax + 1):
         for j in range(0, dmax + 1 - i):
@@ -79,7 +79,7 @@ def _random_unit(rng, degree, dmax):
 
 
 def _inverse_once(U1, U2, N):
-    """固定点迭代求 w_i = q_i U_i(w)^{-1} 的解，返回 (w1, w2, 迭代次数, 是否稳定)."""
+    """Solve w_i = q_i U_i(w)^{-1} by fixed-point iteration; return (w1, w2, iteration count, whether stable)."""
     q1 = {(1, 0): F(1)}
     q2 = {(0, 1): F(1)}
     w1, w2 = dict(q1), dict(q2)
@@ -97,7 +97,7 @@ def _inverse_once(U1, U2, N):
 
 
 def _inverse_rejected(U1, U2, N):
-    """负例探测: U_i(0)=0 时 U_i 不可逆, 反演必须失败(抛错或残差非零)."""
+    """Negative-case probe: when U_i(0)=0, U_i is not invertible and inversion must fail (raise an error or leave a nonzero residual)."""
     try:
         w1, w2, iters, ok = _inverse_once(U1, U2, N)
     except Exception:
@@ -106,10 +106,11 @@ def _inverse_rejected(U1, U2, N):
 
 
 def check_inverse_lemma():
-    """验证 q_i=w_i*U_i(w)，U_i(0)=1 的通用形式反演。
+    """Verify the general formal inversion of q_i=w_i*U_i(w) with U_i(0)=1.
 
-    抽样方式：固定种子随机生成多组形式单元 U_i，覆盖多个次数与截断阶；
-    另含负例（U_i(0) != 1），必须被正确拒绝。
+    Sampling: generate several groups of formal units U_i with a fixed seed,
+    covering multiple degrees and truncation orders; negative cases (U_i(0) != 1)
+    are also included and must be correctly rejected.
     """
     import random
     rng = random.Random(20261129)
@@ -153,11 +154,13 @@ def check_inverse_lemma():
 
 
 def _a4_residue_report(c, invert_fn, reconstruct_fn, label, perturb_index=None):
-    """A4 逐项残差检验: 把系数表 c 视为纯 Lambert 块展开的证据。
+    """A4 term-by-term residual check: treat the coefficient table c as evidence of a
+    pure Lambert-block expansion.
 
-    - invert: 从 c 反演出 n (整数应为分母 1)
-    - reconstruct: 由 n 正向重建 c, 残差必须为 0
-    - negative control: 扰动一个系数后整数性必须被破坏 (证明该检验有鉴别力)
+    - invert: recover n from c (integers should have denominator 1)
+    - reconstruct: rebuild c from n in the forward direction; the residual must be 0
+    - negative control: perturbing one coefficient must destroy integrality
+      (showing that the check has discriminating power)
     """
     def is_int(v):
         if hasattr(v, "denominator"):
@@ -195,7 +198,7 @@ def _a4_residue_report(c, invert_fn, reconstruct_fn, label, perturb_index=None):
 
 
 def check_a4_x18():
-    """X18: A4 在 GKZ 独立导出的 y111 上逐项检验, 含负例."""
+    """X18: term-by-term A4 check on the independently GKZ-derived y111, including a negative case."""
     y = EX.yukawa111(14)
     dmax = DMAX_X18
 
@@ -233,7 +236,7 @@ def check_a4_x18():
 
 
 def check_a4_quintic():
-    """Quintic: A4 在 PF 独立算出的 Yukawa q-级数上逐项检验, 含负例."""
+    """Quintic: term-by-term A4 check on the PF-independently computed Yukawa q-series, including a negative case."""
     nd, ck = Q.instanton_numbers(K=6, dps=300)
     c = {}
     for k in range(1, len(ck) + 1):
@@ -306,7 +309,7 @@ def check_a4_quintic():
 
 
 def check_x18_lambert():
-    """X18: 精确 y111 系数必须等于 Lambert 块展开，Möbius 反演回原整数。"""
+    """X18: exact y111 coefficients must equal the Lambert-block expansion, and Möbius inversion recovers the original integers."""
     y = X18E.yukawa111(14)
     n = X18E.instantons_from_y111(y, 11)
     dmax = 11
@@ -330,7 +333,7 @@ def check_x18_lambert():
 
 
 def check_x8_chain():
-    """X8: PF 数据、Lambert 展开与二维 Möbius 反演链。"""
+    """X8: the chain of PF data, Lambert expansion, and two-dimensional Möbius inversion."""
     n = X8.prepare_instantons()
     y = X8.yukawa_lambert(0.001, 0.0013, n, dmax=4)
     y_direct = [float(v) for v in X8.YUKAWA_CLASSICAL]
@@ -377,7 +380,7 @@ def check_x8_chain():
 
 
 def check_quintic_chain():
-    """Quintic: 单参数 PF→Yukawa→Möbius 链的低阶瞬子数。"""
+    """Quintic: low-order instanton numbers from the one-parameter PF→Yukawa→Möbius chain."""
     nd, ck = Q.instanton_numbers(K=6, dps=300)
     got = [int(mp.nint(mp.re(v))) for v in nd]
     expected = [2875, 609250, 317206375, 242467530000]

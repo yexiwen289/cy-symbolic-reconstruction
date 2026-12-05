@@ -1,12 +1,12 @@
 """
-render_magnitude_field.py — 渲染 X18 瞬子数的对数量级场 (PNG)
+render_magnitude_field.py — Render the logarithmic magnitude field of X18 instanton numbers (PNG)
 ================================================================
-输出一张暗色高对比图: 每一格是一个精确瞬子数 n_{j,k}, 颜色按 log10|n| 分档;
-橙色虚线框出文献空白区 j+k >= 8 (38 个新数); 黑色斜纹标记负号;
-k=0 行是 CFKMP 明示的 n_{j,0}=540 无穷族恒等式.
+Produces a dark high-contrast plot: each cell is an exact instanton number n_{j,k}, colored in bins of log10|n|;
+an orange dashed box marks the literature-blank region j+k >= 8 (38 new numbers); black hatching marks negative signs;
+the k=0 row is the infinite-family identity n_{j,0}=540 explicitly given by CFKMP.
 
-用法:  python render_magnitude_field.py
-输出:  results2/figures/x18_magnitude_field.png
+Usage:  python render_magnitude_field.py
+Output:  results2/figures/x18_magnitude_field.png
 """
 import json
 import math

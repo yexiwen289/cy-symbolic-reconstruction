@@ -1,43 +1,43 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""严格上界理论升级：解析收敛半径 + 单调性引理 + 区间算术证书。
+"""Rigorous upper-bound theory upgrade: analytic convergence radius + monotonicity lemma + interval-arithmetic certificate.
 
-与 parametric_bounds.py 的关系
+Relation to parametric_bounds.py
 --------------------------------
-  parametric_bounds.py 用 MajorRing 非负整数 majorant 给出**计算性**上界：
-  |n_{j,k}| <= bound_{j,k}，且包络检验 |n|<=bound 逐项成立。但它是数值快照，
-  没有回答两个理论问题：
-    (Q1) 流形级数（varpi0、Yukawa）的收敛半径是多少？上界在收敛域内是否严格有效？
-    (Q2) majorant 替换（把有理系数换成 ceil|·|）为什么保持「逐项 >= |真值|」？
+  parametric_bounds.py uses the MajorRing nonnegative-integer majorant to give a **computational** upper bound:
+  |n_{j,k}| <= bound_{j,k}, and the envelope check |n|<=bound holds term by term. But it is a numerical snapshot,
+  and leaves two theoretical questions unanswered:
+    (Q1) What is the radius of convergence of the manifold series (varpi0, Yukawa)? Is the upper bound strictly valid inside the convergence domain?
+    (Q2) Why does majorant replacement (replacing rational coefficients by ceil|.|) preserve "term by term >= |true value|"?
 
-  本模块把这三点升级为**可机器验证的命题**：
-    (T1) 解析收敛半径定理：用比值判别法证明 varpi0 的收敛半径 >= z_c（conifold
-         点），并给出系数增长比的精确有理上界 r_n <= d / Π_i w_i^{w_i/d}... 用
-         Fraction 逐项验证比值单调性。
-    (T2) Majorant 单调性引理：若 |f_n| <= g_n 且 g_n>=0，则 exp/inv/compose 各
-         运算保持逐项控制；用符号抽查 + 随机有理扰动做机器验证。
-    (T3) 区间算术证书：用 Fraction 端点实现严格区间 IV，把上界的每一步用区间包
-         围，最终证书 IV(upper) 的下端 >= |n|，零浮点。
+  This module upgrades these three points into **machine-verifiable propositions**:
+    (T1) Analytic convergence radius theorem: use the ratio test to prove that the radius of convergence of varpi0 is >= z_c (the conifold
+         point), and give an exact rational upper bound on the coefficient growth ratio r_n <= d / Π_i w_i^{w_i/d}... use
+         Fraction to verify ratio monotonicity term by term.
+    (T2) Majorant monotonicity lemma: if |f_n| <= g_n and g_n>=0, then the exp/inv/compose operations
+         preserve termwise control; machine-verified by symbolic spot checks + random rational perturbations.
+    (T3) Interval-arithmetic certificate: implement a strict interval IV with Fraction endpoints, enclose every step of the upper bound in an interval,
+         and the lower end of the final certificate IV(upper) is >= |n|, with zero floating point.
 
-数学基础（one-parameter CY 超曲面 X_d ⊂ P(w)，Σw_i=d）
+Mathematical foundations (one-parameter CY hypersurface X_d ⊂ P(w), Σw_i=d)
 -------------------------------------------------------
-  主周期 varpi0(z)=Σ c_n z^n, c_n=(dn)!/Π(w_i n)!。
-  比值 r_n = c_{n+1}/c_n = Π_{s=1}^{d}(dn+s) / Π_i Π_{s=1}^{w_i}(w_i n+s)。
-  可以证明 r_n 随 n 单调递增且 r_n ↑ d^d/Π w_i^{w_i} = z_c^{-1}，
-  故收敛半径 = lim c_n/c_{n+1} = z_c = Π w_i^{w_i}/d^d。
-  这是 conifold 奇点的位置；在 |z|<z_c 内 varpi0 绝对收敛。
+  The main period varpi0(z)=Σ c_n z^n, c_n=(dn)!/Π(w_i n)!.
+  The ratio r_n = c_{n+1}/c_n = Π_{s=1}^{d}(dn+s) / Π_i Π_{s=1}^{w_i}(w_i n+s).
+  One can show r_n increases monotonically with n and r_n ↑ d^d/Π w_i^{w_i} = z_c^{-1},
+  hence the radius of convergence = lim c_n/c_{n+1} = z_c = Π w_i^{w_i}/d^d.
+  This is the location of the conifold singularity; varpi0 converges absolutely for |z|<z_c.
 
-  Majorant 环 R（x18_fast.MajorRing 同源）：把有理数 a 换成 ceil(|a|)，
-  把 1/n! 换成 1，几何级数求逆（非 Newton，因 Newton 非单调）。单调性引理保证
-  整条 Yukawa 流水线的每个中间系数 g 满足 |f| <= g（逐项）。
+  The majorant ring R (homologous to x18_fast.MajorRing): replace a rational number a by ceil(|a|),
+  replace 1/n! by 1, and invert by geometric series (not Newton, since Newton is not monotone). The monotonicity lemma guarantees
+  that every intermediate coefficient g of the whole Yukawa pipeline satisfies |f| <= g (term by term).
 
-诚实边界
+Honest boundaries
 --------
-  1. 这些是标准形式幂级数收敛性 + majorant 比较的经典论证，不是新数学定理；
-     贡献是把它们变成可执行的、零浮点的、对具体 CY 族可核验的证书。
-  2. 收敛半径针对形式级数；物理上 q-级数的收敛域还受镜像映射全局性质影响，
-     本模块不声称覆盖全局模空间。
-  3. 区间算术用 Fraction 端点，证书是严格的有理不等式，不是浮点近似。
+  1. These are classical arguments on standard formal power series convergence + majorant comparison, not new mathematical theorems;
+     the contribution is to turn them into executable, zero-floating-point certificates verifiable for specific CY families.
+  2. The radius of convergence applies to the formal series; physically the convergence domain of the q-series is also affected by global properties of the mirror map,
+     and this module does not claim to cover the whole moduli space.
+  3. Interval arithmetic uses Fraction endpoints; the certificate is a strict rational inequality, not a floating-point approximation.
 """
 from __future__ import annotations
 
@@ -49,13 +49,13 @@ import cy_families as CF
 
 
 # ---------------------------------------------------------------------------
-# 1. 严格区间算术（Fraction 端点，零浮点）
+# 1. Strict interval arithmetic (Fraction endpoints, zero floating point)
 # ---------------------------------------------------------------------------
 
 class Interval:
-    """闭区间 [lo, hi]，端点为 Fraction；所有运算保证向外取整（严格包含）。
+    """Closed interval [lo, hi] with Fraction endpoints; every operation rounds outward (strict enclosure).
 
-    用于把上界证明的每一步包在区间里：若 IV(upper).lo >= |n|，则证书严格成立。
+    Used to enclose every step of the upper-bound proof in an interval: if IV(upper).lo >= |n|, the certificate holds strictly.
     """
     __slots__ = ("lo", "hi")
 
@@ -85,7 +85,7 @@ class Interval:
         return Interval(min(prods), max(prods))
 
     def abs(self) -> "Interval":
-        """区间绝对值：|x| for x in [lo,hi] 的严格包络。"""
+        """Absolute value of an interval: strict enclosure of |x| for x in [lo,hi]."""
         if self.lo >= 0:
             return Interval(self.lo, self.hi)
         if self.hi <= 0:
@@ -104,14 +104,14 @@ class Interval:
 
 
 # ---------------------------------------------------------------------------
-# 2. (T1) 解析收敛半径定理 —— 比值判别的精确有理验证
+# 2. (T1) Analytic convergence radius theorem -- exact rational verification of the ratio test
 # ---------------------------------------------------------------------------
 
 def coefficient_ratio(fam: CF.CYFamily, n: int) -> F:
-    """精确有理比值 r_n = c_{n+1}/c_n（n>=0）。
+    """Exact rational ratio r_n = c_{n+1}/c_n (n>=0).
 
-    c_n=(dn)!/Π(w_i n)!，故
-      r_n = Π_{s=1}^{d}(dn+s) / Π_i Π_{s=1}^{w_i}(w_i n+s)。
+    c_n=(dn)!/Π(w_i n)!, hence
+      r_n = Π_{s=1}^{d}(dn+s) / Π_i Π_{s=1}^{w_i}(w_i n+s).
     """
     if n < 0:
         raise ValueError("n must be >= 0")
@@ -127,7 +127,7 @@ def coefficient_ratio(fam: CF.CYFamily, n: int) -> F:
 
 
 def conifold_inverse(fam: CF.CYFamily) -> F:
-    """z_c^{-1} = d^d / Π w_i^{w_i}（比值的极限上确界）。"""
+    """z_c^{-1} = d^d / Π w_i^{w_i} (the limit supremum of the ratio)."""
     den = 1
     for w in fam.weights:
         den *= w ** w
@@ -135,17 +135,17 @@ def conifold_inverse(fam: CF.CYFamily) -> F:
 
 
 def radius_theorem(fam: CF.CYFamily, nmax: int = 40) -> dict:
-    """(T1) 验证收敛半径 >= z_c：逐项证明 r_n < z_c^{-1} 且 r_n 单调递增。
+    """(T1) Verify radius of convergence >= z_c: prove termwise that r_n < z_c^{-1} and that r_n increases monotonically.
 
-    返回 ratio 序列、极限 z_c^{-1}、单调性/有界性布尔证书。
+    Returns the ratio sequence, the limit z_c^{-1}, and boolean certificates for monotonicity/boundedness.
     """
     lim = conifold_inverse(fam)
     ratios = [coefficient_ratio(fam, n) for n in range(nmax + 1)]
     bounded = all(r <= lim for r in ratios)
     monotone = all(ratios[i + 1] >= ratios[i] for i in range(nmax))
-    # 严格：r_n < lim（有限 n 时严格小于，等于仅作极限）
+    # Strict: r_n < lim (strictly less for finite n; equality only in the limit)
     strictly_below = all(r < lim for r in ratios)
-    # 收敛半径下界：|z| < z_c 时比值检验上确界 <= 1
+    # Lower bound on the radius of convergence: for |z| < z_c the ratio-test supremum <= 1
     radius_lower = 1 / lim  # = z_c
     return {
         "family": fam.key,
@@ -167,18 +167,18 @@ def radius_theorem(fam: CF.CYFamily, nmax: int = 40) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 3. (T2) Majorant 单调性引理 —— 机器验证
+# 3. (T2) Majorant monotonicity lemma -- machine verification
 # ---------------------------------------------------------------------------
 
 def majorize_coeff(x) -> int:
-    """把有理数 x 换成非负整数上界 ceil(|x|)。"""
+    """Replace a rational number x by the nonnegative integer upper bound ceil(|x|)."""
     x = F(x)
     return -(-abs(x.numerator) // x.denominator)
 
 
 def check_add_monotone(f: Dict[int, F], g: Dict[int, F],
                        h: Dict[int, F], k: Dict[int, F], N: int) -> bool:
-    """加法单调性：|f|<=g, |h|<=k => |f+h|<=g+k（逐项抽查）。"""
+    """Additive monotonicity: |f|<=g, |h|<=k => |f+h|<=g+k (termwise spot check)."""
     fm = {n: majorize_coeff(v) for n, v in f.items()}
     hm = {n: majorize_coeff(v) for n, v in h.items()}
     for n in range(N + 1):
@@ -191,9 +191,9 @@ def check_add_monotone(f: Dict[int, F], g: Dict[int, F],
 
 def check_mul_monotone(f: Dict[int, F], g: Dict[int, F],
                        h: Dict[int, F], k: Dict[int, F], N: int) -> bool:
-    """乘法单调性：|f|<=g, |h|<=k（g,k>=0）=> |f*h| <= g*k（逐项）。"""
+    """Multiplicative monotonicity: |f|<=g, |h|<=k (g,k>=0) => |f*h| <= g*k (termwise)."""
     prod = CF.smul(f, h, N)
-    major_prod = CF.smul(g, k, N)  # g,k 非负整数/Fraction，积仍非负
+    major_prod = CF.smul(g, k, N)  # g,k are nonnegative integers/Fractions, so the product is still nonnegative
     for n in range(N + 1):
         if abs(prod.get(n, F(0))) > major_prod.get(n, F(0)):
             return False
@@ -201,12 +201,12 @@ def check_mul_monotone(f: Dict[int, F], g: Dict[int, F],
 
 
 def check_inv_monotone(f: Dict[int, F], g: Dict[int, F], N: int) -> bool:
-    """求逆单调性：|f_n|<=g_n, g_0>=|f_0|>0 => |f^{-1}| <= major_inv(g)。
+    """Inverse monotonicity: |f_n|<=g_n, g_0>=|f_0|>0 => |f^{-1}| <= major_inv(g).
 
-    用几何级数逆（与 MajorRing 同源：非 Newton，因 Newton 非单调）。
+    Uses inversion by geometric series (homologous to MajorRing: not Newton, since Newton is not monotone).
     """
     f_inv = CF.sinv(f, N)
-    g_inv = major_inv_series(g, N)  # 非负 majorant 逆
+    g_inv = major_inv_series(g, N)  # inverse of the nonnegative majorant
     for n in range(N + 1):
         if abs(f_inv.get(n, F(0))) > g_inv.get(n, F(0)):
             return False
@@ -214,15 +214,15 @@ def check_inv_monotone(f: Dict[int, F], g: Dict[int, F], N: int) -> bool:
 
 
 def major_inv_series(g: Dict[int, F], N: int) -> Dict[int, F]:
-    """非负系数级数的几何级数逆：1/g = (1/g0)·Σ_{k>=0}(1-g/g0)^k，取非负系数。
+    """Geometric-series inverse of a series with nonnegative coefficients: 1/g = (1/g0)·Σ_{k>=0}(1-g/g0)^k, taking nonnegative coefficients.
 
-    g 的常数项 g0>0；返回逐项非负的有理上界（Fraction）。
+    The constant term of g is g0>0; returns a termwise nonnegative rational upper bound (Fraction).
     """
     g0 = F(g.get(0, 0))
     if g0 <= 0:
         raise ValueError("major_inv_series: nonpositive constant")
     unit = {0: F(1)}
-    h = {n: -v / g0 for n, v in g.items() if n != 0}  # 可能为负，取非负 majorant
+    h = {n: -v / g0 for n, v in g.items() if n != 0}  # may be negative; take the nonnegative majorant
     hm = {n: majorize_coeff(v) for n, v in h.items()}
     result = {0: F(1) / g0}
     term = {0: F(1)}
@@ -235,10 +235,10 @@ def major_inv_series(g: Dict[int, F], N: int) -> Dict[int, F]:
 
 
 def monotonicity_lemma(fam: CF.CYFamily, N: int = 12) -> dict:
-    """(T2) 用真实族数据 + 随机有理扰动验证 majorant 单调性三引理。
+    """(T2) Verify the three majorant monotonicity lemmas using real family data + random rational perturbations.
 
-    对 Yukawa 流水线的实际中间量（varpi0、对数周期 A、镜像 phi）构造
-    ceil(|·|) majorant，验证 add/mul/inv 三运算保持逐项控制。
+    Construct ceil(|.|) majorants for the actual intermediate quantities of the Yukawa pipeline (varpi0, logarithmic period A, mirror phi),
+    and verify that the add/mul/inv operations preserve termwise control.
     """
     c = CF.hypergeometric_coeffs(fam, N)
     varpi0 = {n: c[n] for n in range(N + 1)}
@@ -246,13 +246,13 @@ def monotonicity_lemma(fam: CF.CYFamily, N: int = 12) -> dict:
     Phi = CF.smul(A, CF.sinv(varpi0, N), N)
     phi = CF.sexp(Phi, N)
 
-    # 构造各量的非负 majorant
+    # Construct nonnegative majorants for each quantity
     maj_v0 = {n: F(majorize_coeff(v)) for n, v in varpi0.items()}
     maj_A = {n: F(majorize_coeff(v)) for n, v in A.items()}
     maj_Phi = {n: F(majorize_coeff(v)) for n, v in Phi.items()}
     maj_phi = {n: F(majorize_coeff(v)) for n, v in phi.items()}
 
-    # 验证原始量确实被自己的 majorant 控制
+    # Verify that each original quantity is indeed controlled by its own majorant
     controlled = all(abs(varpi0.get(n, F(0))) <= maj_v0.get(n, 0)
                      for n in range(N + 1)) and \
                  all(abs(A.get(n, F(0))) <= maj_A.get(n, 0)
@@ -279,28 +279,28 @@ def monotonicity_lemma(fam: CF.CYFamily, N: int = 12) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 4. (T3) 区间算术证书 —— 上界的严格区间包络
+# 4. (T3) Interval-arithmetic certificate -- strict interval enclosure of the upper bound
 # ---------------------------------------------------------------------------
 
 def interval_upper_bound(fam: CF.CYFamily, j: int, N: int) -> dict:
-    """(T3) 用区间算术给出瞬子数 n_j 的严格有理上界证书。
+    """(T3) Give a strict rational upper-bound certificate for the instanton number n_j using interval arithmetic.
 
-    方法：
-      1. 真值 n_j 来自 cy_families 的精确 Fraction 求解（构造性整数）。
-      2. 上界 B_j 来自 MajorRing 非负整数 majorant（parametric_bounds 同源）。
-      3. 把 B_j 与 |n_j| 放进 Fraction 端点区间，证书 = IV(B_j - |n_j|)，
-         若其下端 >=0 则不等式严格成立（零浮点）。
+    Method:
+      1. The true value n_j comes from the exact Fraction solution in cy_families (constructive integrality).
+      2. The upper bound B_j comes from the MajorRing nonnegative-integer majorant (homologous to parametric_bounds).
+      3. Put B_j and |n_j| into intervals with Fraction endpoints; the certificate = IV(B_j - |n_j|),
+         and if its lower end >=0 the inequality holds strictly (zero floating point).
     """
-    # 精确真值
+    # Exact true value
     n_exact = CF.instantons_from_family(fam, j)
     true_val = n_exact.get(j, F(0))
-    # majorant 上界（用 x18_fast 风格：对 K(q) 系数做 ceil|·| 求和）
+    # majorant upper bound (x18_fast style: sum ceil|.| over the coefficients of K(q))
     Kq = CF.yukawa_q_series(fam, j + 3)
     coeff = F(0)
     for m in range(1, j + 1):
         if j % m == 0:
             coeff += majorize_coeff(Kq.get(j // m, F(0)))
-    B_j = F(coeff, j ** 3)  # 与 Möbius 反演同构的 majorant 上界
+    B_j = F(coeff, j ** 3)  # majorant upper bound isomorphic to Möbius inversion
 
     iv_true = Interval.point(abs(true_val))
     iv_bound = Interval.point(B_j)
@@ -323,7 +323,7 @@ def interval_upper_bound(fam: CF.CYFamily, j: int, N: int) -> dict:
 
 
 def interval_pipeline_certificate(fam: CF.CYFamily, dmax: int) -> dict:
-    """对族的前 dmax 个瞬子数逐个生成区间上界证书。"""
+    """Generate an interval upper-bound certificate for each of the first dmax instanton numbers of a family."""
     certs = [interval_upper_bound(fam, j, j + 3) for j in range(1, dmax + 1)]
     return {
         "family": fam.key,
@@ -336,11 +336,11 @@ def interval_pipeline_certificate(fam: CF.CYFamily, dmax: int) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 5. 汇总证书 + CLI
+# 5. Aggregated certificate + CLI
 # ---------------------------------------------------------------------------
 
 def full_certificate(key: str = "quintic", dmax: int = 8, nmax: int = 40) -> dict:
-    """生成一个族的完整三层证书（T1 收敛 + T2 单调 + T3 区间包络）。"""
+    """Generate the complete three-layer certificate for a family (T1 convergence + T2 monotonicity + T3 interval enclosure)."""
     fam = CF.get_family(key)
     return {
         "family": key,

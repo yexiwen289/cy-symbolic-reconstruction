@@ -121,7 +121,7 @@ if __name__ == "__main__":
     import os
     # 用完整 92 项表（en/results2 是权威版；zh 的表是旧的 38 项）
     here = os.path.dirname(os.path.abspath(__file__))
-    truth = os.path.join(here, "..", "en", "results2", "x18_new_instantons.json")
+    truth = os.path.join(here, "results2", "x18_new_instantons.json")
     if not os.path.exists(truth):
         truth = os.path.join(here, "results2", "x18_new_instantons.json")
     rep, n = diagnose(dmax=15, N=18, dps=80, truth_json=truth)

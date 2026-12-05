@@ -178,7 +178,10 @@ STAGES = OrderedDict([
     ("S7_morphology", {
         "label": "缠绕形态解码（每个 n 的几何内容）",
         "modules": ["wrapping_morphology.py", "export_morphology_data.py",
-                    "build_morphology_html.py", "bounded_sr.py"],
+                    "build_morphology_html.py", "bounded_sr.py",
+                    "build_wrapping_visual.py", "build_bps_curves.py",
+                    "build_highest_order.py", "build_moduli_geometry.py",
+                    "build_precision_wall.py"],
         "consumes": ["instantons.json", "bounds.json"],
         "produces": ["morphology.json"],
         "runner": "stage_morphology",

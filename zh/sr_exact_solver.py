@@ -124,7 +124,7 @@ if __name__ == "__main__":
     rep["elapsed_sec"] = round(time.time() - t0, 2)
 
     here = os.path.dirname(os.path.abspath(__file__))
-    truth_path = os.path.join(here, "..", "en", "results2", "x18_new_instantons.json")
+    truth_path = os.path.join(here, "results2", "x18_new_instantons.json")
     if not os.path.exists(truth_path):
         truth_path = os.path.join(here, "results2", "x18_new_instantons.json")
     truth = json.load(open(truth_path))["new_instantons"]

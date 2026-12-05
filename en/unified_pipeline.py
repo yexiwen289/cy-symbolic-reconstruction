@@ -1,59 +1,60 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""统一流水线：把原本分散的 6 条路线强制耦合为一条数据依赖链。
+"""Unified pipeline: force the originally scattered 6 routes into a single data-dependency chain.
 
-问题背景
+Problem background
 --------
-仓库里 37 个模块看似分散，实则都是同一条主链的节点。分散的根源是：
-每个模块各自从 `cy_periods2.prepare_instantons()` / `x18_formal.yukawa111()`
-直接取数，没有统一入口，也没有声明"我消费谁、产出谁"。
+The repository's 37 modules look scattered but are in fact all nodes of the same main chain. The root of the scattering is:
+each module fetches data directly from `cy_periods2.prepare_instantons()` / `x18_formal.yukawa111()`
+with no unified entry point and no declaration of "who I consume and who I produce".
 
-本模块用**数据契约 + 阶段 DAG** 强制耦合：
-  - 共享产物目录 `pipeline_artifacts/`，阶段间只通过产物文件传递数据；
-  - 每个阶段声明 consumes（必须存在的上游产物）与 produces（本阶段产物）；
-  - 下游阶段若上游产物缺失 -> FAIL，耦合是可检验的，不是表面 import；
-  - validate_dag() 校验整条 DAG 无孤儿节点、无悬空依赖。
+This module enforces coupling via **data contracts + a stage DAG**:
+  - a shared artifact directory `pipeline_artifacts/`; stages pass data only through artifact files;
+  - each stage declares consumes (upstream artifacts that must exist) and produces (artifacts of this stage);
+  - if a downstream stage's upstream artifact is missing -> FAIL; the coupling is checkable, not a superficial import;
+  - validate_dag() checks that the whole DAG has no orphan nodes and no dangling dependencies.
 
-阶段 DAG（6 条路线 -> 6 个阶段，真实依赖）
+Stage DAG (6 routes -> 6 stages, real dependencies)
 -------------------------------------------
-  S0 premises   语义层前提溯源（semantic_l1_l2 / semantic_l3）
+  S0 premises   semantic-layer premise tracing (semantic_l1_l2 / semantic_l3)
                 consumes: []                        produces: premises.json
-  S1 periods    周期与 Yukawa（x18_formal / x18_exact）
+  S1 periods    periods and Yukawa (x18_formal / x18_exact)
                 consumes: [premises.json]           produces: yukawa.json
-  S2 solve      系数域求解（sr_exact / sr_coefficient / x18_discover）
+  S2 solve      coefficient-domain solving (sr_exact / sr_coefficient / x18_discover)
                 consumes: [yukawa.json]             produces: instantons.json
-  S3 verify     形式化验证（sr_formal_verification / verify_levels /
-                portability_check / independence_audit / x18_symbolic_proof）
+  S3 verify     formal verification (sr_formal_verification / verify_levels /
+                portability_check / independence_audit / x18_symbolic_proof)
                 consumes: [yukawa.json, instantons.json]  produces: verification.json
-  S4 apply      KKLT flux 应用（flux_vacua2 / flux_light / flux_scan3）
+  S4 apply      KKLT flux application (flux_vacua2 / flux_light / flux_scan3)
                 consumes: [instantons.json]         produces: application.json
-                关键耦合点：Vfun(t1,t2, nd) 的 nd **来自 S2 产物**，
-                而不再各自调用 prepare_instantons()。
-  S5 present    成果呈现（relation_search / render_magnitude_field / build_pdf）
+                Key coupling point: the nd of Vfun(t1,t2, nd) **comes from the S2 artifact**,
+                instead of each calling prepare_instantons() independently.
+  S5 present    presentation of results (relation_search / render_magnitude_field / build_pdf)
                 consumes: [instantons.json, verification.json]  produces: presentation.json
-  S6 bounds     参数化严格上界（parametric_bounds / x18_fast / x18_parallel / x18_pade）
+  S6 bounds     parametric rigorous upper bounds (parametric_bounds / x18_fast / x18_parallel / x18_pade)
                 consumes: [instantons.json]              produces: bounds.json
-                关键耦合点：验证 |n_{j,k}| <= bound_{j,k}，上界是对主链产物的
-                严格数学约束；上界 N 完全参数化，能算新配置而非快照回放。
+                Key coupling point: verifies |n_{j,k}| <= bound_{j,k}; the upper bound is a
+                rigorous mathematical constraint on the main-chain products; the upper-bound N is fully parametric,
+                so new configurations can be computed rather than replaying a snapshot.
 
-参数化控制（不止于复现）
+Parametric control (more than reproduction)
 ------------------------
-  所有阶段的关键参数由 PipelineConfig 统一控制，CLI/函数均可传入：
-    --N 18           Yukawa/周期截断阶（S1）
-    --dmax 15        系数域求解阶（S2）
-    --bounds-N 18    严格上界截断阶（S6）
-    --bounds-start 8 上界起始度
-  换一组参数即产出一组**新结果**，流水线不再是固定快照回放。
+  All stages' key parameters are controlled uniformly by PipelineConfig and can be passed via CLI/functions:
+    --N 18           Yukawa/period truncation order (S1)
+    --dmax 15        coefficient-domain solving order (S2)
+    --bounds-N 18    rigorous upper-bound truncation order (S6)
+    --bounds-start 8 upper-bound starting degree
+  A different parameter set yields a new set of **results**; the pipeline is no longer a fixed snapshot replay.
 
-诚实边界
+Honest boundary
 --------
-  1. 这是**工作流耦合**：统一入口 + 数据契约 + DAG 校验，把分散脚本串成
-     一条可复现流水线；不是把物理上无关的东西硬拼成 import。
-  2. flux 消费瞬子数有真实物理依据（KKLT 超势非微扰修正 = 瞬子项），
-     semantic 溯源是主链前提的形式化，二者本就是主链节点。
-  3. S6 上界用严格非负整数 majorant，上界包络 |n|<=bound 是可检验约束；
-     但上界本身松约 50 个数量级，不是紧界。
-  4. S5 的 build_pdf 仅登记（本交付不含 PDF 构建），保留为 DAG 末端可选节点。
+  1. This is **workflow coupling**: a unified entry point + data contracts + DAG validation, chaining scattered scripts into
+     a reproducible pipeline; it is not forcing physically unrelated things together as imports.
+  2. Flux consuming instanton numbers has a real physical basis (KKLT superpotential nonperturbative corrections = instanton terms),
+     and semantic tracing is the formalization of the main chain's premises; both are already main-chain nodes.
+  3. S6 bounds use a rigorous nonnegative-integer majorant; the upper-bound envelope |n|<=bound is a checkable constraint;
+     but the upper bound itself is loose by about 50 orders of magnitude, not a tight bound.
+  4. S5's build_pdf is only registered (this delivery does not include PDF building), kept as an optional terminal node of the DAG.
 """
 import json
 import os
@@ -68,25 +69,25 @@ os.makedirs(ART, exist_ok=True)
 
 
 def _frac_to_int(v):
-    """Fraction/int -> int（仅用于产物序列化）。"""
+    """Fraction/int -> int (only used for artifact serialization)."""
     return int(v)
 
 
 # ---------------------------------------------------------------------------
-# 参数化控制：所有阶段的关键参数集中管理，CLI / 函数调用均可覆盖
+# Parametric control: all stages' key parameters are managed centrally and can be overridden via CLI / function calls
 # ---------------------------------------------------------------------------
 class PipelineConfig:
-    """流水线参数配置。默认值=已验证基线；换参数即算新配置，而非快照回放。"""
+    """Pipeline parameter configuration. Defaults = verified baseline; changing parameters computes a new configuration, not a snapshot replay."""
 
     def __init__(self, N=18, dmax=15, bounds_N=None, bounds_start=8,
                  verify=True, fast=False, artifacts_dir=None):
-        self.N = N                                  # S1 Yukawa/周期截断阶
-        self.dmax = dmax                            # S2 系数域求解阶
-        self.bounds_N = bounds_N if bounds_N is not None else N  # S6 上界阶
-        self.bounds_start = bounds_start            # S6 上界起始度
-        self.verify = verify                        # 是否跑 S3 形式化验证
-        self.fast = fast                            # 快速模式（--no-verify 别名）
-        self.artifacts_dir = artifacts_dir          # 产物目录（None=默认 pipeline_artifacts）
+        self.N = N                                  # S1 Yukawa/period truncation order
+        self.dmax = dmax                            # S2 coefficient-domain solving order
+        self.bounds_N = bounds_N if bounds_N is not None else N  # S6 upper-bound order
+        self.bounds_start = bounds_start            # S6 upper-bound starting degree
+        self.verify = verify                        # whether to run S3 formal verification
+        self.fast = fast                            # fast mode (alias of --no-verify)
+        self.artifacts_dir = artifacts_dir          # artifact directory (None = default pipeline_artifacts)
 
     @classmethod
     def from_args(cls, argv=None):
@@ -114,7 +115,7 @@ class PipelineConfig:
 
 
 # ---------------------------------------------------------------------------
-# 数据契约：阶段 -> (consumes, produces, 说明)
+# Data contracts: stage -> (consumes, produces, description)
 # ---------------------------------------------------------------------------
 STAGES = OrderedDict([
     ("S0_premises", {
@@ -178,7 +179,10 @@ STAGES = OrderedDict([
     ("S7_morphology", {
         "label": "缠绕形态解码（每个 n 的几何内容）",
         "modules": ["wrapping_morphology.py", "export_morphology_data.py",
-                    "build_morphology_html.py", "bounded_sr.py"],
+                    "build_morphology_html.py", "bounded_sr.py",
+                    "build_wrapping_visual.py", "build_bps_curves.py",
+                    "build_highest_order.py", "build_moduli_geometry.py",
+                    "build_precision_wall.py"],
         "consumes": ["instantons.json", "bounds.json"],
         "produces": ["morphology.json"],
         "runner": "stage_morphology",
@@ -204,7 +208,7 @@ def write_artifact(name, data):
 
 
 def validate_dag():
-    """校验 DAG：每个 consumes 都由某上游 produces 满足；无重复产物。"""
+    """Validate the DAG: every consumes is satisfied by some upstream produces; no duplicate artifacts."""
     produced = set()
     problems = []
     for stage, spec in STAGES.items():
@@ -215,7 +219,7 @@ def validate_dag():
             if p in produced:
                 problems.append("%s 重复产出 %s" % (stage, p))
             produced.add(p)
-    # 覆盖率：仓库所有 .py 必须归入恰好一个阶段
+    # Coverage: every .py in the repository must belong to exactly one stage
     covered = set()
     for spec in STAGES.values():
         for m in spec["modules"]:
@@ -225,7 +229,7 @@ def validate_dag():
     all_py = {f for f in os.listdir(HERE) if f.endswith(".py")
               and f not in ("unified_pipeline.py",)}
     missing = all_py - covered - {"x18_formal.py", "x18_exact.py"}
-    # x18_formal/exact 已在 S1，上面重复声明只为保险
+    # x18_formal/exact are already in S1; the duplicate declaration above is only a safeguard
     return {
         "stages": len(STAGES),
         "produced_artifacts": sorted(produced),
@@ -237,10 +241,10 @@ def validate_dag():
 
 
 # ---------------------------------------------------------------------------
-# 阶段实现：只通过 artifacts 传递数据（强制耦合）
+# Stage implementations: pass data only through artifacts (enforced coupling)
 # ---------------------------------------------------------------------------
 def stage_premises(cfg):
-    """S0：前提溯源。检查 semantic 阶段产物存在，登记前提来源。"""
+    """S0: premise tracing. Check that semantic-stage artifacts exist and register the premise sources."""
     sem_md = os.path.join(HERE, "results2", "X18_RIGOR.md")
     data = {
         "stage": "S0_premises",
@@ -254,7 +258,7 @@ def stage_premises(cfg):
 
 
 def stage_periods(cfg):
-    """S1：消费 premises，生成 y111 系数（精确 Fraction -> 整数）。N 由配置控制。"""
+    """S1: consume premises, generate y111 coefficients (exact Fraction -> integers). N is controlled by the config."""
     pre = read_artifact("premises.json")
     sys.path.insert(0, HERE)
     import x18_exact as E
@@ -274,7 +278,7 @@ def stage_periods(cfg):
 
 
 def stage_solve(cfg):
-    """S2：消费 yukawa，从纯 GKZ 系数精确求解瞬子数。dmax 由配置控制。"""
+    """S2: consume yukawa, solve exactly for instanton numbers from pure GKZ coefficients. dmax is controlled by the config."""
     yart = read_artifact("yukawa.json")
     sys.path.insert(0, HERE)
     import x18_exact as E
@@ -295,13 +299,13 @@ def stage_solve(cfg):
 
 
 def stage_verify(cfg):
-    """S3：消费 yukawa + instantons，运行形式化验证套件。"""
+    """S3: consume yukawa + instantons, run the formal verification suite."""
     read_artifact("yukawa.json")
     inst = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
     import sr_formal_verification as V
     rep_path = artifact_path("verification.json")
-    # 直接调用套件（它自己写 results2/SR_FORMAL_VERIFICATION.json）
+    # Call the suite directly (it writes results2/SR_FORMAL_VERIFICATION.json itself)
     ok = V.main()
     data = {
         "stage": "S3_verify",
@@ -315,25 +319,25 @@ def stage_verify(cfg):
 
 
 def stage_apply(cfg):
-    """S4：消费 instantons，把主链瞬子数喂给 KKLT flux 势能（真实耦合点）。"""
+    """S4: consume instantons, feed the main-chain instanton numbers into the KKLT flux potential (the real coupling point)."""
     inst_art = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
     import numpy as np
     from cy_periods2 import eK_inv
 
-    # 低阶瞬子数直接从主链产物取（dmax=3 子集），不再各自 prepare_instantons()
+    # Low-order instanton numbers are taken directly from the main-chain artifact (dmax=3 subset), no longer via individual prepare_instantons() calls
     nd = {}
     for kk, vv in inst_art["instantons"].items():
         j, k = map(int, kk.split(","))
         if 1 <= j <= 3 and 0 <= k <= 3 and j + k <= 3 and k >= 0:
             nd[(j, k)] = float(vv)
-    # X8 交叉瞬子的文献低阶值（dmax<=3 且 j+k<=3 的已知锚点）
+    # Literature low-order values of X8 cross instantons (known anchors with dmax<=3 and j+k<=3)
     nd_cfmp = {(1, 1): -1080.0, (2, 1): 143370.0, (2, 2): -574560.0,
                (3, 1): 204071184.0}
     for key, val in nd_cfmp.items():
         nd.setdefault(key, val)
 
-    # 用主链瞬子数算 KKLT 势能的一个采样点，证明数据真的流到了应用阶段
+    # Compute one sampling point of the KKLT potential from the main-chain instanton numbers, proving that data really flows to the application stage
     t1, t2 = 1j * 1.2, 1j * 1.3
     E = eK_inv(t1, t2, nd, dmax=3)
     W0, A1, A2, a1, a2, xi = 0.1, 1.0, 1.0, 1.0, 1.0, 0.0
@@ -361,7 +365,7 @@ def stage_apply(cfg):
 
 
 def stage_present(cfg):
-    """S5：消费 instantons + verification，登记呈现层。"""
+    """S5: consume instantons + verification, register the presentation layer."""
     inst = read_artifact("instantons.json")
     ver = read_artifact("verification.json")
     data = {
@@ -377,10 +381,10 @@ def stage_present(cfg):
 
 
 def stage_bounds(cfg):
-    """S6：消费 instantons，参数化算严格上界并验证包络契约 |n|<=bound。
+    """S6: consume instantons, compute parametric rigorous upper bounds and verify the envelope contract |n|<=bound.
 
-    上界 N 由配置控制（--bounds-N），能算新配置；包络检验把上界与实际
-    瞬子数真实缝合——上界是对主链产物的严格数学约束，而非旁挂快照。
+    The upper-bound N is controlled by the config (--bounds-N), so new configurations can be computed; the envelope check genuinely stitches the upper bounds to the real
+    instanton numbers — the upper bound is a rigorous mathematical constraint on the main-chain products, not a side-attached snapshot.
     """
     inst_art = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
@@ -394,7 +398,7 @@ def stage_bounds(cfg):
         "parameterized": True,
         "input_params": {"bounds_N": cfg.bounds_N, "bounds_start": cfg.bounds_start},
     })
-    # 包络契约违反 -> 阶段 FAIL（真实耦合约束）
+    # Envelope contract violation -> stage FAIL (real coupling constraint)
     if not env["all_satisfied"]:
         raise RuntimeError("上界包络契约违反 %d 项: %s" %
                            (env["violations"], env["violation_detail"][:3]))
@@ -403,13 +407,13 @@ def stage_bounds(cfg):
 
 
 def stage_morphology(cfg):
-    """S7：消费 instantons + bounds，把每个瞬子数解码为缠绕形态，
-    并做形态重建的交叉验证（n -> y111 逐项 Fraction 相等）+ 负控制。
+    """S7: consume instantons + bounds, decode each instanton number into a wrapping morphology,
+    and cross-check the morphology reconstruction (n -> y111 term-by-term Fraction equality) + negative control.
 
-    这是"上界融入验解端"与"每个数字代表什么形态"的汇合点：
-      - 缠绕形态来自 S2 的瞬子数（真实数据依赖）；
-      - 上界包络来自 S6（bounds.json），作为每个形态的可证区间上界；
-      - 形态重建必须逐项回到 S1 的 y111，否则 FAIL。
+    This is the confluence of "upper bounds integrated into the verification end" and "what morphology each number represents":
+      - wrapping morphologies come from the S2 instanton numbers (real data dependency);
+      - the upper-bound envelope comes from S6 (bounds.json) as a provable interval upper bound for each morphology;
+      - morphology reconstruction must return term-by-term to S1's y111, otherwise FAIL.
     """
     inst_art = read_artifact("instantons.json")
     bounds_art = read_artifact("bounds.json")
@@ -419,11 +423,11 @@ def stage_morphology(cfg):
 
     n = {tuple(map(int, k.split(","))): Fr(int(v))
          for k, v in inst_art["instantons"].items()}
-    # 用 dmax 内口径做形态重建交叉验证
+    # Use the within-dmax scope for the morphology-reconstruction cross-check
     xcheck = W.crosscheck_reconstruction(n, cfg.N, cfg.dmax)
     formal = W.formal_covering_identity()
     neg = W.negative_control(n, cfg.N, cfg.dmax)
-    # 上界包络：每个形态 n 必须落在 [-bound, bound]（消费 S6 数据）
+    # Upper-bound envelope: each morphology n must lie in [-bound, bound] (consuming S6 data)
     env_ok = bounds_art.get("envelope_check", {}).get("all_satisfied", False)
     all_pass = xcheck["all_match"] and formal["all_hold"] and neg["detected"] and env_ok
     data = {
@@ -459,7 +463,7 @@ RUNNERS = {
 
 
 def run_all(cfg=None, bounds_only=False):
-    """端到端执行整条流水线。cfg=None 用默认配置；bounds_only 只跑 S6。"""
+    """Execute the whole pipeline end-to-end. cfg=None uses the default config; bounds_only runs only S6."""
     global ART
     cfg = cfg or PipelineConfig()
     if cfg.artifacts_dir:
@@ -484,7 +488,7 @@ def run_all(cfg=None, bounds_only=False):
         stages = [(k, v) for k, v in stages if k == "S6_bounds"]
     for stage, spec in stages:
         if stage == "S3_verify" and not cfg.verify:
-            # 仍写出占位产物，保证下游依赖满足；按 PASS 计入（显式标记 skipped）
+            # Still write a placeholder artifact so downstream dependencies are satisfied; counted as PASS (explicitly marked skipped)
             write_artifact("verification.json", {"stage": "S3_verify", "skipped": True})
             print("  [SKIP] %-16s %s (占位产物已写)" % (stage, spec["label"]))
             results[stage] = "skipped"

@@ -53,12 +53,12 @@ PAPER_16 = {(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6),
 
 
 def _lambert_closure(a, b):
-    """c_{a,b} = sum_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m} 所需的全部 n 下标."""
+    """All n indices required by c_{a,b} = sum_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}."""
     return {(a // m, b // m) for m in range(1, a + 1) if a % m == 0 and b % m == 0}
 
 
 def audit_a():
-    """A1/A2/A3: 正向构造的输入来源、比对两边、覆盖范围."""
+    """A1/A2/A3: input provenance of the forward construction, the two sides compared, and coverage."""
     y = EX.yukawa111(14)
     n_exact = EX.instantons_from_y111(y, DMAX)
     n_float = XF.instantons_from_y111(XF.yukawa111(14), DMAX)
@@ -178,7 +178,7 @@ def audit_a():
 
 
 def audit_b():
-    """B1/B2/B3: 三通道数据管道、1.444e-9 的算法、条件数的可比性."""
+    """B1/B2/B3: the three-channel data pipeline, the 1.444e-9 derivation, and comparability of condition numbers."""
     res, nd = EB.diagnose()
     t1, t2, q1, q2 = EB.shared_sampling()
     shapes = {
@@ -240,7 +240,7 @@ def audit_b():
 
 
 def audit_c():
-    """C1/C2/C3: 精确性覆盖、外部锚点、单值/内部约束."""
+    """C1/C2/C3: exactness coverage, external anchors, and monodromy/internal constraints."""
     ver = json.load(open(os.path.join(OUT, "x18_exact_verification.json"), encoding="utf-8"))
     disc = json.load(open(os.path.join(OUT, "x18_new_instantons.json"), encoding="utf-8"))
     y = EX.yukawa111(14)
@@ -288,7 +288,7 @@ def audit_c():
 
 
 def audit_d():
-    """D1/D2: 通用反演引理的抽样方式、A4 是否逐项验证."""
+    """D1/D2: sampling method of the generic inversion lemma, and whether A4 is verified term by term."""
     # D1/D2: read the ACTUAL machine evidence produced by portability_check.py
     port = json.load(open(os.path.join(OUT, "PORTABILITY_CHECK.json"), encoding="utf-8"))
     inv = port["checks"]["generic_formal_inverse"]
@@ -328,7 +328,7 @@ def audit_d():
 
 
 def audit_e():
-    """E1/E2: KKLT 首次对照的文献依据、W0 扫描."""
+    """E1/E2: literature basis of the first KKLT comparison, and the W0 scan."""
     flux = json.load(open(os.path.join(OUT, "flux_vacua.json"), encoding="utf-8"))
     scanned = sorted(flux.keys(), key=lambda s: float(s))
     valid = [k for k in flux if flux[k].get("valid")]
@@ -355,7 +355,7 @@ def audit_e():
 
 
 def audit_f():
-    """F1/F2/F3: 期望值来源、L2 九锚点、NOT_IMPLEMENTED 的权重."""
+    """F1/F2/F3: sources of expected values, the nine L2 anchors, and the weight of NOT_IMPLEMENTED items."""
     import verify_paper_claims as VPC
     rep = json.load(open(os.path.join(OUT, "verification", "verification_report.json"), encoding="utf-8"))
     by_name = {c["name"]: c for v in rep["levels"].values() for c in v["checks"]}
@@ -418,7 +418,7 @@ def audit_f():
 
 
 def audit_g():
-    """G1: 10^6-10^8 条件数的来源与稳健性."""
+    """G1: provenance and robustness of the 10^6-10^8 condition numbers."""
     rng = np.random.default_rng(11)
     n = 600
     rows = []

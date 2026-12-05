@@ -7,7 +7,7 @@
   "claims": [
     {
       "id": "C1",
-      "title": "X18 new instantons (recomputed 38 terms subset of 92-term authority, exact match)",
+      "title": "X18 新瞬子数（重算 38 项 ⊂ 权威 92 项表，逐项精确相等）",
       "status": "PASS",
       "evidence": {
         "recomputed": 38,
@@ -229,7 +229,7 @@
       "title": "本地路径可复现：无硬编码 /workspace",
       "status": "PASS",
       "evidence": {
-        "python_files": 38,
+        "python_files": 54,
         "hardcoded_workspace_files": []
       },
       "note": ""

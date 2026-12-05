@@ -1,25 +1,36 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""新路线（系数域锚定求解）的形式化验证套件 —— 机器可检验的证明。
+"""Formal verification suite for the new route (coefficient-domain anchored solve) —
+machine-checkable proofs.
 
-对齐旧路线 x18_symbolic_proof.py 的学术佐证规格，针对系数域求解给出七层验证：
+Aligned with the corroboration specification of the old route x18_symbolic_proof.py,
+this gives seven levels of verification for the coefficient-domain solve:
 
-  L1  sympy 符号证明：锚定矩阵 A 的逆 = Möbius 反演矩阵 M（A·M = M·A = I）。
-      这是"解锚定线性系统 ≡ Möbius 反演"的严格代数证明，非数值巧合。
-  L2  sympy 符号证明：Lambert 等比结构恒等式
+  L1  sympy symbolic proof: the inverse of the anchoring matrix A = the Möbius
+      inversion matrix M (A·M = M·A = I). This is a rigorous algebraic proof that
+      "solving the anchored linear system ≡ Möbius inversion", not a numerical coincidence.
+  L2  sympy symbolic proof: the Lambert geometric-structure identity
       y-9 = Σ_{a,b} a³ n_{a,b} Σ_{m>=1}(q1^a q2^b)^m
-      提取 [q1^j q2^k] 系数恰为 Σ_{d|gcd(j,k)} (j/d)³ n_{j/d,k/d}（= A 的行）。
-  L3  锚定矩阵可逆性：下三角、对角元 j³ ≠ 0（Fraction 精确判定）。
-  L4  构造性整数证明：Fraction 求解 120 个未知量，分母全为 1（零浮点）。
-  L5  三路交叉精确相等：Fraction 线性解 = x18_exact Möbius 反演 = 权威 92 数表。
-  L6  有限域 CRT 核验：7 个素数下独立解 A n ≡ c (mod p)，与精确 n mod p 逐项一致。
-  L7  target 独立性审计：运行时 monkeypatch 证明 y111 生成链不调用瞬子数反演函数，
-      且源码不含 instanton/mobius 依赖 —— target 确为纯 GKZ 数据。
+      The extracted [q1^j q2^k] coefficient is exactly Σ_{d|gcd(j,k)} (j/d)³ n_{j/d,k/d}
+      (= a row of A).
+  L3  Invertibility of the anchoring matrix: lower triangular, diagonal j³ ≠ 0
+      (determined exactly with Fraction).
+  L4  Constructive integrality proof: the Fraction solve handles 120 unknowns, all
+      with denominator 1 (zero float).
+  L5  Exact three-way equality: Fraction linear solve = x18_exact Möbius inversion =
+      the authoritative 92-number table.
+  L6  Finite-field CRT check: independently solving A n ≡ c (mod p) for 7 primes
+      agrees term-by-term with the exact n mod p.
+  L7  target independence audit: a runtime monkeypatch proves that the y111
+      generation chain does not call the instanton inversion function, and the source
+      contains no instanton/mobius dependency — target is indeed purely GKZ data.
 
-诚实边界：
-  - L1/L2 是符号恒等式证明（sympy Rational 精确）；L4/L5 是 Fraction 构造性证明；
-    L6 是有限域一致性核验；L7 是源码/运行时依赖审计。均非"发现新物理"的证据。
-  - CRT 核验与 Möbius 等价性证明只说明求解机制正确，不说明 GKZ 转写无误。
+Honest boundaries:
+  - L1/L2 are symbolic identity proofs (exact sympy Rational); L4/L5 are Fraction
+    constructive proofs; L6 is a finite-field consistency check; L7 is a source/runtime
+    dependency audit. None is evidence of "discovering new physics".
+  - The CRT check and the Möbius equivalence proof only show that the solving mechanism
+    is correct, not that the GKZ transcription is error-free.
 """
 import json
 import os
@@ -34,13 +45,13 @@ import x18_exact as E
 import sr_exact_solver as S
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# 7 个互异真素数（必须确认为素数，否则费马小定理逆元 pow(a,p-2,p) 失效）。
+# 7 distinct genuine primes (must be confirmed prime, otherwise the Fermat's little theorem inverse pow(a,p-2,p) fails).
 PRIMES = list(sp.primerange(1000003, 1000200))[:7]
 assert len(PRIMES) == 7 and all(sp.isprime(p) for p in PRIMES)
 
 
 def check(name, fn):
-    """运行一项验证，捕获异常，返回 (name, passed, detail)。"""
+    """Run one verification, catch exceptions, and return (name, passed, detail)."""
     try:
         passed, detail = fn()
         return name, bool(passed), detail
@@ -49,7 +60,7 @@ def check(name, fn):
 
 
 def L1_symbolic_inverse():
-    """锚定矩阵 A 的逆 = Möbius 反演矩阵 M。"""
+    """The inverse of the anchoring matrix A = the Möbius inversion matrix M."""
     dmax = 6
     keys = S.keys_for(dmax)
     idx = {k: i for i, k in enumerate(keys)}
@@ -72,12 +83,12 @@ def L1_symbolic_inverse():
 
 
 def L2_lambert_identity():
-    """Lambert 等比结构：提取 q1^j q2^k 系数 = A 的行。"""
+    """Lambert geometric structure: extracting the q1^j q2^k coefficient = a row of A."""
     dmax = 6
     symbols = {(j, k): sp.Symbol("n_%d_%d" % (j, k))
                for j in range(1, dmax + 1)
                for k in range(0, dmax + 1) if j + k <= dmax}
-    # 构造 y-9 的符号截断级数：Σ_{a,b} a³ n_{a,b} Σ_{m>=1} (q1^a q2^b)^m
+    # Construct the symbolic truncated series of y-9: Σ_{a,b} a³ n_{a,b} Σ_{m>=1} (q1^a q2^b)^m
     y = {}
     for (a, b), sym in symbols.items():
         mm = 1
@@ -85,7 +96,7 @@ def L2_lambert_identity():
             key = (a * mm, b * mm)
             y[key] = y.get(key, 0) + a ** 3 * sym
             mm += 1
-    # 对每行 (j,k)：符号提取的系数应等于 Σ_{d|gcd(j,k)} (j/d)³ n_{j/d,k/d}
+    # For each row (j,k): the symbolically extracted coefficient should equal Σ_{d|gcd(j,k)} (j/d)³ n_{j/d,k/d}
     bad = []
     for (j, k), sym in symbols.items():
         lhs = sp.expand(y.get((j, k), 0))
@@ -101,7 +112,7 @@ def L2_lambert_identity():
 
 
 def L3_invertibility():
-    """锚定矩阵下三角、对角元 j³、无奇异。"""
+    """The anchoring matrix is lower triangular, with diagonal j³ and no singularity."""
     dmax = 15
     y = E.yukawa111(dmax + 3)
     keys, A, c = S.build_exact_system(y, dmax)
@@ -110,13 +121,13 @@ def L3_invertibility():
     lower_ok = all(A[idx[(j, k)]][idx[(p, q)]] == 0
                    for a, (j, k) in enumerate(keys)
                    for (p, q) in keys if (p, q) != (j, k) and p > j)
-    nvec = S.solve_exact(A, c)  # 无异常即为非奇异
+    nvec = S.solve_exact(A, c)  # no exception means non-singular
     return diag_ok and lower_ok and len(nvec) == len(keys), (
         "下三角=%s, 对角元 j³=%s, 未知量=%d, 非奇异=True" % (lower_ok, diag_ok, len(keys)))
 
 
 def L4_constructive_integrality():
-    """构造性整数：Fraction 求解分母全为 1。"""
+    """Constructive integrality: the Fraction solve has all denominators equal to 1."""
     n, rep = S.solve_and_certify(N=18, dmax=15)
     ok = (rep["constructive_integrality"] and rep["y111_noninteger_coeffs"] == 0
           and rep["float_parameters"] == 0)
@@ -126,10 +137,10 @@ def L4_constructive_integrality():
 
 
 def L5_three_way_equality():
-    """三路交叉：Fraction 线性解 = Möbius = 权威表。"""
+    """Three-way cross-check: Fraction linear solve = Möbius = authoritative table."""
     n, _ = S.solve_and_certify(N=18, dmax=15)
     ok_mob, bad = S.mobius_matches(n, 15)
-    truth_path = os.path.join(HERE, "..", "en", "results2", x18_new_instantons())
+    truth_path = os.path.join(HERE, "results2", x18_new_instantons())
     if not os.path.exists(truth_path):
         truth_path = os.path.join(HERE, "results2", "x18_new_instantons.json")
     truth = json.load(open(truth_path))["new_instantons"]
@@ -145,7 +156,7 @@ def x18_new_instantons():
 
 
 def L6_finite_field_crt():
-    """有限域 CRT：7 素数下独立解 A n ≡ c (mod p) = 精确 n mod p。"""
+    """Finite-field CRT: independently solving A n ≡ c (mod p) for 7 primes equals the exact n mod p."""
     dmax = 6
     y = E.yukawa111(dmax + 3)
     keys, A, c = S.build_exact_system(y, dmax)
@@ -154,7 +165,7 @@ def L6_finite_field_crt():
     mismatches = 0
     checked = 0
     for p in PRIMES:
-        # 有限域高斯消元（模 p）
+        # Gaussian elimination over the finite field (mod p)
         aug = [[int(A[i][j]) % p for j in range(m)] + [int(c[i]) % p] for i in range(m)]
         col = 0
         for row in range(m):
@@ -179,12 +190,12 @@ def L6_finite_field_crt():
 
 
 def L7_target_independence():
-    """target 独立性：y111 生成链不调用瞬子数反演。"""
+    """target independence: the y111 generation chain does not call instanton inversion."""
     src = inspect.getsource(E.yukawa111)
     forbidden = ["instantons_from_y111", "mobius("]
     static_clean = all(tok not in src for tok in forbidden)
 
-    # 运行时证明：把反演函数换成炸弹，y111 仍应正常生成
+    # Runtime proof: replace the inversion function with a bomb; y111 should still generate correctly
     original = E.instantons_from_y111
     def bomb(*args, **kwargs):
         raise RuntimeError("instanton inversion was called during y111 generation")

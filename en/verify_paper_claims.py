@@ -62,7 +62,7 @@ def verify_x18():
     exact_subset_ok = all(int(exact["new_numbers"].get(k, v)) == v for k, v in recomputed.items())
     ok_count = (len(exact_keys) == 38 and len(disc_new) >= 38)
     ok_numbers = subset_ok and exact_subset_ok
-    add("C1", "X18 new instantons (recomputed 38 terms subset of 92-term authority, exact match)",
+    add("C1", "X18 新瞬子数（重算 38 项 ⊂ 权威 92 项表，逐项精确相等）",
         "PASS" if ok_count and ok_numbers else "FAIL",
         dict(recomputed=len(recomputed), exact_json=len(exact["new_numbers"]),
              discover_json=len(disc_new), low_order_38_subset_ok=ok_numbers))

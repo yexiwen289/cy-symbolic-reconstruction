@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 92 个缠绕形态数据生成交互式 HTML（数据内嵌，file:// 可直接打开）。"""
+"""Generate interactive HTML from the 92 wrapping-morphology records (data embedded; opens directly via file://)."""
 import json
 import os
 

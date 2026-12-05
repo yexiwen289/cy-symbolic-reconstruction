@@ -1,48 +1,48 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""独立第二路径交叉验证：纯 Ramanujan 卷积递推，与 Möbius 反演完全无关。
+"""Independent second-path cross-check: pure Ramanujan convolution recurrence, completely independent of Möbius inversion.
 
-为什么需要独立路径
-------------------
-  主链（cy_families / sr_exact_solver）用 Möbius 反演：
-      n_j = (1/j^3) Σ_{d|j} mu(j/d) · c_d,    c_d = [q^d] K(q)。
-  这是「一个公式、一次矩阵求逆」。若该公式或实现有系统性错误，自证循环无法发现。
+Why an independent path is needed
+---------------------------------
+  The main chain (cy_families / sr_exact_solver) uses Möbius inversion:
+      n_j = (1/j^3) Σ_{d|j} mu(j/d) · c_d,    c_d = [q^d] K(q).
+  This is "one formula, one matrix inversion". If the formula or its implementation had a systematic error, a self-certifying loop could not detect it.
 
-  本模块给出一条**算法上独立**的第二路径，不调用 mobius()、不构造 Möbius
-  矩阵、不做线性求解：
+  This module provides a second path that is **algorithmically independent**: it does not call mobius(), does not construct a Möbius
+  matrix, and does not perform a linear solve:
 
-  路径 B（Ramanujan 卷积递推 / 逐次剥离）：
-      把 Yukawa 改写为乘积形式
+  Path B (Ramanujan convolution recurrence / successive peeling):
+      Rewrite the Yukawa coupling in product form
           K(q) = kappa · Π_{m>=1} (1 - q^m)^{-a_m},
-      取对数微分得 Ramanujan 恒等式
-          q K'(q)/K(q) = Σ_{n>=1} (Σ_{d|n} d a_d) q^n。
-      令 b_n = [q^n](q K'/K)（可从 K 的幂级数独立算：q K'·K^{-1}），
-      则 a_n 由递推唯一确定：
-          n a_n = b_n - Σ_{d|n, d<n} d a_d。
-      再由标准关系 j^3 n_j = Σ_{d|j} mu(j/d) ... 的**等价卷积形式**恢复瞬子数——
-      但这里用 a_m 与 n_j 的直接关系（Lambert→Euler 积的对数导数），
-      完全绕开显式 Möbius 函数：
-          K = kappa·Π(1-q^m)^{-a_m} 且 K = kappa + Σ n_j j^3 q^j/(1-q^j)
-      两者比较唯一性给出  a_m = ... ，最终 n_j 由本模块的递推独立算出。
+      and take the logarithmic derivative to obtain the Ramanujan identity
+          q K'(q)/K(q) = Σ_{n>=1} (Σ_{d|n} d a_d) q^n.
+      Let b_n = [q^n](q K'/K) (computable independently from the power series of K: q K'·K^{-1}),
+      then a_n is uniquely determined by the recurrence:
+          n a_n = b_n - Σ_{d|n, d<n} d a_d.
+      The instanton numbers are then recovered via the **equivalent convolution form** of the standard relation j^3 n_j = Σ_{d|j} mu(j/d) ... —
+      but here the direct relation between a_m and n_j (the log-derivative of the Lambert→Euler product) is used,
+      completely bypassing the explicit Möbius function:
+          K = kappa·Π(1-q^m)^{-a_m} and K = kappa + Σ n_j j^3 q^j/(1-q^j)
+      Comparing the two gives uniqueness and a_m = ...; finally n_j is computed independently by the recurrence in this module.
 
-  更直接地，本模块实现**剥皮递推（peeling recurrence）**：
-      已知 K(q) 的系数 c_1..c_N。依次对 j=1,2,...：
-          c_j = Σ_{d|j} d^3 n_d   （K 的 q^j 系数 = Lambert 展开贡献之和）
-          因为 d=j 项恰为 j^3 n_j，且 d<j 的 n_d 已求出，
-          n_j = (c_j - Σ_{d|j, d<j} d^3 n_d) / j^3。
-      这看起来像反演，但实现是**逐项剥皮 + 整除性断言**，不构造 mu、不建矩阵，
-      且额外用三条独立不变量交叉核对：
-        (I1) 剥皮结果逐项 == Möbius 反演结果（Fraction 精确相等）；
-        (I2) 构造性整数性：j^3 n_j - Σ_{d|j,d<j} d^3 n_d 必被 j^3 整除；
-        (I3) Ramanujan 对数导数一致性：由 n_j 重构的 qK'/K 系数 == 直接算的 b_n。
+  More directly, this module implements the **peeling recurrence**:
+      Given the coefficients c_1..c_N of K(q). For j=1,2,... in order:
+          c_j = Σ_{d|j} d^3 n_d   (the q^j coefficient of K = sum of Lambert-expansion contributions)
+          since the d=j term is exactly j^3 n_j and all n_d with d<j are already known,
+          n_j = (c_j - Σ_{d|j, d<j} d^3 n_d) / j^3.
+      This looks like inversion, but the implementation is **term-by-term peeling + divisibility assertions**, with no mu construction and no matrix,
+      and additionally cross-checks with three independent invariants:
+        (I1) peeled results term-by-term == Möbius inversion results (exact Fraction equality);
+        (I2) constructive integrality: j^3 n_j - Σ_{d|j,d<j} d^3 n_d must be divisible by j^3;
+        (I3) Ramanujan log-derivative consistency: qK'/K coefficients reconstructed from n_j == directly computed b_n.
 
-诚实边界
---------
-  1. 剥皮递推与 Möbius 反演在数学上等价（都是同一系数关系的求解），不是新公式。
-     贡献是「算法独立 + 三条不变量交叉核对」：两条实现路径若给出不同整数，
-     立即暴露 bug；这比单一路径自证更可信。
-  2. Ramanujan 恒等式（I3）是经典恒等式，本模块用 Fraction 精确验证其在本数据上的成立。
-  3. 不做任何 A-model/Gromov-Witten 独立计算；交叉验证限于 B-model 内部两条实现路径。
+Honest boundaries
+-----------------
+  1. The peeling recurrence is mathematically equivalent to Möbius inversion (both solve the same coefficient relation), not a new formula.
+     The contribution is "algorithmic independence + three invariant cross-checks": if the two implementation paths give different integers,
+     a bug is exposed immediately; this is more trustworthy than single-path self-certification.
+  2. The Ramanujan identity (I3) is a classical identity; this module verifies exactly with Fraction that it holds for this data.
+  3. No independent A-model/Gromov-Witten computation is performed; the cross-check is limited to two implementation paths within the B-model.
 """
 from __future__ import annotations
 
@@ -54,40 +54,40 @@ import cy_families as CF
 
 
 # ---------------------------------------------------------------------------
-# 1. 工具：从 Yukawa q-级数提取系数与对数导数
+# 1. Utilities: extracting coefficients and logarithmic derivatives from the Yukawa q-series
 # ---------------------------------------------------------------------------
 
 def yukawa_coefficients(fam: CF.CYFamily, N: int) -> Dict[int, F]:
-    """取 K(q) 的系数 c_n=[q^n]K(q)（n>=1；n=0 为 kappa 单独返回）。"""
+    """Extract the coefficients c_n=[q^n]K(q) of K(q) (n>=1; n=0 is kappa, returned separately)."""
     Kq = CF.yukawa_q_series(fam, N)
     return {n: Kq.get(n, F(0)) for n in range(1, N + 1)}
 
 
 def log_derivative_coeffs(Kq: Dict[int, F], N: int) -> Dict[int, F]:
-    """直接算 b_n = [q^n](q K'(q) / K(q))，不依赖任何反演公式。
+    """Compute b_n = [q^n](q K'(q) / K(q)) directly, without relying on any inversion formula.
 
-    q K' = Σ n c_n q^n；K^{-1} 用 CF.sinv（几何级数）。
-    b = (q K') · K^{-1}，逐项卷积。
+    q K' = Σ n c_n q^n; K^{-1} uses CF.sinv (geometric series).
+    b = (q K') · K^{-1}, convolved term by term.
     """
     qKp = {n: v * n for n, v in Kq.items() if n >= 1}
-    Kinv = CF.sinv(Kq, N)  # Kq 含常数项 kappa != 0
+    Kinv = CF.sinv(Kq, N)  # Kq has a constant term kappa != 0
     b = CF.smul(qKp, Kinv, N)
     return {n: b.get(n, F(0)) for n in range(1, N + 1)}
 
 
 # ---------------------------------------------------------------------------
-# 2. 路径 B：剥皮递推（peeling recurrence）—— 不调用 mobius
+# 2. Path B: peeling recurrence — does not call mobius
 # ---------------------------------------------------------------------------
 
 def divisors_below(j: int) -> List[int]:
-    """返回 j 的所有真因子 d<j（含 1）。"""
+    """Return all proper divisors d<j of j (including 1)."""
     return [d for d in range(1, j) if j % d == 0]
 
 
 def peel_instantons(fam: CF.CYFamily, dmax: int) -> Tuple[Dict[int, F], dict]:
-    """剥皮递推：逐级解出 n_j，同时记录整除性断言（不变量 I2）。
+    """Peeling recurrence: solve for n_j level by level, recording divisibility assertions (invariant I2).
 
-    返回 (n_peel, audit)：n_peel[j]=n_j（Fraction），audit 记录每步的被除数、整除性。
+    Returns (n_peel, audit): n_peel[j]=n_j (Fraction), and audit records the dividend and divisibility at each step.
     """
     N = dmax + 3
     c = yukawa_coefficients(fam, N)
@@ -116,16 +116,16 @@ def peel_instantons(fam: CF.CYFamily, dmax: int) -> Tuple[Dict[int, F], dict]:
 
 
 # ---------------------------------------------------------------------------
-# 3. Ramanujan 对数导数一致性（不变量 I3）
+# 3. Ramanujan log-derivative consistency (invariant I3)
 # ---------------------------------------------------------------------------
 
 def reconstruct_log_derivative(n: Dict[int, F], N: int) -> Dict[int, F]:
-    """由剥皮得到的 n_j 重构 b_n = Σ_{d|n} d^3 n_d（Ramanujan 右侧）。
+    """Reconstruct b_n = Σ_{d|n} d^3 n_d (the Ramanujan right-hand side) from the peeled n_j.
 
-    这是 Lambert 展开对数导数的直接结果：
+    This is a direct consequence of the log-derivative of the Lambert expansion:
         K = kappa + Σ n_j j^3 q^j/(1-q^j),
-        q K'/K 展开后 q^n 系数 = Σ_{d|n} d^3 n_d ·（归一化后）。
-    这里用剥皮关系 c_j = Σ_{d|j} d^3 n_d，直接算重构的 q^j 系数 c'_j。
+        the q^n coefficient after expanding q K'/K = Σ_{d|n} d^3 n_d · (after normalization).
+    Here the peeling relation c_j = Σ_{d|j} d^3 n_d is used to compute the reconstructed q^j coefficient c'_j directly.
     """
     cprime = {}
     for j in range(1, N + 1):
@@ -138,7 +138,7 @@ def reconstruct_log_derivative(n: Dict[int, F], N: int) -> Dict[int, F]:
 
 
 def ramanujan_consistency(fam: CF.CYFamily, dmax: int) -> dict:
-    """(I3) 验证由 n_j 重构的 K 系数 == 原始 K 系数（Ramanujan 一致性）。"""
+    """(I3) Verify that the K coefficients reconstructed from n_j == the original K coefficients (Ramanujan consistency)."""
     N = dmax + 3
     c_orig = yukawa_coefficients(fam, N)
     n, _ = peel_instantons(fam, dmax)
@@ -156,13 +156,13 @@ def ramanujan_consistency(fam: CF.CYFamily, dmax: int) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 4. 交叉核对：剥皮路径 vs Möbius 路径（不变量 I1）
+# 4. Cross-check: peeling path vs Möbius path (invariant I1)
 # ---------------------------------------------------------------------------
 
 def cross_validate(fam: CF.CYFamily, dmax: int) -> dict:
-    """(I1+I2+I3) 独立路径 vs 主链逐项 Fraction 相等 + 整除性 + Ramanujan 一致性。"""
+    """(I1+I2+I3) Independent path vs main chain, term-by-term Fraction equality + divisibility + Ramanujan consistency."""
     n_peel, peel_audit = peel_instantons(fam, dmax)
-    n_mobius = CF.instantons_from_family(fam, dmax)  # 主链：Möbius 反演
+    n_mobius = CF.instantons_from_family(fam, dmax)  # Main chain: Möbius inversion
 
     mismatches = []
     for j in range(1, dmax + 1):
@@ -193,11 +193,11 @@ def cross_validate(fam: CF.CYFamily, dmax: int) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 5. p-adic 整除性佐证（Beukers p-integrality 思想，独立第三视角）
+# 5. p-adic integrality evidence (Beukers' p-integrality idea, an independent third perspective)
 # ---------------------------------------------------------------------------
 
 def valuation(n: int, p: int) -> int:
-    """p-adic 估值 v_p(n)：n!=0 时返回 p 的最高幂次；n==0 返回大数。"""
+    """p-adic valuation v_p(n): for n!=0 return the highest power of p; for n==0 return a large number."""
     if n == 0:
         return 10 ** 9
     n = abs(n)
@@ -210,11 +210,11 @@ def valuation(n: int, p: int) -> int:
 
 def padic_integrality_evidence(fam: CF.CYFamily, dmax: int,
                                primes: Optional[List[int]] = None) -> dict:
-    """p-adic 佐证：对素数 p，报告 n_j 的 v_p(n_j)>=0（即 n_j 为 p-整数）。
+    """p-adic evidence: for a prime p, report v_p(n_j)>=0 for n_j (i.e. n_j is p-integral).
 
-    这是 Beukers 关于 quintic 瞬子数 p-integrality (p>5) 的想法的轻量版：
-    我们只对小素数验证「n_j 是整数 => 自动 p-整」，作为交叉验证的额外视角。
-    不声称证明 p-integrality 定理，只报告可核验的估值数据。
+    This is a lightweight version of Beukers' idea about p-integrality of quintic instanton numbers (p>5):
+    we only verify for small primes that "n_j being an integer => automatically p-integral", as an additional perspective for the cross-check.
+    We do not claim to prove the p-integrality theorem, only report verifiable valuation data.
     """
     if primes is None:
         primes = [2, 3, 5, 7, 11]
@@ -242,11 +242,11 @@ def padic_integrality_evidence(fam: CF.CYFamily, dmax: int,
 
 
 # ---------------------------------------------------------------------------
-# 6. 汇总 + CLI
+# 6. Summary + CLI
 # ---------------------------------------------------------------------------
 
 def full_crosscheck(key: str = "quintic", dmax: int = 10) -> dict:
-    """生成一族的完整独立路径交叉验证报告。"""
+    """Generate the complete independent-path cross-validation report for one family."""
     fam = CF.get_family(key)
     xv = cross_validate(fam, dmax)
     padic = padic_integrality_evidence(fam, dmax)

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>缠绕形态 · 几何可视化</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c33;--fg:#e8eefc;--dim:#9fb0d0;--pos:#ff5a5f;--neg:#2ecc71;--acc:#7aa2ff;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 20% -10%,#1b2650 0%,#0b1020 60%);color:var(--fg);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:26px 34px}
+h1{font-size:25px;margin:0 0 4px;letter-spacing:.5px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:18px;line-height:1.7}
+.wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;max-width:1680px}
+.card{background:linear-gradient(160deg,#141d38,#0f1730);border:1px solid #26345c;border-radius:14px;
+padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--acc);font-weight:600}
+.card .cap{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.6}
+canvas{display:block;width:100%}
+.sel{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;max-width:1680px}
+.sel button{background:#182242;color:var(--dim);border:1px solid #2c3a63;border-radius:8px;
+padding:7px 11px;font-size:12px;cursor:pointer;transition:.15s}
+.sel button:hover{border-color:var(--acc);color:var(--fg)}
+.sel button.on{background:var(--acc);color:#0b1020;border-color:var(--acc);font-weight:700}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1680px;margin-top:18px}
+.big{font-size:15px;color:var(--fg);font-weight:600}
+.badge{display:inline-block;background:#1d2a52;border:1px solid #30416f;border-radius:6px;
+padding:2px 8px;font-size:11px;color:var(--dim);margin-left:8px}
+</style></head><body>
+<h1>缠绕形态 · 几何可视化 <span class="badge">BPS 曲线 (j,k) 类</span></h1>
+<div class="sub">每个瞬子数 n<sub>j,k</sub> 计数一条 BPS 曲线；它在环面 T² 上是一条沿大圆绕 <b>j</b> 圈、沿小圆绕 <b>k</b> 圈的闭合缠绕曲线。点选下面的形态查看其几何。</div>
+<div class="sel" id="sel"></div>
+<div class="wrap">
+  <div class="card"><h2>① 环面缠绕曲线 T² · (j,k)-curve</h2>
+    <canvas id="torus" width="820" height="620"></canvas>
+    <div class="cap">曲线参数 θ=jt, φ=kt（t∈[0,2π]），颜色随深度变化体现前后遮挡。<b>j</b>=绕大圆次数，<b>k</b>=绕小圆次数。</div>
+  </div>
+  <div class="card"><h2>② 展开周期格 · 覆盖塔 m=1..4</h2>
+    <canvas id="lattice" width="640" height="620"></canvas>
+    <div class="cap">展开平面上的直线 [C]=j[C₁]+k[C₂]；同色系四段为原始曲线 + m 重覆盖 Q/(1−Q)=Σq₁<sup>jm</sup>q₂<sup>km</sup>。</div>
+  </div>
+</div>
+<div class="bottom">
+  <div class="card"><h2>③ 张量权重四元组（四个 Yukawa 分量耦合强度）</h2>
+    <canvas id="radar" width="640" height="360"></canvas>
+    <div class="cap">(j³, j²k, jk², k³) 归一化到 [0,1]，决定该曲线在 C₁₁₁/C₁₁₂/C₁₂₂/C₂₂₂ 中的耦合。</div>
+  </div>
+  <div class="card"><h2>④ 缠绕不变量</h2>
+    <canvas id="info" width="640" height="360"></canvas>
+  </div>
+</div>
+<script>
+const DATA=[{"j":1,"k":7,"n":-245635200,"tw":[1,7,49,343]},{"j":2,"k":6,"n":-10500261120,"tw":[8,24,72,216]},{"j":3,"k":5,"n":-218032516800,"tw":[27,45,75,125]},{"j":4,"k":4,"n":-2953943334360,"tw":[64,64,64,64]},{"j":5,"k":3,"n":-42712135606368,"tw":[125,75,45,27]},{"j":6,"k":2,"n":31128163315047072,"tw":[216,72,24,8]},{"j":7,"k":1,"n":746807207168880,"tw":[343,49,7,1]},{"j":8,"k":0,"n":540,"tw":[512,0,0,0]},{"j":1,"k":8,"n":3279587940,"tw":[1,8,64,512]},{"j":2,"k":7,"n":153827405370,"tw":[8,28,98,343]},{"j":3,"k":6,"n":3630383423100,"tw":[27,54,108,216]},{"j":4,"k":5,"n":51350781706785,"tw":[64,80,100,125]},{"j":5,"k":4,"n":603778002921828,"tw":[125,100,80,64]},{"j":6,"k":3,"n":4047949393968960,"tw":[216,108,54,27]},{"j":7,"k":2,"n":8211715737128556480,"tw":[343,98,28,8]},{"j":8,"k":1,"n":13066023094376184,"tw":[512,64,8,1]},{"j":9,"k":0,"n":540,"tw":[729,0,0,0]},{"j":1,"k":9,"n":-45523225800,"tw":[1,9,81,729]},{"j":2,"k":8,"n":-2330291414880,"tw":[8,32,128,512]},{"j":3,"k":7,"n":-61789428573120,"tw":[27,63,147,343]},{"j":4,"k":6,"n":-967920854160960,"tw":[64,96,144,216]},{"j":5,"k":5,"n":-11035406089270080,"tw":[125,125,125,125]},{"j":6,"k":4,"n":-90433961251273800,"tw":[216,144,96,64]},{"j":7,"k":3,"n":-16612333123572659520,"tw":[343,147,63,27]},{"j":8,"k":2,"n":1028507105335081958010,"tw":[512,128,32,8]},{"j":9,"k":1,"n":188271614342884440,"tw":[729,81,9,1]},{"j":10,"k":0,"n":540,"tw":[1000,0,0,0]},{"j":1,"k":10,"n":651397306320,"tw":[1,10,100,1000]},{"j":2,"k":9,"n":36188361900000,"tw":[8,36,162,729]},{"j":3,"k":8,"n":1066731732480960,"tw":[27,72,192,512]},{"j":4,"k":7,"n":18707398902511245,"tw":[64,112,196,343]},{"j":5,"k":6,"n":224651517028866252,"tw":[125,150,180,216]},{"j":6,"k":5,"n":2000248139674298880,"tw":[216,180,150,125]},{"j":7,"k":4,"n":50057390316302661600,"tw":[343,196,112,64]},{"j":8,"k":3,"n":557857099229413942980,"tw":[512,192,72,27]},{"j":9,"k":2,"n":80800208902667906592120,"tw":[729,162,36,8]},{"j":10,"k":1,"n":2315358756135507708,"tw":[1000,100,10,1]},{"j":11,"k":0,"n":540,"tw":[1331,0,0,0]},{"j":1,"k":11,"n":-9551232737280,"tw":[1,11,121,1331]},{"j":2,"k":10,"n":-572844561276960,"tw":[8,40,200,1000]},{"j":3,"k":9,"n":-18598995628773120,"tw":[27,81,243,729]},{"j":4,"k":8,"n":-364076788969451700,"tw":[64,128,256,512]},{"j":5,"k":7,"n":-4765797079033190400,"tw":[125,175,245,343]},{"j":6,"k":6,"n":-45689218327425589920,"tw":[216,216,216,216]},{"j":7,"k":5,"n":-541531457497667187360,"tw":[343,245,175,125]},{"j":8,"k":4,"n":-4857031791273654662400,"tw":[512,256,128,64]},{"j":9,"k":3,"n":12062915300688221340874800,"tw":[729,243,81,27]},{"j":10,"k":2,"n":4514936832424642664588256,"tw":[1000,200,40,8]},{"j":11,"k":1,"n":24938116106611476240,"tw":[1331,121,11,1]},{"j":12,"k":0,"n":540,"tw":[1728,0,0,0]},{"j":1,"k":12,"n":142880428296900,"tw":[1,12,144,1728]},{"j":2,"k":11,"n":9206650970707050,"tw":[8,44,242,1331]},{"j":3,"k":10,"n":326633529521223360,"tw":[27,90,300,1000]},{"j":4,"k":9,"n":7088681855967798870,"tw":[64,144,324,729]},{"j":5,"k":8,"n":102291970780203585984,"tw":[125,200,320,512]},{"j":6,"k":7,"n":1064787653240073455400,"tw":[216,252,294,343]},{"j":7,"k":6,"n":10071417619296745378920,"tw":[343,294,252,216]},{"j":8,"k":5,"n":105945679633991227534665,"tw":[512,320,200,125]},{"j":9,"k":4,"n":-829083736989100822406880,"tw":[729,324,144,64]},{"j":10,"k":3,"n":5149144917498862220233916106,"tw":[1000,300,90,27]},{"j":11,"k":2,"n":193184014251718654753245120,"tw":[1331,242,44,8]},{"j":12,"k":1,"n":239864130530818426395,"tw":[1728,144,12,1]},{"j":13,"k":0,"n":540,"tw":[2197,0,0,0]},{"j":1,"k":13,"n":-2173470795349560,"tw":[1,13,169,2197]},{"j":2,"k":12,"n":-149806141399335600,"tw":[8,48,288,1728]},{"j":3,"k":11,"n":-5767847554823697600,"tw":[27,99,363,1331]},{"j":4,"k":10,"n":-137749013892786806640,"tw":[64,160,400,1000]},{"j":5,"k":9,"n":-2193463789605823093920,"tw":[125,225,405,729]},{"j":6,"k":8,"n":-24962209515122044200840,"tw":[216,288,384,512]},{"j":7,"k":7,"n":-230224103349955979141880,"tw":[343,343,343,343]},{"j":8,"k":6,"n":-2166961512505754757323718,"tw":[512,384,288,216]},{"j":9,"k":5,"n":-7097825755762445566096920,"tw":[729,405,225,125]},{"j":10,"k":4,"n":-10175779437823098081549363600,"tw":[1000,400,160,64]},{"j":11,"k":3,"n":1063193518943850079971623540160,"tw":[1331,363,99,27]},{"j":12,"k":2,"n":6647845545470135457545077620,"tw":[1728,288,48,8]},{"j":13,"k":1,"n":2091565178888639510880,"tw":[2197,169,13,1]},{"j":14,"k":0,"n":540,"tw":[2744,0,0,0]},{"j":1,"k":14,"n":33534886051955700,"tw":[1,14,196,2744]},{"j":2,"k":13,"n":2462647192097168430,"tw":[8,52,338,2197]},{"j":3,"k":12,"n":102289349588924124000,"tw":[27,108,432,1728]},{"j":4,"k":11,"n":2669314326268289267835,"tw":[64,176,484,1331]},{"j":5,"k":10,"n":46748387806415756219700,"tw":[125,250,500,1000]},{"j":6,"k":9,"n":583134606404938803525030,"tw":[216,324,486,729]},{"j":7,"k":8,"n":5628496088993331019557960,"tw":[343,392,448,512]},{"j":8,"k":7,"n":49644406496056785000793335,"tw":[512,448,392,343]},{"j":9,"k":6,"n":316826046244406834708610600,"tw":[729,486,324,216]},{"j":10,"k":5,"n":25260945106904593043483247120,"tw":[1000,500,250,125]},{"j":11,"k":4,"n":-1300310651440925498778075902520,"tw":[1331,484,176,64]},{"j":12,"k":3,"n":139672156489451598949772737333455,"tw":[1728,432,108,27]},{"j":13,"k":2,"n":190555378771971459587990398560,"tw":[2197,338,52,8]},{"j":14,"k":1,"n":16733370446909690729670,"tw":[2744,196,14,1]},{"j":15,"k":0,"n":540,"tw":[3375,0,0,0]}];
+let cur=DATA[0];
+const sel=document.getElementById('sel');
+const picks=[[1,7],[4,4],[8,8],[1,1],[2,0],[5,3],[7,5],[10,2]];
+picks.forEach(([j,k])=>{
+  const m=DATA.find(x=>x.j===j&&x.k===k);
+  if(!m) return;
+  const b=document.createElement('button');
+  b.textContent='('+j+','+k+')'; b.dataset.key=j+','+k;
+  b.onclick=()=>{cur=m;document.querySelectorAll('#sel button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawAll();};
+  sel.appendChild(b);
+});
+if(sel.children.length) sel.children[0].classList.add('on');
+function fmt(n){const a=Math.abs(n);return (n<0?'-':'')+(a>=1e12?(a/1e12).toFixed(2)+'T':a>=1e8?(a/1e8).toFixed(2)+'亿':a>=1e4?(a/1e4).toFixed(1)+'万':String(a));}
+
+function drawTorus(){
+  const c=document.getElementById('torus'),x=c.getContext('2d'),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2+10,R=Math.min(W,H)*0.34,r=R*0.40,a=0.52;
+  const proj=(th,ph)=>{
+    const X=(R+r*Math.cos(ph))*Math.cos(th);
+    const Y=(R+r*Math.cos(ph))*Math.sin(th);
+    const Z=r*Math.sin(ph);
+    return [cx+X, cy-(Z*Math.cos(a)-Y*Math.sin(a)), (Y*Math.cos(a)+Z*Math.sin(a))];
+  };
+  // torus wireframe
+  x.lineWidth=1;
+  for(let i=0;i<26;i++){
+    const th=i/26*2*Math.PI; x.beginPath();
+    for(let t=0;t<=64;t++){const ph=t/64*2*Math.PI;const p=proj(th,ph);t?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);}
+    x.strokeStyle='rgba(120,150,220,0.10)';x.stroke();
+  }
+  for(let i=0;i<13;i++){
+    const ph=i/13*2*Math.PI;x.beginPath();
+    for(let t=0;t<=96;t++){const th=t/96*2*Math.PI;const p=proj(th,ph);t?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);}
+    x.strokeStyle='rgba(120,150,220,0.13)';x.stroke();
+  }
+  // (j,k) curve, depth-coloured segments
+  const j=cur.j,k=cur.k,N=5200,pts=[];
+  for(let i=0;i<=N;i++){const t=i/N*2*Math.PI;pts.push(proj(j*t,k*t));}
+  x.lineWidth=2.6;x.lineCap='round';
+  for(let i=1;i<pts.length;i++){
+    const d=pts[i][2],lo=-r,hi=r,tt=(d-lo)/(hi-lo);
+    const g=Math.max(0,Math.min(1,tt));
+    x.strokeStyle=`rgba(${90+165*g},${170-70*g},${255-120*g},${0.35+0.65*g})`;
+    x.beginPath();x.moveTo(pts[i-1][0],pts[i-1][1]);x.lineTo(pts[i][0],pts[i][1]);x.stroke();
+  }
+  x.fillStyle='#e8eefc';x.font='bold 15px sans-serif';
+  x.fillText('('+j+','+k+')-curve',18,26);
+  x.fillStyle='#9fb0d0';x.font='12px sans-serif';
+  x.fillText('θ = '+j+'t ,  φ = '+k+'t',18,46);
+}
+function drawLattice(){
+  const c=document.getElementById('lattice'),x=c.getContext('2d'),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  const j=cur.j,k=cur.k;
+  const maxX=j*4+1,maxY=k*4+1,pad=26;
+  const s=Math.min((W-2*pad)/maxX,(H-2*pad)/maxY);
+  const ox=pad,oy=H-pad;
+  const P=(a,b)=>[ox+a*s,oy-b*s];
+  x.lineWidth=1;
+  for(let a=0;a<=maxX;a++){const p=P(a,0),q=P(a,maxY);x.strokeStyle='rgba(120,150,220,0.09)';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();}
+  for(let b=0;b<=maxY;b++){const p=P(0,b),q=P(maxX,b);x.strokeStyle='rgba(120,150,220,0.09)';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();}
+  const cols=['#ff5a5f','#ffb45a','#7ee787','#7aa2ff'];
+  for(let m=1;m<=4;m++){
+    const p=P(j*(m-1),k*(m-1)),q=P(j*m,k*m);
+    x.strokeStyle=cols[m-1];x.lineWidth=m===1?3.4:3.4-(m-1)*0.5;
+    x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();
+    const e=P(j*m,k*m);x.fillStyle=cols[m-1];x.beginPath();x.arc(e[0],e[1],4,0,7);x.fill();
+    x.font='11px sans-serif';x.fillText('m='+m,e[0]+6,e[1]-4);
+  }
+  x.fillStyle='#e8eefc';x.font='bold 14px sans-serif';x.fillText('[C] = '+j+'[C₁] + '+k+'[C₂]',16,24);
+  x.fillStyle='#9fb0d0';x.font='11px sans-serif';x.fillText('格点 (j,k) → 缠绕体积 '+j+'t₁ + '+k+'t₂',16,42);
+}
+function drawRadar(){
+  const c=document.getElementById('radar'),x=c.getContext('2d'),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2+6,R=Math.min(W,H)*0.36,tw=cur.tw,mx=Math.max(...tw);
+  const lab=['C₁₁₁ : j³','C₁₁₂ : j²k','C₁₂₂ : jk²','C₂₂₂ : k³'];
+  for(let lev=1;lev<=4;lev++){
+    x.beginPath();
+    for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2,rr=R*lev/4;
+      const px=cx+rr*Math.cos(a),py=cy+rr*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}
+    x.closePath();x.strokeStyle='rgba(120,150,220,0.16)';x.lineWidth=1;x.stroke();
+  }
+  for(let i=0;i<4;i++){
+    const a=-Math.PI/2+i*Math.PI/2;
+    x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));
+    x.strokeStyle='rgba(120,150,220,0.22)';x.stroke();
+    x.fillStyle='#9fb0d0';x.font='12px sans-serif';x.textAlign='middle';
+    x.fillText(lab[i],cx+(R+30)*Math.cos(a),cy+(R+26)*Math.sin(a)+4);
+  }
+  x.beginPath();
+  for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2,rr=R*tw[i]/mx;
+    const px=cx+rr*Math.cos(a),py=cy+rr*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}
+  x.closePath();x.fillStyle='rgba(122,162,255,0.28)';x.fill();
+  x.strokeStyle='#7aa2ff';x.lineWidth=2.2;x.stroke();
+  for(let i=0;i<4;i++){
+    const a=-Math.PI/2+i*Math.PI/2,rr=R*tw[i]/mx;
+    x.beginPath();x.arc(cx+rr*Math.cos(a),cy+rr*Math.sin(a),3.5,0,7);x.fillStyle='#e8eefc';x.fill();
+  }
+  x.textAlign='left';x.fillStyle='#e8eefc';x.font='bold 13px sans-serif';
+  x.fillText('('+tw.join(', ')+')',14,24);
+}
+function drawInfo(){
+  const c=document.getElementById('info'),x=c.getContext('2d'),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);
+  const j=cur.j,k=cur.k,n=cur.n;
+  const rows=[
+    ['BPS 曲线类','[C] = '+j+'[C₁] + '+k+'[C₂]'],
+    ['缠绕数 (绕大圆,绕小圆)','('+j+', '+k+')'],
+    ['缠绕体积','Vol = '+j+'·t₁ + '+k+'·t₂'],
+    ['瞬子数 n₍j,k₎',fmt(n)],
+    ['符号',n<0?'负 (negative)':'正 (positive)'],
+    ['覆盖塔','Q/(1−Q) = Σₘ q₁^('+j+'m) q₂^('+k+'m)'],
+    ['Yukawa 耦合','Σ n₍j,k₎·(j³,j²k,jk²,k³)·Lambert'],
+  ];
+  x.font='14px sans-serif';
+  rows.forEach((r,i)=>{
+    const y=34+i*42;
+    x.fillStyle='#9fb0d0';x.fillText(r[0],20,y);
+    x.fillStyle=r[0].startsWith('瞬子')?(n<0?'#2ecc71':'#ff5a5f'):'#e8eefc';
+    x.font='bold 14px sans-serif';x.fillText(r[1],20,y+18);x.font='14px sans-serif';
+  });
+}
+function drawAll(){drawTorus();drawLattice();drawRadar();drawInfo();}
+drawAll();
+</script></body></html>

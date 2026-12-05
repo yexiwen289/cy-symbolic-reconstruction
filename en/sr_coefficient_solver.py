@@ -1,50 +1,50 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""系数域锚定求解器：让 SR 从纯 GKZ 数据端到端输出瞬子数。
+"""Coefficient-domain anchored solver: let SR output instanton numbers end-to-end from pure GKZ data.
 
-与 equation_basis.py 的本质区别：
+The essential difference from equation_basis.py:
 
-  equation_basis.py（采样域 SR）：
-    target = 用已知瞬子数 nd 构造的 y111 / e^{-K} 采样值
-    -> lstsq 拟合 -> 把 nd 拟合回来（自洽回放，验证可识别性）
-    局限：target 依赖 nd，不能算未知数；采样域有截断误差与共线性。
+  equation_basis.py (sampling-domain SR):
+    target = sampled values of y111 / e^{-K} constructed from known instanton numbers nd
+    -> lstsq fit -> fit nd back (self-consistent replay, verifying identifiability)
+    Limitation: target depends on nd, so unknowns cannot be computed; the sampling domain has truncation error and collinearity.
 
-  sr_coefficient_solver.py（系数域 SR，本文件）：
-    target = yukawa111(N) 的 q-级数系数 c_{a,b}，纯 GKZ 数据，不含任何瞬子数
-    -> 把 Yukawa 全纯性+DVV 锁定的 Lambert 等比结构写成线性方程组 A n = c
-    -> 高精度求解 n_{j,k}（真正的"输出"，可直接算文献空白区）
+  sr_coefficient_solver.py (coefficient-domain SR, this file):
+    target = q-series coefficients c_{a,b} of yukawa111(N), pure GKZ data with no instanton numbers
+    -> write the Lambert geometric-series structure locked by Yukawa holomorphy + DVV as a linear system A n = c
+    -> solve for n_{j,k} at high precision (the true "output"; directly computes the literature-blank region)
 
-数学结构（A 的构造由物理方程锁定，无数据估计参数）：
+Mathematical structure (construction of A is locked by physical equations, no data-estimated parameters):
   y111 - 9 = sum_{j,k} j^3 n_{j,k} Q_{jk}/(1-Q_{jk}),  Q_{jk}=q1^j q2^k
   => c_{a,b} = [q1^a q2^b](y111-9) = sum_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}
-  这是关于 n 的下三角线性系统；解它等价于 Möbius 反演，但以"锚定基下
-  线性识别"的形式呈现，且可用标准线性代数工具与稳定性诊断。
+  This is a lower-triangular linear system in n; solving it is equivalent to Möbius inversion, but presented in the form of
+  "linear identification under an anchored basis", and amenable to standard linear-algebra tools and stability diagnostics.
 
-关键工程点：
-  必须用 mpmath 高精度（>= 80 dps）构造并求解。高阶 n 达 1e29，
-  double 只有 15-16 位有效数字，转 float 会丢低位（实测 dmax=15 时
-  12 项偏差，最大 1e13）。80 dps 下 92/92 精确匹配真表。
+Key engineering point:
+  Must construct and solve with mpmath high precision (>= 80 dps). High-order n reaches 1e29,
+  double has only 15-16 significant digits, converting to float loses low digits (measured at dmax=15:
+  12 deviating terms, max 1e13). At 80 dps, 92/92 exactly match the true table.
 
-诚实边界：
-  1. 这与 Möbius 反演数学等价，不是新的物理公式；贡献是把"反演"重述为
-     "锚定复合基下的线性识别"，并给出可移植的求解框架。
-  2. y111 本身来自 GKZ 数据，故仍是反演机而非发现机（几何/方法均已知）。
-  3. 浮点/低精度求解在高阶会失败，整数性证据依赖高精度设置。
+Honest boundary:
+  1. This is mathematically equivalent to Möbius inversion, not a new physical formula; the contribution is to restate "inversion" as
+     "linear identification under an anchored composite basis", and to give a portable solving framework.
+  2. y111 itself comes from GKZ data, so this is still an inversion machine rather than a discovery machine (geometry/method are known).
+  3. Floating-point/low-precision solving fails at high order; the integrality evidence depends on the high-precision setting.
 """
 import sys
 import time
 import json
 import mpmath as mp
 
-# 关键：必须先设 dps 再 import x18_formal。
-# x18_formal 在模块加载时把全局 dps 设为 50；若先 import 后设 80，
-# 其内部幂级数工具链仍按加载时的精度工作，高阶 N>=18 会丢低位。
+# Key: dps must be set before importing x18_formal.
+# x18_formal sets the global dps to 50 at module load; if imported first and only then set to 80,
+# its internal power-series toolchain still works at the precision set at load time, and high-order N>=18 loses low digits.
 mp.mp.dps = 80
 import x18_formal as X
 
 
 def yukawa_coefficients(N, dps=80):
-    """纯 GKZ 生成 y111 的 q-级数系数（不含任何瞬子数输入）。"""
+    """Generate the q-series coefficients of y111 from pure GKZ data (no instanton-number input)."""
     old = mp.mp.dps
     mp.mp.dps = dps
     try:
@@ -54,10 +54,10 @@ def yukawa_coefficients(N, dps=80):
 
 
 def build_anchored_system(y, dmax):
-    """把 Yukawa 全纯性锁定的 Lambert 等比结构写成 A n = c。
+    """Write the Lambert geometric-series structure locked by Yukawa holomorphy as A n = c.
 
-    返回 (keys, A, c)：keys 为 (j,k) 列表，A 为 mp.matrix，c 为 mp.matrix 列向量。
-    A 的元素由 a^3 / (a/m)^3 的等比关系锁定，没有任何数据估计参数。
+    Returns (keys, A, c): keys is a list of (j,k), A is an mp.matrix, c is an mp.matrix column vector.
+    The entries of A are locked by the geometric relation a^3 / (a/m)^3, with no data-estimated parameters.
     """
     keys = [(j, k) for j in range(1, dmax + 1) for k in range(0, dmax + 1)
             if j + k <= dmax]
@@ -79,7 +79,7 @@ def build_anchored_system(y, dmax):
 
 
 def solve_instantons(y, dmax):
-    """锚定复合基下的线性识别：从 GKZ 系数 c 解出瞬子数 n。"""
+    """Linear identification under an anchored composite basis: solve for instanton numbers n from the GKZ coefficients c."""
     keys, A, c = build_anchored_system(y, dmax)
     n = mp.lu_solve(A, c)
     out = {}
@@ -119,9 +119,9 @@ def diagnose(dmax=15, N=18, dps=80, truth_json=None):
 
 if __name__ == "__main__":
     import os
-    # 用完整 92 项表（en/results2 是权威版；zh 的表是旧的 38 项）
+    # Use the full 92-term table (en/results2 is the authoritative version; zh's table is the old 38-term one)
     here = os.path.dirname(os.path.abspath(__file__))
-    truth = os.path.join(here, "..", "en", "results2", "x18_new_instantons.json")
+    truth = os.path.join(here, "results2", "x18_new_instantons.json")
     if not os.path.exists(truth):
         truth = os.path.join(here, "results2", "x18_new_instantons.json")
     rep, n = diagnose(dmax=15, N=18, dps=80, truth_json=truth)

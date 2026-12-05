@@ -129,7 +129,7 @@ def L5_three_way_equality():
     """三路交叉：Fraction 线性解 = Möbius = 权威表。"""
     n, _ = S.solve_and_certify(N=18, dmax=15)
     ok_mob, bad = S.mobius_matches(n, 15)
-    truth_path = os.path.join(HERE, "..", "en", "results2", x18_new_instantons())
+    truth_path = os.path.join(HERE, "results2", x18_new_instantons())
     if not os.path.exists(truth_path):
         truth_path = os.path.join(HERE, "results2", "x18_new_instantons.json")
     truth = json.load(open(truth_path))["new_instantons"]

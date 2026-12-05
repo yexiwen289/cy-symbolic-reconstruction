@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""参数化严格上界引擎：把 quantity-level 上界做成可控、可算新配置的模块。
+"""Parametric rigorous-upper-bound engine: turns quantity-level upper bounds into a controllable, computable module for new configurations.
 
-与旧版 x18_fast.bounds_report / x18_parallel.bounds_report_parallel 的关系
+Relationship to the older x18_fast.bounds_report / x18_parallel.bounds_report_parallel
 ---------------------------------------------------------------------------
-  旧版把 N 写死在 CLI 默认值（25/30/42），且只被登记为流水线模块、未真正
-  执行。本模块把上界做成**纯参数化函数**，并在流水线里作为 S6 阶段真正运行：
-    - 输入：N（截断阶）、start（起始度）、可选 instantons（包络检验用）
-    - 输出：严格上界报告 + 上界包络契约结果 |n| <= bound
-  上界来自 MajorRing 非负整数 majorant（零浮点、严格），数学上确保
-  |[q^a q^b] y111| <= B_{a,b}，从而 |n_{j,k}| <= ceil(sum_{m|gcd} B_{j/m,k/m}/j^3)。
+  The old version hardcoded N in the CLI defaults (25/30/42) and was only registered as a pipeline module, never actually
+  executed. This module makes the upper bound a **purely parametric function** and actually runs it in the pipeline as stage S6:
+    - Input: N (truncation order), start (starting degree), optional instantons (for the envelope check)
+    - Output: rigorous upper-bound report + upper-bound envelope contract result |n| <= bound
+  The upper bounds come from a MajorRing nonnegative-integer majorant (zero floating point, rigorous), mathematically ensuring
+  |[q^a q^b] y111| <= B_{a,b}, hence |n_{j,k}| <= ceil(sum_{m|gcd} B_{j/m,k/m}/j^3).
 
-核心耦合契约（新增）
+Core coupling contract (new)
 --------------------
-  S2 产出的每个真实瞬子数 n_{j,k} 必须满足 |n_{j,k}| <= bound_{j,k}。
-  这是把"上界线"和"瞬子数主链"缝合的真实数学关系——上界不是旁挂快照，
-  而是对主链产物的一个可检验约束。若违反 -> FAIL。
+  Every real instanton number n_{j,k} produced by S2 must satisfy |n_{j,k}| <= bound_{j,k}.
+  This is the real mathematical relation that stitches the "upper-bound line" to the "instanton-number main chain" — the upper bound is not a side-attached snapshot,
+  but a checkable constraint on the main-chain products. Violation -> FAIL.
 
-参数化控制 CLI
+Parametric control CLI
 --------------
-  python parametric_bounds.py 20            # 算 N=20 的严格上界
-  python parametric_bounds.py 42 --start 8   # 算 N=42（峰值 137 位整数）
-  python parametric_bounds.py 18 --check     # 算 N=18 并检验 |n|<=bound
+  python parametric_bounds.py 20            # Compute the rigorous upper bound for N=20
+  python parametric_bounds.py 42 --start 8   # Compute for N=42 (peak 137-digit integer)
+  python parametric_bounds.py 18 --check     # Compute for N=18 and check |n|<=bound
   from parametric_bounds import compute_bounds, envelope_check
 """
 import json
@@ -36,15 +36,15 @@ sys.path.insert(0, HERE)
 
 
 def compute_bounds(N, start=8):
-    """参数化严格上界：纯函数，N/start 完全可控，零浮点。
+    """Parametric rigorous upper bound: a pure function with fully controllable N/start and zero floating point.
 
-    返回 dict：N, scope, entries, max_log10_upper, peak, method, elapsed, rows。
-    系数由 MajorRing 非负整数 majorant 生成，与任何瞬子数真值无关。
+    Returns a dict: N, scope, entries, max_log10_upper, peak, method, elapsed, rows.
+    Coefficients are generated from a MajorRing nonnegative-integer majorant, independent of any instanton-number ground truth.
     """
     import x18_fast as F
     t0 = time.time()
     ymaj = F.yukawa111(N, F.MajorRing())
-    nb = F.instanton_upper_bounds(N, ymaj)  # {f"{j},{k}": 严格上界整数}
+    nb = F.instanton_upper_bounds(N, ymaj)  # {f"{j},{k}": rigorous upper-bound integer}
     rows = {}
     for key, b in nb.items():
         j, k = map(int, key.split(","))
@@ -74,16 +74,16 @@ def compute_bounds(N, start=8):
         "level_max_log10_upper": {str(d): max(v) for d, v in sorted(by_level.items())},
         "elapsed": round(time.time() - t0, 2),
         "rows": rows,
-        "_raw_bounds": nb,  # 精确整数上界，供 envelope_check 用；序列化前剔除
+        "_raw_bounds": nb,  # exact integer upper bounds, for envelope_check; removed before serialization
     }
 
 
 def envelope_check(bounds, instantons):
-    """上界包络契约：验证每个真实瞬子数 |n| <= bound。
+    """Upper-bound envelope contract: verify that every real instanton number satisfies |n| <= bound.
 
-    bounds: compute_bounds 返回（含 _raw_bounds）
-    instantons: {f"{j},{k}": int/float}（S2 产物）
-    返回 dict：checked, violations, all_satisfied, max_slack_log10, worst。
+    bounds: returned by compute_bounds (including _raw_bounds)
+    instantons: {f"{j},{k}": int/float} (S2 product)
+    Returns a dict: checked, violations, all_satisfied, max_slack_log10, worst.
     """
     nb = bounds["_raw_bounds"]
     checked = 0
@@ -92,7 +92,7 @@ def envelope_check(bounds, instantons):
     worst = None
     for key, v in instantons.items():
         if key not in nb:
-            continue  # 该 bidegree 超出上界截断 N，跳过
+            continue  # this bidegree is beyond the upper-bound truncation N; skip
         b = nb[key]
         av = abs(v)
         checked += 1
@@ -114,7 +114,7 @@ def envelope_check(bounds, instantons):
 
 
 def public_report(bounds, env=None):
-    """去掉内部 _raw_bounds，产出可序列化的公开报告。"""
+    """Remove the internal _raw_bounds and produce a serializable public report."""
     d = {k: v for k, v in bounds.items() if k != "_raw_bounds"}
     if env is not None:
         d["envelope_check"] = env

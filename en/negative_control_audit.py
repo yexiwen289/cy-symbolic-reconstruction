@@ -1,41 +1,56 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""负控制与鲁棒性审计：证明整性判据有判别力、精度墙真实、三路实现独立。
+"""Negative control and robustness audit: showing that the integrality criterion has
+discriminating power, the precision wall is real, and the three implementation
+paths are independent.
 
-为什么负控制是必需的学术佐证
+Why negative controls are necessary academic corroboration
 ------------------------------
-  一个"构造性整数性"判据如果对所有输入都返回 PASS（永真），那它毫无意义。
-  负控制（negative control）通过**故意破坏**输入，验证判据会正确 FAIL，
-  从而证明判据具有判别力（discriminating power）。这是实验科学的标准做法，
-  也是本项目七层验证体系里 level6 negative control 的扩展。
+  A "constructive integrality" criterion that returns PASS for every input
+  (always true) is meaningless. Negative control verifies, by **deliberately
+  sabotaging** the input, that the criterion correctly FAILs, thereby showing
+  that it has discriminating power. This is standard practice in experimental
+  science, and it is an extension of the level6 negative control in this
+  project's seven-layer verification system.
 
-  本模块提供四类审计：
+  This module provides four classes of audit:
 
-  NC1 破坏—检出测试（sabotage detection）
-      对 Yukawa 系数施加多种扰动（缩放、平移、随机噪声、错误权重），
-      验证 instantons_from_family 的非整数计数 > 0，即判据能检出破坏。
-      同时验证：正确输入非整数计数 == 0（阳性对照）。
+  NC1 sabotage detection test
+      Apply various perturbations to the Yukawa coefficients (scaling,
+      translation, random noise, wrong weights), and verify that
+      instantons_from_family has a non-integer count > 0, i.e. the criterion
+      detects the sabotage. Also verify that the correct input has a
+      non-integer count == 0 (positive control).
 
-  NC2 精度墙演示（precision wall）
-      用 Python float 复刻 coefficient-domain 求解，展示当 j 增大时
-      float 结果偏离整数（round 误差 > 0），而 Fraction 版始终精确。
-      这解释为什么必须用 Fraction / 80 dps——不是形式主义，是真实需求。
+  NC2 precision wall demonstration
+      Replicate the coefficient-domain solve with Python float, showing that as
+      j increases the float result deviates from an integer (round error > 0),
+      while the Fraction version stays exact throughout. This explains why
+      Fraction / 80 dps is required ——not as formalism, but out of real need.
 
-  NC3 OEIS 高阶逐项对照（literature cross-check）
-      内置 quintic 的 OEIS A096934 / A060041 前 11 项权威整数，
-      与 cy_families 求解结果逐项精确相等（Fraction == int）。
+  NC3 high-order OEIS term-by-term cross-check
+      Built-in authoritative integers of OEIS A096934 / A060041 for the first
+      11 terms of the quintic, exactly equal term-by-term to the cy_families
+      solve results (Fraction == int).
 
-  NC4 独立路径静态审计（implementation independence）
-      用 inspect 检查 independent_path 的源码：不调用 mobius 函数、
-      不 import cy_families 的 Möbius 反演函数、剥皮函数体不含 mobius 标记，
-      证明两条实现路径在代码层真正独立（而非包装同一函数）。
+  NC4 static audit of implementation independence
+      Use inspect to examine the source of independent_path: it does not call
+      the mobius function, does not import the Möbius inversion function of
+      cy_families, and the peel function body contains no mobius marker,
+      proving that the two implementation paths are genuinely independent at
+      the code level (rather than wrapping the same function).
 
-诚实边界
+Honest boundaries
 --------
-  1. 负控制证明判据"能检出错误"，不证明"永不出错"；它排除的是判据永真的平凡性。
-  2. 精度墙用 float 复刻同一算法，展示数值版本的固有缺陷；Fraction 版不受影响。
-  3. OEIS 对照限于内置的前 11 项；更高阶可扩表但需外部权威数据。
-  4. 静态审计是源码文本检查，作为独立性的辅助证据，不替代数学等价性证明。
+  1. Negative control proves that the criterion "can detect errors", not that it
+     "never errs"; what it rules out is the triviality of an always-true criterion.
+  2. The precision wall replicates the same algorithm with float, exposing the
+     inherent defect of the numerical version; the Fraction version is unaffected.
+  3. The OEIS cross-check is limited to the built-in first 11 terms; extending to
+     higher orders requires external authoritative data.
+  4. The static audit is a source-text inspection, serving as corroborating
+     evidence of independence, not a substitute for a proof of mathematical
+     equivalence.
 """
 from __future__ import annotations
 
@@ -47,7 +62,7 @@ import cy_families as CF
 
 
 # ---------------------------------------------------------------------------
-# 0. 内置权威数据（OEIS A096934 / A060041，quintic 瞬子数 n_1..n_11）
+# 0. Built-in authoritative data (OEIS A096934 / A060041, quintic instanton numbers n_1..n_11)
 # ---------------------------------------------------------------------------
 
 QUINTIC_OEIS: Dict[int, int] = {
@@ -66,37 +81,37 @@ QUINTIC_OEIS: Dict[int, int] = {
 
 
 # ---------------------------------------------------------------------------
-# 1. 破坏工具（sabotage transforms）—— 对 Yukawa q-系数施加扰动
+# 1. Sabotage tools (sabotage transforms) — perturbations applied to the Yukawa q-coefficients
 # ---------------------------------------------------------------------------
 
 def sabotage_scale(Kq: Dict[int, F], factor: F) -> Dict[int, F]:
-    """扰动 1：整体缩放 K(q)（非整数因子会破坏整性）。"""
+    """Perturbation 1: scale K(q) globally (a non-integer factor destroys integrality)."""
     return {n: v * factor for n, v in Kq.items()}
 
 
 def sabotage_shift(Kq: Dict[int, F], delta: F) -> Dict[int, F]:
-    """扰动 2：给每个系数加常数平移（破坏 Lambert 结构）。"""
+    """Perturbation 2: add a constant shift to each coefficient (destroys the Lambert structure)."""
     return {n: v + delta for n, v in Kq.items()}
 
 
 def sabotage_noise(Kq: Dict[int, F], seed: int = 1) -> Dict[int, F]:
-    """扰动 3：确定性伪随机噪声（用线性同余，避免引入 random 依赖）。"""
+    """Perturbation 3: deterministic pseudo-random noise (linear congruential, to avoid a random dependency)."""
     out = dict(Kq)
     state = seed
     for n in sorted(Kq):
         state = (1103515245 * state + 12345) % (2 ** 31)
-        noise = F(state % 7 - 3, 7)  # -3/7..3/7 的确定性噪声
+        noise = F(state % 7 - 3, 7)  # deterministic noise in -3/7..3/7
         out[n] = out[n] + noise
     return out
 
 
 def sabotage_drop_coeff(Kq: Dict[int, F], drop: int) -> Dict[int, F]:
-    """扰动 4：删除某个 q^drop 系数（模拟数据缺失/截断错误）。"""
+    """Perturbation 4: delete a q^drop coefficient (simulating missing/truncated data)."""
     return {n: v for n, v in Kq.items() if n != drop}
 
 
 def instantons_from_Kq(Kq: Dict[int, F], dmax: int) -> Dict[int, F]:
-    """从给定 K(q) 用标准 Möbius 反演求瞬子数（供负控制直接喂扰动数据）。"""
+    """Compute instanton numbers from a given K(q) via standard Möbius inversion (so negative control can feed perturbed data directly)."""
     from math import gcd
     coeff = [Kq.get(a, F(0)) for a in range(dmax + 1)]
     coeff[0] = F(0)
@@ -111,16 +126,16 @@ def instantons_from_Kq(Kq: Dict[int, F], dmax: int) -> Dict[int, F]:
 
 
 def noninteger_count(n: Dict[int, F]) -> int:
-    """统计非整数瞬子数个数。"""
+    """Count the number of non-integer instanton numbers."""
     return sum(1 for v in n.values() if v.denominator != 1)
 
 
 # ---------------------------------------------------------------------------
-# 2. NC1：破坏—检出测试
+# 2. NC1: sabotage detection test
 # ---------------------------------------------------------------------------
 
 def sabotage_detection(fam: CF.CYFamily, dmax: int = 8) -> dict:
-    """NC1：阳性对照(破坏=0) + 四组负控制(破坏>0)。"""
+    """NC1: positive control (sabotage=0) + four negative controls (sabotage>0)."""
     N = dmax + 3
     Kq_good = CF.yukawa_q_series(fam, N)
     n_good = instantons_from_Kq(Kq_good, dmax)
@@ -155,20 +170,20 @@ def sabotage_detection(fam: CF.CYFamily, dmax: int = 8) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 3. NC2：精度墙演示（float vs Fraction）
+# 3. NC2: precision wall demonstration (float vs Fraction)
 # ---------------------------------------------------------------------------
 
 def float_yukawa_approx(fam: CF.CYFamily, N: int) -> Dict[int, float]:
-    """用 float 复刻 CF.yukawa_q_series（展示浮点精度墙）。
+    """Replicate CF.yukawa_q_series with float (showing the floating-point precision wall).
 
-    实现：把 Fraction 逐系数转 float 后做同样的幂级数运算。
+    Implementation: convert each Fraction coefficient to float, then perform the same power-series operations.
     """
     c = [float(CF.hypergeometric_coeffs(fam, N)[n]) for n in range(N + 1)]
-    # 高阶阶乘超纲时 float 溢出，改为 inf；此处仅用于演示相对误差
+    # float overflows to inf when high-order factorials exceed range; here it is only used to demonstrate relative error
     varpi0 = {n: c[n] for n in range(N + 1)}
     A = {n: float(CF.logarithmic_period(fam, N).get(n, F(0)))
          for n in range(1, N + 1)}
-    # 简化：只算到能保持有限精度的阶，用 Fraction 结构但 float 值
+    # Simplification: only compute up to the order where finite precision is maintained, using the Fraction structure with float values
     Phi = _float_smul(A, _float_sinv(varpi0, N), N)
     phi = _float_sexp(Phi, N)
     zq = _float_srevert(phi, N)
@@ -252,16 +267,16 @@ def _float_yukawa_z(fam, varpi0, Phi, N):
 
 
 def precision_wall(fam: CF.CYFamily = None, dmax: int = 12) -> dict:
-    """NC2：对比 float 与 Fraction 版瞬子数的整数偏离。"""
+    """NC2: compare the integer deviation of float vs Fraction instanton numbers."""
     if fam is None:
         fam = CF.FAMILIES["quintic"]
     N = dmax + 3
     n_exact = CF.instantons_from_family(fam, dmax)
     Kq_float = float_yukawa_approx(fam, N)
-    # 用 float K(q) 做 Möbius 反演
+    # Möbius inversion using float K(q)
     c = [Kq_float.get(a, 0.0) for a in range(dmax + 1)]
     rows = []
-    MANTISSA_LIMIT = 2 ** 53  # IEEE-754 double 尾数精确表示上限
+    MANTISSA_LIMIT = 2 ** 53  # exact-integer representation limit of the IEEE-754 double mantissa
     for j in range(1, dmax + 1):
         s = 0.0
         for m in range(1, j + 1):
@@ -271,10 +286,10 @@ def precision_wall(fam: CF.CYFamily = None, dmax: int = 12) -> dict:
         exact_val = n_exact[j]
         exact_int = exact_val.numerator if exact_val.denominator == 1 else None
         dev = abs(nf - round(nf)) if nf == nf else float("nan")
-        # 确定性精度墙判据：|n_j| 超过 2^53 时 float 无法精确表示该整数
+        # Deterministic precision-wall criterion: when |n_j| exceeds 2^53, float cannot represent the integer exactly
         exceeds_mantissa = (exact_int is not None and
                             abs(exact_int) > MANTISSA_LIMIT)
-        # float 反演 round 后是否仍等于精确整数
+        # whether the float inversion still equals the exact integer after round
         round_matches = (exact_int is not None and nf == nf and
                          int(round(nf)) == exact_int)
         rows.append({
@@ -305,11 +320,11 @@ def precision_wall(fam: CF.CYFamily = None, dmax: int = 12) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 4. NC3：OEIS 高阶逐项对照
+# 4. NC3: high-order OEIS term-by-term cross-check
 # ---------------------------------------------------------------------------
 
 def oeis_crosscheck(dmax: int = 11) -> dict:
-    """NC3：quintic 前 dmax 项与 OEIS 权威整数逐项精确相等。"""
+    """NC3: the first dmax terms of the quintic are exactly equal term-by-term to the authoritative OEIS integers."""
     fam = CF.FAMILIES["quintic"]
     n = CF.instantons_from_family(fam, dmax + 2)
     checks = []
@@ -335,11 +350,11 @@ def oeis_crosscheck(dmax: int = 11) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 5. NC4：独立路径静态审计
+# 5. NC4: static audit of implementation independence
 # ---------------------------------------------------------------------------
 
 def independence_static_audit() -> dict:
-    """NC4：用 inspect 检查 independent_path 源码，确认实现独立。"""
+    """NC4: use inspect to examine the source of independent_path and confirm implementation independence."""
     import inspect
     import independent_path as IP
 
@@ -366,11 +381,11 @@ def independence_static_audit() -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 6. 汇总 + CLI
+# 6. Summary + CLI
 # ---------------------------------------------------------------------------
 
 def full_audit(dmax: int = 8) -> dict:
-    """生成完整负控制与鲁棒性审计报告。"""
+    """Generate the full negative control and robustness audit report."""
     fam = CF.FAMILIES["quintic"]
     nc1 = sabotage_detection(fam, dmax)
     nc2 = precision_wall(fam, min(12, dmax + 2))

@@ -1,41 +1,41 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""bounded_sr.py — 精确整数上界反向融入 HAESR：可行性审计与诊断模块
+"""bounded_sr.py — Back-feeding exact integer upper bounds into HAESR: feasibility audit and diagnostics module
 ==========================================================================
 
-PI 第一阶段核心猜想
---------------------
-  问：能否把已算出的「精确整数上界」|n_{j,k}| <= B_{j,k} 直接反向融入
-      复合基约束符号回归(HAESR)管线，作为不等式约束？
+PI stage-1 core conjecture
+--------------------------
+  Q: Can the already-computed "exact integer upper bounds" |n_{j,k}| <= B_{j,k} be back-fed
+     directly into the composite-basis constrained symbolic regression (HAESR) pipeline as inequality constraints?
 
-诚实结论（由本模块实测，不是预设）
-----------------------------------
-  数学上完全可行——这就是有界变量最小二乘(BVLS)，标准凸优化问题。
-  但**当前可计算的 Majorant 上界过松**，实测（同族 X18）：
-    - n_(1,0) 真值 540，Majorant 上界 26028（48 倍）
-    - 交叉项比值可达 1e3 ~ 1e7 倍
-  后果：
-    - 干净数据：约束**不激活**，有界解与无界解逐位相同（增益 0）
-    - 离群破坏(x1~x1000)：约束几乎不激活，增益 ~1.00x
-    - 若换成「紧界」(1.05x真值, oracle 思想实验)：离群 x100 下增益 ~392x
-  ⇒ 壁垒不是「数学不可能」，而是「当前上界太松，无法激活约束」。
-  按 PI 指令 2B：记录原因，不替换主求解器；本模块作为**可行性审计 +
-  鲁棒性诊断**接入流水线（是旁挂诊断，不是主链替换）。
+Honest conclusion (measured by this module, not presupposed)
+------------------------------------------------------------
+  Mathematically this is fully feasible — bounded-variable least squares (BVLS), a standard convex optimization problem.
+  But the **currently computable Majorant upper bounds are too loose**, as measured (same X18 family):
+    - n_(1,0) true value 540, Majorant upper bound 26028 (48x)
+    - cross-term ratios can reach 1e3 ~ 1e7
+  Consequences:
+    - clean data: constraints **not activated**, bounded and unbounded solutions identical bit-for-bit (gain 0)
+    - outlier corruption (x1~x1000): constraints barely activated, gain ~1.00x
+    - with "tight bounds" (1.05x true value, oracle thought experiment): gain ~392x at outlier x100
+  ⇒ The barrier is not "mathematically impossible" but "the current upper bounds are too loose to activate the constraints".
+  Per PI instruction 2B: record the reason, do not replace the main solver; this module is integrated into the
+  pipeline as a **feasibility audit + robustness diagnostic** (a side-car diagnostic, not a main-chain replacement).
 
-关键工程发现：跨族陷阱
-----------------------
-  上界引擎是 X18 族（n_(1,0)=540），
-  采样域 HAESR 的 cy_periods2 数据是 X8 族（n_(1,0)=640）。
-  若把 X18 上界施加到 X8 回归系数，会得到虚假结论。
-  本模块强制 FAMILY_FINGERPRINT 校验，跨族直接拒绝。
+Key engineering finding: the cross-family trap
+-----------------------------------------------
+  The upper-bound engine is the X18 family (n_(1,0)=540),
+  while the sampling-domain HAESR data from cy_periods2 is the X8 family (n_(1,0)=640).
+  Applying X18 upper bounds to X8 regression coefficients would yield spurious conclusions.
+  This module enforces FAMILY_FINGERPRINT validation and rejects cross-family use outright.
 
-方法学边界（不夸大）
---------------------
-  1. 本模块工作于**采样域**（浮点 lstsq / BVLS），与系数域 Fraction
-     精确求解器是两条不同路径；它不产出新瞬子数，只回答「上界能否当约束」。
-  2. 「紧界 oracle」用真值构造，仅用于揭示瓶颈，不是可用的先验——
-     真实场景拿不到真值，故不能声称已解决紧界问题。
-  3. 零 dps 参数（不靠提高精度），但用浮点采样（HAESR 本身是采样域方法）。
+Methodological boundaries (no overclaiming)
+--------------------------------------------
+  1. This module works in the **sampling domain** (floating-point lstsq / BVLS), a distinct path
+     from the coefficient-domain exact Fraction solver; it produces no new instanton numbers and only answers "can upper bounds serve as constraints".
+  2. The "tight-bound oracle" is constructed from true values and serves only to reveal the bottleneck; it is not a usable prior —
+     true values are unavailable in real scenarios, so we cannot claim the tight-bound problem is solved.
+  3. Zero dps parameters (does not rely on raising precision), but uses floating-point sampling (HAESR is itself a sampling-domain method).
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ import x18_exact as E
 import parametric_bounds as PB
 
 # ---------------------------------------------------------------------------
-# 0. 族指纹：防止跨族误用上界（本项目实测的关键陷阱）
+# 0. Family fingerprint: prevent cross-family misuse of upper bounds (a key trap found empirically in this project)
 # ---------------------------------------------------------------------------
 FAMILY_FINGERPRINT = {
     "X18": 540,   # x18_exact.instantons_from_y111(...)[(1,0)]
@@ -66,13 +66,13 @@ FAMILY_FINGERPRINT = {
 
 
 def family_fingerprint(instantons: Dict[Tuple[int, int], int]) -> Optional[int]:
-    """提取族指纹 n_(1,0)。返回 None 表示无法判定。"""
+    """Extract the family fingerprint n_(1,0). Return None if it cannot be determined."""
     v = instantons.get((1, 0))
     return None if v is None else int(v)
 
 
 def detect_family(instantons: Dict[Tuple[int, int], int]) -> Optional[str]:
-    """由 n_(1,0) 反推族名。"""
+    """Infer the family name from n_(1,0)."""
     fp = family_fingerprint(instantons)
     for name, sig in FAMILY_FINGERPRINT.items():
         if fp == sig:
@@ -83,10 +83,10 @@ def detect_family(instantons: Dict[Tuple[int, int], int]) -> Optional[str]:
 def assert_family_alignment(instantons: Dict[Tuple[int, int], int],
                             bound_family: str,
                             strict: bool = True) -> Dict:
-    """强制上界族与瞬子数族对齐。跨族在 strict=True 时抛 ValueError。
+    """Enforce alignment between the upper-bound family and the instanton-number family; raise ValueError on cross-family use when strict=True.
 
-    返回 dict：detected, bound_family, aligned。这是本模块最重要的
-    「防止虚假结论」守卫——没有它，跨族比值会把审计引向错误判断。
+    Returns a dict with detected, bound_family, aligned. This is the most important
+    "spurious-conclusion prevention" guard in this module — without it, cross-family ratios would mislead the audit.
     """
     detected = detect_family(instantons)
     aligned = (detected == bound_family)
@@ -105,28 +105,28 @@ def assert_family_alignment(instantons: Dict[Tuple[int, int], int],
 
 
 # ---------------------------------------------------------------------------
-# 1. 同族数据构建：X18 精确瞬子数 + X18 严格整数上界
+# 1. Same-family data construction: X18 exact instanton numbers + X18 rigorous integer upper bounds
 # ---------------------------------------------------------------------------
 def build_x18_data(dmax: int = 3) -> Tuple[Dict[Tuple[int, int], int], Dict[str, int]]:
-    """构建同族(X18)的瞬子数与整数上界。
+    """Construct instanton numbers and integer upper bounds for the same family (X18).
 
-    瞬子数来自 x18_exact 的 Fraction 反演；上界来自 parametric_bounds
-    的 MajorRing 非负整数 majorant。两者同族，可直接比较。
+    Instanton numbers come from Fraction inversion in x18_exact; upper bounds come from the
+    MajorRing nonnegative-integer majorant in parametric_bounds. Both are from the same family and can be compared directly.
     """
     y111 = E.yukawa111(max(dmax + 5, 12))
     raw_x = E.instantons_from_y111(y111, dmax)
     n = {k: int(v) for k, v in raw_x.items() if v.denominator == 1}
-    bounds = PB.compute_bounds(18, 8)["_raw_bounds"]   # X18 上界
+    bounds = PB.compute_bounds(18, 8)["_raw_bounds"]   # X18 upper bound
     return n, bounds
 
 
 def build_regression(dmax: int, n: Dict[Tuple[int, int], int],
                      npts: int = 600, seed: int = 11
                      ) -> Tuple[np.ndarray, np.ndarray, List[Tuple[int, int]]]:
-    """构造 HAESR 采样域回归 (B, y, keys)。
+    """Construct the HAESR sampling-domain regression (B, y, keys).
 
-    复用 equation_basis 的 DVV 复合基：基列 a*Q/(1-Q)，
-    target = sum a*n*Q/(1-Q)，故回归系数正是 n_{a,b}。
+    Reuse the DVV composite basis from equation_basis: basis columns a*Q/(1-Q),
+    target = sum a*n*Q/(1-Q), so the regression coefficients are exactly n_{a,b}.
     """
     t1, t2, q1, q2 = EB.shared_sampling(dmax, npts, seed)
     B = EB.ch2_dvv_basis(q1, q2, dmax, weight=(1, 0))
@@ -139,21 +139,21 @@ def build_regression(dmax: int, n: Dict[Tuple[int, int], int],
 
 def bounds_vector(keys: List[Tuple[int, int]], bounds: Dict[str, int]
                   ) -> np.ndarray:
-    """把 (a,b) 键映射到上界向量；缺失键给一个极大值（等价于无界）。"""
+    """Map (a,b) keys to an upper-bound vector; missing keys receive an extremely large value (equivalent to unbounded)."""
     return np.array([float(bounds.get("%d,%d" % (a, b), 10**30))
                      for a, b in keys], dtype=float)
 
 
 # ---------------------------------------------------------------------------
-# 2. 有界变量最小二乘(BVLS)：把上界作为不等式约束融入回归
+# 2. Bounded-variable least squares (BVLS): incorporate upper bounds into the regression as inequality constraints
 # ---------------------------------------------------------------------------
 def bounded_lstsq(B: np.ndarray, y: np.ndarray, ub: np.ndarray,
                   symmetric: bool = True) -> np.ndarray:
-    """min ||B n - y||^2 s.t. |n| <= ub（symmetric）或 0<=n<=ub。
+    """min ||B n - y||^2 s.t. |n| <= ub (symmetric) or 0<=n<=ub.
 
-    这是把「精确整数上界」反向融入符号回归的数学实现：
-    上界作为外生不等式约束（不依赖真值，合法先验），
-    标准凸优化，全局最优，无局部极小。
+    This is the mathematical implementation of back-feeding "exact integer upper bounds" into symbolic regression:
+    upper bounds act as exogenous inequality constraints (not depending on true values, hence a legitimate prior),
+    standard convex optimization with a global optimum and no local minima.
     """
     lb = -ub if symmetric else np.zeros_like(ub)
     res = lsq_linear(B, y, bounds=(lb, ub), tol=1e-12,
@@ -162,26 +162,26 @@ def bounded_lstsq(B: np.ndarray, y: np.ndarray, ub: np.ndarray,
 
 
 def unconstrained_lstsq(B: np.ndarray, y: np.ndarray) -> np.ndarray:
-    """原 HAESR 回归（无约束最小二乘），作为对照基线。"""
+    """The original HAESR regression (unconstrained least squares), used as the control baseline."""
     return np.linalg.lstsq(B, y, rcond=None)[0]
 
 
 # ---------------------------------------------------------------------------
-# 3. 诊断量：约束是否真正激活？增益几何？
+# 3. Diagnostics: are the constraints actually activated? How large is the gain?
 # ---------------------------------------------------------------------------
 def max_rel_error(coef: np.ndarray, truth: np.ndarray) -> float:
-    """逐项最大相对误差（分母用 max(1,|truth|) 防零除）。"""
+    """Term-by-term maximum relative error (the denominator uses max(1,|truth|) to avoid division by zero)."""
     return float(np.max(np.abs(coef - truth) / np.maximum(1.0, np.abs(truth))))
 
 
 def count_violations(coef: np.ndarray, ub: np.ndarray, tol: float = 1e-6) -> int:
-    """违反 |n|<=ub 的项数。"""
+    """Number of terms violating |n|<=ub."""
     return int(np.sum(np.abs(coef) > ub + tol))
 
 
 def activation_report(cf: np.ndarray, cb: np.ndarray, ub: np.ndarray,
                       truth: np.ndarray) -> Dict:
-    """比较无界解 cf 与有界解 cb，量化约束激活程度与增益。"""
+    """Compare the unbounded solution cf with the bounded solution cb, quantifying constraint activation and gain."""
     delta = np.max(np.abs(cf - cb))
     scale = max(1.0, float(np.max(np.abs(cf))))
     activated = bool(delta > 1e-6 * scale)
@@ -198,11 +198,11 @@ def activation_report(cf: np.ndarray, cb: np.ndarray, ub: np.ndarray,
 
 
 # ---------------------------------------------------------------------------
-# 4. 场景套件：干净 / 离群 / 紧界(oracle) / 负面对照
+# 4. Scenario suite: clean / outliers / tight bounds (oracle) / negative control
 # ---------------------------------------------------------------------------
 def _inject_outliers(y: np.ndarray, seed: int, frac: float, amp: float
                      ) -> Tuple[np.ndarray, int]:
-    """注入离群点：frac 比例位置加 N(0, amp*scale) 偏移。"""
+    """Inject outliers: add an N(0, amp*scale) offset to a frac proportion of positions."""
     rng = np.random.default_rng(seed)
     k = max(1, int(len(y) * frac))
     idx = rng.choice(len(y), k, replace=False)
@@ -213,22 +213,22 @@ def _inject_outliers(y: np.ndarray, seed: int, frac: float, amp: float
 
 def scenario_suite(B: np.ndarray, y: np.ndarray, ub: np.ndarray,
                    truth: np.ndarray, dmax: int) -> Dict:
-    """运行完整场景套件，回答「上界融入在什么条件下生效」。
+    """Run the full scenario suite to answer "under what conditions does upper-bound incorporation take effect".
 
-    场景：
-      S1 干净数据        —— 上界应不激活（松界）
-      S2 离群 x1/x10/x100/x1000 —— 上界是否拦截错误解？
-      S3 紧界 oracle(1.05x真值) —— 若上界足够紧，增益有多大？（思想实验）
-      S4 负面对界(0.5x真值)     —— 错误界是否导致错误解？（判据非永真）
+    Scenarios:
+      S1 clean data                      —— upper bounds should not activate (loose bounds)
+      S2 outliers x1/x10/x100/x1000      —— do upper bounds intercept erroneous solutions?
+      S3 tight-bound oracle (1.05x true value) —— how large is the gain if bounds are tight enough? (thought experiment)
+      S4 negative bound (0.5x true value)      —— does a wrong bound produce a wrong solution? (criterion is not vacuously true)
     """
     out: Dict = {"dmax": dmax, "family": "X18", "scenarios": {}}
 
-    # S1 干净
+    # S1 clean
     cf = unconstrained_lstsq(B, y)
     cb = bounded_lstsq(B, y, ub)
     out["scenarios"]["S1_clean"] = activation_report(cf, cb, ub, truth)
 
-    # S2 离群
+    # S2 outliers
     s2 = {}
     for amp in [1.0, 10.0, 100.0, 1000.0]:
         ybad, k = _inject_outliers(y, seed=7, frac=0.10, amp=amp)
@@ -240,7 +240,7 @@ def scenario_suite(B: np.ndarray, y: np.ndarray, ub: np.ndarray,
         s2["amp_%g" % amp] = rep
     out["scenarios"]["S2_outliers"] = s2
 
-    # S3 紧界 oracle（揭示瓶颈：如果上界紧，融入价值巨大）
+    # S3 tight-bound oracle (reveals the bottleneck: if bounds are tight, incorporation is highly valuable)
     ub_tight = np.maximum(np.abs(truth) * 1.05, 1.0)
     ybad, k = _inject_outliers(y, seed=7, frac=0.10, amp=100.0)
     cf3 = unconstrained_lstsq(B, ybad)
@@ -250,7 +250,7 @@ def scenario_suite(B: np.ndarray, y: np.ndarray, ub: np.ndarray,
                            "非可用先验——真实场景拿不到真值。")
     out["scenarios"]["S3_oracle_tight"] = rep3
 
-    # S4 负面对界：错误的紧界(0.5x真值)应使解偏离真值
+    # S4 negative bound: a wrong tight bound (0.5x true value) should push the solution away from the truth
     ub_wrong = np.maximum(np.abs(truth) * 0.5, 1.0)
     cb4 = bounded_lstsq(B, y, ub_wrong)
     rep4 = {
@@ -267,16 +267,16 @@ def scenario_suite(B: np.ndarray, y: np.ndarray, ub: np.ndarray,
 
 
 # ---------------------------------------------------------------------------
-# 5. 诚实裁决：把实测转成 PI 可执行的分支结论
+# 5. Honest verdict: turn the measurements into actionable branch conclusions for PI
 # ---------------------------------------------------------------------------
 def feasibility_verdict(suite: Dict, n: Dict[Tuple[int, int], int],
                         bounds: Dict[str, int]) -> Dict:
-    """由场景套件数据生成裁决，不预设结论。
+    """Generate a verdict from the scenario-suite data, without presupposing a conclusion.
 
-    裁决逻辑：
-      - majorant_activates_clean: 干净数据约束是否激活
-      - majorant_gain_outlier: 离群下最大增益（当前松界）
-      - oracle_gain: 紧界下的增益（潜力上界）
+    Verdict logic:
+      - majorant_activates_clean: whether constraints activate on clean data
+      - majorant_gain_outlier: maximum gain under outliers (current loose bounds)
+      - oracle_gain: gain under tight bounds (potential upper bound)
       - recommendation: 2A/2B
     """
     s1 = suite["scenarios"]["S1_clean"]
@@ -289,7 +289,7 @@ def feasibility_verdict(suite: Dict, n: Dict[Tuple[int, int], int],
     majorant_gain = max(out_gains) if out_gains else 1.0
     oracle_gain = s3["gain_factor"]
 
-    # 上界松紧度（用同族比值）
+    # Bound tightness (using same-family ratios)
     ratios = []
     for (a, b), nv in n.items():
         bv = bounds.get("%d,%d" % (a, b))
@@ -320,10 +320,10 @@ def feasibility_verdict(suite: Dict, n: Dict[Tuple[int, int], int],
 
 
 # ---------------------------------------------------------------------------
-# 6. 对流水线的契约输出
+# 6. Contract output for the pipeline
 # ---------------------------------------------------------------------------
 def audit_contract(verdict: Dict, family_rep: Dict) -> Dict:
-    """产出可被流水线消费的契约字典（真实数据依赖，非旁挂快照）。"""
+    """Produce a contract dict consumable by the pipeline (real data dependency, not a side-car snapshot)."""
     return {
         "family_alignment_pass": family_rep["aligned"],
         "feasibility_verdict": verdict["branch"],
@@ -337,7 +337,7 @@ def audit_contract(verdict: Dict, family_rep: Dict) -> Dict:
 
 
 def run_audit(dmax: int = 3) -> Dict:
-    """端到端审计：族校验 -> 同族数据 -> 场景套件 -> 裁决 -> 契约。"""
+    """End-to-end audit: family validation -> same-family data -> scenario suite -> verdict -> contract."""
     n, bounds = build_x18_data(dmax)
     fam = assert_family_alignment(n, "X18", strict=True)
     B, y, keys = build_regression(dmax, n)

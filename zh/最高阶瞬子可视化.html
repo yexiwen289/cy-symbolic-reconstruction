@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>最高阶瞬子 (j+k=15)</title>
+<style>
+:root{--bg:#0b1020;--fg:#e8eefc;--dim:#9fb0d0;--pos:#ff5a5f;--neg:#2ecc71;--acc:#7aa2ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 20% -10%,#1b2650 0%,#0b1020 60%);color:var(--fg);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:24px 32px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:16px;line-height:1.7}
+.wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;max-width:1720px}
+.card{background:linear-gradient(160deg,#141d38,#0f1730);border:1px solid #26345c;border-radius:14px;padding:16px 18px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--acc)}
+canvas{display:block;width:100%}
+.big{font-size:20px;font-weight:700;margin:8px 0;word-break:break-all}
+.kv{display:flex;justify-content:space-between;border-bottom:1px solid #233059;padding:6px 0;font-size:13px}
+.kv b{color:var(--fg)}
+.expl{font-size:12px;color:var(--dim);line-height:1.8;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1720px;margin-top:18px}
+.tile{background:linear-gradient(160deg,#141d38,#0f1730);border:1px solid #26345c;border-radius:12px;padding:10px;text-align:center}
+.tile.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tile canvas{width:100%}
+.tile .nm{font-size:12px;color:var(--fg);font-weight:600;margin-top:4px}
+.tile .nv{font-size:11px;color:var(--dim);margin-top:3px;word-break:break-all}
+.cap{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.6}
+</style></head><body>
+<h1>最高阶瞬子 · j+k = 15 <span style="color:var(--dim);font-size:13px;font-weight:400">（求解上限 dmax=15）</span></h1>
+<div class="sub">阶数 = 缠绕总度数 j+k。最高阶 j+k=15 有 8 个曲线类；主图为其中瞬子数最大的 <b id="maintag"></b>。
+瞬间数达 10³³ 量级——无法逐条画曲线，画的是它的<b>缠绕形态</b>（环面曲线）+ 数值规模。</div>
+<div class="wrap">
+  <div class="card"><h2 id="ttl">环面缠绕曲线</h2>
+    <canvas id="cv" width="1000" height="720"></canvas>
+    <div class="cap" id="cap"></div>
+  </div>
+  <div class="card">
+    <h2>这个最高阶瞬子</h2>
+    <div class="big" id="bignum"></div>
+    <div class="kv"><span>缠绕类</span><b id="kcls"></b></div>
+    <div class="kv"><span>阶数 j+k</span><b id="korder"></b></div>
+    <div class="kv"><span>|n| 位数</span><b id="kdig"></b></div>
+    <div class="kv"><span>本原缠绕 / 覆盖重数</span><b id="kprim"></b></div>
+    <div class="kv"><span>符号</span><b id="ksgn"></b></div>
+    <div class="expl" id="expl"></div>
+  </div>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const D={"series":[{"j":15,"k":0,"n":540,"nstr":"540","digits":3,"g":15,"pj":1,"pk":0},{"j":14,"k":1,"n":16733370446909690729670,"nstr":"16,733,370,446,909,690,729,670","digits":23,"g":1,"pj":14,"pk":1},{"j":13,"k":2,"n":190555378771971459587990398560,"nstr":"190,555,378,771,971,459,587,990,398,560","digits":30,"g":1,"pj":13,"pk":2},{"j":12,"k":3,"n":139672156489451598949772737333455,"nstr":"139,672,156,489,451,598,949,772,737,333,455","digits":33,"g":3,"pj":4,"pk":1},{"j":11,"k":4,"n":-1300310651440925498778075902520,"nstr":"-1,300,310,651,440,925,498,778,075,902,520","digits":31,"g":1,"pj":11,"pk":4},{"j":10,"k":5,"n":25260945106904593043483247120,"nstr":"25,260,945,106,904,593,043,483,247,120","digits":29,"g":5,"pj":2,"pk":1},{"j":9,"k":6,"n":316826046244406834708610600,"nstr":"316,826,046,244,406,834,708,610,600","digits":27,"g":3,"pj":3,"pk":2},{"j":8,"k":7,"n":49644406496056785000793335,"nstr":"49,644,406,496,056,785,000,793,335","digits":26,"g":1,"pj":8,"pk":7},{"j":7,"k":8,"n":5628496088993331019557960,"nstr":"5,628,496,088,993,331,019,557,960","digits":25,"g":1,"pj":7,"pk":8},{"j":6,"k":9,"n":583134606404938803525030,"nstr":"583,134,606,404,938,803,525,030","digits":24,"g":3,"pj":2,"pk":3},{"j":5,"k":10,"n":46748387806415756219700,"nstr":"46,748,387,806,415,756,219,700","digits":23,"g":5,"pj":1,"pk":2},{"j":4,"k":11,"n":2669314326268289267835,"nstr":"2,669,314,326,268,289,267,835","digits":22,"g":1,"pj":4,"pk":11},{"j":3,"k":12,"n":102289349588924124000,"nstr":"102,289,349,588,924,124,000","digits":21,"g":3,"pj":1,"pk":4},{"j":2,"k":13,"n":2462647192097168430,"nstr":"2,462,647,192,097,168,430","digits":19,"g":1,"pj":2,"pk":13},{"j":1,"k":14,"n":33534886051955700,"nstr":"33,534,886,051,955,700","digits":17,"g":1,"pj":1,"pk":14}],"main":{"j":12,"k":3,"n":139672156489451598949772737333455,"nstr":"139,672,156,489,451,598,949,772,737,333,455","digits":33,"g":3,"pj":4,"pk":1},"DMAX":15},S=D.series;let main=D.main,cur=main;
+document.getElementById('maintag').textContent='n₍'+main.j+','+main.k+'₎';
+
+function torus(c,W,H,j,k){
+  const x=c.getContext('2d');x.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2+6,R=Math.min(W,H)*0.34,r=R*0.40,a=0.5;
+  const P=(th,ph)=>{const X=(R+r*Math.cos(ph))*Math.cos(th),Y=(R+r*Math.cos(ph))*Math.sin(th),Z=r*Math.sin(ph);
+    return [cx+X,cy-(Z*Math.cos(a)-Y*Math.sin(a))];};
+  x.lineWidth=1;
+  for(let i=0;i<16;i++){const th=i/16*2*Math.PI;x.beginPath();
+    for(let t=0;t<=40;t++){const p=P(th,t/40*2*Math.PI);t?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);}
+    x.strokeStyle='rgba(120,150,220,0.07)';x.stroke();}
+  const g=gcd(j,k),pj=j/g,pk=k/g;
+  const N=9000,pts=[];
+  for(let i=0;i<=N;i++){const t=i/N*2*Math.PI;pts.push(P(j*t,k*t));}
+  x.lineWidth=1.1;x.lineCap='round';
+  for(let i=1;i<pts.length;i++){
+    const seg=Math.floor((i/N)*g)%2;
+    x.strokeStyle=seg? 'rgba(122,162,255,0.85)':'rgba(255,140,90,0.85)';
+    x.beginPath();x.moveTo(pts[i-1][0],pts[i-1][1]);x.lineTo(pts[i][0],pts[i][1]);x.stroke();
+  }
+  x.fillStyle='#e8eefc';x.font='bold 15px sans-serif';x.fillText('('+j+','+k+') 缠绕',14,24);
+}
+function gcd(a,b){while(b){[a,b]=[b,a%b];}return a;}
+
+function drawBig(){
+  const c=document.getElementById('cv');
+  torus(c,c.width,c.height,cur.j,cur.k);
+  const neg=cur.n<0;
+  document.getElementById('ttl').textContent='('+cur.j+','+cur.k+') 类 · 环面缠绕曲线';
+  document.getElementById('bignum').innerHTML='n<sub>('+cur.j+','+cur.k+')</sub> = <span style="color:'+(neg?'#2ecc71':'#ff5a5f')+';font-size:15px">'+cur.nstr+'</span>';
+  document.getElementById('kcls').textContent='['+cur.j+'C₁ + '+cur.k+'C₂]';
+  document.getElementById('korder').textContent=cur.j+'+'+cur.k+' = '+D.DMAX+'（最高阶）';
+  document.getElementById('kdig').textContent=cur.digits+' 位十进制';
+  document.getElementById('kprim').textContent='('+cur.pj+','+cur.pk+') × '+cur.g+' 重';
+  document.getElementById('ksgn').textContent=neg?'负（BPS 符号相反）':'正';
+  const g=cur.g;
+  document.getElementById('cap').innerHTML='曲线参数 θ='+cur.j+'t, φ='+cur.k+'t。'+
+    (g>1? '因 gcd('+cur.j+','+cur.k+')='+g+'，这一类 = 本原 ('+cur.pj+','+cur.pk+') 曲线的 '+g+' 重覆盖塔；橙/蓝交替段标出各覆盖层。':'本原曲线（gcd=1），单一闭合缠绕。')+
+    ' 数值 '+cur.digits+' 位，代表该类上 '+Math.abs(cur.n).toExponential(3)+' 条 BPS 曲线。';
+  document.getElementById('expl').innerHTML=
+    '<b>什么叫最高阶</b>：阶数 = j+k（曲线缠绕总度数）。求解到 dmax=15，故 j+k=15 是最高阶，共 8 类。'+
+    '<br><b>这条有多大</b>：'+cur.nstr+'，'+cur.digits+' 位数字；物理上表示这一类里有这么多条（有符号）BPS 曲线。'+
+    '<br><b>覆盖结构</b>：gcd('+cur.j+','+cur.k+')='+g+' ⇒ 由本原 ('+cur.pj+','+cur.pk+') 经 '+g+' 重覆盖生成，环面上橙/蓝交替段即为各覆盖层。';
+}
+
+const grid=document.getElementById('grid');
+S.forEach(s=>{
+  const t=document.createElement('div');t.className='tile'+(s===main?' on':'');
+  const cv=document.createElement('canvas');cv.width=230;cv.height=150;t.appendChild(cv);
+  torus(cv,cv.width,cv.height,s.j,s.k);
+  const nm=document.createElement('div');nm.className='nm';nm.textContent='('+s.j+','+s.k+') n'+s.digits+'位';t.appendChild(nm);
+  const nv=document.createElement('div');nv.className='nv';nv.textContent=(s.n<0?'−':'+')+Math.abs(s.n).toExponential(2);t.appendChild(nv);
+  t.onclick=()=>{cur=s;document.querySelectorAll('.tile').forEach(e=>e.classList.remove('on'));t.classList.add('on');drawBig();};
+  grid.appendChild(t);
+});
+drawBig();
+</script></body></html>

@@ -2,7 +2,7 @@
 cy_periods_x18.py — two-parameter PF periods, mirror map, Yukawa for X_18(1,1,1,6,9)
 =====================================================================
 Strictly from CFKMP II (Candelas-Font-Katz-Morrison, hep-th/9403187,
-Nucl.Phys.B429:626-674, 1994)。
+Nucl.Phys.B429:626-674, 1994).
 
 Goal: generate Yukawa q-expansion coefficients from PF data and obtain instanton numbers n_{jk} via 2D Möbius inversion,
 reproducing Table 7.1 (j+k<=7) and pushing into the literature-blank region j+k>=8.

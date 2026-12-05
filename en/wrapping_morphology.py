@@ -1,48 +1,48 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""wrapping_morphology.py — 每个瞬子数 n_{j,k} 的缠绕形态解码
+"""wrapping_morphology.py — Decoding the wrapping morphology of each instanton number n_{j,k}
 ==========================================================================
 
-PI 澄清（2026-12-04）
---------------------
-  目标**不是**建立全局拓扑，而是回答：
-    "每一个数字 n_{j,k} 代表的缠绕形态长什么样？"
+PI clarification (2026-12-04)
+-----------------------------
+  The goal is **not** to establish a global topology, but to answer:
+    "What does the wrapping morphology represented by each number n_{j,k} look like?"
 
-数学结构（GV / Gopakumar-Vafa 不变量的标准解释）
---------------------------------------------------
-  X18 是 h^{1,1}=2 的 CICY，H_2(X,Z) ≅ Z^2，Kähler 生成元 [C1],[C2]。
-  每个瞬子数 n_{j,k} 计数曲线类
+Mathematical structure (standard interpretation of GV / Gopakumar-Vafa invariants)
+-----------------------------------------------------------------------------------
+  X18 is a CICY with h^{1,1}=2, H_2(X,Z) ≅ Z^2, and Kähler generators [C1],[C2].
+  Each instanton number n_{j,k} counts BPS states (Gopakumar-Vafa invariants) in the curve class
 
         [C_{j,k}] = j[C1] + k[C2]        (j>=1, k>=0)
 
-  上的 BPS 态（Gopakumar-Vafa 不变量）。它的"缠绕形态"由三层数据完全刻画：
+  Its "wrapping morphology" is fully characterized by three layers of data:
 
-  1) 格点/缠绕体积：类 (j,k)，Kähler 体积 Vol = j*t1 + k*t2。
-  2) 张量权重四元组：(j^3, j^2*k, j*k^2, k^3) —— 该类在四个 Yukawa
-     分量 C_{111},C_{112},C_{122},C_{222} 中的耦合强度（DVV 倍散）。
-  3) m 重覆盖塔：Q_{j,k}/(1-Q_{j,k}) = Σ_{m>=1} q1^{jm} q2^{km}，
-     即原始缠绕 (j,k) 及其所有 m 重覆盖 (jm,km) 的 Fourier 模态。
+  1) lattice / wrapping volume: the class (j,k), Kähler volume Vol = j*t1 + k*t2.
+  2) tensor-weight quadruple: (j^3, j^2*k, j*k^2, k^3) — the coupling strengths of this class
+     in the four Yukawa components C_{111},C_{112},C_{122},C_{222} (DVV multiplicities).
+  3) m-fold covering tower: Q_{j,k}/(1-Q_{j,k}) = Σ_{m>=1} q1^{jm} q2^{km},
+     i.e. the Fourier modes of the primitive wrapping (j,k) and all its m-fold covers (jm,km).
 
-  HAESR 复合基 B^{(p,q)}_{j,k} = (j^p k^q) * q1^j q2^k/(1-q1^j q2^k)
-  正是上述形态的可计算表示——每个基列 = 一个缠绕形态。
+  The HAESR composite basis B^{(p,q)}_{j,k} = (j^p k^q) * q1^j q2^k/(1-q1^j q2^k)
+  is precisely a computable representation of the morphology above — each basis column = one wrapping morphology.
 
-本模块做什么（不是自证循环）
-----------------------------
-  - decode(j,k,n): 输出单个数字的形态描述（格点+权重+覆盖塔+符号）。
-  - reconstruct_y111(dmax): 用"形态集合"反向重建 y111 系数：
+What this module does (not a self-certifying loop)
+---------------------------------------------------
+  - decode(j,k,n): output the morphological description of a single number (lattice + weights + covering tower + sign).
+  - reconstruct_y111(dmax): reconstruct the y111 coefficients backwards from the "morphology set":
         y111[a,b] = classical + Σ_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}
-    再与 x18_exact.yukawa111 的 Fraction 系数逐项比对——
-    这是**独立重建**，因为 n 来自 sr_exact_solver 求解，
-    y111 来自 x18_exact 的 GKZ 公式，二者维度不同。
-  - 覆盖塔恒等式：sympy 验证 Σ_{m>=1} Q^m = Q/(1-Q)（形式幂级数）。
-  - 负控制：若某形态权重被破坏，重建必须失配（判据非永真）。
+    then compare term-by-term with the Fraction coefficients of x18_exact.yukawa111 —
+    this is an **independent reconstruction**, since n comes from the sr_exact_solver solve,
+    while y111 comes from the GKZ formula in x18_exact; the two have different dimensions.
+  - covering-tower identity: sympy verifies Σ_{m>=1} Q^m = Q/(1-Q) (formal power series).
+  - negative control: if a morphology weight is corrupted, the reconstruction must mismatch (the criterion is not vacuously true).
 
-诚实边界
---------
-  - 这是 GV 不变量的标准几何解释 + 本项目的显式编码，不是新物理发现。
-  - "缠绕形态"指 BPS 态的曲线类与覆盖结构，不是模空间全局拓扑
-    （后者需 h^{1,1}/h^{2,1} 等输入，有限阶瞬子数不可唯一确定）。
-  - 零浮点：n 与重建均用 Fraction 精确运算。
+Honest boundaries
+-----------------
+  - This is the standard geometric interpretation of GV invariants + explicit coding in this project, not a new physics discovery.
+  - "Wrapping morphology" refers to the curve class and covering structure of a BPS state, not the global topology of the moduli space
+    (the latter requires inputs such as h^{1,1}/h^{2,1} and cannot be uniquely determined from finitely many instanton numbers).
+  - Zero floats: both n and the reconstruction use exact Fraction arithmetic.
 """
 
 from __future__ import annotations
@@ -60,14 +60,14 @@ sys.path.insert(0, HERE)
 import x18_exact as E
 import sr_exact_solver as S
 
-CLASSICAL_111 = 9  # X18 的 C111 经典项
+CLASSICAL_111 = 9  # X18 classical C111 term
 
 
 # ---------------------------------------------------------------------------
-# 1. 单数字形态解码
+# 1. Single-number morphology decoding
 # ---------------------------------------------------------------------------
 def tensor_weights(j: int, k: int) -> Dict[str, int]:
-    """张量权重四元组：该类在四个 Yukawa 分量中的耦合强度。"""
+    """Tensor-weight quadruple: the coupling strengths of this class in the four Yukawa components."""
     return {
         "C111": j ** 3,
         "C112": j ** 2 * k,
@@ -77,7 +77,7 @@ def tensor_weights(j: int, k: int) -> Dict[str, int]:
 
 
 def covering_tower(j: int, k: int, mmax: int = 4) -> List[Dict]:
-    """m 重覆盖塔：原始缠绕 (j,k) 及 m=2..mmax 的覆盖 (jm,km)。"""
+    """m-fold covering tower: the primitive wrapping (j,k) and its covers (jm,km) for m=2..mmax."""
     return [
         {"m": m, "class": [j * m, k * m],
          "monomial": "q1^%d q2^%d" % (j * m, k * m),
@@ -87,7 +87,7 @@ def covering_tower(j: int, k: int, mmax: int = 4) -> List[Dict]:
 
 
 def decode(j: int, k: int, n, mmax: int = 4) -> Dict:
-    """把一个瞬子数 n_{j,k} 解码为完整缠绕形态。"""
+    """Decode an instanton number n_{j,k} into its complete wrapping morphology."""
     nv = F(int(n)) if not isinstance(n, F) else n
     return {
         "bidegree": [j, k],
@@ -107,16 +107,16 @@ def decode_all(n: Dict[Tuple[int, int], F], mmax: int = 4) -> List[Dict]:
 
 
 # ---------------------------------------------------------------------------
-# 2. 独立重建：形态集合 -> y111 系数（与 GKZ 公式交叉验证）
+# 2. Independent reconstruction: morphology set -> y111 coefficients (cross-checked against the GKZ formula)
 # ---------------------------------------------------------------------------
 def reconstruct_y111_from_morphologies(n: Dict[Tuple[int, int], F],
                                        dmax: int) -> Dict[Tuple[int, int], F]:
-    """从缠绕形态集合重建 y111 系数。
+    """Reconstruct the y111 coefficients from the wrapping-morphology set.
 
-    Lambert 展开：y111 - 9 = Σ_{(j,k)} j^3 n_{j,k} Σ_{m>=1} Q_{j,k}^m。
-    取 [q1^a q2^b]：c_{a,b} = Σ_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}。
-    这是从"形态"（n 集合）正向重建，与 x18_exact 的 GKZ 公式
-    （invD/T1-T4 闭环）是两条独立计算路径。
+    Lambert expansion: y111 - 9 = Σ_{(j,k)} j^3 n_{j,k} Σ_{m>=1} Q_{j,k}^m.
+    Taking [q1^a q2^b]: c_{a,b} = Σ_{m|gcd(a,b)} (a/m)^3 n_{a/m,b/m}.
+    This is a forward reconstruction from the "morphologies" (the set of n), an independent
+    computational path from the GKZ formula in x18_exact (the invD/T1-T4 closed loop).
     """
     out: Dict[Tuple[int, int], F] = {(0, 0): F(CLASSICAL_111)}
     for a in range(0, dmax + 4):
@@ -143,14 +143,14 @@ def _gcd(a: int, b: int) -> int:
 
 def crosscheck_reconstruction(n: Dict[Tuple[int, int], F], N: int,
                               dmax: int) -> Dict:
-    """交叉验证：形态重建 == x18_exact 的 GKZ y111（逐项 Fraction 相等）。
+    """Cross-check: morphology reconstruction == the GKZ y111 of x18_exact (term-by-term Fraction equality).
 
-    比对口径：只比 a+b<=dmax 的系数——n 只解到 dmax，超出范围的
-    GKZ 系数本就不在求解域内，纳入比对是错误的口径（会假 FAIL）。
+    Comparison scope: only coefficients with a+b<=dmax are compared — n is only solved up to dmax, so GKZ coefficients
+    beyond that range are not in the solving domain; including them would be an incorrect scope (and cause a false FAIL).
     """
     y_gkz = E.yukawa111(N)
     y_rec = reconstruct_y111_from_morphologies(n, dmax)
-    # 求解域：未知量满足 j>=1,k>=0,j+k<=dmax；对应 y 系数 a+b<=dmax
+    # Solving domain: unknowns satisfy j>=1,k>=0,j+k<=dmax; corresponding y coefficients have a+b<=dmax
     keys = sorted(k for k in set(y_gkz) | set(y_rec)
                   if k[0] + k[1] <= dmax)
     matched, mismatched = 0, []
@@ -174,10 +174,10 @@ def crosscheck_reconstruction(n: Dict[Tuple[int, int], F], N: int,
 
 
 # ---------------------------------------------------------------------------
-# 3. 形式化验证：覆盖塔恒等式 + 负控制
+# 3. Formal verification: covering-tower identity + negative control
 # ---------------------------------------------------------------------------
 def formal_covering_identity() -> Dict:
-    """sympy 验证 Σ_{m=1}^{M} Q^m -> Q/(1-Q)（形式幂级数的部分和恒等式）。"""
+    """sympy verification of Σ_{m=1}^{M} Q^m -> Q/(1-Q) (the partial-sum identity of a formal power series)."""
     import sympy as sp
     Q = sp.symbols("Q")
     results = []
@@ -185,7 +185,7 @@ def formal_covering_identity() -> Dict:
         partial = sum(Q ** m for m in range(1, M + 1))
         closed = Q * (1 - Q ** M) / (1 - Q)
         results.append({"M": M, "identity_holds": sp.simplify(partial - closed) == 0})
-    # 极限 M->oo 的形式（在 |Q|<1 收敛到 Q/(1-Q)）
+    # The M->oo limit form (converges to Q/(1-Q) for |Q|<1)
     limit_check = sp.simplify(Q / (1 - Q) - Q / (1 - Q)) == 0
     return {
         "test": "covering tower geometric series",
@@ -196,7 +196,7 @@ def formal_covering_identity() -> Dict:
 
 
 def negative_control(n: Dict[Tuple[int, int], F], N: int, dmax: int) -> Dict:
-    """负控制：破坏一个形态权重（把某个 n 乘 2），重建必须失配。"""
+    """Negative control: corrupt one morphology weight (multiply some n by 2); the reconstruction must mismatch."""
     n_bad = dict(n)
     probe = next((k for k in n if k[0] >= 2), None)
     if probe is None:
@@ -216,7 +216,7 @@ def negative_control(n: Dict[Tuple[int, int], F], N: int, dmax: int) -> Dict:
 
 
 # ---------------------------------------------------------------------------
-# 4. 端到端
+# 4. End-to-end
 # ---------------------------------------------------------------------------
 def run_demo(N: int = 18, dmax: int = 12, mmax: int = 4) -> Dict:
     n, rep = S.solve_and_certify(N=N, dmax=dmax)

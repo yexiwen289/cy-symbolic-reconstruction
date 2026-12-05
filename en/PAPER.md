@@ -62,6 +62,30 @@ from 14.2: wrapping morphology is the standard geometric interpretation of GV
 invariants (achievable, achieved); global topology reconstruction is information-
 incomplete.
 
+## 14.5　The quantitative precision-wall explosion point: float silently fails, coefficient-domain SR stays exact
+
+Section 4.3 already noted qualitatively that "the precision wall is a representation problem." This section gives the **quantitative explosion point** — the exact stage at which floating-point forward-solving first returns a wrong integer, contrasted with the coefficient-domain SR at the same instant. This is one of the project's most reproducible, localizable pieces of evidence (Fig. `results2/PRECISION_WALL.png`, generator `build_precision_wall.py`).
+
+**Setup**: both paths read the **identical pure-GKZ data** — the 172 exact Fraction coefficients of `x18_exact.yukawa111(18)` (zero instanton input). The only difference is the solving ring: float64 `np.linalg.solve` vs Fraction Gaussian elimination.
+
+**Explosion timeline**:
+
+| Milestone | Stage j+k | Evidence |
+|---|---|---|
+| Breaches 2⁵³≈9.0×10¹⁵ | **8** | max \|n\| at this stage = 31,128,163,315,047,072 first exceeds the double exact-integer limit |
+| **First wrong answer** | **9** | `n₍7,2₎`: float=`8,211,715,737,128,556,544`, truth=`8,211,715,737,128,556,480`, **off by 64** |
+| Error spreads | 10–15 | wrong-term count 4→7→7→9→12→13; 13/15 wrong at stage 15 |
+
+**The most dangerous feature**: the float solve **silently returns a wrong integer** — no error, no overflow, correct magnitude and sign; only the low digits are wrong. Such errors are undetectable from the output alone in physical inference.
+
+**Coefficient-domain SR at the same instant**: 120/120 instantons have denominator 1 (constructive integrality), 92/92 match the authoritative table term-by-term in Fraction, **0 wrong terms, zero float parameters**. At stage 9 and beyond — where float is already silently wrong — it still returns provably correct integers.
+
+**Second explosion axis (sampling domain)**: the lstsq design-matrix condition number grows from 8.3×10³ at dmax=3 to 6.9×10⁶ at dmax=12 (collinearity disaster). Coefficient-domain SR solves a triangular system directly on coefficients, bypassing this ill-conditioned matrix entirely.
+
+**Speed benchmark (honest)**: solving alone — traditional Möbius inversion 0.0008s, Fraction Gaussian elimination 0.034s (≈42×), mpmath 80dps LU 1.45s (≈1800×). But the shared `y₁₁₁` generation costs 22.3s (Fraction)/24.0s (80dps), 600–30000× the solve — SR's extra 0.03s is drowned out, end-to-end unnoticeable.
+
+> **Conclusion and boundary**: this is a **numerical-reliability** advantage, not a new physical formula — traditional Möbius inversion with Fraction also avoids the explosion (just ≈42× slower). The distinctive value of coefficient-domain SR is that it restates inversion as linear identification in an anchored composite basis, so the "zero-float, constructive-integrality" certificate attaches naturally to the solving framework and can naturally carry inequality constraints (see §14.1 on bounds).
+
 ## 14.4　Pipeline and textbook
 
 - Main pipeline extended to **8 stages** (new S7_morphology); DAG validation 0 orphans;

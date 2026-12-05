@@ -1,37 +1,37 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""扩展耦合运行器：把四个新模块强制耦合进一条可复现的扩展流水线。
+"""Extended coupling runner: force four new modules into a single reproducible extension pipeline.
 
-背景
-----
-  项目主线 unified_pipeline.py 已有 S0..S6 七阶段（前提/周期/求解/验证/应用/
-  呈现/上界）。本模块延续「强制代码耦合」原则，把本次新增的四条能力作为一条
-  **扩展流水线 E0..E5** 串起来，每条边都是真实的数据依赖：
+Background
+----------
+  The project mainline unified_pipeline.py already has seven stages S0..S6 (premises/periods/solve/verify/application/
+  presentation/bounds). This module continues the "forced code coupling" principle, chaining the four new capabilities
+  into an **extension pipeline E0..E5**, where every edge is a genuine data dependency:
 
-      E0 families    : cy_families 生成 4 族的瞬子数 + 构造性整数证书
+      E0 families    : cy_families generates instanton numbers for 4 families + constructive integrality certificates
             │ (instantons per family)
             ├──────────────> E2
-      E1 proofs      : extension_formal_proofs 符号证明（P1..P4，独立于 E0 数据）
+      E1 proofs      : extension_formal_proofs symbolic proofs (P1..P4, independent of E0 data)
             │ (symbolic certificates)
             ├──────────────> E4
-      E2 bounds      : rigorous_bounds 对 E0 的每族做收敛半径 + 区间上界证书，
-            │           并用 E0 的瞬子数做包络检验 |n|<=upper
+      E2 bounds      : rigorous_bounds computes convergence radius + interval upper-bound certificates for each E0 family,
+            │            and uses the E0 instanton numbers for the envelope check |n|<=upper
             ├──────────────> E4
-      E3 independent : independent_path 对 E0 的每族做剥皮递推 + Ramanujan +
-            │           p-adic 交叉验证（必须逐项等于 E0 的 Möbius 结果）
+      E3 independent : independent_path performs peeling recursion + Ramanujan +
+            │           p-adic cross-validation for each E0 family (must equal the E0 Möbius result term by term)
             ├──────────────> E4
-      E4 contract    : 汇总所有阶段，检查三路一致性 + 全部证书通过
+      E4 contract    : aggregate all stages, check three-way consistency + all certificates pass
             │
-            └──────────────> E5 report : 写 artifacts 与人类可读报告
+            └──────────────> E5 report : write artifacts and a human-readable report
 
-  关键耦合契约（真实数据依赖，非旁挂快照）
+  Key coupling contracts (genuine data dependencies, not side-car snapshots)
   -----------------------------------------
-    * E2 的区间上界必须用 E0 产出的瞬子数做包络：|n_E0| <= upper_E2。
-    * E3 的剥皮结果必须逐项 == E0 的 Möbius 结果（Fraction 精确相等）。
-    * E4 汇总时任一契约违反 -> 整条流水线 FAIL。
-    * E1 的符号证明与数值路径独立，作为数学正确性的上层背书。
+    * The E2 interval upper bound must be enveloped by the instanton numbers produced by E0: |n_E0| <= upper_E2.
+    * The E3 peeling result must equal the E0 Möbius result term by term (exact Fraction equality).
+    * Any contract violation during E4 aggregation -> the whole pipeline FAILs.
+    * The E1 symbolic proofs are independent of the numerical path, providing top-level endorsement of mathematical correctness.
 
-产物目录：extension_artifacts/（可用 --artifacts-dir 覆盖）。
+Artifact directory: extension_artifacts/ (overridable with --artifacts-dir).
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ import negative_control_audit as NC
 
 
 # ---------------------------------------------------------------------------
-# 1. 阶段定义与 DAG
+# 1. Stage definitions and DAG
 # ---------------------------------------------------------------------------
 
 STAGES: "OrderedDict[str, dict]" = OrderedDict([
@@ -93,7 +93,7 @@ STAGES: "OrderedDict[str, dict]" = OrderedDict([
 
 
 def validate_dag() -> dict:
-    """校验扩展 DAG：依赖存在、无自环、无单节点环。"""
+    """Validate the extension DAG: dependencies exist, no self-loops, no single-node cycles."""
     errors = []
     for name, spec in STAGES.items():
         for dep in spec["deps"]:
@@ -101,7 +101,7 @@ def validate_dag() -> dict:
                 errors.append("%s depends on unknown %s" % (name, dep))
             if dep == name:
                 errors.append("%s self-loop" % name)
-    # 拓扑可达性：从无依赖节点出发能覆盖全部
+    # Topological reachability: starting from nodes with no dependencies, all nodes can be reached
     reached = set()
     frontier = [n for n, s in STAGES.items() if not s["deps"]]
     while frontier:
@@ -124,11 +124,11 @@ def validate_dag() -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 2. 各阶段实现
+# 2. Stage implementations
 # ---------------------------------------------------------------------------
 
 def stage_families(dmax: int) -> dict:
-    """E0：四族瞬子数 + 构造性整数证书。"""
+    """E0: instanton numbers for four families + constructive integrality certificates."""
     out = {}
     for key in sorted(CF.FAMILIES):
         fam = CF.FAMILIES[key]
@@ -150,12 +150,12 @@ def stage_families(dmax: int) -> dict:
 
 
 def stage_proofs(dmax: int) -> dict:
-    """E1：符号证明（独立于数值路径）。"""
+    """E1: symbolic proofs (independent of the numerical path)."""
     return FP.full_formal_proofs(dmax=dmax, dmax_p2=min(8, dmax))
 
 
 def stage_bounds(e0: dict, dmax: int, nmax: int = 40) -> dict:
-    """E2：收敛半径 + 单调性 + 区间上界，并用 E0 瞬子数做包络检验。"""
+    """E2: convergence radius + monotonicity + interval upper bounds, with envelope check using E0 instanton numbers."""
     out = {}
     all_env = True
     for key in sorted(CF.FAMILIES):
@@ -163,7 +163,7 @@ def stage_bounds(e0: dict, dmax: int, nmax: int = 40) -> dict:
         t1 = RB.radius_theorem(fam, nmax)
         t2 = RB.monotonicity_lemma(fam, N=12)
         t3 = RB.interval_pipeline_certificate(fam, dmax)
-        # 真实耦合：用 E0 的瞬子数检查包络 |n| <= upper
+        # Genuine coupling: use the E0 instanton numbers to check the envelope |n| <= upper
         inst_e0 = e0["families"][key]["instantons"]
         env_ok = True
         env_checked = 0
@@ -191,13 +191,13 @@ def stage_bounds(e0: dict, dmax: int, nmax: int = 40) -> dict:
 
 
 def stage_independent(e0: dict, dmax: int) -> dict:
-    """E3：剥皮递推 + Ramanujan + p-adic，必须与 E0 逐项相等。"""
+    """E3: peeling recursion + Ramanujan + p-adic, must equal E0 term by term."""
     out = {}
     for key in sorted(CF.FAMILIES):
         fam = CF.FAMILIES[key]
         xv = IP.cross_validate(fam, dmax)
         padic = IP.padic_integrality_evidence(fam, dmax)
-        # 真实耦合：与 E0 瞬子数逐项 Fraction 相等
+        # Genuine coupling: exact Fraction equality with the E0 instanton numbers, term by term
         n_e0 = {int(j): F(v) for j, v in
                 e0["families"][key]["instantons"].items()}
         n_peel, _ = IP.peel_instantons(fam, dmax)
@@ -217,7 +217,7 @@ def stage_independent(e0: dict, dmax: int) -> dict:
 
 
 def stage_audit(e0: dict, dmax: int) -> dict:
-    """E4：负控制与鲁棒性审计（判据判别力 + 精度墙 + OEIS + 独立性）。"""
+    """E4: negative-control and robustness audit (criterion discriminative power + precision wall + OEIS + independence)."""
     report = NC.full_audit(dmax)
     return {
         "sabotage_detected": report["NC1_sabotage"]["pass"],
@@ -230,7 +230,7 @@ def stage_audit(e0: dict, dmax: int) -> dict:
 
 
 def stage_contract(e1: dict, e2: dict, e3: dict, e4: dict, e0: dict) -> dict:
-    """E5：三路一致性 + 全部证书 + 符号证明 + 负控制的汇总契约。"""
+    """E5: aggregate contract for three-way consistency + all certificates + symbolic proofs + negative control."""
     contracts = {
         "symbolic_proofs_pass": e1["all_pass"],
         "radius_and_monotonicity_pass": (e2["all_radius_ok"] and
@@ -249,11 +249,11 @@ def stage_contract(e1: dict, e2: dict, e3: dict, e4: dict, e0: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 3. 编排器
+# 3. Orchestrator
 # ---------------------------------------------------------------------------
 
 class ExtensionConfig:
-    """扩展流水线配置。"""
+    """Configuration of the extension pipeline."""
 
     def __init__(self, dmax: int = 8, nmax: int = 40,
                  artifacts_dir: Optional[str] = None):
@@ -263,7 +263,7 @@ class ExtensionConfig:
 
 
 def run_all(cfg: Optional[ExtensionConfig] = None) -> dict:
-    """运行整条扩展流水线 E0..E5。"""
+    """Run the whole extension pipeline E0..E5."""
     if cfg is None:
         cfg = ExtensionConfig()
     t0 = time.time()
@@ -294,13 +294,13 @@ def run_all(cfg: Optional[ExtensionConfig] = None) -> dict:
                                            results["E4_audit"],
                                            results["E0_families"])
         elif name == "E6_report":
-            results[name] = {"written": False}  # 稍后写
+            results[name] = {"written": False}  # write later
 
     contract = results["E5_contract"]["all_pass"]
     status = "PASS" if contract else "FAIL"
     print("  契约检查: %s" % ("PASS" if contract else "FAIL"))
 
-    # E6：写 artifacts
+    # E6: write artifacts
     adir = resolve_artifacts_dir(cfg.artifacts_dir)
     os.makedirs(adir, exist_ok=True)
     summary = {
@@ -334,7 +334,7 @@ def run_all(cfg: Optional[ExtensionConfig] = None) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 4. 模块注册与自检
+# 4. Module registration and self-check
 # ---------------------------------------------------------------------------
 
 EXTENSION_MODULES = [
@@ -347,9 +347,9 @@ EXTENSION_MODULES = [
 
 
 def verify_all_modules() -> dict:
-    """自检：确认五个扩展模块可导入、有 CLI main、无浮点参数泄漏。
+    """Self-check: confirm that the five extension modules are importable, have a CLI main, and leak no floating-point parameters.
 
-    这是流水线启动前的健全性检查（sanity check），防止模块缺失或接口漂移。
+    This is a sanity check before pipeline startup, preventing missing modules or interface drift.
     """
     checks = []
     for name, mod, desc in EXTENSION_MODULES:
@@ -371,7 +371,7 @@ def verify_all_modules() -> dict:
 
 
 def _has_dps_param(mod) -> bool:
-    """检查模块 main 函数是否暴露 dps/precision 浮点参数（应无）。"""
+    """Check whether a module's main function exposes dps/precision floating-point parameters (it should not)."""
     import inspect
     if not hasattr(mod, "main"):
         return False
@@ -386,7 +386,7 @@ def _has_dps_param(mod) -> bool:
 
 
 def list_stages() -> dict:
-    """列出扩展流水线阶段及依赖（供文档/审计引用）。"""
+    """List extension pipeline stages and dependencies (for documentation/audit reference)."""
     return {
         "stages": [
             {"name": name, "desc": spec["desc"],
@@ -398,7 +398,7 @@ def list_stages() -> dict:
 
 
 def resolve_artifacts_dir(explicit: Optional[str] = None) -> str:
-    """解析产物目录：显式参数 > 环境变量 EXTENSION_ARTIFACTS_DIR > 默认值。"""
+    """Resolve the artifact directory: explicit argument > environment variable EXTENSION_ARTIFACTS_DIR > default."""
     if explicit:
         return explicit
     env = os.environ.get("EXTENSION_ARTIFACTS_DIR")
@@ -409,7 +409,7 @@ def resolve_artifacts_dir(explicit: Optional[str] = None) -> str:
 
 
 def count_extensions() -> dict:
-    """统计扩展资产：模块数、流水线阶段数、支持族数。"""
+    """Count extension assets: number of modules, pipeline stages, and supported families."""
     return {
         "modules": len(EXTENSION_MODULES),
         "stages": len(STAGES),
@@ -447,7 +447,7 @@ def main(argv: Optional[List[str]] = None) -> dict:
         return checks
     cfg = ExtensionConfig(dmax=a.dmax, nmax=a.nmax,
                           artifacts_dir=a.artifacts_dir)
-    # 启动前自检
+    # pre-startup self-check
     sanity = verify_all_modules()
     if not sanity["all_ok"]:
         print("模块自检失败:", sanity)

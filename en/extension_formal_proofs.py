@@ -1,35 +1,44 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""扩展模块的符号形式化证明（sympy）—— 三条新路线的数学恒等式验证。
+"""Symbolic formal proofs for the extension modules (sympy) — verification of
+mathematical identities for the three new routes.
 
-本模块为 cy_families / rigorous_bounds / independent_path 三个新模块提供
-sympy 层面的严格符号证明，回答「为什么这些数值验证必然成立」：
+This module provides rigorous symbolic proofs at the sympy level for the three new
+modules cy_families / rigorous_bounds / independent_path, answering "why these
+numerical verifications must hold":
 
-  P1 剥皮递推 ≡ Möbius 反演（符号矩阵）
-      coefficient-domain 关系 c_j = Σ_{d|j} d^3 n_d 写成下三角矩阵 C = A·n，
-      A[(j,d)] = d^3 if d|j else 0。证明 A 的逆恰为 Möbius 加权矩阵：
-          A^{-1}[(j,d)] = mu(j/d) / j^3   if d|j else 0。
-      用 sympy 对 j<=N 显式构造 A 与 A^{-1}，验证 A·A^{-1}=I。
+  P1 peel recursion ≡ Möbius inversion (symbolic matrix)
+      The coefficient-domain relation c_j = Σ_{d|j} d^3 n_d is written as a lower-
+      triangular matrix C = A·n, with A[(j,d)] = d^3 if d|j else 0. Prove that the
+      inverse of A is exactly the Möbius-weighted matrix:
+          A^{-1}[(j,d)] = mu(j/d) / j^3   if d|j else 0.
+      Explicitly construct A and A^{-1} for j<=N with sympy and verify A·A^{-1}=I.
 
-  P2 Ramanujan 对数导数恒等式
-      对形式幂级数 K(q)=kappa+Σ c_j q^j，证明剥皮重构 c_j=Σ_{d|j}d^3 n_d 与
-      q K'/K 的展开一致（用 sympy 符号级数验证到 N 阶）。
+  P2 Ramanujan logarithmic-derivative identity
+      For the formal power series K(q)=kappa+Σ c_j q^j, prove that the peel
+      reconstruction c_j=Σ_{d|j}d^3 n_d agrees with the expansion of q K'/K
+      (verified symbolically with sympy up to order N).
 
-  P3 比值极限 = conifold 倒数（解析收敛半径的符号证明）
-      对族 X_d ⊂ P(w)，比值 r_n=c_{n+1}/c_n 是有理函数；用 sympy.limit
-      证明 lim_{n→∞} r_n = d^d/Π w_i^{w_i} = z_c^{-1}，与 rigorous_bounds.T1
-      的数值单调性互为印证。
+  P3 ratio limit = conifold inverse (symbolic proof of the analytic convergence radius)
+      For the family X_d ⊂ P(w), the ratio r_n=c_{n+1}/c_n is a rational function;
+      use sympy.limit to prove lim_{n→∞} r_n = d^d/Π w_i^{w_i} = z_c^{-1},
+      corroborating the numerical monotonicity of rigorous_bounds.T1.
 
-  P4 构造性整数的结构性来源
-      证明 A^{-1} 元素分母整除 j^3，结合 Yukawa 系数 c_j 的整数性，
-      说明 n_j 的分母必整除 j^3；Fraction 求解又证明分母实为 1。
+  P4 structural origin of constructive integrality
+      Prove that the denominators of A^{-1} entries divide j^3; combined with the
+      integrality of the Yukawa coefficients c_j, this shows that the denominator
+      of n_j must divide j^3; the Fraction solve further proves that it is in fact 1.
 
-诚实边界
+Honest boundaries
 --------
-  1. 这些是标准恒等式（Möbius 反演、Ramanujan、Cauchy 比值判别）的符号验证，
-     不是新定理；贡献是把三个新模块的数值证据提升到符号证明层。
-  2. sympy 证明针对有限截断 N（显式矩阵/级数），P3 的极限用符号极限精确计算。
-  3. 不涉及任何浮点；矩阵与级数元素均为 sympy 精确有理数（Rational）。
+  1. These are symbolic verifications of standard identities (Möbius inversion,
+     Ramanujan, Cauchy ratio test), not new theorems; the contribution is to
+     elevate the numerical evidence of the three new modules to the level of
+     symbolic proof.
+  2. The sympy proofs target a finite truncation N (explicit matrices/series); the
+     limit in P3 is computed exactly with a symbolic limit.
+  3. No floating point is involved; matrix and series entries are all exact sympy
+     rationals (Rational).
 """
 from __future__ import annotations
 
@@ -42,11 +51,11 @@ import cy_families as CF
 
 
 # ---------------------------------------------------------------------------
-# 工具：mobius / 符号有理数
+# Utilities: mobius / symbolic rationals
 # ---------------------------------------------------------------------------
 
 def _mobius(n: int) -> int:
-    """局部 Möbius 函数（不依赖 independent_path，保持证明独立）。"""
+    """Local Möbius function (does not depend on independent_path, keeping the proof independent)."""
     if n <= 0:
         return 0
     cnt = 0
@@ -65,18 +74,18 @@ def _mobius(n: int) -> int:
 
 
 def _keys(dmax: int) -> List[int]:
-    """指标集 j=1..dmax。"""
+    """Index set j=1..dmax."""
     return list(range(1, dmax + 1))
 
 
 # ---------------------------------------------------------------------------
-# P1：剥皮递推 ≡ Möbius 反演（符号矩阵）
+# P1: peel recursion ≡ Möbius inversion (symbolic matrix)
 # ---------------------------------------------------------------------------
 
 def build_coefficient_matrix(dmax: int) -> sp.Matrix:
-    """构造下三角系数矩阵 A，使 C = A·N：C_j = Σ_{d|j} d^3 n_d。
+    """Construct the lower-triangular coefficient matrix A such that C = A·N: C_j = Σ_{d|j} d^3 n_d.
 
-    A[(j-1, d-1)] = d^3 if d|j else 0，j,d ∈ 1..dmax。
+    A[(j-1, d-1)] = d^3 if d|j else 0, j,d ∈ 1..dmax.
     """
     keys = _keys(dmax)
     m = len(keys)
@@ -89,7 +98,7 @@ def build_coefficient_matrix(dmax: int) -> sp.Matrix:
 
 
 def build_mobius_inverse_matrix(dmax: int) -> sp.Matrix:
-    """构造候选逆矩阵 M：M[(j,d)] = mu(j/d)/j^3 if d|j else 0，使 n = M·C。"""
+    """Construct the candidate inverse matrix M: M[(j,d)] = mu(j/d)/j^3 if d|j else 0, such that n = M·C."""
     keys = _keys(dmax)
     m = len(keys)
     M = sp.zeros(m, m)
@@ -103,7 +112,7 @@ def build_mobius_inverse_matrix(dmax: int) -> sp.Matrix:
 
 
 def proof_p1_matrix_inverse(dmax: int = 12) -> dict:
-    """(P1) 符号证明 A·M = I 且 M = A^{-1}。"""
+    """(P1) Symbolically prove A·M = I and M = A^{-1}."""
     A = build_coefficient_matrix(dmax)
     M = build_mobius_inverse_matrix(dmax)
     product = A * M
@@ -127,20 +136,21 @@ def proof_p1_matrix_inverse(dmax: int = 12) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# P2：Ramanujan 对数导数恒等式（符号级数）
+# P2: Ramanujan logarithmic-derivative identity (symbolic series)
 # ---------------------------------------------------------------------------
 
 def proof_p2_ramanujan(dmax: int = 8) -> dict:
-    """(P2) 用 sympy 符号级数验证剥皮重构的 Lambert 系数关系。
+    """(P2) Verify the Lambert coefficient relation of the peel reconstruction with sympy symbolic series.
 
-    恒等式：若 K(q) = kappa + Σ_{j>=1} n_j j^3 q^j/(1-q^j)，则
-    [q^j] K = Σ_{d|j} d^3 n_d。这里用符号变量 n_1..n_N 构造 K 的截断级数，
-    展开后逐项比对 c_j 与 Σ_{d|j} d^3 n_d。
+    Identity: if K(q) = kappa + Σ_{j>=1} n_j j^3 q^j/(1-q^j), then
+    [q^j] K = Σ_{d|j} d^3 n_d. Here symbolic variables n_1..n_N are used to construct
+    the truncated series of K, and after expansion c_j is compared term-by-term
+    with Σ_{d|j} d^3 n_d.
     """
     q = sp.symbols("q")
     ns = sp.symbols("n1:%d" % (dmax + 1))  # n1..n_dmax
     kappa = sp.symbols("kappa")
-    # 构造 K = kappa + Σ n_j j^3 q^j/(1-q^j)，展开到 dmax 阶
+    # Construct K = kappa + Σ n_j j^3 q^j/(1-q^j), expanded to order dmax
     K = kappa
     for j in range(1, dmax + 1):
         lambert = q ** j / (1 - q ** j)
@@ -167,11 +177,11 @@ def proof_p2_ramanujan(dmax: int = 8) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# P3：比值极限 = conifold 倒数（符号极限证明）
+# P3: ratio limit = conifold inverse (symbolic limit proof)
 # ---------------------------------------------------------------------------
 
 def ratio_rational_function(degree: int, weights: List[int]):
-    """构造比值 r_n = c_{n+1}/c_n 的符号有理函数（n 为符号）。"""
+    """Construct the symbolic rational function of the ratio r_n = c_{n+1}/c_n (n is symbolic)."""
     n = sp.symbols("n", positive=True, integer=True)
     num = sp.prod(degree * n + s for s in range(1, degree + 1))
     den = sp.prod(sp.prod(wi * n + s for s in range(1, wi + 1))
@@ -181,7 +191,7 @@ def ratio_rational_function(degree: int, weights: List[int]):
 
 
 def proof_p3_ratio_limit(fam: CF.CYFamily) -> dict:
-    """(P3) sympy 符号证明 lim r_n = z_c^{-1}。"""
+    """(P3) sympy symbolic proof that lim r_n = z_c^{-1}."""
     fam.validate()
     n, r = ratio_rational_function(fam.degree, list(fam.weights))
     lim = sp.limit(r, n, sp.oo)
@@ -201,7 +211,7 @@ def proof_p3_ratio_limit(fam: CF.CYFamily) -> dict:
 
 
 def _prod_pow(weights: List[int]) -> int:
-    """Π w_i^{w_i}。"""
+    """Π w_i^{w_i}."""
     out = 1
     for w in weights:
         out *= w ** w
@@ -209,7 +219,7 @@ def _prod_pow(weights: List[int]) -> int:
 
 
 def proof_p3_all_families() -> dict:
-    """(P3) 对全部四个族做符号极限证明。"""
+    """(P3) Perform the symbolic limit proof for all four families."""
     results = {key: proof_p3_ratio_limit(CF.FAMILIES[key])
                for key in sorted(CF.FAMILIES)}
     return {
@@ -220,18 +230,19 @@ def proof_p3_all_families() -> dict:
 
 
 # ---------------------------------------------------------------------------
-# P4：构造性整数的结构性来源（分母整除性符号证明）
+# P4: structural origin of constructive integrality (symbolic proof of denominator divisibility)
 # ---------------------------------------------------------------------------
 
 def proof_p4_denominator_structure(dmax: int = 10) -> dict:
-    """(P4) 证明 A^{-1} 元素分母整除 j^3，且乘整数 c_d 后 n_j 分母整除 j^3。
+    """(P4) Prove that the denominators of A^{-1} entries divide j^3, and that after
+    multiplication by integers c_d the denominator of n_j divides j^3.
 
-    结合 cy_families 的 Fraction 求解（分母实为 1），给出「为什么整数性
-    不是数值巧合」的结构解释。
+    Combined with the Fraction solve of cy_families (where the denominator is in fact 1),
+    this gives a structural explanation of "why integrality is not a numerical coincidence".
     """
     M = build_mobius_inverse_matrix(dmax)
     keys = _keys(dmax)
-    # 检查每个 M[(j-1,d-1)] 的分母整除 j^3
+    # Check that the denominator of each M[(j-1,d-1)] divides j^3
     denom_divides = True
     worst = []
     for ri, j in enumerate(keys):
@@ -256,11 +267,11 @@ def proof_p4_denominator_structure(dmax: int = 10) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 汇总 + CLI
+# Summary + CLI
 # ---------------------------------------------------------------------------
 
 def full_formal_proofs(dmax: int = 12, dmax_p2: int = 8) -> dict:
-    """生成三新模块的完整符号形式化证明套件。"""
+    """Generate the complete symbolic formal proof suite for the three new modules."""
     p1 = proof_p1_matrix_inverse(dmax)
     p2 = proof_p2_ramanujan(dmax_p2)
     p3 = proof_p3_all_families()

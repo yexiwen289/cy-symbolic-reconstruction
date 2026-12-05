@@ -1,0 +1,386 @@
+{
+  "module": "wrapping_morphology",
+  "question": "每个瞬子数 n_{j,k} 代表的缠绕形态",
+  "N": 18,
+  "dmax": 12,
+  "num_morphologies": 78,
+  "sample_morphologies": [
+    {
+      "bidegree": [
+        1,
+        0
+      ],
+      "curve_class": "[C] = 1[C1] + 0[C2]",
+      "kähler_volume": "Vol = 1*t1 + 0*t2",
+      "instanton_number": 540,
+      "sign": "positive",
+      "tensor_weights": {
+        "C111": 1,
+        "C112": 0,
+        "C122": 0,
+        "C222": 0
+      },
+      "covering_tower": [
+        {
+          "m": 1,
+          "class": [
+            1,
+            0
+          ],
+          "monomial": "q1^1 q2^0",
+          "amplitude": 1
+        },
+        {
+          "m": 2,
+          "class": [
+            2,
+            0
+          ],
+          "monomial": "q1^2 q2^0",
+          "amplitude": 1
+        },
+        {
+          "m": 3,
+          "class": [
+            3,
+            0
+          ],
+          "monomial": "q1^3 q2^0",
+          "amplitude": 1
+        },
+        {
+          "m": 4,
+          "class": [
+            4,
+            0
+          ],
+          "monomial": "q1^4 q2^0",
+          "amplitude": 1
+        }
+      ],
+      "lambert_block": "B(1,0) = q1^1 q2^0/(1-q1^1 q2^0)",
+      "yukawa_contribution": "1 * n * Σ_{m>=1} q1^1m q2^0m"
+    },
+    {
+      "bidegree": [
+        1,
+        1
+      ],
+      "curve_class": "[C] = 1[C1] + 1[C2]",
+      "kähler_volume": "Vol = 1*t1 + 1*t2",
+      "instanton_number": -1080,
+      "sign": "negative",
+      "tensor_weights": {
+        "C111": 1,
+        "C112": 1,
+        "C122": 1,
+        "C222": 1
+      },
+      "covering_tower": [
+        {
+          "m": 1,
+          "class": [
+            1,
+            1
+          ],
+          "monomial": "q1^1 q2^1",
+          "amplitude": 1
+        },
+        {
+          "m": 2,
+          "class": [
+            2,
+            2
+          ],
+          "monomial": "q1^2 q2^2",
+          "amplitude": 1
+        },
+        {
+          "m": 3,
+          "class": [
+            3,
+            3
+          ],
+          "monomial": "q1^3 q2^3",
+          "amplitude": 1
+        },
+        {
+          "m": 4,
+          "class": [
+            4,
+            4
+          ],
+          "monomial": "q1^4 q2^4",
+          "amplitude": 1
+        }
+      ],
+      "lambert_block": "B(1,1) = q1^1 q2^1/(1-q1^1 q2^1)",
+      "yukawa_contribution": "1 * n * Σ_{m>=1} q1^1m q2^1m"
+    },
+    {
+      "bidegree": [
+        1,
+        2
+      ],
+      "curve_class": "[C] = 1[C1] + 2[C2]",
+      "kähler_volume": "Vol = 1*t1 + 2*t2",
+      "instanton_number": 2700,
+      "sign": "positive",
+      "tensor_weights": {
+        "C111": 1,
+        "C112": 2,
+        "C122": 4,
+        "C222": 8
+      },
+      "covering_tower": [
+        {
+          "m": 1,
+          "class": [
+            1,
+            2
+          ],
+          "monomial": "q1^1 q2^2",
+          "amplitude": 1
+        },
+        {
+          "m": 2,
+          "class": [
+            2,
+            4
+          ],
+          "monomial": "q1^2 q2^4",
+          "amplitude": 1
+        },
+        {
+          "m": 3,
+          "class": [
+            3,
+            6
+          ],
+          "monomial": "q1^3 q2^6",
+          "amplitude": 1
+        },
+        {
+          "m": 4,
+          "class": [
+            4,
+            8
+          ],
+          "monomial": "q1^4 q2^8",
+          "amplitude": 1
+        }
+      ],
+      "lambert_block": "B(1,2) = q1^1 q2^2/(1-q1^1 q2^2)",
+      "yukawa_contribution": "1 * n * Σ_{m>=1} q1^1m q2^2m"
+    },
+    {
+      "bidegree": [
+        1,
+        3
+      ],
+      "curve_class": "[C] = 1[C1] + 3[C2]",
+      "kähler_volume": "Vol = 1*t1 + 3*t2",
+      "instanton_number": -17280,
+      "sign": "negative",
+      "tensor_weights": {
+        "C111": 1,
+        "C112": 3,
+        "C122": 9,
+        "C222": 27
+      },
+      "covering_tower": [
+        {
+          "m": 1,
+          "class": [
+            1,
+            3
+          ],
+          "monomial": "q1^1 q2^3",
+          "amplitude": 1
+        },
+        {
+          "m": 2,
+          "class": [
+            2,
+            6
+          ],
+          "monomial": "q1^2 q2^6",
+          "amplitude": 1
+        },
+        {
+          "m": 3,
+          "class": [
+            3,
+            9
+          ],
+          "monomial": "q1^3 q2^9",
+          "amplitude": 1
+        },
+        {
+          "m": 4,
+          "class": [
+            4,
+            12
+          ],
+          "monomial": "q1^4 q2^12",
+          "amplitude": 1
+        }
+      ],
+      "lambert_block": "B(1,3) = q1^1 q2^3/(1-q1^1 q2^3)",
+      "yukawa_contribution": "1 * n * Σ_{m>=1} q1^1m q2^3m"
+    },
+    {
+      "bidegree": [
+        1,
+        4
+      ],
+      "curve_class": "[C] = 1[C1] + 4[C2]",
+      "kähler_volume": "Vol = 1*t1 + 4*t2",
+      "instanton_number": 154440,
+      "sign": "positive",
+      "tensor_weights": {
+        "C111": 1,
+        "C112": 4,
+        "C122": 16,
+        "C222": 64
+      },
+      "covering_tower": [
+        {
+          "m": 1,
+          "class": [
+            1,
+            4
+          ],
+          "monomial": "q1^1 q2^4",
+          "amplitude": 1
+        },
+        {
+          "m": 2,
+          "class": [
+            2,
+            8
+          ],
+          "monomial": "q1^2 q2^8",
+          "amplitude": 1
+        },
+        {
+          "m": 3,
+          "class": [
+            3,
+            12
+          ],
+          "monomial": "q1^3 q2^12",
+          "amplitude": 1
+        },
+        {
+          "m": 4,
+          "class": [
+            4,
+            16
+          ],
+          "monomial": "q1^4 q2^16",
+          "amplitude": 1
+        }
+      ],
+      "lambert_block": "B(1,4) = q1^1 q2^4/(1-q1^1 q2^4)",
+      "yukawa_contribution": "1 * n * Σ_{m>=1} q1^1m q2^4m"
+    },
+    {
+      "bidegree": [
+        1,
+        5
+      ],
+      "curve_class": "[C] = 1[C1] + 5[C2]",
+      "kähler_volume": "Vol = 1*t1 + 5*t2",
+      "instanton_number": -1640520,
+      "sign": "negative",
+      "tensor_weights": {
+        "C111": 1,
+        "C112": 5,
+        "C122": 25,
+        "C222": 125
+      },
+      "covering_tower": [
+        {
+          "m": 1,
+          "class": [
+            1,
+            5
+          ],
+          "monomial": "q1^1 q2^5",
+          "amplitude": 1
+        },
+        {
+          "m": 2,
+          "class": [
+            2,
+            10
+          ],
+          "monomial": "q1^2 q2^10",
+          "amplitude": 1
+        },
+        {
+          "m": 3,
+          "class": [
+            3,
+            15
+          ],
+          "monomial": "q1^3 q2^15",
+          "amplitude": 1
+        },
+        {
+          "m": 4,
+          "class": [
+            4,
+            20
+          ],
+          "monomial": "q1^4 q2^20",
+          "amplitude": 1
+        }
+      ],
+      "lambert_block": "B(1,5) = q1^1 q2^5/(1-q1^1 q2^5)",
+      "yukawa_contribution": "1 * n * Σ_{m>=1} q1^1m q2^5m"
+    }
+  ],
+  "crosscheck": {
+    "path_A": "x18_exact.yukawa111 (GKZ closed formula)",
+    "path_B": "morphology reconstruction (Lambert from n)",
+    "comparison_scope": "a+b<=12 (求解域内口径)",
+    "coeffs_compared": 79,
+    "exact_matches": 79,
+    "mismatches": 0,
+    "all_match": true,
+    "mismatch_detail": []
+  },
+  "formal_covering": {
+    "test": "covering tower geometric series",
+    "partial_sums": [
+      {
+        "M": 4,
+        "identity_holds": true
+      },
+      {
+        "M": 8,
+        "identity_holds": true
+      },
+      {
+        "M": 12,
+        "identity_holds": true
+      }
+    ],
+    "closed_form": "Q/(1-Q)",
+    "all_hold": true
+  },
+  "negative_control": {
+    "test": "negative control: sabotage one morphology weight",
+    "sabotaged_class": [
+      2,
+      0
+    ],
+    "mismatched_coeffs": 99,
+    "detected": true,
+    "note": "破坏任一形态必须导致重建失配——证明判据非永真。"
+  },
+  "all_pass": true,
+  "honest_boundary": "GV 不变量的标准几何解释 + 本项目显式编码；缠绕形态=曲线类+张量权重+覆盖塔，非全局拓扑。"
+}
