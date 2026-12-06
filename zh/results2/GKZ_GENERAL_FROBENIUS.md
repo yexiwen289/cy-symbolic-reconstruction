@@ -84,3 +84,27 @@ K_{t̃i t̃j t̃k}(t̃) = (1/w0²) Σ_{l,m,n} (∂x_l/∂t̃_i)(∂x_m/∂t̃_j)
 - `zh/verify_gkz_frobenius.py` / `en/verify_gkz_frobenius.py`：token 290/290 同构；
 - `unified_pipeline.py`（zh/en）DAG S1 登记 `gkz_frobenius.py`、S3 登记
   `verify_gkz_frobenius.py`，无孤儿模块。
+
+
+## 补记：general Yukawa 层调试的实测障碍（诚实记录）
+
+本轮曾尝试直接把 general Frobenius 周期张量化为 Yukawa（不套 CFKMP 骨架）：
+`K_abc = κ_abc · (J⁻¹)_a(J⁻¹)_b(J⁻¹)_c / (disc · w0²)`，κ=(9,3,1,0)、
+disc 用 CFKMP 判别式。实测结果：
+
+- k 方向（第二 Kähler 模）：`K(1,k)` 逐项精确匹配旧路径（540, −1080, 2700,
+  −17280, …）；
+- j 方向（第一 Kähler 模）：`K(j,0)` 在 j=1 匹配（540），但 j≥2 偏差
+  （K(2,0): CFKMP 4860 vs general −694980；
+   K(3,0): 15120 vs −48273840）；
+- d2 缩放假设 `q2^cfkmp=(q2^g)^d2` 经检验不成立。
+
+同时尝试用 Frobenius ρ-导数构造预势（`F=½(ω3/ω0 − t·ω2/ω0)+κ/6·t³`，
+HKTY (4.6)(4.7)），在 quintic 锚点上：镜像映射 z(q) 正确（q−770q²+171525q³−…），
+但三重求导后 t·log 残差不为零、瞬子项全消——说明预势的代数 Yukawa 归一化
+（含 (2πi)^k 与交数匹配）尚未定准，不能用猜的方式补齐。
+
+结论：general Yukawa 层不是"改常数/改幂次"就能收尾，而是需要严格处理
+① 预势的 Griffiths-Dwork 归一化、② 双坐标约定（CFKMP 的 w1/w2 与 HKTY 的
+x1/x2 的符号与 d1/d2 缩放）、③ 交数张量 κ 与判别式极点的完整输入。这是
+研究级工作，本轮不产出未经验证的整数结果，避免把 junk 当瞬子数。

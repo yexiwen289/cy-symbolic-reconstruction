@@ -89,3 +89,28 @@ widened inputs above.
 - `zh/verify_gkz_frobenius.py` / `en/verify_gkz_frobenius.py`: tokens 290/290 isomorphic;
 - `unified_pipeline.py` (zh/en) DAG registers `gkz_frobenius.py` in S1 and `verify_gkz_frobenius.py` in S3,
   no orphan modules.
+
+
+## Addendum: Measured obstacles in debugging the general Yukawa layer (honest record)
+
+This round attempted to tensorize general Frobenius periods directly into a Yukawa coupling (without the CFKMP
+skeleton): `K_abc = κ_abc · (J⁻¹)_a(J⁻¹)_b(J⁻¹)_c / (disc · w0²)`, with κ=(9,3,1,0) and the CFKMP discriminant.
+Measured results:
+
+- k direction (second Kähler modulus): `K(1,k)` matches the legacy path term by term (540, −1080, 2700,
+  −17280, …);
+- j direction (first Kähler modulus): `K(j,0)` matches at j=1 (540) but deviates for j≥2
+  (K(2,0): CFKMP 4860 vs general −694980; K(3,0): 15120 vs −48273840);
+- the d2-rescaling hypothesis `q2^cfkmp=(q2^g)^d2` was checked and does not hold.
+
+We also tried constructing the prepotential from Frobenius ρ-derivatives
+(`F=½(ω3/ω0 − t·ω2/ω0)+κ/6·t³`, HKTY (4.6)(4.7)); on the quintic anchor the mirror map z(q) is correct
+(q−770q²+171525q³−…), but after triple differentiation a t·log residue remains and instanton terms cancel —
+showing the prepotential's algebraic-Yukawa normalization (with (2πi)^k and intersection matching) is not yet
+pinned down and cannot be guessed.
+
+Conclusion: the general Yukawa layer cannot be finished by tweaking constants/powers; it requires rigorous
+handling of (i) the Griffiths-Dwork normalization of the prepotential, (ii) the dual coordinate conventions
+(CFKMP w1/w2 vs HKTY x1/x2 signs and d1/d2 scalings), and (iii) complete input of the intersection tensor κ
+and discriminant poles. This is research-grade work; this round produces no unverified integer results, to
+avoid presenting junk as instanton numbers.
