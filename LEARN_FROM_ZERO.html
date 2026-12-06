@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从零理解我们的工作 · 一份循序渐进的学习教程</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+:root{
+  --bg:#f6f7fb; --paper:#ffffff; --ink:#1a2130; --ink2:#4a5568; --muted:#8492a6;
+  --brand:#2b4c8c; --brand2:#3f6fbf; --accent:#e07b39; --accent2:#f0a35e;
+  --line:#e3e8f0; --code:#1e2433; --codeink:#d7e0f0;
+  --ok:#1f9d6b; --warn:#d9822b; --bad:#c0392b; --shadow:0 6px 26px rgba(30,45,80,.08);
+  --tag:#eaf0fa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  line-height:1.85; font-size:16px;
+}
+a{color:var(--brand2); text-decoration:none}
+a:hover{text-decoration:underline}
+/* progress bar */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand2),var(--accent));z-index:99;transition:width .1s}
+/* layout */
+.wrap{display:flex; max-width:1280px; margin:0 auto; gap:34px; padding:0 26px}
+nav.toc{
+  width:262px; flex:0 0 262px; position:sticky; top:18px; align-self:flex-start;
+  height:calc(100vh - 36px); overflow:auto; padding:18px 8px 40px 4px;
+}
+nav.toc h3{font-size:13px; letter-spacing:.12em; color:var(--muted); margin:0 0 10px 12px; text-transform:uppercase}
+nav.toc a{
+  display:block; font-size:13.5px; color:var(--ink2); padding:5px 12px; border-radius:8px;
+  border-left:2px solid transparent; transition:.15s;
+}
+nav.toc a:hover{background:var(--tag); color:var(--brand); text-decoration:none}
+nav.toc a.sub{padding-left:26px; font-size:12.5px; color:var(--muted)}
+nav.toc a.active{background:var(--tag); color:var(--brand); border-left-color:var(--accent); font-weight:600}
+main{flex:1; min-width:0; padding:36px 0 120px}
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#20366b 0%,#2b4c8c 48%,#3a6bb5 100%);
+  color:#fff; border-radius:20px; padding:52px 46px; box-shadow:var(--shadow);
+  position:relative; overflow:hidden; margin-bottom:14px;
+}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;right:90px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(224,123,57,.18)}
+.hero .kicker{font-size:13px;letter-spacing:.22em;opacity:.85;text-transform:uppercase}
+.hero h1{font-size:34px;line-height:1.35;margin:14px 0 12px;font-weight:800}
+.hero p{font-size:16.5px;opacity:.92;max-width:760px;margin:0}
+.hero .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:6px 13px;border-radius:20px;font-size:12.5px}
+/* section */
+section{padding:30px 0 12px; scroll-margin-top:20px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-num{
+  flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;box-shadow:0 4px 12px rgba(43,76,140,.28)
+}
+.sec-head h2{font-size:25px;margin:0;font-weight:800;letter-spacing:.01em}
+h3{font-size:18.5px;margin:26px 0 8px;color:var(--brand);font-weight:700}
+h4{font-size:16px;margin:18px 0 6px;color:var(--ink)}
+p{margin:10px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 26px;box-shadow:var(--shadow);margin:14px 0}
+.lead{font-size:17px;color:var(--ink2)}
+/* callouts */
+.note,.key,.warn,.bad{border-radius:11px;padding:14px 18px;margin:14px 0;font-size:15.3px;border:1px solid}
+.note{background:#eef4fe;border-color:#cfe0f7;color:#22406f}
+.key{background:#fbf3ea;border-color:#f0d9bd;color:#7a4a18}
+.warn{background:#fff7e8;border-color:#f3dfa8;color:#7a5b12}
+.bad{background:#fdeeee;border-color:#f3c9c9;color:#8c2920}
+.note b,.key b,.warn b,.bad b{display:inline-block;margin-right:4px}
+.analogy{background:#f3f0fb;border:1px dashed #c9bce8;border-radius:11px;padding:14px 18px;margin:14px 0;color:#4b3b7a}
+/* math */
+.math{display:block;text-align:center;margin:16px 0;overflow-x:auto;padding:4px 0}
+.tex{background:#f0f3f9;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-family:"Cambria Math",Georgia,serif;color:#243a63;overflow-x:auto}
+/* code */
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:18px 20px;overflow:auto;font-size:13.5px;line-height:1.6;margin:14px 0}
+code{font-family:"JetBrains Mono",Consolas,Monaco,monospace}
+p code,li code,td code{background:#eef1f7;color:#b1452a;padding:1px 6px;border-radius:5px;font-size:.92em}
+/* table */
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left}
+th{background:var(--brand);color:#fff;font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f8fafd}
+/* stat grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px;text-align:center;box-shadow:var(--shadow)}
+.stat .n{font-size:28px;font-weight:800;color:var(--brand)}
+.stat .n.o{color:var(--accent)}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+/* timeline */
+.tl{position:relative;padding-left:34px;margin:18px 0}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--brand2),var(--accent))}
+.tl-item{position:relative;margin-bottom:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"";position:absolute;left:-28px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl-item .tag{display:inline-block;font-size:11.5px;color:#fff;background:var(--brand);padding:2px 10px;border-radius:12px;margin-bottom:6px}
+.tl-item h4{margin:4px 0 6px;font-size:16.5px}
+/* steps */
+ol,ul{margin:10px 0;padding-left:24px}
+li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1040px){nav.toc{display:none}.wrap{padding:0 18px}.grid2{grid-template-columns:1fr}.hero{padding:36px 26px}.hero h1{font-size:26px}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 10px;border-top:1px solid var(--line);margin-top:40px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.badge.p{background:#e2f5ec;color:var(--ok)}
+.badge.n{background:#fdeeee;color:var(--bad)}
+
+details{background:#f0f5fc;border:1px solid #d5e2f2;border-radius:10px;padding:10px 16px;margin:12px 0}
+details summary{cursor:pointer;color:var(--brand);font-weight:700;font-size:14.5px;outline:none}
+details[open] summary{margin-bottom:10px;border-bottom:1px dashed #d5e2f2;padding-bottom:6px}
+details p,details ol,details ul{margin:6px 0}
+details .why{background:#fff;border-left:3px solid var(--accent);padding:8px 14px;border-radius:6px;margin:8px 0}
+.plain{font-size:15.5px}
+.term{display:inline-block;background:var(--tag);color:var(--brand);padding:1px 8px;border-radius:5px;font-weight:600;font-size:.92em}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <h3>目录 · 从零到意义</h3>
+  <a href="#hero">开始前 · 请先读这里</a>
+  <a href="#s0">第零部分 · 大白话总览</a>
+  <a href="#s1">第一部分 · 基础概念（初中版）</a>
+  <a class="sub" href="#s1-1">1. 6 维形状是什么</a>
+  <a class="sub" href="#s1-2">2. 形状怎么决定粒子</a>
+  <a class="sub" href="#s1-3">3. 旋钮与模空间</a>
+  <a class="sub" href="#s1-4">4. 我们要算的整数</a>
+  <a class="sub" href="#s1-5">5. 镜子、方程、级数</a>
+  <a class="sub" href="#s1-6">6. 把整数"拆"出来</a>
+  <a class="sub" href="#s1-7">7. 会猜公式的程序</a>
+  <a class="sub" href="#s1-8">8. 一张地图</a>
+  <a href="#s2">第二部分 · 三次认知升级</a>
+  <a href="#s3">第三部分 · 方法论三件套</a>
+  <a href="#s4">第四部分 · 核心结果</a>
+  <a class="sub" href="#s4-1">X₈ 几何重构</a>
+  <a class="sub" href="#s4-2">X₁₈ 的 92 个新数</a>
+  <a class="sub" href="#s4-3">精度墙</a>
+  <a href="#s5">第五部分 · general 化</a>
+  <a class="sub" href="#s5-1">一参数零输入通用</a>
+  <a class="sub" href="#s5-2">Frobenius 周期层</a>
+  <a class="sub" href="#s5-3">general 两参数引擎</a>
+  <a href="#s6">第六部分 · 验证体系</a>
+  <a href="#s7">第七部分 · 诚实边界</a>
+  <a href="#s8">第八部分 · 工作的意义</a>
+  <a href="#s9">附录 · 复现与代码地图</a>
+</nav>
+<main>
+
+<section id="hero" class="hero">
+  <div class="kicker">A From-Scratch Guide</div>
+  <h1>从零理解我们的工作</h1>
+  <p>这份教程假设你从没听过"Calabi–Yau""瞬子数""符号回归"。我们从弦论为什么需要额外维度讲起，一步步走到这项工作的核心贡献：<b>让机器从纯几何数据端到端算出本来未知的整数，并且证明它算对了</b>——以及，我们如何诚实地说明"我们到底没有做什么"。</p>
+  <div class="meta">
+    <span>约 40 分钟通读</span>
+    <span>无需物理背景</span>
+    <span>含 30+ 公式 · 全程可点击目录</span>
+    <span>Zenodo DOI 10.5281/zenodo.24854137</span>
+  </div>
+</section>
+
+<section id="s0">
+  <div class="sec-head"><div class="sec-num">0</div><h2>第零部分 · 先用大白话讲清楚</h2></div>
+  <div class="card" style="border-left:5px solid var(--accent)">
+    <h3 style="margin-top:0">一句话说完我们做的事</h3>
+    <p style="font-size:18px;line-height:1.9"><b>我们教电脑，看一串描述某个 6 维形状的整数，自己算出这个形状里"藏着多少条路径"的另一串整数——并且证明算出来的每一个数都对。</b></p>
+    <p>就这么简单。下面慢慢拆。</p>
+  </div>
+
+  <h3>贯穿全文的一个比喻：特殊形状的"鼓"</h3>
+  <div class="card">
+    <p>想象有一种很特别的<b>鼓</b>，鼓身是 6 维的（我们平时只能看见 3 维，先别纠结这个），形状由一串整数决定，比如 <code>(6,−1,−2,−3)</code> 这样的密码。</p>
+    <p>你敲这面鼓，它会发出特定的声音。物理学家发现：<b>我们这个世界里粒子的质量、力的强弱，就是这面鼓"发出的声音"</b>。鼓的形状稍微变一点，声音就变，物理定律也就跟着变。</p>
+    <p>鼓声里藏着一串特别重要的数字：把声音拆开，会发现它由许多"基本音"叠加而成，而每个基本音前面都有一个<b>整数</b>——它表示"这个形状里，这种路径有几条"。<b>这几条几条的整数，就是我们要求的东西，叫瞬子数。</b></p>
+    <div class="analogy"><b>为什么必须是整数：</b>数楼梯有几阶、数乐高有几块、数这个形状里有几条路径——答案只能是 0、1、2、3……不可能是 3.7 条。<b>所以如果算出非整数，那一定是方法用错了，不是"路径有小数条"。</b>这条铁律贯穿我们整个工作。</div>
+  </div>
+
+  <h3>你只需要会三样初中知识</h3>
+  <div class="grid2">
+    <div class="card"><h4 style="margin-top:0">① 整数</h4><p><code>−3, 0, 5, 2875</code> 这种没有小数部分的数。我们整篇都在数整数。</p></div>
+    <div class="card"><h4 style="margin-top:0">② 求和</h4><p><code>1+2+3+…+10 = 55</code>。数学家把它写成 <span class="tex">\(\sum_{k=1}^{10}k\)</span>，意思一样，只是写法紧凑。</p></div>
+    <div class="card"><h4 style="margin-top:0">③ 方程</h4><p><code>x + 3 = 7</code>，求 <code>x</code>。我们做的事本质就是解一大堆这样的方程，只不过未知数有 120 个。</p></div>
+    <div class="card"><h4 style="margin-top:0">（可选）分数</h4><p>像 <code>1/2</code>。我们的计算全程用分数而<b>不用小数</b>——这是保证结果精确的关键，后面会讲为什么。</p></div>
+  </div>
+
+  <h3>术语速查表：先混个脸熟，后面逐个讲</h3>
+  <table>
+    <thead><tr><th>你会遇到的词</th><th>大白话意思</th></tr></thead>
+    <tbody>
+      <tr><td>Calabi–Yau（CY）</td><td>那个 6 维的、很特别的鼓的形状</td></tr>
+      <tr><td>弦论</td><td>认为世界的最基本成分是"会振动的细丝"的理论</td></tr>
+      <tr><td>模空间</td><td>这个形状所有"可拧的旋钮"合在一起的空间</td></tr>
+      <tr><td>周期</td><td>描述这个形状的一组数（鼓的"指纹"）</td></tr>
+      <tr><td>瞬子数</td><td><b>我们要算的那串整数</b>：每种路径有几条</td></tr>
+      <tr><td>符号回归（SR）</td><td>一种会自动"猜公式"的电脑程序</td></tr>
+      <tr><td>反演</td><td>把"合起来的总数"拆回"原来各有几个"——就像拆套餐</td></tr>
+      <tr><td>GKZ / PF</td><td>算"周期"那串数的标准方法</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>读法建议：</b>第一部分每节分三层——<b>字面意思 → 生活比喻 → 它在我们工作里干什么</b>。看不懂的公式我都折叠进了"想深入可以点开"的小盒子，<b>跳过完全不影响理解</b>。</div>
+</section>
+
+<section id="s1">
+  <div class="sec-head"><div class="sec-num">1</div><h2>第一部分 · 基础概念：讲人话版</h2></div>
+  <p class="lead">这一部分保证你只要初中数学就能读懂。公式为零门槛，深入内容放在可折叠的小盒子里。</p>
+
+  <h3 id="s1-1">1. 所谓"6 维形状"到底是什么？</h3>
+  <div class="card">
+    <p class="plain"><b>字面意思：</b>物理学家发现，如果世界有 10 个维度，描述它的方程才会漂亮自洽。可我们只看得见 4 个（长、宽、高、时间）。那剩下的 6 个去哪了？答案是：<b>它们被卷得极小极小，小到我们看不见</b>，就卷在时空的每一点上。这 6 维卷起来的形状，就叫 <span class="term">Calabi–Yau 流形</span>。</p>
+    <div class="analogy"><b>生活比喻：</b>一根花园水管，远远看像一条 1 维的线；走近才发现，管壁其实绕着一圈圈的 2 维圆。CY 就是时空"管壁"上那个被卷起来的 6 维形状——我们就像那个远远看的人。</div>
+    <p class="plain"><b>在我们工作里：</b>我们研究其中一类形状，比如 <code>X₁₈</code>——名字里的 18 是它的"配方"（一个 18 次的方程，权重 1,1,1,6,9）。你不用懂配方，只要记住：<b>不同的配方 = 不同的鼓 = 不同的物理</b>。</p>
+    <details><summary>想深入可以点开（初中数学够用，可跳过）</summary>
+      <p>严格的 Calabi–Yau 定义是：一个紧的、Ricci 平坦的、有全纯体积形式的 Kähler 流形。对物理最重要的后果是：它上面做弦论会留下超对称的低能世界。</p>
+      <div class="why">我们只需知道这些形状可以用"加权超曲面"描述：在一个投影空间里用一个齐次多项式切出来。权重和次数就是它的身份证。</div>
+    </details>
+  </div>
+
+  <h3 id="s1-2">2. 形状怎么决定粒子？</h3>
+  <div class="card">
+    <p class="plain"><b>字面意思：</b>弦在形状里振动，不同的振动方式，在我们这个大世界里看起来就是不同的粒子——质量不同、电荷不同。形状决定"哪些振动方式被允许"，于是决定了粒子谱。</p>
+    <div class="analogy"><b>生活比喻：</b>吉他的琴箱。同样的弦，配上不同形状的琴箱，声音完全不同。CY 的形状就是宇宙这把吉他的琴箱，粒子就是它发出的音。</div>
+    <p class="plain"><b>在我们工作里：</b>我们要算的，就是这面鼓"发出哪些音"——准确说，是音里藏的那串整数（瞬子数）。</p>
+  </div>
+
+  <h3 id="s1-3">3. 形状的"旋钮"与模空间</h3>
+  <div class="card">
+    <p class="plain"><b>字面意思：</b>这个形状不是刻死的，它有若干可以连续拧的"旋钮"（叫模）。拧一下，形状变了，发出的音也变。所有旋钮位置的集合，叫 <span class="term">模空间</span>。我们给旋钮取值起名叫 <code>t₁, t₂…</code>。</p>
+    <div class="analogy"><b>生活比喻：</b>音响的调音台，每个旋钮调一个频段。只有一个旋钮的模型叫"一参数"（比如 quintic），有两个旋钮的叫"两参数"（比如 X₈、X₁₈）——我们大部分工作就是两参数的。</div>
+    <p class="plain"><b>在我们工作里：</b>有个特别好算的区域叫"大体积区"——旋钮拧到某个方向，形状变得很大，这时复杂的量可以展开成简单的级数（像 <code>1 + 60q + 2450q² + …</code>）。我们所有计算都在这一侧进行。</p>
+  </div>
+
+  <h3 id="s1-4">4. 我们要算的那串整数：瞬子数</h3>
+  <div class="card">
+    <p class="plain"><b>字面意思：</b>形状里弦可以绕的"圈子"有很多种类。有个整数告诉你：某一种圈子里，藏着多少个基本单元。这个数记作 <code>n<sub>j,k</sub></code>（j、k 是圈子的两个标签），它必须是整数。</p>
+    <div class="analogy"><b>生活比喻：</b>数楼梯阶数、数乐高块数。答案只能是整数。<b>所以"算出非整数"只有一个解释：用错了方法</b>——这正是我们后来发现 general 引擎必须拒绝某些输入的根本原因（第五部分讲）。</div>
+    <p class="plain"><b>在我们工作里：</b>这是我们的目标。已有的<strong>文献表</strong>对 X₁₈ 只算到 <code>j+k≤7</code>，我们推进到 <code>j+k≤15</code>，多算出 <b>84 个全新的数</b>。</p>
+    <details><summary>想深入可以点开：这些整数为什么叫 GV 不变量</summary>
+      <p>整数性来自 Gopakumar–Vafa 解释：<code>n<sub>j,k</sub></code> 计数曲线类 <code>[C]=j[C₁]+k[C₂]</code> 上的 BPS 态数目。"数态的数目"天然是整数——这是物理给的硬约束，不是巧合。</p>
+    </details>
+  </div>
+
+  <h3 id="s1-5">5. 怎么算：镜子、方程、一串数</h3>
+  <div class="card">
+    <p class="plain"><b>字面意思：</b>直接算这个鼓的声音太难。物理学家发现一个窍门：<b>每个 CY 形状都有一面"镜子"</b>，在镜子里算同一件事容易得多。镜子里的计算靠一个微分方程（叫 PF 方程），解出来就是一串数。</p>
+    <div class="analogy"><b>生活比喻：</b>你够不着自己的后脑勺，但对着镜子就能看清楚、梳好。镜像对称就是那面镜子。</div>
+    <p class="plain"><b>在我们工作里：</b>第一步永远是"从形状的配方，用 GKZ 方法算出主周期 <code>w₀</code> 的一串系数"。这串数开始是 <code>1, 60, …</code>——后面慢慢长。我们全程用"分数"存储这些数，不用小数，所以永远精确。</p>
+    <details><summary>想深入可以点开：PF/GKZ 到底在算什么</summary>
+      <p>Picard–Fuchs 方程控制周期随参数的变化，周期是把全纯 3-形式在闭链上积分得到的数。GKZ 理论给出超几何级数解，主周期系数形如</p>
+      <span class="math tex">\(c(n)=\dfrac{\Gamma(1-\langle a_0,n\rangle)}{\prod_{i&gt;0}\Gamma(1+\langle a_i,n\rangle)}\)</span>
+      <p>再用 Frobenius 方法得到含 <code>log</code> 的其他周期，构造镜像映射，就能一路算出 Yukawa 和瞬子数。这条链是全部计算的骨架。</p>
+    </details>
+  </div>
+
+  <h3 id="s1-6">6. 关键一步：把整数"拆"出来（反演）</h3>
+  <div class="card">
+    <p class="plain"><b>字面意思：</b>算出来的那串数（叫 Yukawa 系数）是"合起来的总数"，我们要从中反推出"每种路径各有几个"。这个"拆回去"的过程叫 <span class="term">反演</span>。</p>
+    <div class="analogy"><b>生活比喻 · 拆套餐：</b>你去买面包，小袋 1 个、中袋 2 个、大袋 3 个。有人告诉你"一共买了 5 个面包，用了 3 个袋子"，你能反推出"1 个小袋 + 1 个大袋"或"2 个中袋 + 1 个小袋"吗？<b>反演就是这种拆法。</b></div>
+    <p class="plain">我们这个问题里，拆法有个漂亮的结构：第 m 阶的总数里，混进了第 1 阶的 m 倍、第 2 阶的 m 倍……所以拆的时候要"减去重复算的"。数学家 Möbius 给出一个通用公式，保证拆出来的每个数都是整数。</p>
+    <details><summary>想深入可以点开：一个具体的小例子 + 公式</summary>
+      <p>设总数 <code>c₁=n₁</code>，<code>c₂=2n₂+n₁</code>（第 2 项里混进了第 1 项）。反推：</p>
+      <div class="why"><code>n₁ = c₁</code>，<code>n₂ = (c₂ − c₁)/2</code>。就这样一项一项往上拆。Möbius 反演是这个过程的通用公式：</div>
+      <span class="math tex">\(n_{j,k}=j^{-3}\sum_{m\mid\gcd(j,k)}\mu(m)\,y_{j/m,k/m}\)</span>
+      <p>其中 <code>μ(m)</code> 是 Möbius 函数（取值只有 −1、0、1）。Lambert 结构 <code>Q/(1−Q)=Q+Q²+Q³+…</code> 是 Yukawa 全纯性强制的，不是拟合假设。</p>
+    </details>
+    <div class="key"><b>记住这句：</b>"合起来的数" → 用 Möbius 反演"拆开" → 得到整数 <code>n<sub>j,k</sub></code>。这就是我们全部计算的主线。</div>
+  </div>
+
+  <h3 id="s1-7">7. 会自己猜公式的程序：符号回归</h3>
+  <div class="card">
+    <p class="plain"><b>字面意思：</b>符号回归（SR）是一种电脑程序：给它一堆数据点，它自己在一棵"公式树"上搜索，试图找出一个既符合数据又简洁的公式。像"猜谜游戏"。</p>
+    <div class="analogy"><b>生活比喻：</b>老师给你几个点 (1,3)、(2,5)、(3,7)，让你猜规律。你答 <code>y=2x+1</code>——这就是符号回归干的事，只不过它搜的公式复杂得多。</div>
+    <p class="plain"><b>危险的陷阱：</b>电脑有时会猜出一个"看起来特别对、其实完全错"的公式。我们发现：去掉物理约束后，它照样能拟合出 <code>R²≈1</code>（几乎满分），但换一批数据，系数跳变 75%。<b>所以"拟合得好"不等于"发现了真理"。</b></p>
+    <p class="plain"><b>解法：</b>用已知的物理方程先把几个特征"锁"成固定比例（叫<b>复合基锚定</b>），再让程序只猜一个整数。治好了上面的病。</p>
+  </div>
+
+  <h3 id="s1-8">8. 一张地图：把上面的串起来</h3>
+  <div class="card" style="background:#f8fbff">
+    <p style="font-size:16px;text-align:center;line-height:2.2">
+      <b>形状的配方（一串整数）</b><br>↓ 用 GKZ 解方程<br><b>主周期的一串系数</b><br>↓ 镜像映射 + Yukawa<br><b>"合起来"的 Yukawa 系数</b><br>↓ Möbius 反演<br><b>瞬子数 n<sub>j,k</sub>（我们要的整数）</b><br>↓ 验证 + 与文献对照<br><b>新数字 → 意义</b>
+    </p>
+    <p style="font-size:14.5px;color:var(--muted)">后面八部分，就是沿着这张地图，一层层讲"我们在这条路上到底做了什么、发现了什么问题、最后走到了哪里"。</p>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-head"><div class="sec-num">2</div><h2>第二部分 · 三次认知升级：这项工作的"灵魂"</h2></div>
+  <div class="plain card" style="background:#fff9f0;border-left:4px solid var(--accent)">
+    <b>这一章先用大白话说：</b>这项工作最有价值的地方，不是算出了多少数，而是我们三次问自己"我们到底在干什么"，每次问完都发现之前的定位说大了，于是老实降级、重新出发。三次追问分别揭穿了三个幻觉：①"机器发现了新定律"（其实只是把已知答案反推回来）；②"锚定只有一种方式"（其实是一大类方法的特例）；③"拟合就是在算未知数"（其实 target 里早就藏了答案）。<b>能主动揭穿自己的幻觉，比算出漂亮的数更难得。</b>
+  </div>
+  <p class="lead">如果说基础概念是"板材"，那三次认知升级就是这座工作的"建筑结构"。每一次升级都由一次尖锐的自我追问触发，都改变了"我们到底在做什么"的答案。理解这三次转折，就理解了整项工作的价值主张。</p>
+
+  <div class="tl">
+    <div class="tl-item">
+      <span class="tag">升级一</span>
+      <h4>反演机不是发现机 —— "换题目，不换方法"</h4>
+      <p>最初的目标看起来很宏大：给机器 CY 的数据，让它"发现" \(e^{-K}\)。但我们很快指出一个尴尬事实：瞬子数与 PF 数据之间是<b>可逆双射</b>——"几何数据 → GKZ → 周期 → Yukawa 系数 → Möbius 反演 → 瞬子数"每一环都无损、确定。喂进一个已知 CY 的全部信息，反演出的必然是它的全部瞬子数；程序越准，越只能得到原答案。这是<b>开卷考试</b>，不是发现。</p>
+      <p>诚实的应对是：承认 Quintic、X₈ 是开卷，转向"<b>换题目不换方法</b>"——挑一个低阶有文献、高阶空白的流形 <b>X₁₈</b>，用可验证的精确流水线给出文献之外的新枚举。贡献从"发现定律"降级为"认知贡献 + 新数值"。</p>
+    </div>
+    <div class="tl-item">
+      <span class="tag">升级二</span>
+      <h4>锚定方程不止一个 —— 从"HAE 块"到"复合基锚定"</h4>
+      <p>我们反问："难不成这种锚定方式只有 HAE 一个？"这一问把方向从"用数据估计混合比例"拉回"寻找其他真实方程锚点"。结果是：<b>Yukawa 全纯性 + DVV 的 Lambert 块</b>、<b>HAE 的 Li₃/Li₂ 复合基</b>都能锁定同一批整数。三通道交叉一致到 \(1.4\times10^{-9}\)。</p>
+      <p>这一步把"HAE 块这个具体先验"升级为更一般的"<b>复合基锚定</b>"方法论：任何给出精确线性约束的物理方程，都能把一组共线特征锁成复合基，让回归只剩一个 GV 整数系数。</p>
+      <div class="note"><b>插曲（被纠正的弯路）：</b>我们一度想用数据估计的比例参数构造"混合基"——那等于把精确方程降级为待估参数，丢掉了方法论最硬的部分。是"难不成只有 HAE 一个"这个反问把方向拉了回来。</div>
+    </div>
+    <div class="tl-item">
+      <span class="tag">升级三 · 核心</span>
+      <h4>回放机不是求解器 —— 让 target 与真值彻底脱钩</h4>
+      <p>最关键的一问："符号回归到底输出什么？"这暴露了一个被忽视的事实：<b>采样域 SR 的 target 是用已知瞬子数 n 构造的</b>，拟合后再把 n 拟合回来——它验证的是"锚定基下整数是良态可恢复的"，本质是<b>自洽回放</b>，不能算任何未知数。</p>
+      <p>真正的产出必须让 target 来自<b>不含瞬子数的独立数据</b>。核心突破正是这一升级：把锚定移到<b>系数域</b>，target 取<b>纯 GKZ 生成的 \(y_{111}\) 系数</b>，线性求解 \(An=c\) 直接输出瞬子数——SR 从诊断工具变成产出引擎。这才是"从纯几何数据端到端算未知整数"。</p>
+      <div class="key"><b>一句话概括三次升级：</b>①方法只能反演已知 → 那就换到文献空白的题目；②锚定不只是 HAE → 那是普适的复合基方法；③拟合只是回放 → 那就把 target 换成纯 GKZ，让它真算未知数。</div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="sec-head"><div class="sec-num">3</div><h2>第三部分 · 方法论三件套：各司其职</h2></div>
+  <div class="plain card" style="background:#fff9f0;border-left:4px solid var(--accent)">
+    <b>这一章先用大白话说：</b>我们把工作拆成三个角色，像一个三人小组——<b>①求解员</b>（系数域求解）：真正干活的，从纯几何数据算出新整数；<b>②检验员</b>（形式幂级数）：用完全不同的精确方法把同样的数再算一遍，确认没算错；<b>③诊断员</b>（采样域 SR）：专门做"如果不用物理约束会怎样"的对照实验，证明我们的约束是必要的。分清谁产出、谁只是验证，是理解这项工作的钥匙。
+  </div>
+  <p class="lead">三次升级之后，工作被重新组织成一条流水线上的三个角色。理解它们的分工，是理解"哪些是产出、哪些只是诊断"的关键。</p>
+
+  <table>
+    <thead><tr><th>角色</th><th>target 来源</th><th>输出</th><th>证据类型</th></tr></thead>
+    <tbody>
+      <tr><td><b>系数域求解（主引擎）</b></td><td>纯 GKZ 的 \(y_{111}\) 系数，<b>无瞬子输入</b></td><td>瞬子数 n（新枚举）</td><td>高精度线性求解，92/92 匹配</td></tr>
+      <tr><td>采样域 SR（诊断）</td><td>用<b>已知 n 构造</b>的 \(e^{-K}/C_{111}\)</td><td>恢复的 n + 条件数/跳变</td><td>自洽回放 + 负面对照</td></tr>
+      <tr><td>形式幂级数（生成）</td><td>PF/GKZ 微分方程</td><td>\(y_{111}\) 系数 → Möbius 反演 n</td><td>零浮点 Fraction 构造性整数证明</td></tr>
+    </tbody>
+  </table>
+
+  <h3>主引擎：系数域锚定求解</h3>
+  <div class="card">
+    <p>这是核心。步骤极简：</p>
+    <ol>
+      <li>用 <code>yukawa111(N)</code> 从纯 GKZ 数据生成 \(c\)（镜像映射反演、链式法则、有理数幂级数运算）——<b>不含任何瞬子数输入</b>；</li>
+      <li>按 Yukawa 全纯性锁定的 \((a/m)^3\) 构造锚定矩阵 \(A\)（无拟合参数）；</li>
+      <li>解下三角系统 \(An=c\)，得到全部 \(n_{j,k}\)。</li>
+    </ol>
+    <p>它与 Möbius 反演数学等价，但表述为"锚定复合基下的线性识别"——可直接套用标准线性代数工具与稳定性诊断，更重要的是把 target 来源从"已知真值"换成"独立 GKZ 数据"。这是回放机到求解器的关键一步。</p>
+  </div>
+
+  <h3>数据生成器：全形式幂级数流水线</h3>
+  <div class="card">
+    <p>X₁₈ 上朴素数值路线连续失败：根因是在 GKZ 收敛半径 432 之外做数值求和、复分支选错、精度需 80–300 dps。正确做法是把整条链路搬进<b>形式幂级数环 \(\mathbb Q[[q_1,q_2]]\)</b>——纯精确系数，无收敛半径、无复分支、无精度损失。四步全代数化：</p>
+    <ol>
+      <li>令 \(w_i=1/X_i\)，把 \(\varpi_0,S_1,S_2\) 写成 \(w\) 的形式级数；</li>
+      <li>镜像映射用不动点迭代反演得 \(w(q)\)；</li>
+      <li>分数幂精确抵消恒等式让 Yukawa 中所有 \(\varphi^{1/3}\) 消失；</li>
+      <li>Möbius 反演由 \(y_{111}\) 系数反解 \(n_{j,k}\)。</li>
+    </ol>
+    <p>其普适价值被表述为<b>条件性可移植定理</b>：满足 A1–A4 四个技术条件的 GKZ 系统，整条链路在 \(\mathbb Q[[q]]\) 中封闭。注意这是<b>充分条件，不是任意 GKZ 无条件成立</b>。</p>
+  </div>
+
+  <h3>诊断工具：采样域 SR 与共线性灾难</h3>
+  <div class="card">
+    <p>如 §1.7 所述，采样域 SR 用 HAE 固定 Li₃ 与 Li₂ 的精确比例，定义复合基 \(\Phi_{d_1,d_2}\)，把回归从病态连续拟合降为良态整数识别。但它的 target 依赖已知 n，所以它只回答"锚定基下整数能否被恢复"，并给出条件数、换采样跳变等诊断量。它的真正价值在<b>负面对照</b>：移除锁定后 cond 暴涨 16 个数量级、伪系数 \(2.85\times10^8\)、换采样跳变 2.00——这是"高 R² ≠ 物理"的硬证据。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">3</div><div class="l">方法论角色（产出/诊断/生成）</div></div>
+    <div class="stat"><div class="n o">16</div><div class="l">锚定把条件数压低的数量级</div></div>
+    <div class="stat"><div class="n">1.4e-9</div><div class="l">三通道交叉一致度</div></div>
+    <div class="stat"><div class="n o">0</div><div class="l">主引擎 target 中的瞬子输入</div></div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="sec-head"><div class="sec-num">4</div><h2>第四部分 · 核心结果：数字、证明与精度墙</h2></div>
+  <div class="plain card" style="background:#fff9f0;border-left:4px solid var(--accent)">
+    <b>这一章先用大白话说：</b>这章是"交作业"——把我们到底算出了什么摆出来。三个结果：①把一个叫 X₈ 的形状的鼓声完整算出来了，还能解释一个真实的物理现象；②把一个叫 X₁₈ 的形状，从别人只算到 7 层推进到 15 层，多出 84 个新数字；③发现用电脑的"普通小数"算数会悄悄出错，必须用"分数"才算得准。
+  </div>
+  <p class="lead">方法论落地后产出的具体成果。我们按三个结果讲：X₈ 的完整几何重构、X₁₈ 推进到文献之外的 92 个新数、以及一个关于"浮点不可信"的硬实证。</p>
+
+  <h3 id="s4-1">结果 I：双参数 X₈ 的几何重构</h3>
+  <div class="card">
+    <p>X₈(1,1,2,2,2) 是两参数 CY。我们从 PF 系统生成全部数值数据（绝不查瞬子数表），恢复出低阶瞬子数 \(n_{01}=4,\ n_{10}=n_{11}=640,\ n_{20}=10032,\ n_{21}=72224,\ n_{30}=288384\)，与 1994 年 CFKMP 文献的 Table 8.1 一致。其中 \(n_{21}\) 与 \(n_{11}\) 是真正的一参数模型所无的<b>交叉不变量</b>。</p>
+    <p>主结果是 \(e^{-K}\) 的大体积闭式——一个含交叉多重对数 \(\mathrm{Li}_k(q_1q_2)\) 的表达式，首个交叉项系数 \(n_{11}=640\)。由此还得到完整的 2×2 度规：沿 \(y_1=y_2=y\) 有 \(g_{11}\approx0.54/y^2,\ g_{12}\approx0.06/y^2,\ g_{22}\approx0.09/y^2\)——<b>非各向同性，且非对角元在经典层面就非零</b>，编码了纤维与底模的混合，这是一参数模型完全没有的双参数特征。</p>
+    <p>作为应用，把重构的 \(e^{-K}\) 代入 KKLT 型 F-term 势，扫描中暴露三个典型陷阱（交叉度规差分格式不一致导致 det g&lt;0、KKLT 要求 \(W_0&lt;0\)、截断在 \(\xi\) 主导区失去正定性），修正后得到稳定的 AdS₄ 真空。据我们所知，这是<b>交叉瞬子改变稳定 AdS₄ 真空能量的首次定量对照</b>。</p>
+    <div class="note"><b>定位：</b>真空本身是 KKLT 型"重发现"，截断内无法 dS 升空。我们如实写明——价值在交叉瞬子的定量效应，不在新物理。</div>
+  </div>
+
+  <h3 id="s4-2">结果 II：X₁₈ 推进到 j+k≤15 的 92 个瞬子数</h3>
+  <div class="card">
+    <p>目标选择由文献核查驱动：CFKMP II（1994）的 X₁₈(1,1,1,6,9) 瞬子数表只到 \(j+k\le7\)；Huang–Klemm（2015）也只到 \(d_E\le6\)。所以 \(j+k\ge8\) 是<b>已发表表格之外的空白</b>。我们用零浮点精确引擎推进到 \(j+k\le15\)（N=18），共 <b>92 个</b>数。</p>
+    <div class="stats">
+      <div class="stat"><div class="n">92</div><div class="l">瞬子数总数（j+k≤15）</div></div>
+      <div class="stat"><div class="n o">84</div><div class="l">文献空白区的新交叉数</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">已知族 n_{j,0}=540</div></div>
+      <div class="stat"><div class="n o">120/120</div><div class="l">分母为 1（构造性整数）</div></div>
+    </div>
+    <p>j+k=8 的样例（负号、正负交替是 GV 不变量的正常特征）：</p>
+    <table>
+      <thead><tr><th>(j,k)</th><th>n_{j,k}</th><th>(j,k)</th><th>n_{j,k}</th></tr></thead>
+      <tbody>
+        <tr><td>(1,7)</td><td>−245,635,200</td><td>(5,3)</td><td>−42,712,135,606,368</td></tr>
+        <tr><td>(2,6)</td><td>−10,500,261,120</td><td>(6,2)</td><td>31,128,163,315,047,072</td></tr>
+        <tr><td>(3,5)</td><td>−218,032,516,800</td><td>(7,1)</td><td>746,807,207,168,880</td></tr>
+        <tr><td>(4,4)</td><td>−2,953,943,334,360</td><td>(8,0)</td><td>540</td></tr>
+      </tbody>
+    </table>
+    <h4>整数性：不是巧合，是构造性证明</h4>
+    <p>整数性不是"离整数很近"的数值巧合，而是零浮点引擎下的构造性事实：</p>
+    <ul>
+      <li>\(y_{111}\) 系数 172/172、瞬子数 n 120/120 分母恒为 1——在有理数环里"整数"当且仅当分母为 1，这是直接证明；</li>
+      <li>CFKMP Table 7.1 的 21 个交叉锚点 Fraction==int 精确相等，max rel err = 0；</li>
+      <li>7 素数中国剩余定理（CRT）独立核验：模数 \(10^{64}\) 超过计算范围内 majorant \(10^{61.93}\)，重建唯一，0 处不一致。</li>
+    </ul>
+    <div class="bad"><b>定位（必须诚实）：</b>这些是<b>新计算（new enumeration）</b>，不是新物理原理。几何与方法是已知的；84 个交叉数是文献表格之外、由我们的独立计算首次给出。任何具备同样镜像对称工具的研究者原则上可复算——价值在于交付了经严格验证的数值与可复现流水线。</div>
+  </div>
+
+  <h3 id="s4-3">结果 III：系数域求解器端到端输出 + 精度墙</h3>
+  <div class="card">
+    <p>主引擎实验严格隔离 target 与真值：target 由 \(y_{111}(18)\) 从纯 GKZ 生成（内部只有镜像映射反演、链式法则、有理数运算，<b>无 n 输入</b>），80 dps 解 120×120 下三角系统，独立真表只用于事后比对。结果：<b>92/92 精确匹配</b>，最大相对差 \(3.16\times10^{-39}\)。</p>
+    <p>更重要的发现是<b>精度墙</b>。高阶瞬子数达 \(10^{29}\)，而 IEEE double 只有 15–16 位有效数字。两条路径读完全相同的纯 GKZ 数据，唯一差别是求解环：</p>
+    <table>
+      <thead><tr><th>里程碑</th><th>阶数 j+k</th><th>实证</th></tr></thead>
+      <tbody>
+        <tr><td>击穿 2⁵³</td><td>8</td><td>该阶 |n| 首次超过 double 精确整数上限</td></tr>
+        <tr><td><b>第一个错误答案</b></td><td>9</td><td>n₍₇,₂₎：float 与真值<b>差 64</b></td></tr>
+        <tr><td>错误扩散</td><td>10–15</td><td>错误项数 4→…→13，阶 15 达 13/15 项错误</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>最危险的特征：</b>float 解<b>静默返回错误整数</b>——不报错、不溢出、量级符号都对，只有低位错。这类错误在物理推断中无法从输出本身察觉。而同一时刻系数域 SR 给出 120/120 分母为 1、错误项 0。</div>
+    <p>结论：<b>精度墙是表示问题，不是物理问题</b>——换成精确有理数（Fraction）后，double 的 12 项失败、80 dps 需求全部消失。但论文也诚实说明：这是数值可靠性层面的优势，不是新物理公式；传统 Möbius 反演改用 Fraction 同样不爆炸（只是慢约 42×），而 SR 多花的 0.03 秒淹没在 \(y_{111}\) 生成的 22 秒里，端到端无感。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>外围结果 · 数量级上界</h4>
+      <p>非负整数 majorant 把上界前沿推到 \(j+k\le42\)（137 位整数上界）。但严格而松约 50 个数量级；交叉项非零性未证明，下界仅平凡 ≥1。</p>
+    </div>
+    <div class="card">
+      <h4>外围结果 · Padé 外推</h4>
+      <p>基于 171 项精确数据：固定 j 序列稳定（回测误差 \(1.2\times10^{-7}\)），固定 k 方向仅 k=1 勉强稳定、k≥2 发散。与"信息依赖"结论一致。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="sec-head"><div class="sec-num">5</div><h2>第五部分 · General 化：从"调参 X₁₈"到"任意模空间"</h2></div>
+  <div class="plain card" style="background:#fff9f0;border-left:4px solid var(--accent)">
+    <b>这一章先用大白话说：</b>前面我们一直是"针对 X₁₈ 这一个形状调参数"。这一章问：能不能做一个通用机器——<b>你随便给我一个形状的"配方整数"，我自己判断它合不合格，合格就算出整数，不合格就明确说"这个我不会，别硬套"</b>？这才是真正的"通用"。这里有一条铁律反复出现：<b>数路径只能是整数，算出来不是整数就说明配方不适合这套方法，必须拒绝，不能硬报个数。</b>
+  </div>
+  <p class="lead">这是截至目前最具普适性的推进：把引擎从"针对 X₁₈ 调参"升级为"输入任意 GKZ 电荷、纯电荷派生产出"。贯穿这一部分有一条铁律——<b>拓扑瞬子数必为整数</b>；若换电荷后算出非整数，唯一正确的解释不是"瞬子数非整数"，而是"把电荷套进了不属于它的 Yukawa 骨架"，引擎应当明确拒绝，而不是输出 junk。</p>
+  <div class="note"><b>概念铺垫：</b>什么是"电荷"？在 GKZ 理论里，一个 CY 超曲面由一个整数向量 \(l=(l_0,l_1,\dots)\)（叫 GKZ 电荷 / 电荷行）完全编码，满足 \(\sum l_i=0\)。例如 quintic 是 \((5,-1,-1,-1,-1,-1)\)，bicubic 是 \((3,3,-1,-1,-1,-1,-1,-1)\)。"零输入通用"的意思是：<b>引擎只读这个整数向量，不需要告诉它这是 quintic 还是 bicubic</b>。</div>
+
+  <h3 id="s5-1">5.1 一参数：真正的零输入通用</h3>
+  <div class="card">
+    <p>通用 Yukawa 公式的全部系数都从电荷 \(l\) 派生，无族表、无交数输入、无几何类输入：</p>
+    <span class="math tex">\(\kappa=\dfrac{\prod_{l_j>0}l_j}{\prod_{l_j&lt;0}(-l_j)},\qquad z_c^{-1}=\dfrac{\prod_{l_j>0}l_j^{l_j}}{\prod_{l_j&lt;0}(-l_j)^{-l_j}}\)</span>
+    <span class="math tex">\(K(z)=\dfrac{\kappa}{(1-z_c^{-1}z)\,\varpi_0(z)^2\,(1+z\Phi'(z))^3},\qquad n_d=d^{-3}\sum_{m\mid d}\mu(m)\,K_{d/m}\)</span>
+    <p>放宽为允许多个正分量后，同一条公式覆盖两类一参数几何：加权超曲面（一个正分量，如 quintic）与完全交叉 CICY（多个正分量，如 bicubic）。实测 9 个电荷全部整数、分母为 1，并与文献吻合：</p>
+    <div class="stats">
+      <div class="stat"><div class="n">2875</div><div class="l">quintic n₁</div></div>
+      <div class="stat"><div class="n o">1053</div><div class="l">bicubic n₁</div></div>
+      <div class="stat"><div class="n">512</div><div class="l">tetraquadric n₁</div></div>
+      <div class="stat"><div class="n o">9/9</div><div class="l">电荷全整数</div></div>
+    </div>
+    <p>这才真正做到"输入即电荷、零族表、零交数输入"。</p>
+  </div>
+
+  <h3 id="s5-2">5.2 General Frobenius 周期层</h3>
+  <div class="card">
+    <p>我们把 Frobenius 周期层实现为全 general：输入任意 HKTY 两参数 GKZ 电荷行（长度相同、Σ=0、允许每个电荷多正分量），全 Fraction、零浮点、无族名/次数表/瞬子锚点。主周期系数</p>
+    <span class="math tex">\(c(n_1,n_2)=\dfrac{\Gamma(1-\langle a_0,n\rangle)}{\prod_{i&gt;0}\Gamma(1+\langle a_i,n\rangle)}\)</span>
+    <p>log 周期 \(S_k=\sum c(n)\,A_k(n)\)，其中 \(A_k=-l_0^k H(-\langle a_0,n\rangle)-\sum_{i&gt;0}l_i^k H(\langle a_i,n\rangle)\)，镜像映射 \(t_k=S_k/w_0\)。在 X₁₈ 上逐项重现 CFKMP/HKTY 已发表周期：</p>
+    <table>
+      <thead><tr><th>锚点</th><th>期望值</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>w₀(1,0)</td><td>60</td><td><span class="badge p">PASS</span></td></tr>
+        <tr><td>w₀(3,1)</td><td>24,504,480</td><td><span class="badge p">PASS</span></td></tr>
+        <tr><td>S₁(3,1)</td><td>185,835,696</td><td><span class="badge p">PASS</span></td></tr>
+        <tr><td>S₂(3,1)</td><td>−73,513,440</td><td><span class="badge p">PASS</span></td></tr>
+      </tbody>
+    </table>
+    <p>4/4 PASS，覆盖加权超曲面与 CICY，不再要求"每电荷恰一个正分量"。</p>
+  </div>
+
+  <h3 id="s5-3">5.3 General 两参数瞬子数引擎：判据、坐标与验证</h3>
+  <div class="card">
+    <p>两参数 K3-fibration 的 Yukawa 张量由 CFKMP 骨架给出，常数全部从电荷派生：\(d_1=\sum\text{正}(l_1)\)、\(d_2=\sum\text{正}(l_2)\)、\(\Delta_1=z_c^{-1}(l_1)\)、\(\Delta_2=z_c^{-1}(l_2)\)，判别式</p>
+    <span class="math tex">\(D=(1+\Delta_1 w_1)^{d_2}-\Delta_2\Delta_1^{d_2}w_1^{d_2}w_2\)</span>
+    <p>T1–T4 组合除以 \(\varpi_0(q)^2\) 后再做二元 Möbius 反演 \(n_{j,k}=j^{-3}\sum_{m\mid\gcd(j,k)}\mu(m)y_{j/m,k/m}\)。</p>
+
+    <h4>合法性判据（纯电荷派生）</h4>
+    <table>
+      <thead><tr><th>判据</th><th>含义</th><th>被拒绝的电荷例</th></tr></thead>
+      <tbody>
+        <tr><td>l₂ 为 K3-fiber 型 \((d_2,-1,\dots,-1)\)</td><td>保证判别式函数形式成立</td><td>—</td></tr>
+        <tr><td><b>d₂ = 3</b></td><td>骨架严格按 d₂=3 推导验证</td><td>X₈ 的 d₂=2</td></tr>
+        <tr><td>Δ₁ 为整数</td><td>良构加权超曲面的必要条件</td><td>\((5,-1,-1,-3)\), Δ₁=3125/27</td></tr>
+        <tr><td>电荷原始 (gcd=1)</td><td>排除 Mori 锥重复覆盖</td><td>\((6,-2,-2,-2)\)</td></tr>
+      </tbody>
+    </table>
+
+    <h4>坐标约定：解开"j≥2 偏差"之谜</h4>
+    <p>引擎的 \((j,k)\) 是 <b>Mori 基</b> \(q_1,q_2\) 的度数；HKTY 论文用<b>积分上同调基</b> \(\tilde t\)，变换矩阵 \(m=\begin{pmatrix}1&1\\0&-3\end{pmatrix}\)：</p>
+    <span class="math tex">\(t_1=\tilde t_1+\tilde t_2,\quad t_2=-3\tilde t_2\;\Rightarrow\;q_1=Q_1Q_2,\ q_2=Q_2^{-3}\)</span>
+    <span class="math tex">\(q_1^j q_2^k=Q_1^j Q_2^{j-3k}\;\Rightarrow\;\text{HKTY 标记 }(p,q)=(j,\,j-3k)\)</span>
+    <p>此前"general 公式 j≥2 偏差"的根因，就是<b>混用了这两套坐标</b>，而非公式错误。这是一个典型的"看起来像物理错误、其实是坐标没对齐"的案例。</p>
+
+    <h4>验证：HKTY 附录 B 15/15 独立锚点</h4>
+    <p>经 \((p,q)=(j,j-3k)\) 变换后，15 项已发表锚点逐项 Fraction 精确匹配：</p>
+    <table>
+      <thead><tr><th>HKTY (p,q)</th><th>期望</th><th>引擎</th><th>HKTY (p,q)</th><th>期望</th><th>引擎</th></tr></thead>
+      <tbody>
+        <tr><td>(1,1)</td><td>540</td><td>540 ✓</td><td>(3,0)</td><td>204,071,184</td><td>204,071,184 ✓</td></tr>
+        <tr><td>(1,−2)</td><td>−1080</td><td>−1080 ✓</td><td>(3,−3)</td><td>74,810,520</td><td>74,810,520 ✓</td></tr>
+        <tr><td>(2,−1)</td><td>143,370</td><td>143,370 ✓</td><td>(4,1)</td><td>21,772,947,555</td><td>21,772,947,555 ✓</td></tr>
+      </tbody>
+    </table>
+    <p>四个合法族（X₁₈、X₁₂ 切片、三次、X₁₈ 重排）全整数；d₂=2、Δ₁ 非整数、非原始三类非法电荷全部被拒，不输出 junk。双语 verify_all 均 ALL PASS，代码 token 1536/1536 同构。</p>
+    <div class="bad"><b>边界铁律：</b>我们<b>不声称"任意两参数电荷全整数"</b>——那在数学上不成立。正确的断言是"<b>合法电荷全整数，非法电荷被拒</b>"。把换电荷后的非整数说成"非整数瞬子数"是概念错误，本工作予以更正。</div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="sec-head"><div class="sec-num">6</div><h2>第六部分 · 验证体系：如何防止"拟合出漂亮的错误答案"</h2></div>
+  <div class="plain card" style="background:#fff9f0;border-left:4px solid var(--accent)">
+    <b>这一章先用大白话说：</b>算出自认为正确的答案之后，怎么知道自己真的对？我们设计了八道关卡层层检查，而且专门做了"反面教材"——故意把物理约束去掉，看机器会不会编出一个漂亮但错误的答案（它真的会）。更难得的是，没通过的关卡我们如实标"没做"，不充数。这套"自证 + 自疑"的机制，是这项工作最硬的底气。
+  </div>
+  <p class="lead">这项工作最可贵的产物之一，是一套会"自我怀疑"的验证机制。它不只报好消息，而是把"没做到"显式列为覆盖缺口。核心精神：<b>未实现 ≠ 通过</b>。</p>
+
+  <h3>八层验证协议（verify_levels.py）</h3>
+  <table>
+    <thead><tr><th>层</th><th>主题</th><th>关键指标</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>L0</td><td>基础代数与截断</td><td>幂级数手算验算全对，HAE 比 1/(2π) 无漂移</td><td><span class="badge p">PASS</span></td></tr>
+      <tr><td>L1</td><td>整数性</td><td>y₁₁₁ 172/172、n 120/120 分母为 1；7 素数 CRT 0 处不一致</td><td><span class="badge p">PASS</span></td></tr>
+      <tr><td>L2</td><td>真值锚定</td><td>CFKMP 21 个交叉锚点全部精确命中</td><td><span class="badge p">PASS</span></td></tr>
+      <tr><td>L3</td><td>样本外外推</td><td>HAD 样本外 err 1.09×10⁻¹¹；自由基退化 5.60×10⁶ 倍</td><td><span class="badge p">PASS</span></td></tr>
+      <tr><td>L4</td><td>单值群对称</td><td>X₈ 的 n_{j,k}=n_{j,j−k} 全满足；X₁₈ 标 NOT_IMPLEMENTED</td><td><span class="badge p">PASS</span></td></tr>
+      <tr><td>L5</td><td>收敛扫描</td><td>检出数随截断阶单调增加，低阶零漂移</td><td><span class="badge p">PASS</span></td></tr>
+      <tr><td>L6</td><td>负面对照</td><td>自由基 R²≈1 却选诱饵、75% 系数跳变</td><td><span class="badge p">PASS</span></td></tr>
+      <tr><td>L7</td><td>交叉锁死</td><td>全部维度通过 → 全局可信</td><td><span class="badge p">PASS</span></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:14px;color:var(--muted)">已实现 7 个维度全部 PASS；另有 1 项（X₁₈ 单值对称性）显式标 NOT_IMPLEMENTED，作为覆盖缺口，不计入 PASS 分子。</p>
+
+  <h3>七层形式化验证（sr_formal_verification.py）</h3>
+  <div class="card">
+    <p>针对核心主引擎的更严格验证——不是数值近似，而是符号与构造性证明：</p>
+    <ul>
+      <li><b>L1</b>：sympy 证明锚定矩阵逆 = Möbius 反演矩阵（21×21，A·M=M·A=I）——"解锚定系统 ≡ Möbius 反演"有严格代数依据；</li>
+      <li><b>L2</b>：Lambert 等比结构恒等式，21 行，失配 0；</li>
+      <li><b>L4</b>：构造性整数证明，Fraction 求解分母全为 1，0/120 非整数；</li>
+      <li><b>L5</b>：三路交叉精确相等（线性解 = Möbius = 权威表），92/92；</li>
+      <li><b>L6</b>：7 真素数CRT 独立解，147 次比对失配 0；</li>
+      <li><b>L7</b>：target 独立性运行时审计——monkeypatch 掉反演函数后 \(y_{111}\) 仍正确生成，坐实 target 不含瞬子输入。</li>
+    </ul>
+    <p>全部 PASS。机器证据见 <code>results2/SR_FORMAL_VERIFICATION.md/.json</code>。</p>
+  </div>
+
+  <h3>证据链独立性审计</h3>
+  <div class="card">
+    <p>为回答"证据链是否自证"这一根本质疑，工作把结论按证据类型重新分类，机器可判定：</p>
+    <ul>
+      <li>84 个新交叉数<b>无外部锚点</b>，只靠整数性 + 双引擎一致 + 低阶 21 锚点 + \(n_{j,0}=540\) 族延续；</li>
+      <li>低阶锚定是外部文献（CFKMP 1994），与正向计算同源——证明的是"本流水线 = 文献"，不是"文献物理正确"；</li>
+      <li>三通道交叉锁定检验"不同方程能否恢复同一批系数"，<b>不是两次独立测量</b>。</li>
+    </ul>
+    <p>这种"把证据强度分门别类、绝不夸大"的做法，本身就是可检验性的一部分。</p>
+  </div>
+
+  <h3>否定报告：能说"不是"</h3>
+  <div class="card">
+    <p>面对"这些数之间有没有一个方程，若有就是超级突破"的追问，工作以样本外预测力为唯一判据，系统检验后交出一份<b>否定报告</b>：常系数线性递推（9 条全失败）、P-recursive/D-finite 指纹（<b>0/9</b>）、渐近指数律（样本内漂亮 \(A\approx4,B\approx2\)，样本外崩）、对称性 \(n_{j,k}=n_{k,j}\)（全不等）均不成立。</p>
+    <p>唯一严格成立的"方程"就是定义本身：</p>
+    <span class="math tex">\(C_{ttt}=\dfrac{4}{27}+\sum_{j,k}\dfrac{j^3 q_1^j q_2^k}{1-q_1^j q_2^k}\)</span>
+    <p>就像"斐波那契满足 \(F_{n+2}=F_{n+1}+F_n\)"，方程即定义，不构成突破。"最危险的假象是渐近拟合给出漂亮系数，样本外一测就崩——是过拟合，不是规律。"能严格地说"不是"，是这套验证机制最可贵的产物。</p>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="sec-head"><div class="sec-num">7</div><h2>第七部分 · 诚实边界：我们明确"没有做什么"</h2></div>
+  <div class="plain card" style="background:#fff9f0;border-left:4px solid var(--accent)">
+    <b>这一章先用大白话说：</b>科研最怕"吹过头"。这一章是我们主动给自己泼冷水：方法不是新物理公式、仍是反演机、有部分通道没实现、有的对称性对 X₁₈ 还没做、通用性有条件……逐条写清楚"我们没做到什么"。<b>承认边界不是弱点，恰恰是可信的标志。</b>
+  </div>
+  <p class="lead">这套方法把"没做到"当作成果的一部分如实写明。以下是主要的边界，每一条都是对过度宣称的主动防御。</p>
+  <div class="card">
+    <ol>
+      <li><b>系数域求解与 Möbius 反演数学等价</b>：不是新物理公式，是把反演重述为"锚定基下的线性识别"，让 target 来源独立于真值——方法论定位升级，不是新定律。</li>
+      <li><b>仍是反演机，不是发现机</b>：\(y_{111}\) 来自 GKZ 数据，几何与方法均已知；84 个新交叉数是文献空白区的新枚举。"文献空白"基于已核查范围，非穷尽证明。</li>
+      <li><b>构造性整数证明只在零浮点引擎</b>：系数域求解与三通道的整数性是高精度数值近整数（\(1.7\times10^{-36}\) 与 \(10^{-9}\)–\(10^{-11}\)），依赖精度设置。</li>
+      <li><b>系数域三通道只实现 C₁₁₁</b>：HAE 的系数域 \(e^{-K}\)、C₁₁₂ 的纯 GKZ 形式幂级数均未实现，标 NOT_IMPLEMENTED。</li>
+      <li><b>真值来源非独立实验</b>：低阶锚点是文献值，与正向计算同源。</li>
+      <li><b>引擎语义未完全形式化</b>：未在 Coq/Lean 中从定义多项式证明整条链；T1–T4 系数由文献转写，若转写有误，两层验证会一致地错。</li>
+      <li><b>X₁₈ 单值对称性未实现</b>：仅 X₈ 有明确 \(T_\infty\) 对称，不伪造 PASS。</li>
+      <li><b>可移植性是条件性的</b>：A1–A4 是充分条件，不是任意 GKZ 无条件成立。</li>
+      <li><b>上界与外推的边界</b>：上界推进到 \(j+k\le42\) 但松约 50 个数量级，交叉项非零性未证；Padé 有回测误差但不是严格界。</li>
+      <li><b>general 两参数引擎边界</b>：严格覆盖 d₂=3 K3-fibration；d₂=2 需另推 Yukawa 组合；X₁₂ 实为三模，不作独立锚点；正确断言是"合法全整数、非法被拒"。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="sec-head"><div class="sec-num">8</div><h2>第八部分 · 工作的意义：我们到底贡献了什么</h2></div>
+  <div class="plain card" style="background:#fff9f0;border-left:4px solid var(--accent)">
+    <b>这一章先用大白话说：</b>把吹牛的部分都去掉之后，剩下的真东西是什么？五个层面：一种不断自我质疑的方法论、一个能算未知整数的工具、一批经过严格验证的新数字、一套别人能照着重做的流程、以及一种"诚实比漂亮更重要"的价值观。
+  </div>
+  <p class="lead">把边界摆清楚之后，我们可以诚实地评估价值。这项工作没有宣称"新物理"，但贡献是实在的，分五个层面。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>① 认知方法论</h4>
+      <p>三次定位升级本身就是贡献：<b>反演机不是发现机 → 换题目不换方法 → 锚定外推填空白 → 回放机不是求解器</b>。这套"持续自我质疑—验证"的循环，给出了一套可迁移的研究范式。</p>
+    </div>
+    <div class="card">
+      <h4>② 方法论产出</h4>
+      <p>"系数域锚定求解"把符号回归从诊断工具升级为从纯 GKZ 数据端到端输出未知整数的引擎，并有构造性整数证明 + 七层形式化验证支撑。这是<b>可复用的方法</b>，不限于 X₁₈。</p>
+    </div>
+    <div class="card">
+      <h4>③ 具体数值</h4>
+      <p>X₁₈ 的 92 个瞬子数（84 个文献空白区新交叉数），全部零浮点 Fraction 验证、CRT 独立核验、低阶命中文献锚点。一批经得起查的具体结果。</p>
+    </div>
+    <div class="card">
+      <h4>④ 可复现、可移植的工程</h4>
+      <p>10 阶段 DAG 强制耦合、66 模块 0 孤儿、zh/en 双语 token 同构、参数化流水线能算新结果而非固定回放。所有论文数字由脚本维护，论文—代码一致性成为持续可检属性。</p>
+    </div>
+  </div>
+
+  <div class="key" style="margin-top:18px">
+    <b>⑤ 一种可检验性的价值观：</b>整项工作反复演示——高 R² 不等于发现物理、漂亮系数可能是过拟合、静默的浮点错误无法从输出察觉、换电荷的非整数应被拒绝而非解释成新物理、找不到方程就如实交出否定报告。<b>在文献尚未算完的地方，一台诚实、可检验、承认边界的求解器，依然能产出真正的新数字。</b>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h4>最终一句话</h4>
+    <p style="font-size:17px"><b>方法不是发现机，是反演机；但其符号回归组件可以从"回放已知数"升级为"从纯 GKZ 数据求解未知数"。</b>这就是全部。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">92</div><div class="l">X₁₈ 新瞬子数</div></div>
+    <div class="stat"><div class="n o">15/15</div><div class="l">HKTY 独立锚点匹配</div></div>
+    <div class="stat"><div class="n">7+8</div><div class="l">形式化验证 + 协议层数</div></div>
+    <div class="stat"><div class="n o">0</div><div class="l">宣称的新物理原理</div></div>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="sec-head"><div class="sec-num">9</div><h2>附录 · 复现与代码地图</h2></div>
+  <p class="lead">读懂之后，你可以亲手复现。工作提供中英双语（<code>zh/</code>、<code>en/</code>）两套对称代码，环境为 Python 3.11。</p>
+
+  <h3>核心入口（建议按此顺序读）</h3>
+  <table>
+    <thead><tr><th>脚本</th><th>角色</th></tr></thead>
+    <tbody>
+      <tr><td><code>gkz_general_two_param.py</code></td><td>general 两参数入口：合法性判据 + HKTY 15/15 锚点</td></tr>
+      <tr><td><code>sr_exact_solver.py</code></td><td>纯 Fraction 精确版主引擎（构造性整数证明，核心）</td></tr>
+      <tr><td><code>sr_coefficient_solver.py</code></td><td>系数域锚定求解数值版（92/92）</td></tr>
+      <tr><td><code>sr_formal_verification.py</code></td><td>七层形式化验证</td></tr>
+      <tr><td><code>x18_fast.py / x18_parallel.py</code></td><td>形式幂级数引擎 / 并行 majorant 上界</td></tr>
+      <tr><td><code>gkz_native.py</code></td><td>一参数零输入通用（quintic 2875 / bicubic 1053）</td></tr>
+      <tr><td><code>gkz_frobenius.py</code></td><td>general Frobenius 周期层</td></tr>
+      <tr><td><code>unified_pipeline.py</code></td><td>10 阶段参数化主流水线（<code>--gkz</code> / <code>--moduli</code> 驱动）</td></tr>
+      <tr><td><code>verify_levels.py / independence_audit.py</code></td><td>八层验证 / 证据独立性审计</td></tr>
+    </tbody>
+  </table>
+
+  <h3>一键复现</h3>
+  <pre><code>cd zh
+python gkz_general_two_param.py    # general 两参数：verify_all，ALL PASS
+python sr_exact_solver.py          # 构造性整数证明
+python sr_formal_verification.py   # 七层形式化验证
+python x18_discover.py 15          # 推进 j+k≤15，输出 92 个数
+python verify_levels.py            # 八层验证协议
+python unified_pipeline.py         # 10 阶段流水线（约 163 秒）</code></pre>
+
+  <div class="note"><b>发布信息：</b>中英双语论文 v2 已发布于 Zenodo，版本 DOI <code>10.5281/zenodo.24886203</code>，概念 DOI <code>10.5281/zenodo.24854137</code>。全部机器证据见 <code>zh/results2/</code> 与 <code>en/results2/</code>。</div>
+</section>
+
+</main>
+</div>
+<footer>从零理解我们的工作 · 学者与 Agent 协同完成 · 本教程为学习导读，所有数值结论以仓库机器证据为准</footer>
+<script>
+// progress bar + active TOC
+const links=[...document.querySelectorAll('#toc a')];
+const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function upd(){
+  const y=window.scrollY+window.innerHeight*0.3;
+  let cur=targets[0];
+  for(const t of targets){ if(t.offsetTop<=y) cur=t; else break; }
+  links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+cur.id));
+  const doc=document.documentElement;
+  document.getElementById('prog').style.width=(100*doc.scrollTop/(doc.scrollHeight-doc.clientHeight))+'%';
+}
+window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('load',upd); upd();
+</script>
+</body>
+</html>

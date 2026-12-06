@@ -110,8 +110,10 @@ class PipelineConfig:
                             "quintic/sextic/octic/dectic/X18（含别名 CY3_h11_1->quintic, "
                             "CY3_h11_2->X18）。抽象表示 CY4_h11_1/CY5_h11_1 无数据，不能驱动流水线")
         p.add_argument("--gkz", type=str, default=None,
-                       help="GKZ 电荷向量（如 '5,-1,-1,-1,-1,-1'）。给定后覆盖 --moduli，"
-                            "全流水线数据源改为零族表 GKZ 原生引擎从电荷从零构造")
+                       help="GKZ 电荷向量。一参数：'5,-1,-1,-1,-1,-1'；"
+                            "两参数：'6,-1,-2,-3;3,-1,-1,-1'（分号分隔两行电荷，"
+                            "走 general 两参数引擎，合法电荷全整数、非法电荷拒绝）。"
+                            "给定后覆盖 --moduli，全流水线数据源改为零族表从电荷从零构造")
         a = p.parse_args(argv)
         return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
                    bounds_start=a.bounds_start,
@@ -143,7 +145,8 @@ STAGES = OrderedDict([
                     "cy_periods_x18.py", "symbolic_geometry.py", "symbolic_geometry2.py",
                     "metric_reconstruct.py", "metric_reconstruct2.py",
                     "moduli_backend.py", "gkz_native.py", "gkz_backend.py",
-                    "gkz_two_param.py", "gkz_frobenius.py", "gkz_general_two_param.py"],
+                    "gkz_two_param.py", "gkz_frobenius.py", "gkz_general_two_param.py",
+                    "gkz_two_param_backend.py"],
         "consumes": ["premises.json"],
         "produces": ["yukawa.json"],
         "runner": "stage_periods",
@@ -518,12 +521,14 @@ def stage_morphology(cfg):
     n = {tuple(map(int, k.split(","))): Fr(int(v))
          for k, v in inst_art["instantons"].items()}
     b = _backend(cfg)
-    if b.rank == 2:
-        # X18 用原交叉验证（内部 x18_exact.yukawa111）
+    if b.key == "X18":
+        # X18 保留原交叉验证（内部 x18_exact.yukawa111 权威表）
         xcheck = W.crosscheck_reconstruction(n, cfg.N, cfg.dmax)
         neg = W.negative_control(n, cfg.N, cfg.dmax)
     else:
-        # 单参数族：用后端的 GKZ yukawa 系数做独立重建比对（同一口径）
+        # 其它族（单参数 + general 双参数电荷）：用后端 GKZ yukawa 系数做
+        # 独立重建比对（同一口径，不写死任何族的 y111）
+        # 注意：键统一为 (j,k) 二元组，单参数后端返回 (j,0)，双参数返回 (j,k)
         y_gkz = b.yukawa_coeffs(cfg.N)
         y_rec = W.reconstruct_y111_from_morphologies(n, cfg.dmax)
         keys = sorted(k for k in set(y_gkz) | set(y_rec)

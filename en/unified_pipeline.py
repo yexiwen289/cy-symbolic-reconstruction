@@ -111,9 +111,10 @@ class PipelineConfig:
                             "CY3_h11_2->X18). Abstract representations CY4_h11_1/CY5_h11_1 "
                             "have no data and cannot drive the pipeline")
         p.add_argument("--gkz", type=str, default=None,
-                       help="GKZ charge vector (e.g. '5,-1,-1,-1,-1,-1'). When set, "
-                            "overrides --moduli and switches all data sources to the "
-                            "zero-family-table GKZ native engine built from the charge")
+                       help="GKZ charge vector. One parameter: '5,-1,-1,-1,-1,-1'; "
+                            "two parameters: '6,-1,-2,-3;3,-1,-1,-1' (semicolon-separated "
+                            "charge rows, general two-parameter engine, legal charges "
+                            "all-integral, illegal charges rejected). Overrides --moduli")
         a = p.parse_args(argv)
         return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
                    bounds_start=a.bounds_start,
@@ -145,7 +146,8 @@ STAGES = OrderedDict([
                     "cy_periods_x18.py", "symbolic_geometry.py", "symbolic_geometry2.py",
                     "metric_reconstruct.py", "metric_reconstruct2.py",
                     "moduli_backend.py", "gkz_native.py", "gkz_backend.py",
-                    "gkz_two_param.py", "gkz_frobenius.py", "gkz_general_two_param.py"],
+                    "gkz_two_param.py", "gkz_frobenius.py", "gkz_general_two_param.py",
+                    "gkz_two_param_backend.py"],
         "consumes": ["premises.json"],
         "produces": ["yukawa.json"],
         "runner": "stage_periods",
@@ -527,12 +529,14 @@ def stage_morphology(cfg):
     n = {tuple(map(int, k.split(","))): Fr(int(v))
          for k, v in inst_art["instantons"].items()}
     b = _backend(cfg)
-    if b.rank == 2:
-        # X18 uses the original cross-check (internal x18_exact.yukawa111)
+    if b.key == "X18":
+        # X18 keeps the original cross-check (internal x18_exact.yukawa111 authority table)
         xcheck = W.crosscheck_reconstruction(n, cfg.N, cfg.dmax)
         neg = W.negative_control(n, cfg.N, cfg.dmax)
     else:
-        # One-parameter: independent reconstruction check against the backend GKZ yukawa (same scope)
+        # Other families (one-parameter + general two-parameter charges): independent
+        # reconstruction check against the backend GKZ yukawa (same scope, no hard-wired y111)
+        # Keys are uniformly (j,k): one-parameter backends return (j,0), two-parameter (j,k).
         y_gkz = b.yukawa_coeffs(cfg.N)
         y_rec = W.reconstruct_y111_from_morphologies(n, cfg.dmax)
         keys = sorted(k for k in set(y_gkz) | set(y_rec)

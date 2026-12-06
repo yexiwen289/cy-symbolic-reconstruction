@@ -215,13 +215,19 @@ class ModuliBackend:
 def get_backend(key):
     """Factory: moduli name / gkz:charge -> unified backend.
 
-    A 'gkz:<c0,c1,...>' key is delegated to gkz_backend (the zero-family-table
-    GKZ native engine), switching the pipeline data source from a pre-registered
-    family table to a charge-vector-built construction.
+    'gkz:<c0,c1,...>'      -> gkz_backend (one-parameter zero-family-table engine);
+    'gkz:<l1>;<l2>'        -> gkz_two_param_backend (general two-parameter engine,
+                           l1/l2 separated by a semicolon; legal charges all-integral,
+                           illegal charges rejected at construction time).
+    Both build data from charges at zero; all 10 downstream stages are agnostic.
     """
     if isinstance(key, str) and key.startswith("gkz:"):
+        spec = key[4:]
+        if ";" in spec:
+            import gkz_two_param_backend as GT2
+            return GT2.get_backend(spec)
         import gkz_backend as GB
-        return GB.get_backend(key[4:])
+        return GB.get_backend(spec)
     return ModuliBackend(key)
 
 

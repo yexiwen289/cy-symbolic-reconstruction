@@ -584,6 +584,14 @@ N=16/18/20/24 数量级 51.6/58.2/64.7/77.8 随 N 单调增长，包络始终 0 
 `results2/UNIFIED_PIPELINE.md`、`results2/PARAMETRIC_BOUNDS.md`/`.json` 与两个 `PIPELINE_RUN.json`
 （dag.ok=true，7/7 PASS）。
 
+**general 两参数引擎也已接入主流水线**：`--gkz "l1;l2"` 用分号分隔两行电荷，经 `moduli_backend.get_backend`
+分派到 `gkz_two_param_backend.py`（与 `gkz_backend.py` 并列，接口一致，10 阶段下游无感）；S7 缠绕形态
+交叉验证从"写死 X18"改为按 key 分派——仅 X18 用权威表，其它双参数族用后端 GKZ Yukawa 做独立重建比对。
+这补齐了此前的缺口：§14 的 general 两参数成果不再只是独立脚本，而是可由主流水线一键复现。实测
+`--gkz "6,-1,-2,-3;3,-1,-1,-1"`（X18 电荷）10 阶段全 PASS、Yukawa 与既有 X18 逐项 Fraction 相等；
+`--gkz "3,-1,-1,-1;3,-1,-1,-1"`（三次族）10 阶段全 PASS；非法电荷（d₂=2、Δ₁ 非整数、非原始、
+Σ≠0）在后端构造时拒绝，流水线立即失败而非输出 junk；DAG 登记升至 67 模块、0 孤儿。
+
 这批工作的价值不在于"发现了新物理"，而在于：我们通过持续的质疑—验证循环，完成了三次定位升级——**反演机不是发现机**（换题目不换方法）、**锚定方程不止一个**（复合基锚定的一般性）、**回放机不是求解器**（SR 从诊断工具升级为从纯 GKZ 数据端到端输出瞬子数的产出引擎）——第三次升级随后补完了学术佐证（数值近整数→Fraction 构造性整数证明 + 七层形式化验证）——并产出一批经严格验证的新数值、一套三件套方法论与一套能识别并承认自身边界的八层验证协议。每一处"没做到"和"只是重发现"都被如实写明——在这套方法里，那不是失败记录，而是成果的一部分。general 两参数引擎（§14）进一步把这套方法论从单一几何推向“合法电荷全整数、非法电荷拒绝”的 general 入口，并用 HKTY 15/15 独立锚点验证。
 
 | 层次 | 结论 |
@@ -626,6 +634,10 @@ python sr_coefficient_solver.py    # 核心：系数域锚定求解，从纯 GKZ
 python gkz_native.py               # 一参数通用：quintic 2875 / bicubic 1053（§14.1）
 python gkz_frobenius.py            # general Frobenius 周期层，X18 周期 4/4 PASS（§14.2）
 python gkz_general_two_param.py    # general 两参数：合法性判据 + HKTY 15/15 锚点（§14.3–14.4）
+python unified_pipeline.py --gkz "6,-1,-2,-3;3,-1,-1,-1" --N 12 --dmax 8 --bounds-N 12
+    # general 两参数电荷已接入主流水线：分号分隔两行电荷，走 gkz_two_param_backend.py，
+    # 10 阶段全部从电荷从零取数（X18 电荷与既有 X18 逐项一致；三次族全 PASS）；
+    # 非法电荷（d2≠3、Δ1 非整数、非原始）在构造后端时拒绝，不输出 junk。
 ```
 
 > 并行引擎 `x18_parallel.py` 现已在 `zh/` 与 `en/` 各有副本，两个目录可独立运行。
@@ -637,6 +649,6 @@ python gkz_general_two_param.py    # general 两参数：合法性判据 + HKTY 
 
 ---
 
-> **数据与复现提示**：全部数值由 `zh/`、`en/` 下的 Fraction 零浮点引擎生成；核心入口为 `gkz_general_two_param.py`、`sr_exact_solver.py`、`unified_pipeline.py`，机器证据见各 `results2/`。
+> **数据与复现提示**：全部数值由 `zh/`、`en/` 下的 Fraction 零浮点引擎生成；核心入口为 `gkz_general_two_param.py`、`sr_exact_solver.py`、`unified_pipeline.py`。general 两参数引擎已接入主流水线：`python unified_pipeline.py --gkz "6,-1,-2,-3;3,-1,-1,-1"` 一键复现 §14 成果（分号分隔两行电荷，10 阶段全 PASS，非法电荷拒绝）。机器证据见各 `results2/`。
 
 > 本文由学者和 Agent 协同完成
