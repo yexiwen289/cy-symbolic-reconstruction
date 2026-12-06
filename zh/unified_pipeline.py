@@ -79,7 +79,8 @@ class PipelineConfig:
     """流水线参数配置。默认值=已验证基线；换参数即算新配置，而非快照回放。"""
 
     def __init__(self, N=18, dmax=15, bounds_N=None, bounds_start=8,
-                 verify=True, fast=False, artifacts_dir=None, moduli="X18"):
+                 verify=True, fast=False, artifacts_dir=None, moduli="X18",
+                 gkz=None):
         self.N = N                                  # S1 Yukawa/周期截断阶
         self.dmax = dmax                            # S2 系数域求解阶
         self.bounds_N = bounds_N if bounds_N is not None else N  # S6 上界阶
@@ -87,7 +88,8 @@ class PipelineConfig:
         self.verify = verify                        # 是否跑 S3 形式化验证
         self.fast = fast                            # 快速模式（--no-verify 别名）
         self.artifacts_dir = artifacts_dir          # 产物目录（None=默认 pipeline_artifacts）
-        self.moduli = moduli                        # S8 泛用约束的模空间表示（新增参数）
+        self.moduli = moduli                        # S8 泛用约束的模空间表示
+        self.gkz = gkz                              # GKZ 电荷向量；给定则覆盖 --moduli 数据源
 
 
     @classmethod
@@ -107,18 +109,21 @@ class PipelineConfig:
                        help="指定模空间，驱动全部 10 阶段："
                             "quintic/sextic/octic/dectic/X18（含别名 CY3_h11_1->quintic, "
                             "CY3_h11_2->X18）。抽象表示 CY4_h11_1/CY5_h11_1 无数据，不能驱动流水线")
+        p.add_argument("--gkz", type=str, default=None,
+                       help="GKZ 电荷向量（如 '5,-1,-1,-1,-1,-1'）。给定后覆盖 --moduli，"
+                            "全流水线数据源改为零族表 GKZ 原生引擎从电荷从零构造")
         a = p.parse_args(argv)
         return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
                    bounds_start=a.bounds_start,
                    verify=not a.no_verify and not a.bounds_only,
                    fast=a.no_verify, artifacts_dir=a.artifacts_dir,
-                   moduli=a.moduli)
+                   moduli=a.moduli, gkz=a.gkz)
 
     def as_dict(self):
         return {"N": self.N, "dmax": self.dmax, "bounds_N": self.bounds_N,
                 "bounds_start": self.bounds_start, "verify": self.verify,
                 "fast": self.fast, "artifacts_dir": self.artifacts_dir,
-                "moduli": self.moduli}
+                "moduli": self.moduli, "gkz": self.gkz}
 
 
 # ---------------------------------------------------------------------------
@@ -137,7 +142,7 @@ STAGES = OrderedDict([
         "modules": ["x18_formal.py", "x18_exact.py", "cy_periods.py", "cy_periods2.py",
                     "cy_periods_x18.py", "symbolic_geometry.py", "symbolic_geometry2.py",
                     "metric_reconstruct.py", "metric_reconstruct2.py",
-                    "moduli_backend.py"],
+                    "moduli_backend.py", "gkz_native.py", "gkz_backend.py"],
         "consumes": ["premises.json"],
         "produces": ["yukawa.json"],
         "runner": "stage_periods",
@@ -157,7 +162,7 @@ STAGES = OrderedDict([
                     "equation_basis.py", "cy_families.py", "rigorous_bounds.py",
                     "independent_path.py", "extension_formal_proofs.py",
                     "negative_control_audit.py", "extension_pipeline.py",
-                    "moduli_verify.py"],
+                    "moduli_verify.py", "verify_gkz_native.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",
@@ -281,9 +286,15 @@ def stage_premises(cfg):
 
 
 def _backend(cfg):
-    """按 --moduli 取统一模空间后端（全流水线数据源）。"""
+    """按 --gkz / --moduli 取统一后端（全流水线数据源）。
+
+    --gkz 给定时把数据源切到零族表 GKZ 原生引擎（电荷向量从零构造）；
+    否则走 --moduli 的预置族表后端。两条路对下游是同一接口，10 阶段无感。
+    """
     sys.path.insert(0, HERE)
     import moduli_backend as MB
+    if cfg.gkz:
+        return MB.get_backend("gkz:" + cfg.gkz)
     return MB.get_backend(cfg.moduli)
 
 
@@ -683,8 +694,9 @@ def run_all(cfg=None, bounds_only=False):
     print("=" * 72)
     print("参数化统一流水线：%d 阶段强制耦合，上界已纳入" % len(STAGES))
     print("=" * 72)
-    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s, moduli=%s" %
-          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify, cfg.moduli))
+    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s, moduli=%s, gkz=%s" %
+          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify, cfg.moduli,
+           cfg.gkz if cfg.gkz else "(off)"))
     print("  DAG 校验: %s (%d 阶段, %d 模块登记)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
     if not dag["ok"]:

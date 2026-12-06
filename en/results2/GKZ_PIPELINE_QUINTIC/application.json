@@ -1,0 +1,35 @@
+{
+  "stage": "S4_apply",
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "gkz:5,-1,-1,-1,-1,-1",
+    "label": "GKZ charge [5, -1, -1, -1, -1, -1] (X_5 ⊂ weighted P^4)",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      5,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "degree": 5,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "nd_from_pipeline": 3,
+  "kähler_channels": 1,
+  "eK_at_sample": 15.711545048546181,
+  "sample_superpotential_W0": 0.1,
+  "coupling_proof": "flux/Kähler potential instanton input nd comes entirely from the S2 artifact instantons.json, no hard-coded literature values; one/two-field switched by --moduli backend rank"
+}

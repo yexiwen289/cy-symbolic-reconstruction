@@ -1,0 +1,34 @@
+{
+  "stage": "S3_verify",
+  "consumes_yukawa": true,
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "gkz:8,-1,-1,-1,-1,-4",
+    "label": "GKZ charge [8, -1, -1, -1, -1, -4] (X_8 ⊂ weighted P^4)",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      8,
+      -1,
+      -1,
+      -1,
+      -1,
+      -4
+    ],
+    "degree": 8,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      4
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "verifier": "moduli_verify (generic, gkz:8,-1,-1,-1,-1,-4)",
+  "formal_verification_all_pass": true,
+  "levels": 7
+}

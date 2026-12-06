@@ -1,0 +1,73 @@
+{
+  "module": "moduli_verify",
+  "backend": {
+    "key": "gkz:5,-1,-1,-1,-1,-1",
+    "label": "GKZ charge [5, -1, -1, -1, -1, -1] (X_5 ⊂ weighted P^4)",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      5,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "degree": 5,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "N": 12,
+  "dmax": 9,
+  "levels": [
+    {
+      "name": "L1 symbolic A·M=I",
+      "passed": true,
+      "detail": "dmax=5 5x5 A·M=I:True M·A=I:True"
+    },
+    {
+      "name": "L2 symbolic Lambert identity",
+      "passed": true,
+      "detail": "checked 5 rows mismatch 0: []"
+    },
+    {
+      "name": "L3 anchored matrix invertible",
+      "passed": true,
+      "detail": "diagonal nonzero=True lower-triangular=True unknowns=10"
+    },
+    {
+      "name": "L4 constructive integrality",
+      "passed": true,
+      "detail": "integer 9/9 noninteger []"
+    },
+    {
+      "name": "L5 three-way equality",
+      "passed": true,
+      "detail": "forward-closure=True inversion self-consistent=True compared 9 keys"
+    },
+    {
+      "name": "L6 finite-field CRT",
+      "passed": true,
+      "detail": "primes 5 x 9 keys, mismatch 0"
+    },
+    {
+      "name": "L7 target independence",
+      "passed": true,
+      "detail": "banned hits none (target pure GKZ)"
+    }
+  ],
+  "levels_passed": 7,
+  "all_pass": true,
+  "float_parameters": 0,
+  "elapsed_sec": 0.17,
+  "result": "PASS"
+}

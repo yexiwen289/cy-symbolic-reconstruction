@@ -1,0 +1,45 @@
+{
+  "stage": "S7_morphology",
+  "consumes_instantons": "S2_solve",
+  "consumes_bounds": "S6_bounds",
+  "moduli": {
+    "key": "gkz:5,-1,-1,-1,-1,-1",
+    "label": "GKZ charge [5, -1, -1, -1, -1, -1] (X_5 ⊂ weighted P^4)",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      5,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "degree": 5,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "num_morphologies": 9,
+  "reconstruction_crosscheck": {
+    "path_A": "moduli_backend GKZ yukawa (gkz:5,-1,-1,-1,-1,-1)",
+    "path_B": "morphology reconstruction (Lambert from n)",
+    "coeffs_compared": 9,
+    "exact_matches": 9,
+    "mismatches": 0,
+    "all_match": true
+  },
+  "covering_identity": true,
+  "negative_control_detected": true,
+  "upper_bound_envelope_pass": true,
+  "all_pass": true,
+  "note": "每个 n_{j,k} -> [C]=j[C1]+k[C2] + 张量权重 + m重覆盖塔；上界给出每个形态的可证区间上界。"
+}

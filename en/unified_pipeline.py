@@ -80,7 +80,8 @@ class PipelineConfig:
     """Pipeline parameter configuration. Defaults = verified baseline; changing parameters computes a new configuration, not a snapshot replay."""
 
     def __init__(self, N=18, dmax=15, bounds_N=None, bounds_start=8,
-                 verify=True, fast=False, artifacts_dir=None, moduli="X18"):
+                 verify=True, fast=False, artifacts_dir=None, moduli="X18",
+                 gkz=None):
         self.N = N                                  # S1 Yukawa/period truncation order
         self.dmax = dmax                            # S2 coefficient-domain solving order
         self.bounds_N = bounds_N if bounds_N is not None else N  # S6 upper-bound order
@@ -88,7 +89,8 @@ class PipelineConfig:
         self.verify = verify                        # whether to run S3 formal verification
         self.fast = fast                            # fast mode (alias of --no-verify)
         self.artifacts_dir = artifacts_dir          # artifact directory (None = default pipeline_artifacts)
-        self.moduli = moduli                        # S8 universal-constraint moduli representation (new parameter)
+        self.moduli = moduli                        # S8 universal-constraint moduli representation
+        self.gkz = gkz                              # GKZ charge vector; when set, overrides --moduli data source
 
     @classmethod
     def from_args(cls, argv=None):
@@ -108,18 +110,22 @@ class PipelineConfig:
                             "quintic/sextic/octic/dectic/X18 (aliases CY3_h11_1->quintic, "
                             "CY3_h11_2->X18). Abstract representations CY4_h11_1/CY5_h11_1 "
                             "have no data and cannot drive the pipeline")
+        p.add_argument("--gkz", type=str, default=None,
+                       help="GKZ charge vector (e.g. '5,-1,-1,-1,-1,-1'). When set, "
+                            "overrides --moduli and switches all data sources to the "
+                            "zero-family-table GKZ native engine built from the charge")
         a = p.parse_args(argv)
         return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
                    bounds_start=a.bounds_start,
                    verify=not a.no_verify and not a.bounds_only,
                    fast=a.no_verify, artifacts_dir=a.artifacts_dir,
-                   moduli=a.moduli)
+                   moduli=a.moduli, gkz=a.gkz)
 
     def as_dict(self):
         return {"N": self.N, "dmax": self.dmax, "bounds_N": self.bounds_N,
                 "bounds_start": self.bounds_start, "verify": self.verify,
                 "fast": self.fast, "artifacts_dir": self.artifacts_dir,
-                "moduli": self.moduli}
+                "moduli": self.moduli, "gkz": self.gkz}
 
 
 # ---------------------------------------------------------------------------
@@ -138,7 +144,7 @@ STAGES = OrderedDict([
         "modules": ["x18_formal.py", "x18_exact.py", "cy_periods.py", "cy_periods2.py",
                     "cy_periods_x18.py", "symbolic_geometry.py", "symbolic_geometry2.py",
                     "metric_reconstruct.py", "metric_reconstruct2.py",
-                    "moduli_backend.py"],
+                    "moduli_backend.py", "gkz_native.py", "gkz_backend.py"],
         "consumes": ["premises.json"],
         "produces": ["yukawa.json"],
         "runner": "stage_periods",
@@ -158,7 +164,7 @@ STAGES = OrderedDict([
                     "equation_basis.py", "cy_families.py", "rigorous_bounds.py",
                     "independent_path.py", "extension_formal_proofs.py",
                     "negative_control_audit.py", "extension_pipeline.py",
-                    "moduli_verify.py"],
+                    "moduli_verify.py", "verify_gkz_native.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",
@@ -282,9 +288,17 @@ def stage_premises(cfg):
 
 
 def _backend(cfg):
-    """Get the unified moduli backend from --moduli (data source for all stages)."""
+    """Get the unified backend from --gkz / --moduli (data source for all stages).
+
+    When --gkz is set, the data source switches to the zero-family-table GKZ
+    native engine (built from the charge vector); otherwise the --moduli
+    pre-registered family table is used. Both paths share one interface, so
+    all 10 stages are agnostic.
+    """
     sys.path.insert(0, HERE)
     import moduli_backend as MB
+    if cfg.gkz:
+        return MB.get_backend("gkz:" + cfg.gkz)
     return MB.get_backend(cfg.moduli)
 
 
@@ -692,8 +706,9 @@ def run_all(cfg=None, bounds_only=False):
     print("=" * 72)
     print("参数化统一流水线：%d 阶段强制耦合，上界已纳入" % len(STAGES))
     print("=" * 72)
-    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s, moduli=%s" %
-          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify, cfg.moduli))
+    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s, moduli=%s, gkz=%s" %
+          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify, cfg.moduli,
+           cfg.gkz if cfg.gkz else "(off)"))
     print("  DAG 校验: %s (%d 阶段, %d 模块登记)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
     if not dag["ok"]:

@@ -202,7 +202,14 @@ class ModuliBackend:
 
 
 def get_backend(key):
-    """工厂：moduli 名 -> ModuliBackend。"""
+    """工厂：moduli 名 / gkz:电荷 -> 统一后端。
+
+    'gkz:<c0,c1,...>' 委托给 gkz_backend（零族表 GKZ 原生引擎），
+    让同一条流水线的数据源从"预置族表"切换为"电荷向量从零构造"。
+    """
+    if isinstance(key, str) and key.startswith("gkz:"):
+        import gkz_backend as GB
+        return GB.get_backend(key[4:])
     return ModuliBackend(key)
 
 

@@ -1,0 +1,34 @@
+{
+  "stage": "S3_verify",
+  "consumes_yukawa": true,
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "gkz:5,-1,-1,-1,-1,-1",
+    "label": "GKZ charge [5, -1, -1, -1, -1, -1] (X_5 ⊂ weighted P^4)",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      5,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "degree": 5,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "verifier": "moduli_verify (generic, gkz:5,-1,-1,-1,-1,-1)",
+  "formal_verification_all_pass": true,
+  "levels": 7
+}

@@ -1,0 +1,48 @@
+{
+  "stage": "S9_universal_cross",
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "gkz:8,-1,-1,-1,-1,-4",
+    "label": "GKZ charge [8, -1, -1, -1, -1, -4] (X_8 ⊂ weighted P^4)",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      8,
+      -1,
+      -1,
+      -1,
+      -1,
+      -4
+    ],
+    "degree": 8,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      4
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "moduli_representation": {
+    "rank": 1,
+    "degree": 3,
+    "name": "CY3_h11_1",
+    "num_channels": 1
+  },
+  "verify_dmax": 6,
+  "num_keys": 6,
+  "num_channels": 1,
+  "integrality_all": true,
+  "cross_consistent": true,
+  "recovery_all": true,
+  "corruption_localized": false,
+  "corruption_num_affected": 0,
+  "other_channels_clean": false,
+  "channel_identity_unique": false,
+  "negative_free_drift": 5,
+  "all_pass": true
+}

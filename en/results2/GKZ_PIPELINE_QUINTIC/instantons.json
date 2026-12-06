@@ -1,0 +1,44 @@
+{
+  "stage": "S2_solve",
+  "consumes_yukawa": "S1_periods",
+  "moduli": {
+    "key": "gkz:5,-1,-1,-1,-1,-1",
+    "label": "GKZ charge [5, -1, -1, -1, -1, -1] (X_5 ⊂ weighted P^4)",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      5,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "degree": 5,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "constructive_integrality": true,
+  "num_noninteger": 0,
+  "num_unknowns": 9,
+  "instantons": {
+    "1,0": 2875,
+    "2,0": 609250,
+    "3,0": 317206375,
+    "4,0": 242467530000,
+    "5,0": 229305888887625,
+    "6,0": 248249742118022000,
+    "7,0": 295091050570845659250,
+    "8,0": 375632160937476603550000,
+    "9,0": 503840510416985243645106250
+  }
+}
