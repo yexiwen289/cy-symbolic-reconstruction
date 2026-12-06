@@ -200,6 +200,13 @@ STAGES = OrderedDict([
         "produces": ["universal.json"],
         "runner": "stage_universal",
     }),
+    ("S9_universal_cross", {
+        "label": "泛用交叉约束（多张量通道互验）",
+        "modules": ["universal_cross.py"],
+        "consumes": ["instantons.json"],
+        "produces": ["universal_cross.json"],
+        "runner": "stage_universal_cross",
+    }),
 ])
 
 
@@ -511,6 +518,56 @@ def stage_universal(cfg):
     return data
 
 
+def stage_universal_cross(cfg):
+    """S9：泛用交叉约束。消费 S2 的真实瞬子数，用 --moduli 表示做多通道交叉。"""
+    iart = read_artifact("instantons.json")
+    sys.path.insert(0, HERE)
+    import universal_cross as X
+    from fractions import Fraction as F
+
+    rep = X.from_moduli(cfg.moduli)
+    verify_dmax = max(1, cfg.dmax - 3)
+    keys = X.keys_for_cross(rep.rank, verify_dmax)
+    n = {}
+    for k in keys:
+        if rep.rank == 1:
+            key = "%d,0" % k[0]
+        else:
+            key = ",".join(str(v) for v in k)
+        if key in iart["instantons"]:
+            n[k] = F(int(iart["instantons"][key]))
+    keys = [k for k in keys if k in n]
+
+    cross = X.cross_verify(n, rep, keys)
+    neg = X.negative_control(n, rep, keys)
+    ident = X.identity_test(n, rep, keys)
+    free = X.negative_free_control(n, rep, keys)
+    all_pass = (cross["all_pass"] and
+                neg["result"] in ("PASS", "N/A") and
+                ident["result"] in ("PASS", "N/A"))
+    data = {
+        "stage": "S9_universal_cross",
+        "consumes_instantons": iart["stage"],
+        "moduli_representation": rep.as_dict(),
+        "verify_dmax": verify_dmax,
+        "num_keys": len(keys),
+        "num_channels": cross["num_channels"],
+        "integrality_all": cross["integrality_all"],
+        "cross_consistent": cross["cross_consistent"],
+        "recovery_all": cross["recovery_all"],
+        "corruption_localized": neg["detected"],
+        "corruption_num_affected": neg["num_affected"],
+        "other_channels_clean": neg["other_channels_clean"],
+        "channel_identity_unique": ident["weight_uniquely_identified"],
+        "negative_free_drift": free["num_drift"],
+        "all_pass": all_pass,
+    }
+    write_artifact("universal_cross.json", data)
+    if not all_pass:
+        raise RuntimeError("泛用交叉阶段契约未过: %s" % data)
+    return data
+
+
 RUNNERS = {
     "stage_premises": stage_premises,
     "stage_periods": stage_periods,
@@ -521,6 +578,7 @@ RUNNERS = {
     "stage_bounds": stage_bounds,
     "stage_morphology": stage_morphology,
     "stage_universal": stage_universal,
+    "stage_universal_cross": stage_universal_cross,
 }
 
 

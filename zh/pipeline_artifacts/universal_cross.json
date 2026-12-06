@@ -1,0 +1,22 @@
+{
+  "stage": "S9_universal_cross",
+  "consumes_instantons": "S2_solve",
+  "moduli_representation": {
+    "rank": 2,
+    "degree": 3,
+    "name": "CY3_h11_2",
+    "num_channels": 4
+  },
+  "verify_dmax": 12,
+  "num_keys": 66,
+  "num_channels": 4,
+  "integrality_all": true,
+  "cross_consistent": true,
+  "recovery_all": true,
+  "corruption_localized": true,
+  "corruption_num_affected": 1,
+  "other_channels_clean": true,
+  "channel_identity_unique": true,
+  "negative_free_drift": 21,
+  "all_pass": true
+}

@@ -1,0 +1,133 @@
+{
+ "engine": "UCC universal cross-constraint",
+ "mode": "real X18",
+ "representation": {
+  "rank": 2,
+  "degree": 3,
+  "name": "CY3_h11_2",
+  "num_channels": 4
+ },
+ "cross": {
+  "representation": {
+   "rank": 2,
+   "degree": 3,
+   "name": "CY3_h11_2",
+   "num_channels": 4
+  },
+  "num_channels": 4,
+  "num_keys": 28,
+  "integrality_all": true,
+  "cross_consistent": true,
+  "recovery_all": true,
+  "conflicts": [],
+  "all_pass": true
+ },
+ "negative_control": {
+  "victim_channel": [
+   1,
+   2
+  ],
+  "victim_key": [
+   3,
+   2
+  ],
+  "detected": true,
+  "num_affected": 1,
+  "affected_keys": [
+   [
+    3,
+    2
+   ]
+  ],
+  "other_channels_clean": true,
+  "result": "PASS"
+ },
+ "identity_test": {
+  "true_channel": [
+   1,
+   2
+  ],
+  "rows": [
+   {
+    "weight": [
+     0,
+     3
+    ],
+    "noninteger": 1,
+    "match": 4,
+    "correct": false
+   },
+   {
+    "weight": [
+     1,
+     2
+    ],
+    "noninteger": 0,
+    "match": 28,
+    "correct": true
+   },
+   {
+    "weight": [
+     2,
+     1
+    ],
+    "noninteger": 4,
+    "match": 4,
+    "correct": false
+   },
+   {
+    "weight": [
+     3,
+     0
+    ],
+    "noninteger": 9,
+    "match": 4,
+    "correct": false
+   }
+  ],
+  "weight_uniquely_identified": true,
+  "result": "PASS"
+ },
+ "negative_free_control": {
+  "num_drift": 7,
+  "sample": [
+   [
+    [
+     2,
+     2
+    ],
+    "-4596480"
+   ],
+   [
+    [
+     2,
+     4
+    ],
+    "-3704313600"
+   ],
+   [
+    [
+     2,
+     6
+    ],
+    "-2268056401920"
+   ],
+   [
+    [
+     3,
+     3
+    ],
+    "-24661341000"
+   ],
+   [
+    [
+     4,
+     2
+    ],
+    "-399464477280"
+   ]
+  ],
+  "note": "拆掉 gcd 等比锁定后，覆盖深度产生额外 Fourier 项；这是方程锁定价值的负面对照。"
+ },
+ "result": "PASS"
+}

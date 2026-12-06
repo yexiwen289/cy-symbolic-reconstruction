@@ -1,6 +1,6 @@
 {
   "dag": {
-    "stages": 8,
+    "stages": 10,
     "produced_artifacts": [
       "application.json",
       "bounds.json",
@@ -8,10 +8,12 @@
       "morphology.json",
       "premises.json",
       "presentation.json",
+      "universal.json",
+      "universal_cross.json",
       "verification.json",
       "yukawa.json"
     ],
-    "registered_modules": 48,
+    "registered_modules": 56,
     "unregistered_modules": [],
     "problems": [],
     "ok": true
@@ -24,7 +26,9 @@
     "S4_apply": true,
     "S5_present": true,
     "S6_bounds": true,
-    "S7_morphology": true
+    "S7_morphology": true,
+    "S8_universal": true,
+    "S9_universal_cross": true
   },
   "all_pass": true,
   "config": {
@@ -34,6 +38,7 @@
     "bounds_start": 8,
     "verify": true,
     "fast": false,
-    "artifacts_dir": null
+    "artifacts_dir": null,
+    "moduli": "CY3_h11_2"
   }
 }

@@ -1,6 +1,6 @@
 {
   "dag": {
-    "stages": 9,
+    "stages": 10,
     "produced_artifacts": [
       "application.json",
       "bounds.json",
@@ -9,10 +9,11 @@
       "premises.json",
       "presentation.json",
       "universal.json",
+      "universal_cross.json",
       "verification.json",
       "yukawa.json"
     ],
-    "registered_modules": 55,
+    "registered_modules": 56,
     "unregistered_modules": [],
     "problems": [],
     "ok": true
@@ -26,7 +27,8 @@
     "S5_present": true,
     "S6_bounds": true,
     "S7_morphology": true,
-    "S8_universal": true
+    "S8_universal": true,
+    "S9_universal_cross": true
   },
   "all_pass": true,
   "config": {
