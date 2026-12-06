@@ -79,7 +79,7 @@ class PipelineConfig:
     """流水线参数配置。默认值=已验证基线；换参数即算新配置，而非快照回放。"""
 
     def __init__(self, N=18, dmax=15, bounds_N=None, bounds_start=8,
-                 verify=True, fast=False, artifacts_dir=None):
+                 verify=True, fast=False, artifacts_dir=None, moduli="CY3_h11_2"):
         self.N = N                                  # S1 Yukawa/周期截断阶
         self.dmax = dmax                            # S2 系数域求解阶
         self.bounds_N = bounds_N if bounds_N is not None else N  # S6 上界阶
@@ -87,6 +87,8 @@ class PipelineConfig:
         self.verify = verify                        # 是否跑 S3 形式化验证
         self.fast = fast                            # 快速模式（--no-verify 别名）
         self.artifacts_dir = artifacts_dir          # 产物目录（None=默认 pipeline_artifacts）
+        self.moduli = moduli                        # S8 泛用约束的模空间表示（新增参数）
+
 
     @classmethod
     def from_args(cls, argv=None):
@@ -101,16 +103,21 @@ class PipelineConfig:
                        help="只跑 S6 上界（需已存在 instantons.json）")
         p.add_argument("--artifacts-dir", type=str, default=None,
                        help="产物目录（默认 pipeline_artifacts；可用它隔离不同配置）")
+        p.add_argument("--moduli", type=str, default="CY3_h11_2",
+                       help="模空间表示（新参数，指定 S8 泛用约束镜头："
+                            "CY3_h11_1/CY3_h11_2/CY4_h11_1/CY5_h11_1/...）")
         a = p.parse_args(argv)
         return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
                    bounds_start=a.bounds_start,
                    verify=not a.no_verify and not a.bounds_only,
-                   fast=a.no_verify, artifacts_dir=a.artifacts_dir)
+                   fast=a.no_verify, artifacts_dir=a.artifacts_dir,
+                   moduli=a.moduli)
 
     def as_dict(self):
         return {"N": self.N, "dmax": self.dmax, "bounds_N": self.bounds_N,
                 "bounds_start": self.bounds_start, "verify": self.verify,
-                "fast": self.fast, "artifacts_dir": self.artifacts_dir}
+                "fast": self.fast, "artifacts_dir": self.artifacts_dir,
+                "moduli": self.moduli}
 
 
 # ---------------------------------------------------------------------------
@@ -185,6 +192,13 @@ STAGES = OrderedDict([
         "consumes": ["instantons.json", "bounds.json"],
         "produces": ["morphology.json"],
         "runner": "stage_morphology",
+    }),
+    ("S8_universal", {
+        "label": "泛用覆盖-整性约束（任意模空间表示）",
+        "modules": ["universal_constraint.py", "universal_real_verify.py"],
+        "consumes": ["yukawa.json"],
+        "produces": ["universal.json"],
+        "runner": "stage_universal",
     }),
 ])
 
@@ -449,6 +463,54 @@ def stage_morphology(cfg):
     return data
 
 
+def stage_universal(cfg):
+    """S8：泛用覆盖-整性约束。消费 yukawa.json（S1 的真实 GKZ 系数），
+    用 --moduli 指定的模空间表示验解端格点约束（新增阶段，可跨任意 CY 维数）。"""
+    yart = read_artifact("yukawa.json")
+    sys.path.insert(0, HERE)
+    import universal_constraint as U
+    from fractions import Fraction as F
+
+    rep = U.get_representation(cfg.moduli)
+    # S1 的 yukawa.json 是两参数口径 "j,k" -> int；转成 Fraction 格点
+    c_all = {tuple(map(int, k.split(","))): F(int(v))
+             for k, v in yart["coefficients"].items()}
+    # 截断边界效应：y111 在 j+k<=N 截断，边界圈的 Möbius 反演缺高阶项，
+    # 只在留有余量的内圈 j+k<=N-3 验约束（与 universal_real_verify 的 N=dmax+3 同口径）。
+    verify_dmax = max(1, cfg.N - 3)
+    c_inner = {k: v for k, v in c_all.items() if sum(k) <= verify_dmax}
+    # 按表示秩投影：rank=1 取 k=0 分量（单参数 C111 沿第一方向）；rank=2 原样。
+    if rep.rank == 1:
+        c = {(k[0],): v for k, v in c_inner.items() if len(k) >= 2 and k[1] == 0}
+    else:
+        c = c_inner
+    cert = U.certify_from_coefficients(c, rep, verify_dmax)
+    neg = U.negative_control(c, rep)
+    adm = U.admissible_exponents(c, rep.rank, pmax=max(8, rep.weight_exponent + 2),
+                                 dmax=verify_dmax)
+    all_pass = cert.all_pass and neg["detected"]
+    data = {
+        "stage": "S8_universal",
+        "consumes_yukawa": yart["stage"],
+        "moduli_representation": rep.as_dict(),
+        "verify_dmax": verify_dmax,
+        "truncation_margin": "verify only j+k<=N-3 to avoid boundary Möbius truncation",
+        "num_lattice_points": cert.num_keys,
+        "constructive_integrality": cert.integrality_all,
+        "congruence_criterion": cert.congruence_all,
+        "forward_closure": cert.forward_closure,
+        "mobius_matrix_identity": cert.mobius_matrix_identity,
+        "negative_control_detected": neg["detected"],
+        "admissible_exponents": adm["admissible_p"],
+        "upper_bound_note": adm["note"],
+        "all_pass": all_pass,
+    }
+    write_artifact("universal.json", data)
+    if not all_pass:
+        raise RuntimeError("泛用约束阶段契约未过: %s" % data)
+    return data
+
+
 RUNNERS = {
     "stage_premises": stage_premises,
     "stage_periods": stage_periods,
@@ -458,6 +520,7 @@ RUNNERS = {
     "stage_present": stage_present,
     "stage_bounds": stage_bounds,
     "stage_morphology": stage_morphology,
+    "stage_universal": stage_universal,
 }
 
 

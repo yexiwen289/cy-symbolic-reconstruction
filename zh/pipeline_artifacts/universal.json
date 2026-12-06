@@ -1,0 +1,25 @@
+{
+  "stage": "S8_universal",
+  "consumes_yukawa": "S1_periods",
+  "moduli_representation": {
+    "rank": 2,
+    "weight_exponent": 3,
+    "weight_axis": 0,
+    "label": "two-parameter CY3 (C_111)"
+  },
+  "verify_dmax": 15,
+  "truncation_margin": "verify only j+k<=N-3 to avoid boundary Möbius truncation",
+  "num_lattice_points": 120,
+  "constructive_integrality": true,
+  "congruence_criterion": true,
+  "forward_closure": true,
+  "mobius_matrix_identity": true,
+  "negative_control_detected": true,
+  "admissible_exponents": [
+    1,
+    2,
+    3
+  ],
+  "upper_bound_note": "F3: 整性只给上界不唯一；p 必须由拓扑输入（张量阶数）指定",
+  "all_pass": true
+}

@@ -80,7 +80,7 @@ class PipelineConfig:
     """Pipeline parameter configuration. Defaults = verified baseline; changing parameters computes a new configuration, not a snapshot replay."""
 
     def __init__(self, N=18, dmax=15, bounds_N=None, bounds_start=8,
-                 verify=True, fast=False, artifacts_dir=None):
+                 verify=True, fast=False, artifacts_dir=None, moduli="CY3_h11_2"):
         self.N = N                                  # S1 Yukawa/period truncation order
         self.dmax = dmax                            # S2 coefficient-domain solving order
         self.bounds_N = bounds_N if bounds_N is not None else N  # S6 upper-bound order
@@ -88,6 +88,7 @@ class PipelineConfig:
         self.verify = verify                        # whether to run S3 formal verification
         self.fast = fast                            # fast mode (alias of --no-verify)
         self.artifacts_dir = artifacts_dir          # artifact directory (None = default pipeline_artifacts)
+        self.moduli = moduli                        # S8 universal-constraint moduli representation (new parameter)
 
     @classmethod
     def from_args(cls, argv=None):
@@ -101,17 +102,22 @@ class PipelineConfig:
         p.add_argument("--bounds-only", action="store_true",
                        help="只跑 S6 上界（需已存在 instantons.json）")
         p.add_argument("--artifacts-dir", type=str, default=None,
-                       help="产物目录（默认 pipeline_artifacts；可用它隔离不同配置）")
+                       help="artifact directory (default pipeline_artifacts; isolates configurations)")
+        p.add_argument("--moduli", type=str, default="CY3_h11_2",
+                       help="moduli representation (new parameter, lens for S8 universal constraint: "
+                            "CY3_h11_1/CY3_h11_2/CY4_h11_1/CY5_h11_1/...)")
         a = p.parse_args(argv)
         return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
                    bounds_start=a.bounds_start,
                    verify=not a.no_verify and not a.bounds_only,
-                   fast=a.no_verify, artifacts_dir=a.artifacts_dir)
+                   fast=a.no_verify, artifacts_dir=a.artifacts_dir,
+                   moduli=a.moduli)
 
     def as_dict(self):
         return {"N": self.N, "dmax": self.dmax, "bounds_N": self.bounds_N,
                 "bounds_start": self.bounds_start, "verify": self.verify,
-                "fast": self.fast, "artifacts_dir": self.artifacts_dir}
+                "fast": self.fast, "artifacts_dir": self.artifacts_dir,
+                "moduli": self.moduli}
 
 
 # ---------------------------------------------------------------------------
@@ -186,6 +192,13 @@ STAGES = OrderedDict([
         "consumes": ["instantons.json", "bounds.json"],
         "produces": ["morphology.json"],
         "runner": "stage_morphology",
+    }),
+    ("S8_universal", {
+        "label": "Universal covering-integrality constraint (any moduli representation)",
+        "modules": ["universal_constraint.py", "universal_real_verify.py"],
+        "consumes": ["yukawa.json"],
+        "produces": ["universal.json"],
+        "runner": "stage_universal",
     }),
 ])
 
@@ -445,8 +458,59 @@ def stage_morphology(cfg):
     }
     write_artifact("morphology.json", data)
     if not all_pass:
-        raise RuntimeError("缠绕形态阶段契约未过: recon=%s formal=%s neg=%s env=%s" %
+        raise RuntimeError("morphology stage contract violated: recon=%s formal=%s neg=%s env=%s" %
                            (xcheck["all_match"], formal["all_hold"], neg["detected"], env_ok))
+    return data
+
+
+def stage_universal(cfg):
+    """S8: universal covering-integrality constraint. Consumes yukawa.json (S1
+    real GKZ coefficients), verifies the verification-side lattice constraint
+    under the moduli representation selected by --moduli (new stage, works for
+    any CY dimension)."""
+    yart = read_artifact("yukawa.json")
+    sys.path.insert(0, HERE)
+    import universal_constraint as U
+    from fractions import Fraction as F
+
+    rep = U.get_representation(cfg.moduli)
+    c_all = {tuple(map(int, k.split(","))): F(int(v))
+             for k, v in yart["coefficients"].items()}
+    # Truncation boundary effect: y111 is truncated at j+k<=N, and boundary
+    # lattice points lack higher-order Möbius terms. Verify only the interior
+    # j+k<=N-3 (same convention as universal_real_verify's N=dmax+3).
+    verify_dmax = max(1, cfg.N - 3)
+    c_inner = {k: v for k, v in c_all.items() if sum(k) <= verify_dmax}
+    # Project by representation rank: rank=1 takes the k=0 component
+    # (one-parameter C111 along the first direction); rank=2 keeps all.
+    if rep.rank == 1:
+        c = {(k[0],): v for k, v in c_inner.items() if len(k) >= 2 and k[1] == 0}
+    else:
+        c = c_inner
+    cert = U.certify_from_coefficients(c, rep, verify_dmax)
+    neg = U.negative_control(c, rep)
+    adm = U.admissible_exponents(c, rep.rank, pmax=max(8, rep.weight_exponent + 2),
+                                 dmax=verify_dmax)
+    all_pass = cert.all_pass and neg["detected"]
+    data = {
+        "stage": "S8_universal",
+        "consumes_yukawa": yart["stage"],
+        "moduli_representation": rep.as_dict(),
+        "verify_dmax": verify_dmax,
+        "truncation_margin": "verify only j+k<=N-3 to avoid boundary Möbius truncation",
+        "num_lattice_points": cert.num_keys,
+        "constructive_integrality": cert.integrality_all,
+        "congruence_criterion": cert.congruence_all,
+        "forward_closure": cert.forward_closure,
+        "mobius_matrix_identity": cert.mobius_matrix_identity,
+        "negative_control_detected": neg["detected"],
+        "admissible_exponents": adm["admissible_p"],
+        "upper_bound_note": adm["note"],
+        "all_pass": all_pass,
+    }
+    write_artifact("universal.json", data)
+    if not all_pass:
+        raise RuntimeError("universal-constraint stage contract violated: %s" % data)
     return data
 
 
@@ -459,6 +523,7 @@ RUNNERS = {
     "stage_present": stage_present,
     "stage_bounds": stage_bounds,
     "stage_morphology": stage_morphology,
+    "stage_universal": stage_universal,
 }
 
 

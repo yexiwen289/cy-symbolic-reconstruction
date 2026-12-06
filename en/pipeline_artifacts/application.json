@@ -1,0 +1,8 @@
+{
+  "stage": "S4_apply",
+  "consumes_instantons": "S2_solve",
+  "nd_from_pipeline": 8,
+  "eK_at_sample": 48.42352910921888,
+  "sample_superpotential_W0": 0.1,
+  "coupling_proof": "flux 势能的瞬子输入 nd 来自 S2 产物 instantons.json"
+}

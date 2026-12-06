@@ -1,0 +1,209 @@
+{
+  "engine": "UCIC real-data verification",
+  "families": [
+    {
+      "family": "quintic",
+      "representation": {
+        "rank": 1,
+        "weight_exponent": 3,
+        "weight_axis": 0,
+        "label": "quintic"
+      },
+      "certificate": {
+        "representation": {
+          "rank": 1,
+          "weight_exponent": 3,
+          "weight_axis": 0,
+          "label": "quintic"
+        },
+        "num_keys": 8,
+        "integrality_all": true,
+        "noninteger_keys": [],
+        "congruence_all": true,
+        "congruence_fail": [],
+        "forward_closure": true,
+        "mobius_matrix_identity": true,
+        "float_parameters": 0,
+        "all_pass": true
+      },
+      "admissible_exponents": {
+        "admissible_p": [
+          1,
+          2,
+          3
+        ],
+        "has_upper_bound": true,
+        "max_p": 3,
+        "unique": false,
+        "note": "F3: 整性只给上界不唯一；p 必须由拓扑输入（张量阶数）指定"
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "family": "sextic",
+      "representation": {
+        "rank": 1,
+        "weight_exponent": 3,
+        "weight_axis": 0,
+        "label": "sextic"
+      },
+      "certificate": {
+        "representation": {
+          "rank": 1,
+          "weight_exponent": 3,
+          "weight_axis": 0,
+          "label": "sextic"
+        },
+        "num_keys": 8,
+        "integrality_all": true,
+        "noninteger_keys": [],
+        "congruence_all": true,
+        "congruence_fail": [],
+        "forward_closure": true,
+        "mobius_matrix_identity": true,
+        "float_parameters": 0,
+        "all_pass": true
+      },
+      "admissible_exponents": {
+        "admissible_p": [
+          1,
+          2,
+          3
+        ],
+        "has_upper_bound": true,
+        "max_p": 3,
+        "unique": false,
+        "note": "F3: 整性只给上界不唯一；p 必须由拓扑输入（张量阶数）指定"
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "family": "octic",
+      "representation": {
+        "rank": 1,
+        "weight_exponent": 3,
+        "weight_axis": 0,
+        "label": "octic"
+      },
+      "certificate": {
+        "representation": {
+          "rank": 1,
+          "weight_exponent": 3,
+          "weight_axis": 0,
+          "label": "octic"
+        },
+        "num_keys": 8,
+        "integrality_all": true,
+        "noninteger_keys": [],
+        "congruence_all": true,
+        "congruence_fail": [],
+        "forward_closure": true,
+        "mobius_matrix_identity": true,
+        "float_parameters": 0,
+        "all_pass": true
+      },
+      "admissible_exponents": {
+        "admissible_p": [
+          1,
+          2,
+          3
+        ],
+        "has_upper_bound": true,
+        "max_p": 3,
+        "unique": false,
+        "note": "F3: 整性只给上界不唯一；p 必须由拓扑输入（张量阶数）指定"
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "family": "dectic",
+      "representation": {
+        "rank": 1,
+        "weight_exponent": 3,
+        "weight_axis": 0,
+        "label": "dectic"
+      },
+      "certificate": {
+        "representation": {
+          "rank": 1,
+          "weight_exponent": 3,
+          "weight_axis": 0,
+          "label": "dectic"
+        },
+        "num_keys": 8,
+        "integrality_all": true,
+        "noninteger_keys": [],
+        "congruence_all": true,
+        "congruence_fail": [],
+        "forward_closure": true,
+        "mobius_matrix_identity": true,
+        "float_parameters": 0,
+        "all_pass": true
+      },
+      "admissible_exponents": {
+        "admissible_p": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "has_upper_bound": true,
+        "max_p": 4,
+        "unique": false,
+        "note": "F3: 整性只给上界不唯一；p 必须由拓扑输入（张量阶数）指定"
+      },
+      "conclusion": "PASS"
+    },
+    {
+      "family": "X18(1,1,1,6,9)",
+      "representation": {
+        "rank": 2,
+        "weight_exponent": 3,
+        "weight_axis": 0,
+        "label": "X18"
+      },
+      "certificate": {
+        "representation": {
+          "rank": 2,
+          "weight_exponent": 3,
+          "weight_axis": 0,
+          "label": "X18"
+        },
+        "num_keys": 36,
+        "integrality_all": true,
+        "noninteger_keys": [],
+        "congruence_all": true,
+        "congruence_fail": [],
+        "forward_closure": true,
+        "mobius_matrix_identity": true,
+        "float_parameters": 0,
+        "all_pass": true
+      },
+      "admissible_exponents": {
+        "admissible_p": [
+          1,
+          2,
+          3
+        ],
+        "has_upper_bound": true,
+        "max_p": 3,
+        "unique": false,
+        "note": "F3: 整性只给上界不唯一；p 必须由拓扑输入（张量阶数）指定"
+      },
+      "conclusion": "PASS"
+    }
+  ],
+  "dmax": 8,
+  "all_pass": true,
+  "weight_exponent_upper_bounds": [
+    3,
+    3,
+    3,
+    4,
+    3
+  ],
+  "p_3_admissible_for_all": true,
+  "upper_bound_ge_cy3_dimension": true,
+  "honest_boundary": "integrality admits p in {1,...,u} with u>=3 (dectic u=4 due to extra divisibility of low-order numbers): it gives only a LOWER requirement p<=upper and never pins p uniquely. p must be supplied as a topological input (= Yukawa tensor rank = CY complex dimension).",
+  "result": "PASS"
+}

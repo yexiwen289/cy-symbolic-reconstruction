@@ -1,0 +1,9 @@
+{
+  "stage": "S0_premises",
+  "semantic_sources": [
+    "semantic_l1_l2.py (GKZ 电荷/基础周期系数)",
+    "semantic_l3.py (Yukawa T1-T4 闭式)"
+  ],
+  "formal_note": "从定义多项式独立推导，替代 CFKMP 转写前提",
+  "artifact_present": true
+}
