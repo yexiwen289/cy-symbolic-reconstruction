@@ -79,7 +79,7 @@ class PipelineConfig:
     """流水线参数配置。默认值=已验证基线；换参数即算新配置，而非快照回放。"""
 
     def __init__(self, N=18, dmax=15, bounds_N=None, bounds_start=8,
-                 verify=True, fast=False, artifacts_dir=None, moduli="CY3_h11_2"):
+                 verify=True, fast=False, artifacts_dir=None, moduli="X18"):
         self.N = N                                  # S1 Yukawa/周期截断阶
         self.dmax = dmax                            # S2 系数域求解阶
         self.bounds_N = bounds_N if bounds_N is not None else N  # S6 上界阶
@@ -103,9 +103,10 @@ class PipelineConfig:
                        help="只跑 S6 上界（需已存在 instantons.json）")
         p.add_argument("--artifacts-dir", type=str, default=None,
                        help="产物目录（默认 pipeline_artifacts；可用它隔离不同配置）")
-        p.add_argument("--moduli", type=str, default="CY3_h11_2",
-                       help="模空间表示（新参数，指定 S8 泛用约束镜头："
-                            "CY3_h11_1/CY3_h11_2/CY4_h11_1/CY5_h11_1/...）")
+        p.add_argument("--moduli", type=str, default="X18",
+                       help="指定模空间，驱动全部 10 阶段："
+                            "quintic/sextic/octic/dectic/X18（含别名 CY3_h11_1->quintic, "
+                            "CY3_h11_2->X18）。抽象表示 CY4_h11_1/CY5_h11_1 无数据，不能驱动流水线")
         a = p.parse_args(argv)
         return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
                    bounds_start=a.bounds_start,
@@ -135,7 +136,8 @@ STAGES = OrderedDict([
         "label": "周期与 Yukawa 生成",
         "modules": ["x18_formal.py", "x18_exact.py", "cy_periods.py", "cy_periods2.py",
                     "cy_periods_x18.py", "symbolic_geometry.py", "symbolic_geometry2.py",
-                    "metric_reconstruct.py", "metric_reconstruct2.py"],
+                    "metric_reconstruct.py", "metric_reconstruct2.py",
+                    "moduli_backend.py"],
         "consumes": ["premises.json"],
         "produces": ["yukawa.json"],
         "runner": "stage_periods",
@@ -154,7 +156,8 @@ STAGES = OrderedDict([
                     "independence_audit.py", "x18_symbolic_proof.py", "verify_paper_claims.py",
                     "equation_basis.py", "cy_families.py", "rigorous_bounds.py",
                     "independent_path.py", "extension_formal_proofs.py",
-                    "negative_control_audit.py", "extension_pipeline.py"],
+                    "negative_control_audit.py", "extension_pipeline.py",
+                    "moduli_verify.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",
@@ -277,39 +280,56 @@ def stage_premises(cfg):
     return data
 
 
-def stage_periods(cfg):
-    """S1：消费 premises，生成 y111 系数（精确 Fraction -> 整数）。N 由配置控制。"""
-    pre = read_artifact("premises.json")
+def _backend(cfg):
+    """按 --moduli 取统一模空间后端（全流水线数据源）。"""
     sys.path.insert(0, HERE)
-    import x18_exact as E
+    import moduli_backend as MB
+    return MB.get_backend(cfg.moduli)
+
+
+def stage_periods(cfg):
+    """S1：消费 premises，从 --moduli 后端的 GKZ 数据生成 Yukawa 系数。
+
+    改造前写死 x18_exact.yukawa111；现在 quintic/sextic/octic/dectic/X18
+    都由统一后端现算，单参数族映射到 (j,0) 口径（与 "j,k" 格式兼容）。
+    """
+    pre = read_artifact("premises.json")
+    b = _backend(cfg)
     N = cfg.N
-    y = E.yukawa111(N)
+    y = b.yukawa_coeffs(N)
     coeffs = {"%d,%d" % k: _frac_to_int(v) for k, v in y.items() if v.denominator == 1}
     data = {
         "stage": "S1_periods",
         "consumes_premises": pre["stage"],
+        "moduli": b.as_dict(),
+        "classical_yukawa": str(b.classical()),
         "N": N,
         "num_coeffs": len(coeffs),
         "all_integer": all(v.denominator == 1 for v in y.values()),
         "coefficients": coeffs,
     }
     write_artifact("yukawa.json", data)
-    return {k: data[k] for k in ("stage", "consumes_premises", "N", "num_coeffs", "all_integer")}
+    return {k: data[k] for k in ("stage", "consumes_premises", "N", "num_coeffs",
+                                 "all_integer")}
 
 
 def stage_solve(cfg):
-    """S2：消费 yukawa，从纯 GKZ 系数精确求解瞬子数。dmax 由配置控制。"""
+    """S2：消费 yukawa，从后端 GKZ 系数精确求解瞬子数（系数域 Möbius 反演）。
+
+    改造前写死 sr_exact_solver（仅 X18）；现在从 --moduli 后端取数，
+    任意已注册族都走同一套 Fraction 构造性求解。
+    """
     yart = read_artifact("yukawa.json")
-    sys.path.insert(0, HERE)
-    import x18_exact as E
-    import sr_exact_solver as S
-    y = E.yukawa111(yart["N"])
-    n, rep = S.solve_and_certify(N=yart["N"], dmax=cfg.dmax)
-    inst = {"%d,%d" % k: _frac_to_int(v) for k, v in n.items()}
+    b = _backend(cfg)
+    n = b.instantons(yart["N"], cfg.dmax)
+    inst = {"%d,%d" % k: _frac_to_int(v) for k, v in n.items() if v.denominator == 1}
+    noninteger = sum(1 for v in n.values() if v.denominator != 1)
     data = {
         "stage": "S2_solve",
         "consumes_yukawa": yart["stage"],
-        "constructive_integrality": rep["constructive_integrality"],
+        "moduli": b.as_dict(),
+        "constructive_integrality": noninteger == 0,
+        "num_noninteger": noninteger,
         "num_unknowns": len(inst),
         "instantons": inst,
     }
@@ -319,18 +339,31 @@ def stage_solve(cfg):
 
 
 def stage_verify(cfg):
-    """S3：消费 yukawa + instantons，运行形式化验证套件。"""
+    """S3：消费 yukawa + instantons，运行形式化验证套件。
+
+    X18 保留原七层套件（sr_formal_verification，含权威表三路交叉）；
+    其它族走通用 moduli_verify（同七层语义，数据源为统一后端）。
+    """
     read_artifact("yukawa.json")
     inst = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
-    import sr_formal_verification as V
-    rep_path = artifact_path("verification.json")
-    # 直接调用套件（它自己写 results2/SR_FORMAL_VERIFICATION.json）
-    ok = V.main()
+    b = _backend(cfg)
+    if b.key == "X18":
+        import sr_formal_verification as V
+        ok = V.main()
+        verifier = "sr_formal_verification (X18 authoritative table)"
+    else:
+        import moduli_verify as MV
+        rep = MV.full_verify(b.key, N=cfg.N, dmax=cfg.dmax)
+        ok = rep["all_pass"]
+        write_artifact("MODULI_VERIFY.json", rep)
+        verifier = "moduli_verify (generic, %s)" % b.key
     data = {
         "stage": "S3_verify",
         "consumes_yukawa": True,
         "consumes_instantons": inst["stage"],
+        "moduli": b.as_dict(),
+        "verifier": verifier,
         "formal_verification_all_pass": ok,
         "levels": 7,
     }
@@ -339,46 +372,64 @@ def stage_verify(cfg):
 
 
 def stage_apply(cfg):
-    """S4：消费 instantons，把主链瞬子数喂给 KKLT flux 势能（真实耦合点）。"""
+    """S4：消费 instantons，把主链瞬子数喂给 flux/Kähler 势能（真实耦合点）。
+
+    改造前写死 X18 文献瞬子值 nd_cfmp，且只用两场 eK_inv；
+    现在 nd 完全来自 S2 产物，单参数族用一路 Kähler 势、两参数族用两场。
+    """
     inst_art = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
     import numpy as np
-    from cy_periods2 import eK_inv
+    b = _backend(cfg)
 
-    # 低阶瞬子数直接从主链产物取（dmax=3 子集），不再各自 prepare_instantons()
+    # 低阶瞬子数直接从主链产物取（dmax<=3 子集）——不再写死任何文献值
     nd = {}
     for kk, vv in inst_art["instantons"].items():
         j, k = map(int, kk.split(","))
         if 1 <= j <= 3 and 0 <= k <= 3 and j + k <= 3 and k >= 0:
             nd[(j, k)] = float(vv)
-    # X8 交叉瞬子的文献低阶值（dmax<=3 且 j+k<=3 的已知锚点）
-    nd_cfmp = {(1, 1): -1080.0, (2, 1): 143370.0, (2, 2): -574560.0,
-               (3, 1): 204071184.0}
-    for key, val in nd_cfmp.items():
-        nd.setdefault(key, val)
 
-    # 用主链瞬子数算 KKLT 势能的一个采样点，证明数据真的流到了应用阶段
-    t1, t2 = 1j * 1.2, 1j * 1.3
-    E = eK_inv(t1, t2, nd, dmax=3)
-    W0, A1, A2, a1, a2, xi = 0.1, 1.0, 1.0, 1.0, 1.0, 0.0
+    if b.rank == 2:
+        from cy_periods2 import eK_inv
+        t1, t2 = 1j * 1.2, 1j * 1.3
+        E = eK_inv(t1, t2, nd, dmax=3)
 
-    def K(a, b):
-        return -np.log(eK_inv(a, b, nd, dmax=3) + 4.0 * xi)
+        def K(a, bb):
+            return -np.log(eK_inv(a, bb, nd, dmax=3) + 0.0)
 
-    h = 1e-4
-    dK1 = 0.5 * ((K(t1+h, t2) - K(t1-h, t2)) / (2*h)
-                 - 1j * (K(t1+1j*h, t2) - K(t1-1j*h, t2)) / (2*h))
-    e1 = np.exp(2j*np.pi*a1*t1)
-    W = W0 + A1 * e1 + A2 * np.exp(2j*np.pi*a2*t2)
-    DW1 = 2j*np.pi*a1*A1*e1 + dK1*W
+        h = 1e-4
+        dK1 = 0.5 * ((K(t1+h, t2) - K(t1-h, t2)) / (2*h)
+                     - 1j * (K(t1+1j*h, t2) - K(t1-1j*h, t2)) / (2*h))
+        W0, A1, a1 = 0.1, 1.0, 1.0
+        e1 = np.exp(2j*np.pi*a1*t1)
+        W = W0 + A1 * e1
+        DW1 = 2j*np.pi*a1*A1*e1 + dK1*W
+        ek_sample = float(np.real(E))
+        channels = 2
+    else:
+        # 单参数族：一路 Kähler 势 K=-log(eK)，瞬子来自主链的 (j,0) 分量
+        fam_key = b.key
+        t = 1j * 1.2
+        kappa = int(b.classical())
+        ek = (4.0 / 3.0) * kappa * (t.imag ** 3)
+        for (j, kk), nv in nd.items():
+            if kk == 0:
+                Q = np.exp(2j * np.pi * j * t)
+                ek += float(j ** 3) * nv * float(np.real(Q / (1 - Q)))
+        ek_sample = float(np.real(ek))
+        W0, A1, a1, DW1 = 0.1, 1.0, 1.0, 0.0
+        channels = 1
 
     data = {
         "stage": "S4_apply",
         "consumes_instantons": inst_art["stage"],
+        "moduli": b.as_dict(),
         "nd_from_pipeline": len(nd),
-        "eK_at_sample": float(np.real(E)),
+        "kähler_channels": channels,
+        "eK_at_sample": ek_sample,
         "sample_superpotential_W0": W0,
-        "coupling_proof": "flux 势能的瞬子输入 nd 来自 S2 产物 instantons.json",
+        "coupling_proof": "flux/Kähler 势能的瞬子输入 nd 完全来自 S2 产物 instantons.json，"
+                          "无写死文献值；单/两参数按 --moduli 后端秩切换",
     }
     write_artifact("application.json", data)
     return data
@@ -401,27 +452,38 @@ def stage_present(cfg):
 
 
 def stage_bounds(cfg):
-    """S6：消费 instantons，参数化算严格上界并验证包络契约 |n|<=bound。
+    """S6：消费 instantons，按 --moduli 后端算严格上界并验证 |n|<=bound。
 
-    上界 N 由配置控制（--bounds-N），能算新配置；包络检验把上界与实际
-    瞬子数真实缝合——上界是对主链产物的严格数学约束，而非旁挂快照。
+    X18 保留原 parametric_bounds（MajorRing）；其它族用统一后端的
+    majorant 反演上界。包络检验把上界与主链瞬子数真实缝合。
     """
     inst_art = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
-    import parametric_bounds as PB
-    bounds = PB.compute_bounds(cfg.bounds_N, cfg.bounds_start)
-    env = PB.envelope_check(bounds, inst_art["instantons"])
-    data = PB.public_report(bounds, env)
+    b = _backend(cfg)
+    if b.key == "X18":
+        import parametric_bounds as PB
+        bounds = PB.compute_bounds(cfg.bounds_N, cfg.bounds_start)
+        env = PB.envelope_check(bounds, inst_art["instantons"])
+        data = PB.public_report(bounds, env)
+        upper_source = "parametric_bounds (X18 MajorRing)"
+    else:
+        bounds = b.upper_bounds(cfg.bounds_N, cfg.dmax)
+        env = b.envelope_check(inst_art["instantons"], bounds)
+        data = {"bounds": bounds, "envelope_check": env,
+                "num_bounds": len(bounds)}
+        upper_source = "moduli_backend majorant (%s)" % b.key
     data.update({
         "stage": "S6_bounds",
         "consumes_instantons": inst_art["stage"],
+        "moduli": b.as_dict(),
+        "upper_source": upper_source,
         "parameterized": True,
         "input_params": {"bounds_N": cfg.bounds_N, "bounds_start": cfg.bounds_start},
     })
     # 包络契约违反 -> 阶段 FAIL（真实耦合约束）
     if not env["all_satisfied"]:
         raise RuntimeError("上界包络契约违反 %d 项: %s" %
-                           (env["violations"], env["violation_detail"][:3]))
+                           (env["violations"], env.get("violation_detail", [])[:3]))
     write_artifact("bounds.json", data)
     return data
 
@@ -443,10 +505,33 @@ def stage_morphology(cfg):
 
     n = {tuple(map(int, k.split(","))): Fr(int(v))
          for k, v in inst_art["instantons"].items()}
-    # 用 dmax 内口径做形态重建交叉验证
-    xcheck = W.crosscheck_reconstruction(n, cfg.N, cfg.dmax)
+    b = _backend(cfg)
+    if b.rank == 2:
+        # X18 用原交叉验证（内部 x18_exact.yukawa111）
+        xcheck = W.crosscheck_reconstruction(n, cfg.N, cfg.dmax)
+        neg = W.negative_control(n, cfg.N, cfg.dmax)
+    else:
+        # 单参数族：用后端的 GKZ yukawa 系数做独立重建比对（同一口径）
+        y_gkz = b.yukawa_coeffs(cfg.N)
+        y_rec = W.reconstruct_y111_from_morphologies(n, cfg.dmax)
+        keys = sorted(k for k in set(y_gkz) | set(y_rec)
+                      if k != (0, 0)
+                      and (k[0] if len(k) == 1 else k[0] + k[1]) <= cfg.dmax)
+        bad = [k for k in keys if y_gkz.get(k, Fr(0)) != y_rec.get(k, Fr(0))]
+        xcheck = {"path_A": "moduli_backend GKZ yukawa (%s)" % b.key,
+                  "path_B": "morphology reconstruction (Lambert from n)",
+                  "coeffs_compared": len(keys), "exact_matches": len(keys) - len(bad),
+                  "mismatches": len(bad), "all_match": len(bad) == 0}
+        # 负控制：破坏一个 n，重建必须失配
+        probe = next((k for k in n if k[0] >= 2), None)
+        n_bad = dict(n)
+        if probe:
+            n_bad[probe] = n[probe] * 2
+        y_bad = W.reconstruct_y111_from_morphologies(n_bad, cfg.dmax)
+        bad_detected = any(y_gkz.get(k, Fr(0)) != y_bad.get(k, Fr(0)) for k in keys)
+        neg = {"test": "negative control", "detected": bad_detected,
+               "sabotaged_class": list(probe) if probe else None}
     formal = W.formal_covering_identity()
-    neg = W.negative_control(n, cfg.N, cfg.dmax)
     # 上界包络：每个形态 n 必须落在 [-bound, bound]（消费 S6 数据）
     env_ok = bounds_art.get("envelope_check", {}).get("all_satisfied", False)
     all_pass = xcheck["all_match"] and formal["all_hold"] and neg["detected"] and env_ok
@@ -454,6 +539,7 @@ def stage_morphology(cfg):
         "stage": "S7_morphology",
         "consumes_instantons": inst_art["stage"],
         "consumes_bounds": bounds_art["stage"],
+        "moduli": b.as_dict(),
         "num_morphologies": len(n),
         "reconstruction_crosscheck": xcheck,
         "covering_identity": formal["all_hold"],
@@ -478,7 +564,8 @@ def stage_universal(cfg):
     import universal_constraint as U
     from fractions import Fraction as F
 
-    rep = U.get_representation(cfg.moduli)
+    b = _backend(cfg)
+    rep = U.get_representation(b.rep_name())
     # S1 的 yukawa.json 是两参数口径 "j,k" -> int；转成 Fraction 格点
     c_all = {tuple(map(int, k.split(","))): F(int(v))
              for k, v in yart["coefficients"].items()}
@@ -499,6 +586,7 @@ def stage_universal(cfg):
     data = {
         "stage": "S8_universal",
         "consumes_yukawa": yart["stage"],
+        "moduli": b.as_dict(),
         "moduli_representation": rep.as_dict(),
         "verify_dmax": verify_dmax,
         "truncation_margin": "verify only j+k<=N-3 to avoid boundary Möbius truncation",
@@ -525,7 +613,8 @@ def stage_universal_cross(cfg):
     import universal_cross as X
     from fractions import Fraction as F
 
-    rep = X.from_moduli(cfg.moduli)
+    b = _backend(cfg)
+    rep = X.from_moduli(b.rep_name())
     verify_dmax = max(1, cfg.dmax - 3)
     keys = X.keys_for_cross(rep.rank, verify_dmax)
     n = {}
@@ -548,6 +637,7 @@ def stage_universal_cross(cfg):
     data = {
         "stage": "S9_universal_cross",
         "consumes_instantons": iart["stage"],
+        "moduli": b.as_dict(),
         "moduli_representation": rep.as_dict(),
         "verify_dmax": verify_dmax,
         "num_keys": len(keys),
@@ -593,8 +683,8 @@ def run_all(cfg=None, bounds_only=False):
     print("=" * 72)
     print("参数化统一流水线：%d 阶段强制耦合，上界已纳入" % len(STAGES))
     print("=" * 72)
-    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s" %
-          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify))
+    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s, moduli=%s" %
+          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify, cfg.moduli))
     print("  DAG 校验: %s (%d 阶段, %d 模块登记)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
     if not dag["ok"]:

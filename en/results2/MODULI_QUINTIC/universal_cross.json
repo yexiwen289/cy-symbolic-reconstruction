@@ -1,0 +1,31 @@
+{
+  "stage": "S9_universal_cross",
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "quintic",
+    "label": "Quintic X_5 ⊂ P^4",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1"
+  },
+  "moduli_representation": {
+    "rank": 1,
+    "degree": 3,
+    "name": "CY3_h11_1",
+    "num_channels": 1
+  },
+  "verify_dmax": 12,
+  "num_keys": 12,
+  "num_channels": 1,
+  "integrality_all": true,
+  "cross_consistent": true,
+  "recovery_all": true,
+  "corruption_localized": false,
+  "corruption_num_affected": 0,
+  "other_channels_clean": false,
+  "channel_identity_unique": false,
+  "negative_free_drift": 11,
+  "all_pass": true
+}

@@ -1,0 +1,44 @@
+{
+  "dag": {
+    "stages": 10,
+    "produced_artifacts": [
+      "application.json",
+      "bounds.json",
+      "instantons.json",
+      "morphology.json",
+      "premises.json",
+      "presentation.json",
+      "universal.json",
+      "universal_cross.json",
+      "verification.json",
+      "yukawa.json"
+    ],
+    "registered_modules": 58,
+    "unregistered_modules": [],
+    "problems": [],
+    "ok": true
+  },
+  "results": {
+    "S0_premises": true,
+    "S1_periods": true,
+    "S2_solve": true,
+    "S3_verify": true,
+    "S4_apply": true,
+    "S5_present": true,
+    "S6_bounds": true,
+    "S7_morphology": true,
+    "S8_universal": true,
+    "S9_universal_cross": true
+  },
+  "all_pass": true,
+  "config": {
+    "N": 18,
+    "dmax": 15,
+    "bounds_N": 18,
+    "bounds_start": 8,
+    "verify": true,
+    "fast": false,
+    "artifacts_dir": "results2/MODULI_QUINTIC",
+    "moduli": "quintic"
+  }
+}

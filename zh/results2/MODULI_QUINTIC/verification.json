@@ -1,0 +1,17 @@
+{
+  "stage": "S3_verify",
+  "consumes_yukawa": true,
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "quintic",
+    "label": "Quintic X_5 ⊂ P^4",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1"
+  },
+  "verifier": "moduli_verify (generic, quintic)",
+  "formal_verification_all_pass": true,
+  "levels": 7
+}

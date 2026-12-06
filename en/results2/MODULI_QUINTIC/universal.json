@@ -1,0 +1,34 @@
+{
+  "stage": "S8_universal",
+  "consumes_yukawa": "S1_periods",
+  "moduli": {
+    "key": "quintic",
+    "label": "Quintic X_5 ⊂ P^4",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1"
+  },
+  "moduli_representation": {
+    "rank": 1,
+    "weight_exponent": 3,
+    "weight_axis": 0,
+    "label": "one-parameter CY3 (C_111)"
+  },
+  "verify_dmax": 15,
+  "truncation_margin": "verify only j+k<=N-3 to avoid boundary Möbius truncation",
+  "num_lattice_points": 15,
+  "constructive_integrality": true,
+  "congruence_criterion": true,
+  "forward_closure": true,
+  "mobius_matrix_identity": true,
+  "negative_control_detected": true,
+  "admissible_exponents": [
+    1,
+    2,
+    3
+  ],
+  "upper_bound_note": "F3: integrality gives only an upper bound, not uniqueness; p must be supplied as a topological input (tensor rank)",
+  "all_pass": true
+}

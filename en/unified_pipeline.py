@@ -80,7 +80,7 @@ class PipelineConfig:
     """Pipeline parameter configuration. Defaults = verified baseline; changing parameters computes a new configuration, not a snapshot replay."""
 
     def __init__(self, N=18, dmax=15, bounds_N=None, bounds_start=8,
-                 verify=True, fast=False, artifacts_dir=None, moduli="CY3_h11_2"):
+                 verify=True, fast=False, artifacts_dir=None, moduli="X18"):
         self.N = N                                  # S1 Yukawa/period truncation order
         self.dmax = dmax                            # S2 coefficient-domain solving order
         self.bounds_N = bounds_N if bounds_N is not None else N  # S6 upper-bound order
@@ -103,9 +103,11 @@ class PipelineConfig:
                        help="只跑 S6 上界（需已存在 instantons.json）")
         p.add_argument("--artifacts-dir", type=str, default=None,
                        help="artifact directory (default pipeline_artifacts; isolates configurations)")
-        p.add_argument("--moduli", type=str, default="CY3_h11_2",
-                       help="moduli representation (new parameter, lens for S8 universal constraint: "
-                            "CY3_h11_1/CY3_h11_2/CY4_h11_1/CY5_h11_1/...)")
+        p.add_argument("--moduli", type=str, default="X18",
+                       help="specify moduli, driving all 10 stages: "
+                            "quintic/sextic/octic/dectic/X18 (aliases CY3_h11_1->quintic, "
+                            "CY3_h11_2->X18). Abstract representations CY4_h11_1/CY5_h11_1 "
+                            "have no data and cannot drive the pipeline")
         a = p.parse_args(argv)
         return cls(N=a.N, dmax=a.dmax, bounds_N=a.bounds_N,
                    bounds_start=a.bounds_start,
@@ -135,7 +137,8 @@ STAGES = OrderedDict([
         "label": "周期与 Yukawa 生成",
         "modules": ["x18_formal.py", "x18_exact.py", "cy_periods.py", "cy_periods2.py",
                     "cy_periods_x18.py", "symbolic_geometry.py", "symbolic_geometry2.py",
-                    "metric_reconstruct.py", "metric_reconstruct2.py"],
+                    "metric_reconstruct.py", "metric_reconstruct2.py",
+                    "moduli_backend.py"],
         "consumes": ["premises.json"],
         "produces": ["yukawa.json"],
         "runner": "stage_periods",
@@ -154,7 +157,8 @@ STAGES = OrderedDict([
                     "independence_audit.py", "x18_symbolic_proof.py", "verify_paper_claims.py",
                     "equation_basis.py", "cy_families.py", "rigorous_bounds.py",
                     "independent_path.py", "extension_formal_proofs.py",
-                    "negative_control_audit.py", "extension_pipeline.py"],
+                    "negative_control_audit.py", "extension_pipeline.py",
+                    "moduli_verify.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",
@@ -277,39 +281,58 @@ def stage_premises(cfg):
     return data
 
 
-def stage_periods(cfg):
-    """S1: consume premises, generate y111 coefficients (exact Fraction -> integers). N is controlled by the config."""
-    pre = read_artifact("premises.json")
+def _backend(cfg):
+    """Get the unified moduli backend from --moduli (data source for all stages)."""
     sys.path.insert(0, HERE)
-    import x18_exact as E
+    import moduli_backend as MB
+    return MB.get_backend(cfg.moduli)
+
+
+def stage_periods(cfg):
+    """S1: consume premises, generate Yukawa coefficients from the --moduli backend GKZ data.
+
+    Before the refactor this hard-wired x18_exact.yukawa111; now quintic/sextic/
+    octic/dectic/X18 are all computed by the unified backend, with one-parameter
+    families mapped to (j,0) (compatible with the "j,k" format).
+    """
+    pre = read_artifact("premises.json")
+    b = _backend(cfg)
     N = cfg.N
-    y = E.yukawa111(N)
+    y = b.yukawa_coeffs(N)
     coeffs = {"%d,%d" % k: _frac_to_int(v) for k, v in y.items() if v.denominator == 1}
     data = {
         "stage": "S1_periods",
         "consumes_premises": pre["stage"],
+        "moduli": b.as_dict(),
+        "classical_yukawa": str(b.classical()),
         "N": N,
         "num_coeffs": len(coeffs),
         "all_integer": all(v.denominator == 1 for v in y.values()),
         "coefficients": coeffs,
     }
     write_artifact("yukawa.json", data)
-    return {k: data[k] for k in ("stage", "consumes_premises", "N", "num_coeffs", "all_integer")}
+    return {k: data[k] for k in ("stage", "consumes_premises", "N", "num_coeffs",
+                                 "all_integer")}
 
 
 def stage_solve(cfg):
-    """S2: consume yukawa, solve exactly for instanton numbers from pure GKZ coefficients. dmax is controlled by the config."""
+    """S2: consume yukawa, solve exactly for instanton numbers (coefficient-domain Möbius inversion).
+
+    Before the refactor this hard-wired sr_exact_solver (X18 only); now data comes
+    from the --moduli backend and any registered family uses the same Fraction
+    constructive solver.
+    """
     yart = read_artifact("yukawa.json")
-    sys.path.insert(0, HERE)
-    import x18_exact as E
-    import sr_exact_solver as S
-    y = E.yukawa111(yart["N"])
-    n, rep = S.solve_and_certify(N=yart["N"], dmax=cfg.dmax)
-    inst = {"%d,%d" % k: _frac_to_int(v) for k, v in n.items()}
+    b = _backend(cfg)
+    n = b.instantons(yart["N"], cfg.dmax)
+    inst = {"%d,%d" % k: _frac_to_int(v) for k, v in n.items() if v.denominator == 1}
+    noninteger = sum(1 for v in n.values() if v.denominator != 1)
     data = {
         "stage": "S2_solve",
         "consumes_yukawa": yart["stage"],
-        "constructive_integrality": rep["constructive_integrality"],
+        "moduli": b.as_dict(),
+        "constructive_integrality": noninteger == 0,
+        "num_noninteger": noninteger,
         "num_unknowns": len(inst),
         "instantons": inst,
     }
@@ -319,18 +342,32 @@ def stage_solve(cfg):
 
 
 def stage_verify(cfg):
-    """S3: consume yukawa + instantons, run the formal verification suite."""
+    """S3: consume yukawa + instantons, run the formal verification suite.
+
+    X18 keeps the original seven-level suite (sr_formal_verification, with the
+    authoritative-table three-way cross); other families use moduli_verify
+    (same seven-level semantics, unified backend as data source).
+    """
     read_artifact("yukawa.json")
     inst = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
-    import sr_formal_verification as V
-    rep_path = artifact_path("verification.json")
-    # Call the suite directly (it writes results2/SR_FORMAL_VERIFICATION.json itself)
-    ok = V.main()
+    b = _backend(cfg)
+    if b.key == "X18":
+        import sr_formal_verification as V
+        ok = V.main()
+        verifier = "sr_formal_verification (X18 authoritative table)"
+    else:
+        import moduli_verify as MV
+        rep = MV.full_verify(b.key, N=cfg.N, dmax=cfg.dmax)
+        ok = rep["all_pass"]
+        write_artifact("MODULI_VERIFY.json", rep)
+        verifier = "moduli_verify (generic, %s)" % b.key
     data = {
         "stage": "S3_verify",
         "consumes_yukawa": True,
         "consumes_instantons": inst["stage"],
+        "moduli": b.as_dict(),
+        "verifier": verifier,
         "formal_verification_all_pass": ok,
         "levels": 7,
     }
@@ -339,46 +376,65 @@ def stage_verify(cfg):
 
 
 def stage_apply(cfg):
-    """S4: consume instantons, feed the main-chain instanton numbers into the KKLT flux potential (the real coupling point)."""
+    """S4: consume instantons, feed the main-chain instanton numbers into the flux/Kähler potential (the real coupling point).
+
+    Before the refactor this hard-wired X18 literature instanton values and used
+    only the two-field eK_inv; now nd comes entirely from the S2 artifact, with
+    one Kähler channel for one-parameter families and two fields for two-parameter.
+    """
     inst_art = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
     import numpy as np
-    from cy_periods2 import eK_inv
+    b = _backend(cfg)
 
-    # Low-order instanton numbers are taken directly from the main-chain artifact (dmax=3 subset), no longer via individual prepare_instantons() calls
+    # Low-order instanton numbers are taken directly from the main-chain artifact (dmax<=3 subset) — no hard-coded literature values
     nd = {}
     for kk, vv in inst_art["instantons"].items():
         j, k = map(int, kk.split(","))
         if 1 <= j <= 3 and 0 <= k <= 3 and j + k <= 3 and k >= 0:
             nd[(j, k)] = float(vv)
-    # Literature low-order values of X8 cross instantons (known anchors with dmax<=3 and j+k<=3)
-    nd_cfmp = {(1, 1): -1080.0, (2, 1): 143370.0, (2, 2): -574560.0,
-               (3, 1): 204071184.0}
-    for key, val in nd_cfmp.items():
-        nd.setdefault(key, val)
 
-    # Compute one sampling point of the KKLT potential from the main-chain instanton numbers, proving that data really flows to the application stage
-    t1, t2 = 1j * 1.2, 1j * 1.3
-    E = eK_inv(t1, t2, nd, dmax=3)
-    W0, A1, A2, a1, a2, xi = 0.1, 1.0, 1.0, 1.0, 1.0, 0.0
+    if b.rank == 2:
+        from cy_periods2 import eK_inv
+        t1, t2 = 1j * 1.2, 1j * 1.3
+        E = eK_inv(t1, t2, nd, dmax=3)
 
-    def K(a, b):
-        return -np.log(eK_inv(a, b, nd, dmax=3) + 4.0 * xi)
+        def K(a, bb):
+            return -np.log(eK_inv(a, bb, nd, dmax=3) + 0.0)
 
-    h = 1e-4
-    dK1 = 0.5 * ((K(t1+h, t2) - K(t1-h, t2)) / (2*h)
-                 - 1j * (K(t1+1j*h, t2) - K(t1-1j*h, t2)) / (2*h))
-    e1 = np.exp(2j*np.pi*a1*t1)
-    W = W0 + A1 * e1 + A2 * np.exp(2j*np.pi*a2*t2)
-    DW1 = 2j*np.pi*a1*A1*e1 + dK1*W
+        h = 1e-4
+        dK1 = 0.5 * ((K(t1+h, t2) - K(t1-h, t2)) / (2*h)
+                     - 1j * (K(t1+1j*h, t2) - K(t1-1j*h, t2)) / (2*h))
+        W0, A1, a1 = 0.1, 1.0, 1.0
+        e1 = np.exp(2j*np.pi*a1*t1)
+        W = W0 + A1 * e1
+        DW1 = 2j*np.pi*a1*A1*e1 + dK1*W
+        ek_sample = float(np.real(E))
+        channels = 2
+    else:
+        # One-parameter family: single Kähler channel K=-log(eK), instantons from the (j,0) component of the main chain
+        fam_key = b.key
+        t = 1j * 1.2
+        kappa = int(b.classical())
+        ek = (4.0 / 3.0) * kappa * (t.imag ** 3)
+        for (j, kk), nv in nd.items():
+            if kk == 0:
+                Q = np.exp(2j * np.pi * j * t)
+                ek += float(j ** 3) * nv * float(np.real(Q / (1 - Q)))
+        ek_sample = float(np.real(ek))
+        W0, A1, a1, DW1 = 0.1, 1.0, 1.0, 0.0
+        channels = 1
 
     data = {
         "stage": "S4_apply",
         "consumes_instantons": inst_art["stage"],
+        "moduli": b.as_dict(),
         "nd_from_pipeline": len(nd),
-        "eK_at_sample": float(np.real(E)),
+        "kähler_channels": channels,
+        "eK_at_sample": ek_sample,
         "sample_superpotential_W0": W0,
-        "coupling_proof": "flux 势能的瞬子输入 nd 来自 S2 产物 instantons.json",
+        "coupling_proof": "flux/Kähler potential instanton input nd comes entirely from the S2 artifact instantons.json, "
+                          "no hard-coded literature values; one/two-field switched by --moduli backend rank",
     }
     write_artifact("application.json", data)
     return data
@@ -401,27 +457,39 @@ def stage_present(cfg):
 
 
 def stage_bounds(cfg):
-    """S6: consume instantons, compute parametric rigorous upper bounds and verify the envelope contract |n|<=bound.
+    """S6: consume instantons, compute rigorous upper bounds for the --moduli backend and verify |n|<=bound.
 
-    The upper-bound N is controlled by the config (--bounds-N), so new configurations can be computed; the envelope check genuinely stitches the upper bounds to the real
-    instanton numbers — the upper bound is a rigorous mathematical constraint on the main-chain products, not a side-attached snapshot.
+    X18 keeps the original parametric_bounds (MajorRing); other families use
+    the unified backend's majorant-inversion upper bounds. The envelope check
+    stitches the upper bounds to the main-chain instanton numbers.
     """
     inst_art = read_artifact("instantons.json")
     sys.path.insert(0, HERE)
-    import parametric_bounds as PB
-    bounds = PB.compute_bounds(cfg.bounds_N, cfg.bounds_start)
-    env = PB.envelope_check(bounds, inst_art["instantons"])
-    data = PB.public_report(bounds, env)
+    b = _backend(cfg)
+    if b.key == "X18":
+        import parametric_bounds as PB
+        bounds = PB.compute_bounds(cfg.bounds_N, cfg.bounds_start)
+        env = PB.envelope_check(bounds, inst_art["instantons"])
+        data = PB.public_report(bounds, env)
+        upper_source = "parametric_bounds (X18 MajorRing)"
+    else:
+        bounds = b.upper_bounds(cfg.bounds_N, cfg.dmax)
+        env = b.envelope_check(inst_art["instantons"], bounds)
+        data = {"bounds": bounds, "envelope_check": env,
+                "num_bounds": len(bounds)}
+        upper_source = "moduli_backend majorant (%s)" % b.key
     data.update({
         "stage": "S6_bounds",
         "consumes_instantons": inst_art["stage"],
+        "moduli": b.as_dict(),
+        "upper_source": upper_source,
         "parameterized": True,
         "input_params": {"bounds_N": cfg.bounds_N, "bounds_start": cfg.bounds_start},
     })
     # Envelope contract violation -> stage FAIL (real coupling constraint)
     if not env["all_satisfied"]:
-        raise RuntimeError("上界包络契约违反 %d 项: %s" %
-                           (env["violations"], env["violation_detail"][:3]))
+        raise RuntimeError("upper-bound envelope violated %d items: %s" %
+                           (env["violations"], env.get("violation_detail", [])[:3]))
     write_artifact("bounds.json", data)
     return data
 
@@ -443,10 +511,33 @@ def stage_morphology(cfg):
 
     n = {tuple(map(int, k.split(","))): Fr(int(v))
          for k, v in inst_art["instantons"].items()}
-    # Use the within-dmax scope for the morphology-reconstruction cross-check
-    xcheck = W.crosscheck_reconstruction(n, cfg.N, cfg.dmax)
+    b = _backend(cfg)
+    if b.rank == 2:
+        # X18 uses the original cross-check (internal x18_exact.yukawa111)
+        xcheck = W.crosscheck_reconstruction(n, cfg.N, cfg.dmax)
+        neg = W.negative_control(n, cfg.N, cfg.dmax)
+    else:
+        # One-parameter: independent reconstruction check against the backend GKZ yukawa (same scope)
+        y_gkz = b.yukawa_coeffs(cfg.N)
+        y_rec = W.reconstruct_y111_from_morphologies(n, cfg.dmax)
+        keys = sorted(k for k in set(y_gkz) | set(y_rec)
+                      if k != (0, 0)
+                      and (k[0] if len(k) == 1 else k[0] + k[1]) <= cfg.dmax)
+        bad = [k for k in keys if y_gkz.get(k, Fr(0)) != y_rec.get(k, Fr(0))]
+        xcheck = {"path_A": "moduli_backend GKZ yukawa (%s)" % b.key,
+                  "path_B": "morphology reconstruction (Lambert from n)",
+                  "coeffs_compared": len(keys), "exact_matches": len(keys) - len(bad),
+                  "mismatches": len(bad), "all_match": len(bad) == 0}
+        # Negative control: sabotage one n, reconstruction must mismatch
+        probe = next((k for k in n if k[0] >= 2), None)
+        n_bad = dict(n)
+        if probe:
+            n_bad[probe] = n[probe] * 2
+        y_bad = W.reconstruct_y111_from_morphologies(n_bad, cfg.dmax)
+        bad_detected = any(y_gkz.get(k, Fr(0)) != y_bad.get(k, Fr(0)) for k in keys)
+        neg = {"test": "negative control", "detected": bad_detected,
+               "sabotaged_class": list(probe) if probe else None}
     formal = W.formal_covering_identity()
-    neg = W.negative_control(n, cfg.N, cfg.dmax)
     # Upper-bound envelope: each morphology n must lie in [-bound, bound] (consuming S6 data)
     env_ok = bounds_art.get("envelope_check", {}).get("all_satisfied", False)
     all_pass = xcheck["all_match"] and formal["all_hold"] and neg["detected"] and env_ok
@@ -454,6 +545,7 @@ def stage_morphology(cfg):
         "stage": "S7_morphology",
         "consumes_instantons": inst_art["stage"],
         "consumes_bounds": bounds_art["stage"],
+        "moduli": b.as_dict(),
         "num_morphologies": len(n),
         "reconstruction_crosscheck": xcheck,
         "covering_identity": formal["all_hold"],
@@ -480,7 +572,8 @@ def stage_universal(cfg):
     import universal_constraint as U
     from fractions import Fraction as F
 
-    rep = U.get_representation(cfg.moduli)
+    b = _backend(cfg)
+    rep = U.get_representation(b.rep_name())
     c_all = {tuple(map(int, k.split(","))): F(int(v))
              for k, v in yart["coefficients"].items()}
     # Truncation boundary effect: y111 is truncated at j+k<=N, and boundary
@@ -502,6 +595,7 @@ def stage_universal(cfg):
     data = {
         "stage": "S8_universal",
         "consumes_yukawa": yart["stage"],
+        "moduli": b.as_dict(),
         "moduli_representation": rep.as_dict(),
         "verify_dmax": verify_dmax,
         "truncation_margin": "verify only j+k<=N-3 to avoid boundary Möbius truncation",
@@ -528,7 +622,8 @@ def stage_universal_cross(cfg):
     import universal_cross as X
     from fractions import Fraction as F
 
-    rep = X.from_moduli(cfg.moduli)
+    b = _backend(cfg)
+    rep = X.from_moduli(b.rep_name())
     verify_dmax = max(1, cfg.dmax - 3)
     keys = X.keys_for_cross(rep.rank, verify_dmax)
     n = {}
@@ -551,6 +646,7 @@ def stage_universal_cross(cfg):
     data = {
         "stage": "S9_universal_cross",
         "consumes_instantons": iart["stage"],
+        "moduli": b.as_dict(),
         "moduli_representation": rep.as_dict(),
         "verify_dmax": verify_dmax,
         "num_keys": len(keys),
@@ -596,8 +692,8 @@ def run_all(cfg=None, bounds_only=False):
     print("=" * 72)
     print("参数化统一流水线：%d 阶段强制耦合，上界已纳入" % len(STAGES))
     print("=" * 72)
-    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s" %
-          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify))
+    print("  参数: N=%d, dmax=%d, bounds_N=%d, bounds_start=%d, verify=%s, moduli=%s" %
+          (cfg.N, cfg.dmax, cfg.bounds_N, cfg.bounds_start, cfg.verify, cfg.moduli))
     print("  DAG 校验: %s (%d 阶段, %d 模块登记)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
     if not dag["ok"]:

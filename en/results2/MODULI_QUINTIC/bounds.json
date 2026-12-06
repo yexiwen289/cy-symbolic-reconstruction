@@ -1,0 +1,44 @@
+{
+  "bounds": {
+    "1,0": 2875,
+    "2,0": 609969,
+    "3,0": 317206588,
+    "4,0": 242467682448,
+    "5,0": 229305888887671,
+    "6,0": 248249742197368777,
+    "7,0": 295091050570845659267,
+    "8,0": 375632160937537220461082,
+    "9,0": 503840510416985243668603031,
+    "10,0": 704288164978454743439960481416,
+    "11,0": 1017913203569692432490203659468880,
+    "12,0": 1512323901934139334813737687579581619,
+    "13,0": 2299488568136266648325160104772265542628,
+    "14,0": 3565959228158001564810367857431464735488620,
+    "15,0": 5624656824668483274179483938371596739377869639
+  },
+  "envelope_check": {
+    "contract": "|n_{j,k}| <= bound_{j,k} (rigorous integer majorant)",
+    "checked": 15,
+    "all_satisfied": true,
+    "violations": 0,
+    "violation_detail": []
+  },
+  "num_bounds": 15,
+  "stage": "S6_bounds",
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "quintic",
+    "label": "Quintic X_5 ⊂ P^4",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1"
+  },
+  "upper_source": "moduli_backend majorant (quintic)",
+  "parameterized": true,
+  "input_params": {
+    "bounds_N": 18,
+    "bounds_start": 8
+  }
+}
