@@ -145,7 +145,7 @@ STAGES = OrderedDict([
                     "cy_periods_x18.py", "symbolic_geometry.py", "symbolic_geometry2.py",
                     "metric_reconstruct.py", "metric_reconstruct2.py",
                     "moduli_backend.py", "gkz_native.py", "gkz_backend.py",
-                    "gkz_two_param.py", "gkz_frobenius.py"],
+                    "gkz_two_param.py", "gkz_frobenius.py", "gkz_general_two_param.py"],
         "consumes": ["premises.json"],
         "produces": ["yukawa.json"],
         "runner": "stage_periods",
