@@ -1,0 +1,47 @@
+{
+  "stage": "S2_solve",
+  "consumes_yukawa": "S1_periods",
+  "moduli": {
+    "key": "gkz:3,3,-1,-1,-1,-1,-1,-1",
+    "label": "GKZ charge [3, 3, -1, -1, -1, -1, -1, -1] (CICY, degrees [3, 3])",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      3,
+      3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "degree": 3,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "constructive_integrality": true,
+  "num_noninteger": 0,
+  "num_unknowns": 9,
+  "instantons": {
+    "1,0": 1053,
+    "2,0": 52812,
+    "3,0": 6424326,
+    "4,0": 1139448384,
+    "5,0": 249787892583,
+    "6,0": 62660964509532,
+    "7,0": 17256453900822009,
+    "8,0": 5088842568426162960,
+    "9,0": 1581250717976557887945
+  }
+}

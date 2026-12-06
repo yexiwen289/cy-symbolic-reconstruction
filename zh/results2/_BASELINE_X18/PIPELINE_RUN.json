@@ -1,0 +1,45 @@
+{
+  "dag": {
+    "stages": 10,
+    "produced_artifacts": [
+      "application.json",
+      "bounds.json",
+      "instantons.json",
+      "morphology.json",
+      "premises.json",
+      "presentation.json",
+      "universal.json",
+      "universal_cross.json",
+      "verification.json",
+      "yukawa.json"
+    ],
+    "registered_modules": 61,
+    "unregistered_modules": [],
+    "problems": [],
+    "ok": true
+  },
+  "results": {
+    "S0_premises": true,
+    "S1_periods": true,
+    "S2_solve": true,
+    "S3_verify": true,
+    "S4_apply": true,
+    "S5_present": true,
+    "S6_bounds": true,
+    "S7_morphology": true,
+    "S8_universal": true,
+    "S9_universal_cross": false
+  },
+  "all_pass": false,
+  "config": {
+    "N": 8,
+    "dmax": 5,
+    "bounds_N": 8,
+    "bounds_start": 8,
+    "verify": true,
+    "fast": false,
+    "artifacts_dir": "results2/_BASELINE_X18",
+    "moduli": "X18",
+    "gkz": null
+  }
+}

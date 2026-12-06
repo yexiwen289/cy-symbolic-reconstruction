@@ -1,0 +1,18 @@
+{
+  "stage": "S4_apply",
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "X18",
+    "label": "X18(1,1,1,6,9) CICY",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2"
+  },
+  "nd_from_pipeline": 6,
+  "kähler_channels": 2,
+  "eK_at_sample": 48.42352910921888,
+  "sample_superpotential_W0": 0.1,
+  "coupling_proof": "flux/Kähler potential instanton input nd comes entirely from the S2 artifact instantons.json, no hard-coded literature values; one/two-field switched by --moduli backend rank"
+}

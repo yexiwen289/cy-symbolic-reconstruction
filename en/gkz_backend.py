@@ -54,9 +54,11 @@ class GKZBackend:
         self.dim_h11 = 1
         self.kind = "one_param"
         self.degree = G.degree(self.charge)
+        self.pos_degrees = tuple(x for x in self.charge if x > 0)
         self.weights = tuple(-x for x in self.charge if x < 0)
-        self.label = "GKZ charge %s (X_%d ⊂ weighted P^4)" % (
-            list(self.charge), self.degree)
+        self.geom_type = "CICY" if len(self.pos_degrees) > 1 else "hypersurface"
+        self.label = "GKZ charge %s (%s, degrees %s)" % (
+            list(self.charge), self.geom_type, list(self.pos_degrees))
 
     def classical(self):
         return G.kappa(self.charge)

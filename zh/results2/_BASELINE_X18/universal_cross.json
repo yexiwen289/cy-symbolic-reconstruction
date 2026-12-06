@@ -1,0 +1,31 @@
+{
+  "stage": "S9_universal_cross",
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "X18",
+    "label": "X18(1,1,1,6,9) CICY",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2"
+  },
+  "moduli_representation": {
+    "rank": 2,
+    "degree": 3,
+    "name": "CY3_h11_2",
+    "num_channels": 4
+  },
+  "verify_dmax": 2,
+  "num_keys": 1,
+  "num_channels": 4,
+  "integrality_all": true,
+  "cross_consistent": true,
+  "recovery_all": true,
+  "corruption_localized": true,
+  "corruption_num_affected": 1,
+  "other_channels_clean": true,
+  "channel_identity_unique": false,
+  "negative_free_drift": 0,
+  "all_pass": false
+}

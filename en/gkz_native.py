@@ -5,9 +5,16 @@
 
 Data dependency removed
 ----------
-The only input is one integer charge vector l=(l_0,...,l_m) with Σ l_j = 0 (CY condition),
-exactly one positive component and several negative ones. Everything — PF recurrence, principal/log periods,
-mirror map, Yukawa coupling, instantons, classical term, discriminant — is derived from l.
+The only input is one integer charge vector l=(l_0,...,l_m) with Σ l_j = 0 (CY condition).
+Everything — PF recurrence, principal/log periods, mirror map, Yukawa coupling, instantons,
+classical term, discriminant — is derived from l.
+
+Generality (verified): the SAME Yukawa formula covers two one-parameter geometries —
+  * weighted hypersurface P^n(w)[d]: l=(d,-w_1,...,-w_k), exactly one positive component;
+  * complete intersection CICY P^n[ℓ_1,...,ℓ_r]: l=(ℓ_1,...,ℓ_r,-1,...,-1), multiple positives.
+All five CICY multidegrees (5)/(2,4)/(3,3)/(2,2,3)/(2,2,2,2) and four weighted
+hypersurface families give integral instantons matching literature, with no extra
+intersection-number or geometry-class input needed.
 
 This file contains NO family names, degree/weight tables, instanton anchors, or hard-coded period formulas.
 Replacing quintic/sextic/... with any valid charge vector requires no change to any function body.
@@ -149,13 +156,23 @@ def mobius(n):
 # 2. Charge-vector validation and pure GKZ derived quantities
 # ---------------------------------------------------------------------------
 def validate(l):
+    """Validate a one-parameter CY charge: sum=0, no zero entries, >=1 positive.
+
+    Covers both one-parameter geometries with the SAME universal Yukawa formula:
+      - weighted hypersurface P^n(w)[d]: l=(d,-w_1,...,-w_k), exactly one positive;
+      - complete intersection CICY P^n[ℓ_1,...,ℓ_r]: r positives ℓ_i, negatives -1.
+    kappa=prod_pos/prod_neg, zc^-1=prod_pos l^l/prod_neg (-l)^(-l),
+    c_n=prod_pos(l_j n)!/prod_neg(-l_j n)! hold for both, so no case split is needed.
+    """
     l = tuple(int(x) for x in l)
     if sum(l) != 0:
         raise ValueError("Σ l_j = %d != 0 (violates CY condition)" % sum(l))
     pos = [x for x in l if x > 0]
     neg = [x for x in l if x < 0]
-    if len(pos) != 1:
-        raise ValueError("one-parameter requires exactly one positive component, got %d" % len(pos))
+    if len(pos) < 1:
+        raise ValueError("need at least one positive component, got %d" % len(pos))
+    if len(neg) < 1:
+        raise ValueError("need at least one negative component, got %d" % len(neg))
     if any(x == 0 for x in l):
         raise ValueError("charge vector cannot have zero components")
     return l

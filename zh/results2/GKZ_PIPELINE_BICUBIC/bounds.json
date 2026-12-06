@@ -1,0 +1,58 @@
+{
+  "bounds": {
+    "1,0": 1053,
+    "2,0": 53076,
+    "3,0": 6424404,
+    "4,0": 1139461637,
+    "5,0": 249787892600,
+    "6,0": 62660966119545,
+    "7,0": 17256453900822016,
+    "8,0": 5088842568711027540,
+    "9,0": 1581250717976558363826
+  },
+  "envelope_check": {
+    "contract": "|n_j| <= bound_j (rigorous integer majorant)",
+    "checked": 9,
+    "all_satisfied": true,
+    "violations": 0,
+    "violation_detail": []
+  },
+  "num_bounds": 9,
+  "stage": "S6_bounds",
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "gkz:3,3,-1,-1,-1,-1,-1,-1",
+    "label": "GKZ charge [3, 3, -1, -1, -1, -1, -1, -1] (CICY, degrees [3, 3])",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      3,
+      3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "degree": 3,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "upper_source": "moduli_backend majorant (gkz:3,3,-1,-1,-1,-1,-1,-1)",
+  "parameterized": true,
+  "input_params": {
+    "bounds_N": 12,
+    "bounds_start": 8
+  }
+}

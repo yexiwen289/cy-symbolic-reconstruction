@@ -1,0 +1,37 @@
+{
+  "stage": "S3_verify",
+  "consumes_yukawa": true,
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "gkz:3,3,-1,-1,-1,-1,-1,-1",
+    "label": "GKZ charge [3, 3, -1, -1, -1, -1, -1, -1] (CICY, degrees [3, 3])",
+    "rank": 1,
+    "complex_dimension": 3,
+    "dim_h11": 1,
+    "kind": "one_param",
+    "representation": "CY3_h11_1",
+    "charge": [
+      3,
+      3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "degree": 3,
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_source": "gkz_native (zero family table)"
+  },
+  "verifier": "moduli_verify (generic, gkz:3,3,-1,-1,-1,-1,-1,-1)",
+  "formal_verification_all_pass": true,
+  "levels": 7
+}

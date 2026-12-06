@@ -1,0 +1,30 @@
+{
+  "stage": "S7_morphology",
+  "consumes_instantons": "S2_solve",
+  "consumes_bounds": "S6_bounds",
+  "moduli": {
+    "key": "X18",
+    "label": "X18(1,1,1,6,9) CICY",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2"
+  },
+  "num_morphologies": 15,
+  "reconstruction_crosscheck": {
+    "path_A": "x18_exact.yukawa111 (GKZ closed formula)",
+    "path_B": "morphology reconstruction (Lambert from n)",
+    "comparison_scope": "a+b<=5 (求解域内口径)",
+    "coeffs_compared": 16,
+    "exact_matches": 16,
+    "mismatches": 0,
+    "all_match": true,
+    "mismatch_detail": []
+  },
+  "covering_identity": true,
+  "negative_control_detected": true,
+  "upper_bound_envelope_pass": true,
+  "all_pass": true,
+  "note": "每个 n_{j,k} -> [C]=j[C1]+k[C2] + 张量权重 + m重覆盖塔；上界给出每个形态的可证区间上界。"
+}

@@ -1,0 +1,17 @@
+{
+  "stage": "S3_verify",
+  "consumes_yukawa": true,
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "X18",
+    "label": "X18(1,1,1,6,9) CICY",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2"
+  },
+  "verifier": "sr_formal_verification (X18 authoritative table)",
+  "formal_verification_all_pass": true,
+  "levels": 7
+}

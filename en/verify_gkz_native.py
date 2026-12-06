@@ -23,10 +23,16 @@ import gkz_native as G
 # ---- External anchors (for checking only; from literature, not part of engine) ----
 # Each charge -> {order: known instanton number}. Only used to verify engine output.
 ANCHORS = {
+    # Weighted hypersurfaces P^4(w)[d]
     (5, -1, -1, -1, -1, -1): {1: 2875, 2: 609250, 3: 317206375},
     (6, -1, -1, -1, -1, -2): {1: 7884, 2: 6028452},
     (8, -1, -1, -1, -1, -4): {1: 29504, 2: 128834912},
     (10, -1, -1, -1, -2, -5): {1: 231200},
+    # Complete intersections CICY P^n[ℓ] (multiple positives, NumberDB T689; quintic=(5) above)
+    (2, 4, -1, -1, -1, -1, -1, -1): {1: 1280, 2: 92288},
+    (3, 3, -1, -1, -1, -1, -1, -1): {1: 1053, 2: 52812},
+    (2, 2, 3, -1, -1, -1, -1, -1, -1, -1): {1: 720, 2: 22428},
+    (2, 2, 2, 2, -1, -1, -1, -1, -1, -1, -1, -1): {1: 512, 2: 9728},
 }
 
 

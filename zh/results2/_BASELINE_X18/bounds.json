@@ -1,0 +1,114 @@
+{
+  "N": 8,
+  "start": 8,
+  "scope": "8<=j+k<=8",
+  "entries": 8,
+  "method": "nonnegative integer majorant; |y_{a,b}|<=B_{a,b}; |n_{j,k}|<=ceil(sum_{m|gcd(j,k)} B_{j/m,k/m}/j^3)",
+  "max_log10_upper": 25.635,
+  "peak_cross_term": "7,1",
+  "peak_upper_digits": 25,
+  "level_max_log10_upper": {
+    "8": 25.635
+  },
+  "elapsed": 0.05,
+  "rows": {
+    "1,7": {
+      "j": 1,
+      "k": 7,
+      "degree": 8,
+      "log10_upper": 14.288,
+      "upper_digits": 15,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "2,6": {
+      "j": 2,
+      "k": 6,
+      "degree": 8,
+      "log10_upper": 15.958,
+      "upper_digits": 16,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "3,5": {
+      "j": 3,
+      "k": 5,
+      "degree": 8,
+      "log10_upper": 17.62,
+      "upper_digits": 18,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "4,4": {
+      "j": 4,
+      "k": 4,
+      "degree": 8,
+      "log10_upper": 19.268,
+      "upper_digits": 20,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "5,3": {
+      "j": 5,
+      "k": 3,
+      "degree": 8,
+      "log10_upper": 20.901,
+      "upper_digits": 21,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "6,2": {
+      "j": 6,
+      "k": 2,
+      "degree": 8,
+      "log10_upper": 22.517,
+      "upper_digits": 23,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "7,1": {
+      "j": 7,
+      "k": 1,
+      "degree": 8,
+      "log10_upper": 24.111,
+      "upper_digits": 25,
+      "lower": 1,
+      "lower_kind": "trivial >=1"
+    },
+    "8,0": {
+      "j": 8,
+      "k": 0,
+      "degree": 8,
+      "log10_upper": 25.635,
+      "upper_digits": 26,
+      "lower": 540,
+      "lower_kind": "exact 540"
+    }
+  },
+  "envelope_check": {
+    "checked": 15,
+    "violations": 0,
+    "all_satisfied": true,
+    "violation_detail": [],
+    "tightest_key": "1,0",
+    "tightest_ratio_absn_over_bound": 0.020747,
+    "contract": "|n_{j,k}| <= bound_{j,k} (rigorous integer majorant)"
+  },
+  "stage": "S6_bounds",
+  "consumes_instantons": "S2_solve",
+  "moduli": {
+    "key": "X18",
+    "label": "X18(1,1,1,6,9) CICY",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2"
+  },
+  "upper_source": "parametric_bounds (X18 MajorRing)",
+  "parameterized": true,
+  "input_params": {
+    "bounds_N": 8,
+    "bounds_start": 8
+  }
+}
