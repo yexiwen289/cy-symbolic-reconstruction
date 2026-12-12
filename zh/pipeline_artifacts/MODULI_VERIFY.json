@@ -1,0 +1,78 @@
+{
+  "module": "moduli_verify",
+  "backend": {
+    "admissible": true,
+    "reasons": [],
+    "d1": 6,
+    "d2": 3,
+    "delta1": "432",
+    "delta2": "27",
+    "delta1_int": true,
+    "is_k3_fiber": true,
+    "primitive": true,
+    "key": "gkz:6,-1,-2,-3;3,-1,-1,-1",
+    "label": "GKZ two-param charge l1=[6, -1, -2, -3] l2=[3, -1, -1, -1] (d1=6,d2=3)",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2",
+    "charge1": [
+      6,
+      -1,
+      -2,
+      -3
+    ],
+    "charge2": [
+      3,
+      -1,
+      -1,
+      -1
+    ],
+    "data_source": "gkz_general_two_param (zero family table)"
+  },
+  "N": 12,
+  "dmax": 8,
+  "levels": [
+    {
+      "name": "L1 symbolic A·M=I",
+      "passed": true,
+      "detail": "dmax=5 15x15 A·M=I:True M·A=I:True"
+    },
+    {
+      "name": "L2 symbolic Lambert identity",
+      "passed": true,
+      "detail": "检验 15 行 失配 0: []"
+    },
+    {
+      "name": "L3 anchored matrix invertible",
+      "passed": true,
+      "detail": "对角非零=True 下三角=True 未知量=55"
+    },
+    {
+      "name": "L4 constructive integrality",
+      "passed": true,
+      "detail": "整数 36/36 非整 []"
+    },
+    {
+      "name": "L5 three-way equality",
+      "passed": true,
+      "detail": "前向闭包=True 反演自洽=True 比对 36 键"
+    },
+    {
+      "name": "L6 finite-field CRT",
+      "passed": true,
+      "detail": "素数 5 个 × 36 键, 失配 0"
+    },
+    {
+      "name": "L7 target independence",
+      "passed": true,
+      "detail": "禁用词命中 无 (target 纯 GKZ)"
+    }
+  ],
+  "levels_passed": 7,
+  "all_pass": true,
+  "float_parameters": 0,
+  "elapsed_sec": 8.38,
+  "result": "PASS"
+}

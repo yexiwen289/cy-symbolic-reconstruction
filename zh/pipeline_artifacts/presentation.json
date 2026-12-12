@@ -2,7 +2,7 @@
   "stage": "S5_present",
   "consumes_instantons": "S2_solve",
   "consumes_verification": "S3_verify",
-  "num_numbers": 120,
+  "num_numbers": 36,
   "presentation_modules": [
     "relation_search.py",
     "render_magnitude_field.py",

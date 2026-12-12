@@ -28,8 +28,8 @@
       "name": "PF / Frobenius 周期",
       "feedable_into_method": true,
       "solvable_integers": true,
-      "role": "定解端表示（→y）",
-      "evidence": "w0(1,0)=60, w0(3,1)=24504480 (CFKMP 4/4 锚点)"
+      "role": "定解端表示（同源→y）",
+      "evidence": "w0(1,0)=60, w0(3,1)=24504480 (CFKMP 4/4 锚点); 周期经特殊几何给 y（数值路径 cy_periods.yukawa_mp）"
     },
     {
       "id": "T4",
@@ -37,7 +37,7 @@
       "feedable_into_method": true,
       "solvable_integers": true,
       "role": "定解端表示（链式法则→y）",
-      "evidence": "t1,t2 二元级数非空: True; 与 T3 同源"
+      "evidence": "t1,t2 二元级数非空: True; 与 T3 同源，链式法则给 y"
     },
     {
       "id": "T5",

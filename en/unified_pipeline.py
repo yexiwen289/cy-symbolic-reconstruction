@@ -168,7 +168,7 @@ STAGES = OrderedDict([
                     "independent_path.py", "extension_formal_proofs.py",
                     "negative_control_audit.py", "extension_pipeline.py",
                     "moduli_verify.py", "verify_gkz_native.py", "verify_gkz_two_param.py", "verify_gkz_frobenius.py",
-                    "method_input_scope.py"],
+                    "method_input_scope.py", "method_input_widening.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",

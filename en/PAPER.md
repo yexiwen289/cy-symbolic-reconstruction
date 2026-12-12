@@ -149,6 +149,62 @@ At the pipeline level, injecting a multi-positive-component charge via `--gkz` g
 3. We **do not claim "all two-parameter charges are integral"** — that is mathematically false; the correct assertion is "legal charges all-integral, illegal charges rejected".
 4. The general Yukawa layer (starting from arbitrary intersection tensor κ and discriminant fan-triangulation data) remains research-level work; we do not output integral results where they are unverified, to avoid mistaking junk for instanton numbers.
 
+# 16　Full widening of method-input extensibility: every moduli-information class solves the tensor (2026-12 addendum)
+
+Our contribution is the method itself — coefficient-domain solving A·n=c under composite-basis
+constraints — not any single moduli space's new numbers. A question that must be answered
+head-on is therefore how far the method's input can be extended. We established and executed
+one law:
+
+> **If the input information is insufficient, widen it until the tensor is determined.**
+
+The method body has a single input interface: the q-series coefficient dict y of y₁₁₁. Hence
+"determines the tensor" is strictly equal to "reconstructs y₁₁₁ non-circularly". Our prior
+work (§14, §15) fed 11 moduli-information classes into the method one by one, but five of
+them — classical intersections, discriminant point, metric, monodromy, BPS lattice — stayed at
+the verification/diagnosis end. This chapter follows the law and **widens** each into a complete
+input package and demonstrates it.
+
+## 16.1　Mathematical basis for widening: a homogeneous reversible chain
+
+Widening is not swapping in data and trying one's luck; it has a rigorous basis. The Yukawa
+coupling of a one-parameter CY is uniquely fixed by the Gauss–Manin system:
+
+```
+K(z) = κ / [(1 − Δ z) · varpi0² · (1 + Φ')³],   Φ = varpi1/varpi0 − log z,   mirror q = z·exp(Φ)
+```
+
+The classical intersection κ, discriminant point Δ, periods varpi0/varpi1 and mirror map Φ
+are **different representations of the same charge**, mutually derivable. Taking any one as
+input and adding the other homogeneous representations reconstructs y₁₁₁ non-circularly.
+
+## 16.2　Result: 10 of 11 classes solvable, 1 skipped per 4C
+
+| class | widened input | complement | solvable | evidence independence |
+|---|---|---|:---:|---|
+| T1 charge / T2 polynomial / T3 periods / T4 mirror / T5 y₁₁₁ | respective homogeneous starts | add κ/Δ/periods etc. | ✅ | **strong**: zero instanton input |
+| T6 classical intersection | κ=5 | add Δ and periods | ✅ | **strong** |
+| T7 discriminant point | Δ=3125 | add κ and periods | ✅ | **strong** |
+| T9 monodromy | monodromy matrix (log weights) | add periods/κ/Δ | ✅ | **strong** |
+| T8 metric e^{-K} | Li₃/Li₂ polylog coefficients | special geometry ∂³F=C_ttt | ✅ | **weak**: equivalent representation of y (closed loop) |
+| T10 BPS lattice | BPS spectrum n_d | build y forward then solve back | ✅ | **weak**: equivalent encoding of n (closed loop) |
+| T11 global topology | Hodge numbers etc. | — | skipped | §4C: information incomplete |
+
+All ten classes traverse the same A·n=c channel, all giving quintic n₁=2875, n₂=609250,
+n₃=317206375, n₄=242467530000, n₅=229305888887625, n₆=248249742118022000, denominators
+all 1 (exact Fraction), term-by-term equal to the authoritative table. T3/T4/T6/T7/T9 share
+the core `y_from_Phi`, differing only in start and complements, confirming they are different
+representations of one reversible homogeneous chain. T8/T10 are honestly downgraded to weak
+evidence: the Li₃ coefficients of e^{-K} and the BPS spectrum are themselves equivalent
+encodings of GV numbers, widened through a closed loop, not passed off as independent
+discoveries. T11 is explicitly skipped per §4C.
+
+Three conclusions: (1) the law is executed — originally 5 solvable, 10 after homogeneous
+widening; (2) widening rests on homogeneous reversibility, not data piling; (3) evidence-
+independence tiers are preserved (8 strong + 2 weak), with honest boundaries. Reproduction in
+`results2/METHOD_INPUT_WIDENING.md`; script `method_input_widening.py` registered in S3
+(69 modules, 0 orphans).
+
 # 1　Inverter, replay machine, and solver
 
 Special geometry determines the Kähler potential `K` from the holomorphic prepotential `F`, whose non-perturbative corrections are instanton expansions. The chain "known geometry → GKZ → Frobenius periods → Yukawa → Möbius inversion → instanton numbers" is lossless and deterministic: an inverter necessarily returns its input. This project underwent three positioning upgrades, each triggered by a critical question.

@@ -1,0 +1,134 @@
+{
+  "method": "composite-basis anchored SR (A·n=c)",
+  "method_input_interface": "y111 q-series coefficient dict y",
+  "law": "输入信息不够就拓宽，直到能决定张量",
+  "claim": "任何非全局拓扑信息，拓宽为完整同源输入包后都能定解整数瞬子数",
+  "total_types": 11,
+  "solvable_after_widening": 10,
+  "skipped": [
+    "T11"
+  ],
+  "rows": [
+    {
+      "id": "T1",
+      "name": "GKZ 电荷向量",
+      "widened_input": "电荷 l=(5,−1×5)",
+      "complement": "无需补齐（电荷即第一性原理输入）",
+      "independence": "强：零瞬子输入",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T2",
+      "name": "定义多项式 + 权重",
+      "widened_input": "权重 (1,1,1,1,1), 度 5",
+      "complement": "语义层推出电荷（机器证明）→ T1",
+      "independence": "强：零瞬子输入",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True; 电荷由定义多项式推出=True"
+    },
+    {
+      "id": "T3",
+      "name": "PF / Frobenius 周期",
+      "widened_input": "周期 varpi0, varpi1",
+      "complement": "补 κ 与 Δ（同源 Gauss-Manin 常数）",
+      "independence": "强：零瞬子输入",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T4",
+      "name": "镜像映射 t(q)",
+      "widened_input": "镜像因子 phi(z)",
+      "complement": "取 log phi=Φ，补周期/κ/Δ（同源）",
+      "independence": "强：零瞬子输入",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T5",
+      "name": "Yukawa 张量 y111",
+      "widened_input": "y111 的 q-级数系数",
+      "complement": "无需补齐（方法本体直接 target）",
+      "independence": "强：零瞬子输入",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T6",
+      "name": "经典交数 κ_ijk",
+      "widened_input": "经典交数 κ=5",
+      "complement": "补 Δ=3125 与周期 varpi0/varpi1（同源）",
+      "independence": "强：零瞬子输入",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T7",
+      "name": "判别式 / conifold 点",
+      "widened_input": "判别点 Δ=3125",
+      "complement": "补 κ=5 与周期 varpi0/varpi1（同源）",
+      "independence": "强：零瞬子输入",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T8",
+      "name": "Kähler 势 / 度规 e^{-K}",
+      "widened_input": "e^{-K} 的 Li_3/Li_2 polylog 系数",
+      "complement": "特殊几何模板 ∂³F=C_ttt，Li_3 系数=GV 不变量",
+      "independence": "弱：y 的等价表示（闭环）",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T9",
+      "name": "monodromy 单值群",
+      "widened_input": "最大幺正点单值矩阵（对数权重）",
+      "complement": "补周期/κ/Δ 重建 Frobenius 基；单值权重整数=False",
+      "independence": "强：零瞬子输入",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T10",
+      "name": "缠绕形态 / BPS 格点",
+      "widened_input": "BPS 格点谱 n_d",
+      "complement": "正向构造 y111 再交方法本体反解（闭环）",
+      "independence": "弱：n 的等价物理编码（闭环）",
+      "reaches_y": true,
+      "all_integer": true,
+      "matches_truth": true,
+      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+    },
+    {
+      "id": "T11",
+      "name": "全局拓扑（Hodge 数等）",
+      "widened_input": "全局拓扑数据",
+      "complement": "—",
+      "independence": "—",
+      "reaches_y": false,
+      "all_integer": false,
+      "matches_truth": false,
+      "evidence": "按论文 4C：有限阶 GV 不变量不唯一确定全局拓扑，信息不完备，跳过"
+    }
+  ]
+}
