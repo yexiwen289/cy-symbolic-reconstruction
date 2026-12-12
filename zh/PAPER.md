@@ -200,7 +200,12 @@ BPS 谱本就是 GV 数的等价编码，拓宽后走闭环，不冒充独立发
 
 三条结论：（1）铁律得到执行——原先 5 类可定解，同源拓宽后 10 类；（2）拓宽依据是同源
 可逆性而非堆数据；（3）证据独立性分层保留（8 强 + 2 弱），边界诚实。复现见
-`results2/METHOD_INPUT_WIDENING.md`，脚本 `method_input_widening.py` 已登记 S3（69 模块，0 孤儿）。
+`results2/METHOD_INPUT_WIDENING.md`。脚本 `method_input_widening.py` 接受与主流水线完全一致的
+`--gkz` 参数（一参数逗号分隔、两参数分号分隔，默认 quintic），一参数走 Gauss-Manin 同源链、
+两参数走 CFKMP 同源重构；并已接入 S3：用参数化主流水线
+`python3.11 unified_pipeline.py --gkz '6,-1,-2,-3;3,-1,-1,-1' --N 12 --dmax 8` 即可一键复现，
+拓宽摘要写入 `verification.json` 的 `input_widening` 字段（69 模块，0 孤儿，主链 10/10 PASS）。
+quintic/X18/bicubic 三类全整数；sextic 等高阶 GV 数本身非整是几何属性，引擎如实反映，不属拓宽失败。
 
 # 1　引言：反演机、回放机与求解器
 

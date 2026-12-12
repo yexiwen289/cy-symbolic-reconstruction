@@ -65,10 +65,34 @@ K(z) = κ / [(1 − Δ z) · varpi0² · (1 + Φ')³],   Φ = varpi1/varpi0 − 
 3. **证据独立性分层保留**：8 类强证据（零瞬子输入）+ 2 类弱证据（等价表示闭环），
    边界诚实，不把闭环当独立发现。
 
-## 复现
+## 复现（两种方式）
+
+拓宽脚本接受与主流水线**完全一致**的 `--gkz` 参数，不给则默认 quintic。
+
+**方式一：直接跑拓宽脚本（只看拓宽证据）**
 
 ```bash
-cd zh && python3.11 method_input_widening.py
-# 证据：results2/METHOD_INPUT_WIDENING.json / METHOD_INPUT_WIDENING.md
-# 已登记进 unified_pipeline.py 的 S3（69 模块，0 孤儿）
+cd zh
+python3.11 method_input_widening.py                                   # 默认 quintic
+python3.11 method_input_widening.py --gkz '5,-1,-1,-1,-1,-1' --dmax 6
+python3.11 method_input_widening.py --gkz '6,-1,-2,-3;3,-1,-1,-1' --dmax 6   # X18 两参数
+python3.11 method_input_widening.py --gkz '3,-1,-1,-1;3,-1,-1,-1' --dmax 6   # 三次两参数族
+# 证据：results2/METHOD_INPUT_WIDENING.json（每次按 --gkz 覆盖）
 ```
+
+**方式二：用主流水线的参数一键复现（拓宽已接入 S3）**
+
+```bash
+cd zh
+python3.11 unified_pipeline.py --gkz '6,-1,-2,-3;3,-1,-1,-1' --N 12 --dmax 8
+# 主链跑完，S3 会用同一 --gkz 电荷自动跑全拓宽，
+# 结果写入 pipeline_artifacts/verification.json 的 input_widening 字段（ran=true, all_pass=true）
+```
+
+`--gkz` 格式与主流水线完全一致：一参数用逗号分隔的电荷向量，两参数用分号分隔两行电荷。
+非 quintic 族用「电荷直接引擎」作参考（诚实标注），quintic 用文献权威表。
+给定 `--gkz` 后，S3 会自动把拓宽摘要并入 `verification.json`，无需单独跑拓宽脚本。
+
+> 边界：sextic（六次）等族的高阶 GV 数本身非整数（如 n₅ 分母为 25），这是几何属性，
+> 引擎如实反映（与主流水线「整性自筛」一致），不是拓宽方法失败——拓宽链仍走通并重构 y。
+

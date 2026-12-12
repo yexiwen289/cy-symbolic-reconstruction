@@ -1,14 +1,45 @@
 {
   "stage": "S9_universal_cross",
   "consumes_instantons": "S2_solve",
+  "moduli": {
+    "admissible": true,
+    "reasons": [],
+    "d1": 6,
+    "d2": 3,
+    "delta1": "432",
+    "delta2": "27",
+    "delta1_int": true,
+    "is_k3_fiber": true,
+    "primitive": true,
+    "key": "gkz:6,-1,-2,-3;3,-1,-1,-1",
+    "label": "GKZ two-param charge l1=[6, -1, -2, -3] l2=[3, -1, -1, -1] (d1=6,d2=3)",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2",
+    "charge1": [
+      6,
+      -1,
+      -2,
+      -3
+    ],
+    "charge2": [
+      3,
+      -1,
+      -1,
+      -1
+    ],
+    "data_source": "gkz_general_two_param (zero family table)"
+  },
   "moduli_representation": {
     "rank": 2,
     "degree": 3,
     "name": "CY3_h11_2",
     "num_channels": 4
   },
-  "verify_dmax": 12,
-  "num_keys": 66,
+  "verify_dmax": 5,
+  "num_keys": 10,
   "num_channels": 4,
   "integrality_all": true,
   "cross_consistent": true,
@@ -17,6 +48,6 @@
   "corruption_num_affected": 1,
   "other_channels_clean": true,
   "channel_identity_unique": true,
-  "negative_free_drift": 21,
+  "negative_free_drift": 1,
   "all_pass": true
 }

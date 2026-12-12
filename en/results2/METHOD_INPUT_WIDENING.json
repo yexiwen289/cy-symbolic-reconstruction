@@ -3,6 +3,11 @@
   "method_input_interface": "y111 q-series coefficient dict y",
   "law": "widen the input until the tensor is determined",
   "claim": "any non-global-topology information, widened into a complete homogeneous input package, solves integer instanton numbers",
+  "gkz": "6,-1,-2,-3;3,-1,-1,-1",
+  "rank": 2,
+  "dmax": 8,
+  "N": 12,
+  "reference_basis": "charge-direct engine",
   "total_types": 11,
   "solvable_after_widening": 10,
   "skipped": [
@@ -11,113 +16,113 @@
   "rows": [
     {
       "id": "T1",
-      "name": "GKZ charge vector",
-      "widened_input": "charge l=(5,−1×5)",
-      "complement": "no complement needed (charge is the first-principles input)",
+      "name": "GKZ charge matrix",
+      "widened_input": "two-row charge matrix l1;l2",
+      "complement": "none (first-principles input)",
       "independence": "strong: zero instanton input",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T2",
       "name": "defining polynomial + weights",
-      "widened_input": "weights (1,1,1,1,1), degree 5",
-      "complement": "semantic layer derives the charge (machine-proved) → T1",
+      "widened_input": "two-row charge null-space basis",
+      "complement": "semantic / direct charge",
       "independence": "strong: zero instanton input",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True; charge derived from defining polynomial=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True; two-parameter charge matrix used directly as null-space basis"
     },
     {
       "id": "T3",
       "name": "PF / Frobenius periods",
-      "widened_input": "periods varpi0, varpi1",
-      "complement": "add κ and Δ (homogeneous Gauss-Manin constants)",
+      "widened_input": "periods varpi0, S1, S2",
+      "complement": "add mirror w1/w2 and d2/Δ (homogeneous)",
       "independence": "strong: zero instanton input",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T4",
       "name": "mirror map t(q)",
-      "widened_input": "mirror factor phi(z)",
-      "complement": "take log phi=Φ, add periods/κ/Δ (homogeneous)",
+      "widened_input": "mirror w1(q), w2(q)",
+      "complement": "add period varpi0 and d2/Δ",
       "independence": "strong: zero instanton input",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T5",
       "name": "Yukawa tensor y111",
       "widened_input": "q-series coefficients of y111",
-      "complement": "no complement needed (direct method-body target)",
+      "complement": "none (direct method-body target)",
       "independence": "strong: zero instanton input",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T6",
       "name": "classical intersection κ_ijk",
-      "widened_input": "classical intersection κ=5",
-      "complement": "add Δ=3125 and periods varpi0/varpi1 (homogeneous)",
+      "widened_input": "classical intersection κ=6",
+      "complement": "add d2/Δ1/Δ2=3/432/27 and periods",
       "independence": "strong: zero instanton input",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T7",
       "name": "discriminant / conifold point",
-      "widened_input": "discriminant point Δ=3125",
-      "complement": "add κ=5 and periods varpi0/varpi1 (homogeneous)",
+      "widened_input": "discriminant Δ1=432, Δ2=27",
+      "complement": "add κ and periods",
       "independence": "strong: zero instanton input",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T8",
       "name": "Kähler potential / metric e^{-K}",
-      "widened_input": "Li_3/Li_2 polylog coefficients of e^{-K}",
-      "complement": "special-geometry template ∂³F=C_ttt, Li_3 coefficients=GV invariants",
+      "widened_input": "polylog coefficients of e^{-K}",
+      "complement": "special geometry ∂³F=C_ttt, build y forward then solve back (closed loop)",
       "independence": "weak: equivalent representation of y (closed loop)",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T9",
       "name": "monodromy group",
       "widened_input": "maximal-unipotent-point monodromy matrix (log weights)",
-      "complement": "add periods/κ/Δ to rebuild Frobenius basis; integral monodromy weights=False",
+      "complement": "add periods/constants to rebuild Frobenius basis",
       "independence": "strong: zero instanton input",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T10",
       "name": "wrapping morphology / BPS lattice",
-      "widened_input": "BPS lattice spectrum n_d",
-      "complement": "build y111 forward then solve back via method body (closed loop)",
+      "widened_input": "BPS spectrum n_{j,k}",
+      "complement": "build y forward then solve back via method body (closed loop)",
       "independence": "weak: equivalent physical encoding of n (closed loop)",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; all denominators 1=True; term-by-term equal to authoritative table=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; all denominators 1=True; term-by-term equal to charge-direct engine=True"
     },
     {
       "id": "T11",

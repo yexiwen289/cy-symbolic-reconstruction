@@ -1,0 +1,78 @@
+{
+  "module": "moduli_verify",
+  "backend": {
+    "admissible": true,
+    "reasons": [],
+    "d1": 6,
+    "d2": 3,
+    "delta1": "432",
+    "delta2": "27",
+    "delta1_int": true,
+    "is_k3_fiber": true,
+    "primitive": true,
+    "key": "gkz:6,-1,-2,-3;3,-1,-1,-1",
+    "label": "GKZ two-param charge l1=[6, -1, -2, -3] l2=[3, -1, -1, -1] (d1=6,d2=3)",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2",
+    "charge1": [
+      6,
+      -1,
+      -2,
+      -3
+    ],
+    "charge2": [
+      3,
+      -1,
+      -1,
+      -1
+    ],
+    "data_source": "gkz_general_two_param (zero family table)"
+  },
+  "N": 12,
+  "dmax": 8,
+  "levels": [
+    {
+      "name": "L1 symbolic A·M=I",
+      "passed": true,
+      "detail": "dmax=5 15x15 A·M=I:True M·A=I:True"
+    },
+    {
+      "name": "L2 symbolic Lambert identity",
+      "passed": true,
+      "detail": "checked 15 rows mismatch 0: []"
+    },
+    {
+      "name": "L3 anchored matrix invertible",
+      "passed": true,
+      "detail": "diagonal nonzero=True lower-triangular=True unknowns=55"
+    },
+    {
+      "name": "L4 constructive integrality",
+      "passed": true,
+      "detail": "integer 36/36 noninteger []"
+    },
+    {
+      "name": "L5 three-way equality",
+      "passed": true,
+      "detail": "forward-closure=True inversion self-consistent=True compared 36 keys"
+    },
+    {
+      "name": "L6 finite-field CRT",
+      "passed": true,
+      "detail": "primes 5 x 36 keys, mismatch 0"
+    },
+    {
+      "name": "L7 target independence",
+      "passed": true,
+      "detail": "banned hits none (target pure GKZ)"
+    }
+  ],
+  "levels_passed": 7,
+  "all_pass": true,
+  "float_parameters": 0,
+  "elapsed_sec": 8.18,
+  "result": "PASS"
+}

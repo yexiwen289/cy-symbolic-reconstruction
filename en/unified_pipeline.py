@@ -380,6 +380,21 @@ def stage_verify(cfg):
         ok = rep["all_pass"]
         write_artifact("MODULI_VERIFY.json", rep)
         verifier = "moduli_verify (generic, %s)" % b.key
+    # S3 enhancement: full input-widening verification (same --gkz charge as the main chain),
+    # so the parameterized main pipeline reproduces widening in one run
+    widening = {"ran": False}
+    if cfg.gkz:
+        try:
+            import method_input_widening as W
+            wres = W.main(["--gkz", cfg.gkz, "--dmax", str(cfg.dmax), "--N", str(cfg.N)])
+            widening = {
+                "ran": True, "gkz": wres["gkz"], "rank": wres["rank"],
+                "solvable_after_widening": wres["solvable_after_widening"],
+                "total_types": wres["total_types"],
+                "all_pass": wres["solvable_after_widening"] == wres["total_types"] - 1,
+            }
+        except Exception as exc:
+            widening = {"ran": True, "all_pass": False, "error": str(exc)}
     data = {
         "stage": "S3_verify",
         "consumes_yukawa": True,
@@ -388,6 +403,7 @@ def stage_verify(cfg):
         "verifier": verifier,
         "formal_verification_all_pass": ok,
         "levels": 7,
+        "input_widening": widening,
     }
     write_artifact("verification.json", data)
     return data

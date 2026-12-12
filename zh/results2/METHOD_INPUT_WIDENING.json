@@ -3,6 +3,11 @@
   "method_input_interface": "y111 q-series coefficient dict y",
   "law": "输入信息不够就拓宽，直到能决定张量",
   "claim": "任何非全局拓扑信息，拓宽为完整同源输入包后都能定解整数瞬子数",
+  "gkz": "6,-1,-2,-3;3,-1,-1,-1",
+  "rank": 2,
+  "dmax": 8,
+  "N": 12,
+  "reference_basis": "电荷直接引擎",
   "total_types": 11,
   "solvable_after_widening": 10,
   "skipped": [
@@ -11,113 +16,113 @@
   "rows": [
     {
       "id": "T1",
-      "name": "GKZ 电荷向量",
-      "widened_input": "电荷 l=(5,−1×5)",
-      "complement": "无需补齐（电荷即第一性原理输入）",
+      "name": "GKZ 电荷矩阵",
+      "widened_input": "两行电荷矩阵 l1;l2",
+      "complement": "无（第一性原理输入）",
       "independence": "强：零瞬子输入",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T2",
       "name": "定义多项式 + 权重",
-      "widened_input": "权重 (1,1,1,1,1), 度 5",
-      "complement": "语义层推出电荷（机器证明）→ T1",
+      "widened_input": "两行电荷零空间基",
+      "complement": "语义/直接给出电荷",
       "independence": "强：零瞬子输入",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True; 电荷由定义多项式推出=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True；两参数电荷矩阵作为零空间基直接输入"
     },
     {
       "id": "T3",
       "name": "PF / Frobenius 周期",
-      "widened_input": "周期 varpi0, varpi1",
-      "complement": "补 κ 与 Δ（同源 Gauss-Manin 常数）",
+      "widened_input": "周期 varpi0, S1, S2",
+      "complement": "补镜像 w1/w2 与 d2/Δ（同源）",
       "independence": "强：零瞬子输入",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T4",
       "name": "镜像映射 t(q)",
-      "widened_input": "镜像因子 phi(z)",
-      "complement": "取 log phi=Φ，补周期/κ/Δ（同源）",
+      "widened_input": "镜像 w1(q), w2(q)",
+      "complement": "补周期 varpi0 与 d2/Δ",
       "independence": "强：零瞬子输入",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T5",
       "name": "Yukawa 张量 y111",
       "widened_input": "y111 的 q-级数系数",
-      "complement": "无需补齐（方法本体直接 target）",
+      "complement": "无（方法本体直接 target）",
       "independence": "强：零瞬子输入",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T6",
       "name": "经典交数 κ_ijk",
-      "widened_input": "经典交数 κ=5",
-      "complement": "补 Δ=3125 与周期 varpi0/varpi1（同源）",
+      "widened_input": "经典交数 κ=6",
+      "complement": "补 d2/Δ1/Δ2=3/432/27 与周期",
       "independence": "强：零瞬子输入",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T7",
       "name": "判别式 / conifold 点",
-      "widened_input": "判别点 Δ=3125",
-      "complement": "补 κ=5 与周期 varpi0/varpi1（同源）",
+      "widened_input": "判别点 Δ1=432, Δ2=27",
+      "complement": "补 κ 与周期",
       "independence": "强：零瞬子输入",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T8",
       "name": "Kähler 势 / 度规 e^{-K}",
-      "widened_input": "e^{-K} 的 Li_3/Li_2 polylog 系数",
-      "complement": "特殊几何模板 ∂³F=C_ttt，Li_3 系数=GV 不变量",
+      "widened_input": "e^{-K} 的 polylog 系数",
+      "complement": "特殊几何 ∂³F=C_ttt，正向造 y 再反解（闭环）",
       "independence": "弱：y 的等价表示（闭环）",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T9",
       "name": "monodromy 单值群",
       "widened_input": "最大幺正点单值矩阵（对数权重）",
-      "complement": "补周期/κ/Δ 重建 Frobenius 基；单值权重整数=False",
+      "complement": "补周期/常数重建 Frobenius 基",
       "independence": "强：零瞬子输入",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T10",
       "name": "缠绕形态 / BPS 格点",
-      "widened_input": "BPS 格点谱 n_d",
-      "complement": "正向构造 y111 再交方法本体反解（闭环）",
+      "widened_input": "BPS 谱 n_{j,k}",
+      "complement": "正向构造 y 再交方法本体反解（闭环）",
       "independence": "弱：n 的等价物理编码（闭环）",
       "reaches_y": true,
       "all_integer": true,
       "matches_truth": true,
-      "evidence": "n = {1:2875, 2:609250, 3:317206375}; 分母全为1=True; 与权威表逐项相等=True"
+      "evidence": "n = {(1, 0):540, (1, 1):-1080, (2, 1):143370}; 分母全为1=True; 与电荷直接引擎逐项相等=True"
     },
     {
       "id": "T11",

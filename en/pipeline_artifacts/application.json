@@ -1,8 +1,40 @@
 {
   "stage": "S4_apply",
   "consumes_instantons": "S2_solve",
-  "nd_from_pipeline": 8,
+  "moduli": {
+    "admissible": true,
+    "reasons": [],
+    "d1": 6,
+    "d2": 3,
+    "delta1": "432",
+    "delta2": "27",
+    "delta1_int": true,
+    "is_k3_fiber": true,
+    "primitive": true,
+    "key": "gkz:6,-1,-2,-3;3,-1,-1,-1",
+    "label": "GKZ two-param charge l1=[6, -1, -2, -3] l2=[3, -1, -1, -1] (d1=6,d2=3)",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2",
+    "charge1": [
+      6,
+      -1,
+      -2,
+      -3
+    ],
+    "charge2": [
+      3,
+      -1,
+      -1,
+      -1
+    ],
+    "data_source": "gkz_general_two_param (zero family table)"
+  },
+  "nd_from_pipeline": 6,
+  "kähler_channels": 2,
   "eK_at_sample": 48.42352910921888,
   "sample_superpotential_W0": 0.1,
-  "coupling_proof": "flux 势能的瞬子输入 nd 来自 S2 产物 instantons.json"
+  "coupling_proof": "flux/Kähler potential instanton input nd comes entirely from the S2 artifact instantons.json, no hard-coded literature values; one/two-field switched by --moduli backend rank"
 }

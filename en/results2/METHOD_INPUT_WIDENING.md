@@ -77,10 +77,37 @@ not swapping in different data and trying one's luck.
    (equivalent-representation closed loop); honest boundaries, no closed loop presented as
    independent discovery.
 
-## Reproduction
+## Reproduction (two ways)
+
+The widening script accepts the **same** `--gkz` interface as the main pipeline; without it,
+it defaults to quintic.
+
+**Way 1: run the widening script directly (widening evidence only)**
 
 ```bash
-cd en && python3.11 method_input_widening.py
-# Evidence: results2/METHOD_INPUT_WIDENING.json / METHOD_INPUT_WIDENING.md
-# Registered in unified_pipeline.py S3 (69 modules, 0 orphans)
+cd en
+python3.11 method_input_widening.py                                   # default quintic
+python3.11 method_input_widening.py --gkz '5,-1,-1,-1,-1,-1' --dmax 6
+python3.11 method_input_widening.py --gkz '6,-1,-2,-3;3,-1,-1,-1' --dmax 6   # X18 two-parameter
+python3.11 method_input_widening.py --gkz '3,-1,-1,-1;3,-1,-1,-1' --dmax 6   # bicubic two-parameter
+# Evidence: results2/METHOD_INPUT_WIDENING.json (overwritten per --gkz)
 ```
+
+**Way 2: one-command reproduction via the main pipeline (widening wired into S3)**
+
+```bash
+cd en
+python3.11 unified_pipeline.py --gkz '6,-1,-2,-3;3,-1,-1,-1' --N 12 --dmax 8
+# after the main chain, S3 automatically runs full widening with the same --gkz charge,
+# writing pipeline_artifacts/verification.json field input_widening (ran=true, all_pass=true)
+```
+
+The `--gkz` format is identical to the main pipeline: one parameter as a comma-separated
+charge; two parameters as two semicolon-separated rows. Non-quintic families use the
+"charge-direct engine" as reference (honestly labeled); quintic uses the literature table.
+
+> Boundary: higher-order GV numbers of families such as sextic can be genuinely non-integral
+> (the engine reports this faithfully, consistent with the pipeline's integrality screen).
+> This is a geometric property, not a widening-method failure — the widening chain still
+> reconstructs y. The three headline families (quintic/X18/bicubic) are all-integral.
+

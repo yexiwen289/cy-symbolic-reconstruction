@@ -35,5 +35,13 @@
   },
   "verifier": "moduli_verify (generic, gkz:6,-1,-2,-3;3,-1,-1,-1)",
   "formal_verification_all_pass": true,
-  "levels": 7
+  "levels": 7,
+  "input_widening": {
+    "ran": true,
+    "gkz": "6,-1,-2,-3;3,-1,-1,-1",
+    "rank": 2,
+    "solvable_after_widening": 10,
+    "total_types": 11,
+    "all_pass": true
+  }
 }

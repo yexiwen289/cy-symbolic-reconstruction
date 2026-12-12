@@ -202,8 +202,16 @@ discoveries. T11 is explicitly skipped per §4C.
 Three conclusions: (1) the law is executed — originally 5 solvable, 10 after homogeneous
 widening; (2) widening rests on homogeneous reversibility, not data piling; (3) evidence-
 independence tiers are preserved (8 strong + 2 weak), with honest boundaries. Reproduction in
-`results2/METHOD_INPUT_WIDENING.md`; script `method_input_widening.py` registered in S3
-(69 modules, 0 orphans).
+`results2/METHOD_INPUT_WIDENING.md`. The script `method_input_widening.py` accepts the same
+`--gkz` interface as the main pipeline (one parameter comma-separated, two parameters
+semicolon-separated, default quintic), one parameter taking the Gauss-Manin homogeneous chain
+and two parameters the CFKMP homogeneous reconstruction; it is also wired into S3, so the
+parameterized main pipeline
+`python3.11 unified_pipeline.py --gkz '6,-1,-2,-3;3,-1,-1,-1' --N 12 --dmax 8` reproduces
+widening in one command, with the summary written to the `input_widening` field of
+`verification.json` (69 modules, 0 orphans, main chain 10/10 PASS). Quintic/X18/bicubic are
+all-integral; genuinely non-integral higher GV numbers of families such as sextic are a
+geometric property faithfully reported by the engine, not a widening failure.
 
 # 1　Inverter, replay machine, and solver
 

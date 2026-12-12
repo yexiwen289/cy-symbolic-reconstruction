@@ -2,6 +2,46 @@
   "stage": "S3_verify",
   "consumes_yukawa": true,
   "consumes_instantons": "S2_solve",
+  "moduli": {
+    "admissible": true,
+    "reasons": [],
+    "d1": 6,
+    "d2": 3,
+    "delta1": "432",
+    "delta2": "27",
+    "delta1_int": true,
+    "is_k3_fiber": true,
+    "primitive": true,
+    "key": "gkz:6,-1,-2,-3;3,-1,-1,-1",
+    "label": "GKZ two-param charge l1=[6, -1, -2, -3] l2=[3, -1, -1, -1] (d1=6,d2=3)",
+    "rank": 2,
+    "complex_dimension": 3,
+    "dim_h11": 2,
+    "kind": "two_param",
+    "representation": "CY3_h11_2",
+    "charge1": [
+      6,
+      -1,
+      -2,
+      -3
+    ],
+    "charge2": [
+      3,
+      -1,
+      -1,
+      -1
+    ],
+    "data_source": "gkz_general_two_param (zero family table)"
+  },
+  "verifier": "moduli_verify (generic, gkz:6,-1,-2,-3;3,-1,-1,-1)",
   "formal_verification_all_pass": true,
-  "levels": 7
+  "levels": 7,
+  "input_widening": {
+    "ran": true,
+    "gkz": "6,-1,-2,-3;3,-1,-1,-1",
+    "rank": 2,
+    "solvable_after_widening": 10,
+    "total_types": 11,
+    "all_pass": true
+  }
 }
