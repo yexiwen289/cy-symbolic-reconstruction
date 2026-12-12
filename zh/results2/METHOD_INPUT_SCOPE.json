@@ -1,0 +1,99 @@
+{
+  "method": "composite-basis anchored SR (A·n=c)",
+  "method_input_interface": "y111 q-series coefficient dict y",
+  "claim": "输入可扩展 = 任何能产出 y 的模空间信息源都能接进方法",
+  "scope": "所有非全局拓扑的模空间信息类型",
+  "total_types": 11,
+  "feedable": 9,
+  "solvable_integers": 5,
+  "rows": [
+    {
+      "id": "T1",
+      "name": "GKZ 电荷向量",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "定解端（最底层）",
+      "evidence": "quintic n1..n3 = [Fraction(2875, 1), Fraction(609250, 1), Fraction(317206375, 1)]"
+    },
+    {
+      "id": "T2",
+      "name": "定义多项式 + 权重",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "定解端上游（→T1）",
+      "evidence": "semantic_l1_l2 由定义多项式推出两条 Σ=0 电荷: True"
+    },
+    {
+      "id": "T3",
+      "name": "PF / Frobenius 周期",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "定解端表示（→y）",
+      "evidence": "w0(1,0)=60, w0(3,1)=24504480 (CFKMP 4/4 锚点)"
+    },
+    {
+      "id": "T4",
+      "name": "镜像映射 t(q)",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "定解端表示（链式法则→y）",
+      "evidence": "t1,t2 二元级数非空: True; 与 T3 同源"
+    },
+    {
+      "id": "T5",
+      "name": "Yukawa 张量 y111",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "定解端直接 target",
+      "evidence": "c00=9, c10=540; 无瞬子输入仍产出=True"
+    },
+    {
+      "id": "T6",
+      "name": "经典交数 κ_ijk",
+      "feedable_into_method": false,
+      "solvable_integers": false,
+      "role": "验解端（不足以定解）",
+      "evidence": "κ111=9 仅经典项，缺量子修正 c(q)，不能定解 n"
+    },
+    {
+      "id": "T7",
+      "name": "判别式 / conifold 点",
+      "feedable_into_method": true,
+      "solvable_integers": false,
+      "role": "验解端（上界）",
+      "evidence": "z_c^-1=3125 → Majorant |n|≤B；不产出 n 本身"
+    },
+    {
+      "id": "T8",
+      "name": "Kähler 势 / 度规 e^{-K}",
+      "feedable_into_method": true,
+      "solvable_integers": false,
+      "role": "诊断端（采样域 SR）",
+      "evidence": "e^{-K} 的 Lambert 发现用已知 Yukawa 数据拟合，target 含瞬子信息；不能独立产出 n"
+    },
+    {
+      "id": "T9",
+      "name": "monodromy 单值群",
+      "feedable_into_method": true,
+      "solvable_integers": false,
+      "role": "验解端（对称性）",
+      "evidence": "单值矩阵检验周期/瞬子的群对称性；约束解，不产出解"
+    },
+    {
+      "id": "T10",
+      "name": "缠绕形态 / BPS 格点",
+      "feedable_into_method": true,
+      "solvable_integers": false,
+      "role": "验解端（正向重建）",
+      "evidence": "Lambert 结构 + n 正向重建 y111 逐项相等；n 是输入非输出"
+    },
+    {
+      "id": "T11",
+      "name": "全局拓扑（Hodge 数等）",
+      "feedable_into_method": false,
+      "solvable_integers": false,
+      "role": "跳过（4C）",
+      "evidence": "有限阶 GV 不变量不唯一确定全局拓扑，信息不完备"
+    }
+  ]
+}

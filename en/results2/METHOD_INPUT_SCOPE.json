@@ -1,0 +1,99 @@
+{
+  "method": "composite-basis anchored SR (A·n=c)",
+  "method_input_interface": "y111 q-series coefficient dict y",
+  "claim": "input extensibility = any moduli-information source producing y plugs into the method",
+  "scope": "all moduli-information types except global topology",
+  "total_types": 11,
+  "feedable": 9,
+  "solvable_integers": 5,
+  "rows": [
+    {
+      "id": "T1",
+      "name": "GKZ charge vector",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "determining (lowest level)",
+      "evidence": "quintic n1..n3 = [Fraction(2875, 1), Fraction(609250, 1), Fraction(317206375, 1)]"
+    },
+    {
+      "id": "T2",
+      "name": "Defining polynomial + weights",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "determining upstream (->T1)",
+      "evidence": "semantic_l1_l2 derives two Sigma=0 charges from polynomial: True"
+    },
+    {
+      "id": "T3",
+      "name": "PF / Frobenius periods",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "determining representation (same-origin ->y)",
+      "evidence": "w0(1,0)=60, w0(3,1)=24504480 (CFKMP 4/4 anchors); periods give y via special geometry (numerical path cy_periods.yukawa_mp)"
+    },
+    {
+      "id": "T4",
+      "name": "Mirror map t(q)",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "determining representation (chain rule ->y)",
+      "evidence": "t1,t2 bivariate series nonempty: True; same-origin as T3, chain rule gives y"
+    },
+    {
+      "id": "T5",
+      "name": "Yukawa tensor y111",
+      "feedable_into_method": true,
+      "solvable_integers": true,
+      "role": "determining target (direct)",
+      "evidence": "c00=9, c10=540; produced without instanton input=True"
+    },
+    {
+      "id": "T6",
+      "name": "Classical intersections kappa_ijk",
+      "feedable_into_method": false,
+      "solvable_integers": false,
+      "role": "verifying (insufficient to determine)",
+      "evidence": "kappa111=9 classical only, lacks quantum c(q), cannot determine n"
+    },
+    {
+      "id": "T7",
+      "name": "Discriminant / conifold point",
+      "feedable_into_method": true,
+      "solvable_integers": false,
+      "role": "verifying (bounds)",
+      "evidence": "z_c^-1=3125 -> Majorant |n|<=B; does not produce n itself"
+    },
+    {
+      "id": "T8",
+      "name": "Kahler potential / metric e^{-K}",
+      "feedable_into_method": true,
+      "solvable_integers": false,
+      "role": "diagnostic (sampling-domain SR)",
+      "evidence": "e^{-K} Lambert discovery fits known Yukawa data, target contains instanton info; cannot produce n alone"
+    },
+    {
+      "id": "T9",
+      "name": "monodromy group",
+      "feedable_into_method": true,
+      "solvable_integers": false,
+      "role": "verifying (symmetry)",
+      "evidence": "monodromy matrices check group symmetry of periods/instantons; constrain, not produce"
+    },
+    {
+      "id": "T10",
+      "name": "Wrapping / BPS lattice",
+      "feedable_into_method": true,
+      "solvable_integers": false,
+      "role": "verifying (forward rebuild)",
+      "evidence": "Lambert structure rebuilds y111 forward with n; termwise equal, n is input not output"
+    },
+    {
+      "id": "T11",
+      "name": "Global topology (Hodge numbers)",
+      "feedable_into_method": false,
+      "solvable_integers": false,
+      "role": "skipped (4C)",
+      "evidence": "finite-order GV invariants do not uniquely fix topology; information-incomplete"
+    }
+  ]
+}
