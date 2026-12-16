@@ -3,44 +3,24 @@
   "consumes_instantons": "S2_solve",
   "consumes_bounds": "S6_bounds",
   "moduli": {
-    "admissible": true,
-    "reasons": [],
-    "d1": 6,
-    "d2": 3,
-    "delta1": "432",
-    "delta2": "27",
-    "delta1_int": true,
-    "is_k3_fiber": true,
-    "primitive": true,
-    "key": "gkz:6,-1,-2,-3;3,-1,-1,-1",
-    "label": "GKZ two-param charge l1=[6, -1, -2, -3] l2=[3, -1, -1, -1] (d1=6,d2=3)",
+    "key": "X18",
+    "label": "X18(1,1,1,6,9) CICY",
     "rank": 2,
     "complex_dimension": 3,
     "dim_h11": 2,
     "kind": "two_param",
-    "representation": "CY3_h11_2",
-    "charge1": [
-      6,
-      -1,
-      -2,
-      -3
-    ],
-    "charge2": [
-      3,
-      -1,
-      -1,
-      -1
-    ],
-    "data_source": "gkz_general_two_param (zero family table)"
+    "representation": "CY3_h11_2"
   },
   "num_morphologies": 36,
   "reconstruction_crosscheck": {
-    "path_A": "moduli_backend GKZ yukawa (gkz:6,-1,-2,-3;3,-1,-1,-1)",
+    "path_A": "x18_exact.yukawa111 (GKZ closed formula)",
     "path_B": "morphology reconstruction (Lambert from n)",
-    "coeffs_compared": 36,
-    "exact_matches": 36,
+    "comparison_scope": "a+b<=8 (求解域内口径)",
+    "coeffs_compared": 37,
+    "exact_matches": 37,
     "mismatches": 0,
-    "all_match": true
+    "all_match": true,
+    "mismatch_detail": []
   },
   "covering_identity": true,
   "negative_control_detected": true,

@@ -13,7 +13,7 @@
       "verification.json",
       "yukawa.json"
     ],
-    "registered_modules": 73,
+    "registered_modules": 74,
     "unregistered_modules": [],
     "problems": [],
     "ok": true
@@ -32,14 +32,14 @@
   },
   "all_pass": true,
   "config": {
-    "N": 12,
+    "N": 18,
     "dmax": 8,
-    "bounds_N": 12,
+    "bounds_N": 18,
     "bounds_start": 8,
     "verify": true,
     "fast": false,
     "artifacts_dir": null,
     "moduli": "X18",
-    "gkz": "6,-1,-2,-3;3,-1,-1,-1"
+    "gkz": null
   }
 }

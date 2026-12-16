@@ -170,7 +170,7 @@ STAGES = OrderedDict([
                     "moduli_verify.py", "verify_gkz_native.py", "verify_gkz_two_param.py", "verify_gkz_frobenius.py",
                     "method_input_scope.py", "method_input_widening.py",
                     "independent_reproduction.py", "x18_jit_engine.py",
-                    "jit_speedup.py", "formal_discovery.py"],
+                    "jit_speedup.py", "formal_discovery.py", "formal_discovery_2param.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",
@@ -397,6 +397,21 @@ def stage_verify(cfg):
             }
         except Exception as exc:
             widening = {"ran": True, "all_pass": False, "error": str(exc)}
+    # S3 enhancement: two-parameter blind formal discovery (2D data -> charge matrix -> instantons),
+    # so the main chain reproduces the inverse capability in one run
+    try:
+        import formal_discovery_2param as F2
+        fd = F2.main()
+        formal2 = {
+            "ran": True,
+            "all_discovered": fd["all_discovered"],
+            "all_holdout_clean": fd["all_holdout_clean"],
+            "all_charge_unique": fd["all_charge_unique"],
+            "all_instanton_roundtrip": fd["all_instanton_roundtrip"],
+            "no_false_discovery": fd["no_false_discovery"],
+        }
+    except Exception as exc:
+        formal2 = {"ran": True, "all_pass": False, "error": str(exc)}
     data = {
         "stage": "S3_verify",
         "consumes_yukawa": True,
@@ -406,6 +421,7 @@ def stage_verify(cfg):
         "formal_verification_all_pass": ok,
         "levels": 7,
         "input_widening": widening,
+        "formal_discovery_2param": formal2,
     }
     write_artifact("verification.json", data)
     return data
