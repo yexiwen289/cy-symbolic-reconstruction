@@ -248,6 +248,32 @@ script `independent_reproduction.py` (70 modules, 0 orphans).
 
 If the paper claims "new physics" or "faster method", this benchmark **falsifies both**. The defensible claim is a **portable, input-adaptive, exactly verifiable reconstruction framework**: the 92 numbers should be phrased as "recomputed and confirmed/extended to j+k<=15 with this framework", not "first discovered"; the inversion layer should revert to the fastest pure-Fraction Moebius, with coefficient-domain linear solving retained only as an equivalent identification framework and a teaching/diagnostic tool. Effective speedups lie in the y111 generation layer (series precomputation, CRT parallelism, truncation optimization), not in inversion. This is consistent with the paper's standing stance of honest boundaries.
 
+# 18　Delivering the speedup: JIT modular kernel + instanton-number CRT (2026-12 addendum)
+
+The previous chapter identified the only battlefield for speedup as the y111 generation layer. This chapter delivers it: a new engine `x18_jit_engine.py` cuts end-to-end wall clock from 30.3 s to 0.26 s (**117x**) on the same 92 instanton numbers.
+
+## 18.1　Method
+
+Profiling showed 94% of the old chain's time goes to Fraction gcd reduction and object construction, not convolution arithmetic. The new engine swaps the kernel:
+
+1. **numba-JIT dense modular convolution**: coefficients are int64 over a finite field F_p — no gcd, no rational objects; a single `mulp` drops from ~1.5 ms to ~0.005 ms (~300x).
+2. **CRT directly on instanton numbers**: the whole CFKMP chain runs over 6 primes (0.04 s each), then CRT reconstructs only the instanton numbers (known integers), bypassing the impossibility of CRT-lifting rational y111 coefficients directly. Six ~20-bit primes (product 120 bit) cover max |n|=1.4e30 (107 bit).
+3. **Newton inversion**: `invp` changes from an O(N)-term geometric series to Newton `g <- g(2-fg)`, O(log N) iterations.
+
+## 18.2　Measured
+
+| Chain | Wall clock (dmax=15) | Match | Integer | Growth exponent |
+|---|---:|:---:|:---:|---:|
+| Fraction baseline | 30.34 s | 92/92 | yes | 5.59 |
+| JIT+CRT (warm) | 0.259 s | 92/92 | yes | 4.09 |
+| JIT+CRT (cold) | 0.93 s | 92/92 | yes | — |
+
+Evidence `results2/JIT_SPEEDUP.json/.md`; bilingual AST-isomorphic; graceful fallback to pure Python without numba.
+
+## 18.3　Honest boundaries
+
+Two orders of magnitude achieved in wall clock, but the **asymptotic complexity drops only ~1.5 orders (5.59->4.09), not a full two**: the Fraction chain's 5.59 is inflated by superlinear big-integer gcd growth with bit length; JIT pushes it back toward the true O(N^4) of dense convolution. At N=18 (~190 terms), FFT convolution padding and constants dominate, so a strict two-order asymptotic drop has no engineering meaning at this scale. This acceleration also does not change the previous chapter's "numbers are not exclusive" conclusion — it is an **engineering win, not new physics**.
+
 # 1　Inverter, replay machine, and solver
 
 Special geometry determines the Kähler potential `K` from the holomorphic prepotential `F`, whose non-perturbative corrections are instanton expansions. The chain "known geometry → GKZ → Frobenius periods → Yukawa → Möbius inversion → instanton numbers" is lossless and deterministic: an inverter necessarily returns its input. This project underwent three positioning upgrades, each triggered by a critical question.
