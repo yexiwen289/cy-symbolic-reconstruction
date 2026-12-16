@@ -213,6 +213,41 @@ widening in one command, with the summary written to the `input_widening` field 
 all-integral; genuinely non-integral higher GV numbers of families such as sextic are a
 geometric property faithfully reported by the engine, not a widening failure.
 
+# 17　Independent reproducibility and speed benchmark: an honest falsification (2026-12 addendum)
+
+This chapter deliberately tests a question capable of overturning the paper's central claim:
+**without our coefficient-domain method, can the most traditional chain also reach our 92 new numbers? Are we actually faster?** The conclusion is unfavorable to us; we report it as-is, without embellishment.
+
+## 17.1　Setup
+
+Three mutually independent chains each compute X18 instanton numbers from zero instanton input at the same dmax=15, align item-by-item against the 92-entry authoritative table, and time the two stages (y111 generation vs inversion) separately (each cold-started in its own subprocess to avoid global precision contamination):
+
+| Chain | Inversion mechanism | Datatype | Our method core |
+|---|---|---|---|
+| Traditional `gkz_two_param` | charges -> GKZ -> CFKMP Yukawa -> bivariate Moebius | pure Fraction | No |
+| Coefficient solve `sr_coefficient_solver` | y111 -> anchored linear system `lu_solve` | mpmath 80 dps | Yes |
+| X18 exact `x18_exact` | y111 -> bivariate Moebius | pure Fraction | No |
+
+## 17.2　Measured (dmax=15, N=18, wall-clock)
+
+| Chain | y111 gen | inversion | end-to-end | match | integer |
+|---|---:|---:|---:|:---:|:---:|
+| Traditional | 30.8 s | **0.001 s** | 30.8 s | 92/92 | yes |
+| Coefficient solve (ours) | 35.1 s | 2.08 s | **37.2 s** | 92/92 | yes |
+| X18 exact | 28.9 s | **0.001 s** | 28.9 s | 92/92 | yes |
+
+Stable across two rounds; evidence in `results2/INDEPENDENT_REPRODUCTION.json/.md`;
+script `independent_reproduction.py` (70 modules, 0 orphans).
+
+## 17.3　What is falsified
+
+1. **The new numbers are not exclusive.** The most traditional pure-Fraction chain (zero instanton input) **independently hits all 92/92**. The literature stopping at j+k<=7 was a 1994 compute/space limit, not a method limit; exact arithmetic and a modern CPU reach j+k=15 in 30 seconds. Anyone correctly implementing CFKMP Yukawa + Moebius obtains the same numbers. So "we first discovered new physics / new numbers" does not hold.
+2. **We are not faster.** Our inversion `lu_solve` (2.08 s, 80 dps floating) is **~2000x slower** than pure-Fraction Moebius (0.001 s); rewriting inversion as anchored-basis linear identification and solving a 120x120 high-precision matrix is a net negative optimization that adds a floating-precision dependency. The end-to-end bottleneck is y111 generation (~29-35 s), shared by all three chains and unrelated to our method.
+
+## 17.4　Narrowed claim accordingly
+
+If the paper claims "new physics" or "faster method", this benchmark **falsifies both**. The defensible claim is a **portable, input-adaptive, exactly verifiable reconstruction framework**: the 92 numbers should be phrased as "recomputed and confirmed/extended to j+k<=15 with this framework", not "first discovered"; the inversion layer should revert to the fastest pure-Fraction Moebius, with coefficient-domain linear solving retained only as an equivalent identification framework and a teaching/diagnostic tool. Effective speedups lie in the y111 generation layer (series precomputation, CRT parallelism, truncation optimization), not in inversion. This is consistent with the paper's standing stance of honest boundaries.
+
 # 1　Inverter, replay machine, and solver
 
 Special geometry determines the Kähler potential `K` from the holomorphic prepotential `F`, whose non-perturbative corrections are instanton expansions. The chain "known geometry → GKZ → Frobenius periods → Yukawa → Möbius inversion → instanton numbers" is lossless and deterministic: an inverter necessarily returns its input. This project underwent three positioning upgrades, each triggered by a critical question.
