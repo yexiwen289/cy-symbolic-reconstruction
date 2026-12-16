@@ -170,7 +170,7 @@ STAGES = OrderedDict([
                     "moduli_verify.py", "verify_gkz_native.py", "verify_gkz_two_param.py", "verify_gkz_frobenius.py",
                     "method_input_scope.py", "method_input_widening.py",
                     "independent_reproduction.py", "x18_jit_engine.py",
-                    "jit_speedup.py"],
+                    "jit_speedup.py", "formal_discovery.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",

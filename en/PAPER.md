@@ -274,6 +274,34 @@ Evidence `results2/JIT_SPEEDUP.json/.md`; bilingual AST-isomorphic; graceful fal
 
 Two orders of magnitude achieved in wall clock, but the **asymptotic complexity drops only ~1.5 orders (5.59->4.09), not a full two**: the Fraction chain's 5.59 is inflated by superlinear big-integer gcd growth with bit length; JIT pushes it back toward the true O(N^4) of dense convolution. At N=18 (~190 terms), FFT convolution padding and constants dominate, so a strict two-order asymptotic drop has no engineering meaning at this scale. This acceleration also does not change the previous chapter's "numbers are not exclusive" conclusion — it is an **engineering win, not new physics**.
 
+# 19　Blind formal discovery: constrained symbolic regression discovers a functional form for the first time (2026-12 addendum)
+
+All prior work — coefficient-domain solving, JIT acceleration — rests on the premise of a **known form**: the Lambert geometric structure, Moebius inversion, and PF equations are all human-derived and fed in; the machine only solves coefficients or accelerates arithmetic. In the previous chapter we honestly admitted that on both the "results" and "speed" axes our method does not beat the traditional path. This chapter applies symbolic regression for the first time to a scenario where the **functional form is genuinely unknown**, answering a more fundamental question: is there something the traditional forward pipeline structurally cannot do, while constrained symbolic regression can?
+
+## 19.1　The inverse problem: inferring equation and geometry from period data
+
+The traditional pipeline is forward: charge → GKZ equation → periods → Yukawa → instantons, with charge as premise. We reverse it: **given only principal-period coefficients c_n as observations (like experimental data), with charge, equation and instantons all hidden**. The discoverer's signature has no entry point for these answers. Three-stage closure:
+
+1. **Discovery**: set R(n)=c_{n+1}/c_n=P(n)/Q(n), build the homogeneous system c_{n+1}Q(n)−c_nP(n)=0 for each degree pair, exact Fraction elimination, take the first 1-D nullspace → unique rational function. Degrees are searched, not fed.
+2. **Validation**: discover on the first dp+dq+4 terms, check term-by-term exactly on the next 19–29; random/shuffled sequences yield no clean solution (no fabrication).
+3. **Geometry inversion**: read degree d from the factorization of R, then enumerate integer partitions of Σw=d, rebuild R from first principles and match exactly, uniquely locking the weights — including weighted families the discoverer never saw.
+
+## 19.2　Results: all six families hold
+
+Four complete hypersurfaces quartic/quintic/sextic/octic, plus two weighted blind-test families P[1,1,2,4](8) and P[1,1,2,2,4](10): all blind-discover the equation, uniquely invert weights (uniqueness=1 per family, no ambiguity), hold exactly on holdout, and reject negative controls. For example quintic, fed only c_n, the machine discovers
+
+```
+R(n) = (3125n⁴+6250n³+4375n²+1250n+120)/(n⁴+4n³+6n²+4n+1)
+```
+
+whose denominator roots −1/5…−4/5 give d=5 directly, and the weight search uniquely locks (1×5); the recovered charge fed back through `gkz_native` recomputes instantons matching the literature authority table term by term. Evidence `results2/FORMAL_DISCOVERY.json/.md`, bilingual AST-isomorphic, JSON consistent family by family.
+
+## 19.3　Honest boundaries: capability gained, no new physics
+
+**Genuine discovery**: the rational form grows from data, degrees set by search; weights uniquely inverted by integer-partition constraint search (including unseen weighted families); holdout + negative control rule out memorizing and fabrication. **Equivalent restatement**: the discovered ratio is mathematically equivalent to the known PF hypergeometric operator, not a new law; the "root→degree" map is a standard hypergeometric-series property; instantons are recomputed with the existing engine. **Out of scope**: two-parameter axis slices are not single-variable closed chains (nullspace dim>1 measured), not covered here; c_n spanning 20 orders of magnitude distorts float rank judgement, so zero floating point is mandatory; this method discovers forms within the "hypergeometric sequence" hypothesis class, not assumption-free law discovery — the honest positioning of all symbolic regression.
+
+One-line positioning: what we genuinely gained is an **inverse capability** — inferring equations and geometry from observations, something the traditional forward pipeline structurally cannot do; but what it discovers are equations of a known class, not new physics. After losing on the "results" and "speed" axes, this is the first time we find, on the **capability** axis, something the traditional route truly cannot do while constrained symbolic regression can.
+
 # 1　Inverter, replay machine, and solver
 
 Special geometry determines the Kähler potential `K` from the holomorphic prepotential `F`, whose non-perturbative corrections are instanton expansions. The chain "known geometry → GKZ → Frobenius periods → Yukawa → Möbius inversion → instanton numbers" is lossless and deterministic: an inverter necessarily returns its input. This project underwent three positioning upgrades, each triggered by a critical question.
