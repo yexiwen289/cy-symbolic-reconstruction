@@ -1,0 +1,7 @@
+{
+  "stage": "S3_discover_sparse",
+  "all_pass": true,
+  "verdict": {
+    "all_strong_ok": true
+  }
+}

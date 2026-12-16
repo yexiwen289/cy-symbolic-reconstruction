@@ -1,45 +1,22 @@
 {
   "dag": {
-    "stages": 10,
-    "produced_artifacts": [
-      "application.json",
-      "bounds.json",
-      "instantons.json",
-      "morphology.json",
-      "premises.json",
-      "presentation.json",
-      "universal.json",
-      "universal_cross.json",
-      "verification.json",
-      "yukawa.json"
+    "stages": 3,
+    "registered_modules": 5,
+    "registered": [
+      "formal_discovery.py",
+      "formal_discovery_2param.py",
+      "formal_discovery_sparse.py",
+      "gkz_native.py",
+      "gkz_two_param.py"
     ],
-    "registered_modules": 75,
     "unregistered_modules": [],
     "problems": [],
     "ok": true
   },
   "results": {
-    "S0_premises": true,
-    "S1_periods": true,
-    "S2_solve": true,
-    "S3_verify": true,
-    "S4_apply": true,
-    "S5_present": true,
-    "S6_bounds": true,
-    "S7_morphology": true,
-    "S8_universal": true,
-    "S9_universal_cross": true
+    "S1_discover_1param": true,
+    "S2_discover_2param": true,
+    "S3_discover_sparse": true
   },
-  "all_pass": true,
-  "config": {
-    "N": 18,
-    "dmax": 8,
-    "bounds_N": 18,
-    "bounds_start": 8,
-    "verify": true,
-    "fast": false,
-    "artifacts_dir": null,
-    "moduli": "X18",
-    "gkz": null
-  }
+  "all_pass": true
 }

@@ -1,0 +1,11 @@
+{
+  "stage": "S2_discover_2param",
+  "all_pass": true,
+  "verdict": {
+    "all_discovered": true,
+    "all_holdout_clean": true,
+    "all_charge_unique": true,
+    "all_instanton_roundtrip": true,
+    "no_false_discovery": true
+  }
+}
