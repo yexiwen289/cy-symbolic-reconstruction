@@ -15,10 +15,14 @@
   S3_discover_sparse   部分观测：随机缺失周期数据仍唯一反演电荷矩阵
                        模块 formal_discovery_sparse.py
                        产物 FORMAL_DISCOVERY_SPARSE.json / .md
+  S4_inverse           通用反演：任意合法电荷（含多正分量）从周期数据盲反演，
+                       给出可辨识性定理与复杂度边界；返回规范等价类而非臆造唯一电荷
+                       模块 gkz_inverse.py
+                       产物 GKZ_INVERSE.json / .md
 
 DAG 校验 validate_dag()：仓库每个 .py 必须归入恰好一个阶段（无孤儿、无悬空依赖）。
-三阶段彼此独立（都从「周期观测」这个共同前提出发），不强造消费链——诚实说明：
-这是三种并列的反问题能力，不是一条物理因果链。
+四阶段彼此独立（都从「周期观测」这个共同前提出发），不强造消费链——诚实说明：
+这是四种并列的反问题能力，不是一条物理因果链。
 """
 import json
 import os
@@ -53,6 +57,14 @@ STAGES = OrderedDict([
         "runner": "stage_discover_sparse",
         "evidence": ["FORMAL_DISCOVERY_SPARSE.json", "FORMAL_DISCOVERY_SPARSE.md"],
         "verdict_keys": ["all_strong_ok"],
+    }),
+    ("S4_inverse", {
+        "label": "通用 GKZ 反演机",
+        "modules": ["gkz_inverse.py"],
+        "runner": "stage_inverse",
+        "evidence": ["GKZ_INVERSE.json", "GKZ_INVERSE.md"],
+        "verdict_keys": ["all_new_cases_ok", "all_two_param_ok", "all_complete",
+                         "no_false_discovery", "theorem1_well_defined"],
     }),
 ])
 
@@ -124,17 +136,28 @@ def stage_discover_sparse():
     return ok
 
 
+def stage_inverse():
+    rep = _run_module("gkz_inverse")
+    ok = _verdict(rep, STAGES["S4_inverse"]["verdict_keys"])
+    with open(artifact_path("inverse.json"), "w") as f:
+        json.dump({"stage": "S4_inverse", "all_pass": ok,
+                   "verdict": {k: rep.get(k) for k in STAGES["S4_inverse"]["verdict_keys"]}},
+                  f, indent=2, ensure_ascii=False)
+    return ok
+
+
 RUNNERS = {
     "stage_discover_1param": stage_discover_1param,
     "stage_discover_2param": stage_discover_2param,
     "stage_discover_sparse": stage_discover_sparse,
+    "stage_inverse": stage_inverse,
 }
 
 
 def run_all():
     dag = validate_dag()
     print("=" * 72)
-    print("形式发现统一流水线：%d 阶段（三种反问题能力）" % len(STAGES))
+    print("形式发现统一流水线：%d 阶段（四种反问题能力）" % len(STAGES))
     print("=" * 72)
     print("  DAG 校验: %s (%d 阶段, %d 模块登记)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
@@ -161,7 +184,7 @@ def run_all():
             break
     ok = all(results.values()) and len(results) == len(STAGES)
     print("=" * 72)
-    print("  PIPELINE:", "PASS — 三种形式发现能力全部复现" if ok else "FAIL")
+    print("  PIPELINE:", "PASS — 四种反问题能力全部复现" if ok else "FAIL")
     print("  elapsed %.1fs, artifacts -> %s" % (time.time() - t0, ART))
     print("=" * 72)
     with open(artifact_path("PIPELINE_RUN.json"), "w") as f:

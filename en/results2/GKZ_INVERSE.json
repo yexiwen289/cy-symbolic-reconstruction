@@ -1,0 +1,517 @@
+{
+  "method": "bounded partition enumeration + exact pointwise matching (no factorization); canonical R-reduced equivalence class",
+  "breakthrough": "immune to cancellation; covers multi-positive-component charges that factorization-based discovery cannot handle; corrects over-claim of unique charge recovery to unique equivalence class",
+  "arithmetic": "exact Fraction, zero floating point",
+  "discoverer_inputs": "period coefficients only; charge/equation/instantons hidden",
+  "one_param_cases": [
+    {
+      "name": "multi_pos_33_2211",
+      "charge_true": [
+        3,
+        3,
+        -2,
+        -2,
+        -1,
+        -1
+      ],
+      "total_degree": 6,
+      "n_observations": 9,
+      "num_matches": 1,
+      "matches": [
+        [
+          -2,
+          -2,
+          -1,
+          -1,
+          3,
+          3
+        ]
+      ],
+      "canonical": [
+        -2,
+        -2,
+        -1,
+        -1,
+        3,
+        3
+      ],
+      "true_in_class": true,
+      "success": true
+    },
+    {
+      "name": "multi_pos_22_1111",
+      "charge_true": [
+        2,
+        2,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "total_degree": 4,
+      "n_observations": 7,
+      "num_matches": 1,
+      "matches": [
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          2,
+          2
+        ]
+      ],
+      "canonical": [
+        -1,
+        -1,
+        -1,
+        -1,
+        2,
+        2
+      ],
+      "true_in_class": true,
+      "success": true
+    },
+    {
+      "name": "multi_pos_421_3321",
+      "charge_true": [
+        4,
+        2,
+        1,
+        -3,
+        -3,
+        -2,
+        1
+      ],
+      "total_degree": 8,
+      "n_observations": 11,
+      "num_matches": 4,
+      "matches": [
+        [
+          -3,
+          -3,
+          1,
+          1,
+          4
+        ],
+        [
+          -3,
+          -3,
+          -1,
+          1,
+          1,
+          1,
+          4
+        ],
+        [
+          -3,
+          -3,
+          -2,
+          1,
+          1,
+          2,
+          4
+        ],
+        [
+          -3,
+          -3,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          4
+        ]
+      ],
+      "canonical": [
+        -3,
+        -3,
+        -2,
+        1,
+        1,
+        2,
+        4
+      ],
+      "true_in_class": true,
+      "success": true
+    },
+    {
+      "name": "X18_strong_cancel",
+      "charge_true": [
+        6,
+        -1,
+        -2,
+        -3
+      ],
+      "total_degree": 6,
+      "n_observations": 9,
+      "num_matches": 1,
+      "matches": [
+        [
+          -3,
+          -2,
+          -1,
+          6
+        ]
+      ],
+      "canonical": [
+        -3,
+        -2,
+        -1,
+        6
+      ],
+      "true_in_class": true,
+      "success": true
+    },
+    {
+      "name": "X18_permuted",
+      "charge_true": [
+        6,
+        -3,
+        -2,
+        -1
+      ],
+      "total_degree": 6,
+      "n_observations": 9,
+      "num_matches": 1,
+      "matches": [
+        [
+          -3,
+          -2,
+          -1,
+          6
+        ]
+      ],
+      "canonical": [
+        -3,
+        -2,
+        -1,
+        6
+      ],
+      "true_in_class": true,
+      "success": true
+    }
+  ],
+  "two_param_cases": [
+    {
+      "name": "bicubic",
+      "charge1": [
+        3,
+        -1,
+        -1,
+        -1
+      ],
+      "charge2": [
+        3,
+        -1,
+        -1,
+        -1
+      ],
+      "axis1_candidates": 1,
+      "axis2_candidates": 1,
+      "num_pairings": 1,
+      "pairings": [
+        [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "success": true
+    },
+    {
+      "name": "X18",
+      "charge1": [
+        6,
+        -1,
+        -2,
+        -3
+      ],
+      "charge2": [
+        3,
+        -1,
+        -1,
+        -1
+      ],
+      "axis1_candidates": 1,
+      "axis2_candidates": 1,
+      "num_pairings": 1,
+      "pairings": [
+        [
+          [
+            -3,
+            -1
+          ],
+          [
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      ],
+      "success": true
+    },
+    {
+      "name": "multi_pos_2d",
+      "charge1": [
+        4,
+        2,
+        -2,
+        -2,
+        -1,
+        -1
+      ],
+      "charge2": [
+        2,
+        2,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "axis1_candidates": 4,
+      "axis2_candidates": 1,
+      "num_pairings": 1,
+      "pairings": [
+        [
+          [
+            -2,
+            -1
+          ],
+          [
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      ],
+      "success": true
+    }
+  ],
+  "equivalence_pairs": [
+    {
+      "a": [
+        -2,
+        2
+      ],
+      "b": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "same_rational": true,
+      "same_sequence": true,
+      "consistent": true
+    },
+    {
+      "a": [
+        -2,
+        2
+      ],
+      "b": [
+        -3,
+        3
+      ],
+      "same_rational": true,
+      "same_sequence": true,
+      "consistent": true
+    },
+    {
+      "a": [
+        -3,
+        3
+      ],
+      "b": [
+        -2,
+        -2,
+        2,
+        2
+      ],
+      "same_rational": true,
+      "same_sequence": true,
+      "consistent": true
+    },
+    {
+      "a": [
+        2,
+        -1,
+        -1
+      ],
+      "b": [
+        6,
+        -1,
+        -2,
+        -3
+      ],
+      "same_rational": false,
+      "same_sequence": false,
+      "consistent": true
+    },
+    {
+      "a": [
+        2,
+        -1,
+        -1
+      ],
+      "b": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "same_rational": false,
+      "same_sequence": false,
+      "consistent": true
+    }
+  ],
+  "theorem1_well_defined": true,
+  "completeness": [
+    {
+      "d": 1,
+      "total": 1,
+      "hit": 1,
+      "complete": true
+    },
+    {
+      "d": 2,
+      "total": 4,
+      "hit": 4,
+      "complete": true
+    },
+    {
+      "d": 3,
+      "total": 9,
+      "hit": 9,
+      "complete": true
+    },
+    {
+      "d": 4,
+      "total": 25,
+      "hit": 25,
+      "complete": true
+    },
+    {
+      "d": 5,
+      "total": 49,
+      "hit": 49,
+      "complete": true
+    },
+    {
+      "d": 6,
+      "total": 121,
+      "hit": 121,
+      "complete": true
+    }
+  ],
+  "all_complete": true,
+  "complexity": [
+    {
+      "d": 1,
+      "num_charges": 1
+    },
+    {
+      "d": 2,
+      "num_charges": 4
+    },
+    {
+      "d": 3,
+      "num_charges": 9
+    },
+    {
+      "d": 4,
+      "num_charges": 25
+    },
+    {
+      "d": 5,
+      "num_charges": 49
+    },
+    {
+      "d": 6,
+      "num_charges": 121
+    },
+    {
+      "d": 7,
+      "num_charges": 225
+    },
+    {
+      "d": 8,
+      "num_charges": 484
+    },
+    {
+      "d": 9,
+      "num_charges": 900
+    },
+    {
+      "d": 10,
+      "num_charges": 1764
+    }
+  ],
+  "negative_control": [
+    {
+      "trial": 0,
+      "matches": 0,
+      "clean": true
+    },
+    {
+      "trial": 1,
+      "matches": 0,
+      "clean": true
+    },
+    {
+      "trial": 2,
+      "matches": 0,
+      "clean": true
+    },
+    {
+      "trial": 3,
+      "matches": 0,
+      "clean": true
+    },
+    {
+      "trial": 4,
+      "matches": 0,
+      "clean": true
+    }
+  ],
+  "no_false_discovery": true,
+  "all_new_cases_ok": true,
+  "all_two_param_ok": true,
+  "positioning": "inverse-problem capability over the full legal-charge class; unique object is the R-reduced equivalence class, not a particular charge representation; not new physics, not a speed claim"
+}

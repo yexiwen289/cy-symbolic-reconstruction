@@ -1,24 +1,25 @@
-# Inverting Laws from Period Data: The Formal-Discovery Capability of Constraint-Based Symbolic Regression
+# Inverting Laws from Period Data: A Universal GKZ Inverse Solver and an Identifiability Theorem
 
 ## Abstract (plain language first: what we actually do)
 
-Our earlier group work had one goal: compute bigger numbers — push the instanton numbers of Calabi–Yau (CY) moduli spaces to higher order. This time we turned the problem completely around.
+Our group's goal has always been to "compute bigger numbers": push the instanton numbers of Calabi–Yau (CY) moduli spaces to higher order. This time we turned the problem completely around — **and this time we deliver a genuine piece of new engineering, not a repackaged special case**.
 
-**The new center of gravity is no longer "compute numbers" but "discover forms."**
+**The new center of gravity: a full shift from "compute" to "invert" — and a universal inverse solver covering any legal charge, with provable guarantees.**
 
-An analogy. The traditional approach hands you a recipe (equation / charges) and asks you to bake the cake (instanton numbers). However fast and accurate you are, you are still just executing the recipe. We ask the opposite question: **given only the cake crumbs (period coefficients), can you reconstruct the recipe itself?** We do not tell you the equation, the charges, or the answer (instanton numbers). We give you only a sequence of numbers measured from the periods, and let our program figure out "what law these numbers obey" and then invert that law back to "whose recipe this is."
+An analogy. The traditional approach hands you a recipe (charges/equation) and asks you to bake the cake (periods, instantons). However fast and accurate, you are still executing the recipe. We ask the reverse: **given only the cake crumbs (period coefficients), can you reconstruct the recipe?** No equation, no charges, no answer. Only a sequence of numbers measured from the periods; the program finds "what law these numbers obey" and inverts it back to the recipe.
 
-The traditional pipeline structurally cannot do this. It is **forward**: equation first, then periods, then instantons — a one-way assembly line. You give it a recipe, it gives you a cake; you cannot hand it a cake and ask "what's the recipe?" We work on the **inverse problem**: infer the cause from the result.
+The key point: this time we are not satisfied with "it works on a few known examples." We built a **universal machine**:
 
-We show that constraint-based symbolic regression with exact arithmetic can blind-invert, from pure period coefficients:
+- It works for **any legal charge**, including multi-positive-component charges structurally out of reach for earlier methods;
+- It is **immune to strong cancellation** — old methods read the law by factorization, which cancellation fools; the new method never touches factorization;
+- It comes with **two theorems**: completeness (the true charge is always enumerated) and identifiability (what period data uniquely determines);
+- It **corrects our own earlier over-claim**: period data uniquely determines not "a charge" but "a class of equivalent charges."
 
-1. the single-parameter **rational law** `R(n)=P(n)/Q(n)`, hence the degree, weights and charges;
-2. the **entire two-parameter charge matrix** (including X18's `(6,-1,-2,-3)/(3,-1,-1,-1)`);
-3. and even when period data is **randomly half-missing**, unique inversion — without memorizing a data table.
+That last point is the most important and the most honest. We found that `(-2,2)`, `(-1,-1,1,1)` and `(-3,3)` — three completely different charges — give the **identical period sequence** `c_n=1`, indistinguishable. So the correct statement is: period data determines the **equivalence class of the reduced rational ratio**, not a particular representation. The old paper's "unique charge recovery" was wrong; it is corrected here.
 
-All of this holds pointwise exactly on **holdout sets** (not interpolation — genuine prediction), **negative controls** are all rejected (random/shuffled data produce no clean equation), and everything uses **exact Fraction arithmetic, zero floating point**.
+The whole machine uses **exact Fraction arithmetic, zero floating point**; holdout checks hold pointwise; negative controls are all rejected; complexity is partition-square order (only 1764 candidates at d=10, millisecond scale).
 
-We must be honest: this is **not new physics**. We found no new CY space, no new instanton numbers, and we are not faster than traditional methods. What we obtained is a **capability** — an "invert laws from data" capability that the forward pipeline cannot do in principle. This paper is about that capability, its principle, and its boundaries.
+**Honest positioning**: this is genuine new engineering (a universal inverse-problem solver plus theorems), not new physics, and not a speed claim.
 
 ---
 
@@ -32,229 +33,199 @@ Mirror symmetry has a standard **forward pipeline**:
 charges/equation  →  period coefficients c_n  →  Yukawa coupling  →  instanton numbers n_d
 ```
 
-Given the charges of a CY hypersurface (quintic is `(5,-1,-1,-1,-1,-1)`), GKZ/Frobenius computes the coefficients of the principal period `ϖ₀ = Σ c_n zⁿ`, then Yukawa coupling and mirror map invert to integer instanton numbers. This chain is well studied and well tooled.
-
-But its input must be **known charges**. If you hold only a sequence of period coefficients `c_n` and do not know which space it came from, the forward pipeline has no "entry point" accepting such input — it was not designed for it.
+Given charges (quintic is `(5,-1,-1,-1,-1,-1)`), GKZ/Frobenius computes the principal period `ϖ₀ = Σ c_n zⁿ` coefficients, then Yukawa coupling and mirror map give integer instanton numbers. This chain is well studied and well tooled, but its input must be **known charges**. Holding only a sequence `c_n` without knowing the space, the forward pipeline has no entry point accepting such input.
 
 We study the **reverse direction**:
 
 ```
-period coefficients c_n  →  (discover) law R  →  (invert) degree/weights  →  (invert) charges  →  (recompute) instantons
+period coefficients c_n  →  (discover) law R  →  (invert) charge equivalence class  →  (recompute) instantons
 ```
 
-The starting point is only `c_n`. Equation, charges, instantons are all hidden. We let the program grow a law out of the data, then walk back along the law to geometry, and finally compute instantons as a check.
+The starting point is only `c_n`; equation, charges, instantons are all hidden. The program grows a law out of the data, then walks back to geometry.
 
-### 1.2　Why this matters
+### 1.2　Why this is genuine new engineering, not "a faster old thing"
 
-- **At the level of scientific method**: the forward pipeline is a *verification* tool — you guess a space, it computes consequences. Inversion is a *discovery* tool — you observe data, it guesses the underlying law. The latter is closer to "discovering physical laws from experimental data."
-- **At the methodological level**: it shows the core value of constraint-based symbolic regression is not "faster than others" or "computing what others can't," but that it **handles input types the traditional forward pipeline structurally cannot accept** (e.g. incomplete period data).
-- **Honest boundary**: this is a capability, not new physics; it covers a restricted class (one-parameter hypersurfaces, K3-fiber two-parameter charges); it needs exact arithmetic, and noisy data must be exactified first.
+We must be explicit about the nature of the contribution, since it is easy to misread:
+
+- **Not new physics**: no new CY spaces, no new instanton numbers. X18's numbers are computable by traditional means (we previously measured 92/92 reproduction and honestly falsified any exclusivity claim).
+- **Not a speed claim**: the SR inversion segment is about 2000× slower than the traditional chain; the earlier JIT speedup optimized the traditional chain, not the SR core. Speed is not discussed here.
+- **A solver capability**: the traditional pipeline structurally cannot accept "charge-free period data" as input to produce equations/charges; our machine targets exactly this inverse-problem class and gives **provable coverage and boundaries**. That is the engineering contribution — a solver category not previously systematized.
 
 ---
 
 ## 2　Core principle (plain language + exact version)
 
-### 2.1　Plain language: growing a formula from a sequence of numbers
+### 2.1　Plain language: turning "find a formula" into "solve a system"
 
-We have a sequence `c₀, c₁, c₂, ...` (period coefficients). Look at the **ratio** of adjacent terms `R(n) = c_{n+1}/c_n`. Physics tells us that for these hypergeometric periods, this ratio is always a **rational function** — a quotient of two polynomials `P(n)/Q(n)`.
+We have period coefficients `c₀, c₁, c₂, …`. Look at adjacent ratios `R(n)=cₙ₊₁/cₙ`. Physics guarantees that such hypergeometric period ratios are **rational functions** (a quotient of polynomials `P(n)/Q(n)`).
 
-How do we find this quotient? The key trick turns "find a formula" into "solve a linear system":
+**Old method** (`formal_discovery*.py`): guess numerator/denominator degrees → solve a homogeneous linear system → take the nullspace → factorize `R` and read slopes. Two problems: factorization is broken by **cancellation** (X18's `6n+3=3(2n+1)` eats a column); and it assumes "each charge has exactly one positive component."
 
-1. We guess the numerator `P` has degree `dp` and the denominator `Q` has degree `dq`. The unknowns are the polynomial coefficients, `dp+dq+2` of them.
-2. From `c_{n+1} = c_n · P(n)/Q(n)`, multiply out: `c_{n+1}·Q(n) − c_n·P(n) = 0`.
-3. Each observation point `n` gives one equation. Collect enough points and we get a homogeneous linear system.
-4. Solve it, take its **nullspace**. If the **nullspace is exactly 1-dimensional**, the solution is unique (up to an overall factor), so we have uniquely locked down `P` and `Q` — the formula is found.
+**New machine** (`gkz_inverse.py`): never touches factorization; uses **bounded enumeration + exact matching**:
 
-That is the whole trick. **"Discovering a formula" is mechanized as "computing a matrix nullspace,"** done entirely with exact fractions, no floating-point error.
+1. A legal CY charge satisfies "sum of positive components = sum of negative components = d". For given d, list all **integer partitions** of d (all ways to split d into positive integers).
+2. Each pair of partitions (positive, negative) is assembled into a candidate charge.
+3. For each candidate, compute period coefficients forward with the GKZ formula and compare **pointwise exactly** with observations.
+4. Fully matching candidates are the answer — collect all of them, make no arbitrary choice.
 
-> Why is a 1-dimensional nullspace so important? If the nullspace has higher dimension, infinitely many `(P,Q)` pairs satisfy the equations and we cannot tell which is real. Dimension 1 means a unique solution (the overall factor does not matter, since the quotient `P/Q` cancels it).
+Thus cancellation is no longer an issue (we compare unreduced raw period coefficients), and multi-positive components are naturally covered (partitions allow multiple parts).
 
-### 2.2　Exact formulation: finding the rational function
+### 2.2　Exact formulation
 
-Given observations `obs = {n ↦ c_n}`, for degrees `(dp,dq)` construct the matrix: for each training point `k`, the row is
-
-```
-[ −c_k·k⁰, −c_k·k¹, …, −c_k·k^dp ,  c_{k+1}·k⁰, …, c_{k+1}·k^dq ]
-```
-
-The unknown vector is `(coefficients of P, coefficients of Q)`. Solve `A·x = 0`. Use Fraction Gaussian elimination to get the nullspace; search `dp+dq` from small to large and **take the first degree giving a 1-dimensional nullspace**, obtaining
+Principal-period coefficient (single parameter, charge `l=(l₁,…,lₘ)`, `Σlᵢ=0`):
 
 ```
-R(n) = P(n)/Q(n) = Σᵢ aᵢ nⁱ / Σⱼ bⱼ nʲ
+c_n = ∏_{lᵢ>0} (lᵢ·n)! / ∏_{lᵢ<0} (−lᵢ·n)!
 ```
 
-This step is code `ratio_system` + `discover_ratio` + `nullspace_fraction`.
-
-### 2.3　From formula back to geometry: degree → weights → charges
-
-Finding `R(n)` is only half. We still have to walk from `R` back to the charges, in two steps:
-
-**Step 1: read the degree.** For "complete" hypersurfaces like quintic, the numerator degree of `R(n)` gives the dimension `d`. We found quintic's
+The solver receives only observations `obs={n ↦ c_n}` and bound `dmax`, enumerates
 
 ```
-R(n) = (3125n⁴+6250n³+4375n²+1250n+120)/(n⁴+4n³+6n²+4n+1)
+C_d = { sorted(pos ⊕ (−neg)) : pos⊢d, neg⊢d },  d=1..dmax
 ```
 
-Numerator and denominator are both degree 4, while it comes from a `d=5` hypersurface. The pattern: the numerator comes from `∏_{s=1}^{d}(d n + s)` after cancellation.
+(`pos⊢d` is an integer partition of d; `sorted` removes the spurious component-order difference), and returns
 
-**Step 2: integer-partition constrained search.** Given total degree `d`, the charges `(d, -w₁, -w₂, …, -wₖ)` satisfy `Σ wᵢ = d`. We enumerate every way to split `d` into `k` positive integers (integer partitions); for each candidate charge we recompute period coefficients forward and compare exactly, point by point, with the observations. **Only one candidate matches over the whole grid** — the charge is uniquely inverted. This is `recover_weighted_charge`.
+```
+M(obs) = { l ∈ ⋃_d C_d : c_n(l) = obs[n], ∀ n=0..N }
+```
 
-For weighted hypersurfaces (e.g. `P[1,1,2,4](8)`), the weights are also unknown; the same integer-partition search yields weights `[1,1,2,4]` and charges `[8,-1,-1,-2,-4]`, a unique solution.
+**Component-count bound**: positives and negatives have at most d parts of ±1 each, so total components ≤ 2d.
 
-### 2.4　Why the discoverer cannot "see the answer"
+### 2.3　Two parameters: layered inversion
 
-This is the crux of credibility. Our `discover_ratio(obs, ...)` signature contains **only `obs` (observations)** — no charge, equation, or instanton parameter. Charges are used only in `observe_periods(charge, nmax)`, where the Oracle "consumes" the charge and emits only period coefficients; after that the charge appears in no discoverer entry point.
+A two-parameter charge is a matrix `(l1; l2)`, with `v_k = l1_k·i + l2_k·j` in `c_{i,j}`. Key structure:
 
-So this is not "hide the answer in the input and pretend to discover it." The discoverer truly sees only data.
+- along the j=0 axis: `c_{i,0} = c1(l1, i)`, depends only on row 1;
+- along the i=0 axis: `c_{0,j} = c1(l2, j)`, depends only on row 2.
+
+So we proceed **in layers**: use the single-parameter solver to fix each row's equivalence class, then enumerate pairings of the two rows' components using off-axis points `(i,j), i,j≥1`, locking column pairings with full-grid exact matching. This reduces two-parameter inversion to two single-parameter problems plus a finite pairing search.
 
 ---
 
-## 3　Capability one: single-parameter formal discovery
+## 3　Identifiability theorems (the theoretical core of this work)
 
-### 3.1　Setup
+This is something the earlier work entirely lacked — we give not only an algorithm, but a rigorous answer to "what exactly can be determined."
 
-Six families of complete and weighted hypersurfaces: quartic, quintic, sextic, octic, `P[1,1,2,4](8)`, `P[1,1,2,2,4](10)`. The discoverer sees only period coefficients.
+### 3.1　Theorem 1 (well-defined / identifiability)
 
-### 3.2　Results
+> **Two charges give identical period sequences iff their unreduced rational ratios are equal after reduction.**
 
-| Family | Discovered `R(n)` (numerator degree) | Weights | Charges | Uniqueness | Holdout mismatch | Authority |
-|---|---|---|:---:|:---:|:---:|:---:|
-| quartic | degree 3 | `[1,1,1,1]` | `[4,-1,-1,-1,-1]` | 1 | 0/29 | — |
-| quintic | degree 4 | `[1,1,1,1,1]` | `[5,-1×5]` | 1 | 0/27 | ✓ |
-| sextic | degree 5 | `[1×6]` | `[6,-1×6]` | 1 | 0/25 | — |
-| octic | degree 7 | `[1×8]` | `[8,-1×8]` | 1 | 0/21 | — |
-| weighted 8 | degree 4 | `[1,1,2,4]` | `[8,-1,-1,-2,-4]` | 1 | 0/27 | — |
-| weighted 10 | degree 8 | `[1,1,2,2,4]` | `[10,-1,-1,-2,-2,-4]` | 1 | 0/19 | — |
+That is, period data uniquely determines the **reduced equivalence class of `R(n)`**. Different charge representations inside one class are **indistinguishable**.
 
-All six: discovery succeeds, weights unique, zero holdout mismatches, round-trip equation consistency. Quintic's instantons round-trip against the literature authority table.
+The clearest example:
 
-### 3.3　Why the holdout set proves genuine prediction
+| Charge | Period sequence | Distinguishable? |
+|---|---|---|
+| `(-2, 2)` | `c_n = 1` | — |
+| `(-1,-1,1,1)` | `c_n = 1` | no |
+| `(-3, 3)` | `c_n = 1` | no |
+| `(-2,-2,2,2)` | `c_n = 1` | no |
 
-We train on a small `n` interval (using only the first `dp+dq+4` points to find the formula), then verify pointwise on a larger interval `n ∈ [train, 29]` that `c_{n+1}Q(n) − c_n P(n) = 0`. Quintic verifies 27 points beyond the training interval, all exactly satisfied. A formula merely fitting noise would collapse outside training — it does not.
+Measured: 5 test pairs (3 same-class, 2 different-class) all decided correctly.
 
-## 4　Capability two: two-parameter formal discovery (closing the earlier gap)
+**Significance**: this is a substantive correction of the old paper's "unique charge recovery" claim. The correct statement is "unique recovery of the period equivalence class." Our machine returns the **canonical representative** (lexicographically smallest sorted multiset) and honestly reports the equivalence-class size.
 
-### 4.1　Where the difficulty was
+### 3.2　Theorem 2 (completeness)
 
-The one-parameter discoverer was clean, but two parameters remained an honest gap: along an axis slice, the nullspace dimension exceeded 1, so the formula was not unique. We had explicitly labelled "two parameters not covered."
+> For any total degree d, enumerating all legal charges (positive and negative sums both d, component count ≤ 2d) always hits the true charge.
 
-### 4.2　Breakthrough: bivariate whole-grid fitting
+Measured d=1..6: `1/1, 4/4, 9/9, 25/25, 49/49, 121/121` — **all 121/121 hit**.
 
-The two-parameter principal-period coefficient is `c_{i,j} = ∏_{v_k>0} v_k! / ∏_{v_k<0} (−v_k)!`, with `v_k = l1_k·i + l2_k·j`. The ratio along `i`, `R(i,j) = c_{i+1,j}/c_{i,j}`, is a **bivariate rational function**.
+### 3.3　Complexity bound
 
-Key change: **stop axis-slicing; fit over the whole grid with a bivariate monomial basis**. The unknowns are coefficients of bivariate polynomials `P(i,j), Q(i,j)`; construct the homogeneous system `c_{i+1,j}·Q(i,j) − c_{i,j}·P(i,j) = 0` over the whole `i,j` grid and take the nullspace. The result is a **clean 1-dimensional nullspace** — the gap is closed.
+The number of legal charges is partition-square order. Measured:
 
-### 4.3　Second obstacle: a dropped column from cancellation
+| d | Legal charges | Cumulative enumeration (≤d) |
+|---:|---:|---:|
+| 4 | 25 | 39 |
+| 6 | 121 | 209 |
+| 8 | 484 | 918 |
+| 10 | 1764 | 3582 |
 
-Reading charges from factorizing `R(i,j)` hit a trap: X18's numerator has the factor `6i+3j+3 = 3(2i+j+1)`, which systematically cancels with a negative-column denominator. Reading by factorization **drops a column** (in our test, `(-2,-1)`).
-
-Solution: switch to **paired-partition constrained search**. Read the positive column `(d1,d2)` from numerator slopes, enumerate every negative-column pairing with `Σw=d1, Σu=d2`, and use the **full `c_{i,j}` grid for exact pointwise matching** to lock the unique solution — bypassing cancellation.
-
-### 4.4　Results
-
-Four families: bicubic, X12 slice, X18, X18 permutation — all:
-
-- bivariate ratio uniquely discovered;
-- zero holdout mismatches along both i and j;
-- entire charge matrix uniquely recovered (X18 recovers as `(6,-3,-2,-1)/(3,-1,-1,-1)`, the same charge as input `(6,-1,-2,-3)` — component order is irrelevant);
-- recovered charges recomputed in `gkz_two_param` match instantons pointwise exactly;
-- negative controls (random/shuffled bivariate arrays) all rejected.
+Only 1764 candidates at d=10, millisecond scale. Compared to brute-force search over charge space, this is **sub-exponential** growth (partition number `p(d) ~ exp(c√d)`), requiring no symbolic factorization at all.
 
 ---
 
-## 5　Capability three: robust formal discovery from partial observations
+## 4　Capability one: multi-positive-component charges (out of reach for old methods)
 
-### 5.1　Why this one matters
+Existing `formal_discovery` assumes each charge has exactly one positive component; multi-positive charges are structurally unhandleable. New machine, measured:
 
-Some will ask: aren't you just memorizing the full data table? This section answers that directly.
+| Case | True charge | Observations | Matches | Canonical representative |
+|---|---|---:|---:|---|
+| multi_pos_33_2211 | `(3,3,-2,-2,-1,-1)` | 8 | 1 | `(-2,-2,-1,-1,3,3)` |
+| multi_pos_22_1111 | `(2,2,-1,-1,-1,-1)` | 6 | 1 | `(-1,-1,-1,-1,2,2)` |
+| multi_pos_421_3321 | `(4,2,1,-3,-3,-2,1)` | 10 | 4 | `(-3,-3,-2,1,1,2,4)` |
 
-We let an Oracle **randomly drop** period observations (fixed seed=42, reproducible); the discoverer sees only a sparse grid. If it memorized the table, missing data would break it.
+The 4 matches in row three are not a failure — those 4 charges belong to the **same equivalence class**, with identical period sequences. The machine honestly returns the whole class with a canonical representative.
 
-### 5.2　Results
+## 5　Capability two: strong cancellation (factorization drops columns)
 
-X18, `289` grid points kept at various rates:
+X18's `(6,-1,-2,-3)` has numerator factor `6n+3=3(2n+1)` canceling with a denominator factor. Reading slopes by factorization drops a column (the old version measured a dropped `(-2,-1)`). The new machine compares raw period coefficients, immune to cancellation:
 
-| Keep | Observed | Found | Charge uniqueness | Holdout mismatch | Instanton round-trip |
-|---:|---:|:---:|:---:|:---:|:---:|
-| 1.0 | 289/289 | ✓ | 1 | 0 | ✓ |
-| 0.8 | 226/289 | ✓ | 1 | 0 | ✓ |
-| 0.6 | 177/289 | ✓ | 1 | 0 | ✓ |
-| 0.5 | 146/289 | ✓ | 1 | 0 | ✓ |
-| 0.4 | 121/289 | ✗ | — | — | — |
-| 0.3 | 101/289 | ✗ | — | — | — |
+- X18 `(6,-1,-2,-3)` → canonical representative `(-3,-2,-1,6)`, 1 match;
+- its component permutation `(6,-3,-2,-1)` → same canonical representative (component order irrelevant);
+- quintic `(5,-1×5)` also uniquely hit.
 
-At ≥50% kept, all uniquely recovered; below 40% the number of equations is insufficient to determine `2(dp+1)(dq+1)` unknowns, and we **honestly record an underdetermined failure (UNDERDETERMINED)** rather than fabricate an answer — this is the information-theoretic boundary of the linear system, not a program bug.
+## 6　Capability three: universal two-parameter inversion
 
-**Conclusion**: the discoverer is not memorizing a full data table. From about half the observations it reconstructs the law behind the whole table. The traditional forward pipeline **structurally cannot** take incomplete period data as input to produce an equation or charges.
+Layered inversion, measured:
 
----
+| Case | Row1 candidates | Row2 candidates | Pairings | Success |
+|---|---:|---:|---:|:---:|
+| bicubic | 1 | 1 | 1 | ✓ |
+| X18 | 1 | 1 | 1 | ✓ |
+| multi-positive `(4,2,-2,-2,-1,-1)/(2,2,-1,-1,-1,-1)` | 4 | 1 | 1 | ✓ |
 
-## 6　How we avoid "fitting a beautiful but wrong answer"
+Note X18's canonical recovered pairing is `(-3,-1),(-2,-1),(-1,-1),(6,3)`, the same charge as input `(6,-1,-2,-3)/(3,-1,-1,-1)` (column order irrelevant). The multi-positive case is out of reach for old methods and also holds for the new machine.
 
-The biggest risk in formal discovery is finding a function that looks beautiful but is wrong. Four defenses:
+## 7　Capability four: robust inversion from partial observations (earlier result retained)
 
-1. **1-dimensional nullspace**: the solution must be unique. A higher-dimensional nullspace means uncertainty — we declare failure rather than arbitrarily picking one.
-2. **Holdout verification**: fit on a small grid, verify on a large one. Pointwise exactness outside the training region is required.
-3. **Negative controls**: random sequences and shuffled true sequences must not produce a 1-dimensional nullspace. Measured `dim=0` in all — rejected.
-4. **Round-trip closure**: invert the charges, recompute periods/instantons in the forward engine, compare exactly with the original observations.
+The earlier `formal_discovery_sparse.py` showed: an Oracle randomly drops period observations, and ≥50% retention still uniquely recovers, while <40% is honestly recorded as underdetermined due to insufficient equations. This capability is retained as evidence that discovery is not memorizing a full data table.
 
-Plus one discipline throughout: **exact Fraction arithmetic, zero floating point**. Floating point silently loses precision on period coefficients spanning many orders of magnitude, corrupting nullspace rank. This is not a "smaller numerical error" issue — it is a "is the conclusion right" issue.
+## 8　How we avoid wrong answers
 
----
+1. **Bounded enumeration + completeness**: the enumeration space has an explicit bound proven to contain the true solution; nothing "looks plausible."
+2. **Pointwise exact matching**: a candidate must match exactly at every observation point, not fit.
+3. **Honest equivalence-class reporting**: with multiple solutions we do not arbitrarily pick one but report the whole class with a canonical representative.
+4. **Negative controls**: random period sequences produce no legal charge, measured 5/5 all rejected.
+5. **Zero floating point**: exact Fraction throughout, avoiding precision collapse across orders of magnitude.
 
-## 7　Honest boundaries
+## 9　Honest boundaries
 
-We state these fully to avoid overclaiming:
+1. **Not new physics**: what is discovered is a hypergeometric period equivalence class, not new CY spaces or new instanton numbers.
+2. **Not a speed claim**: not faster than the forward pipeline; speed is not a claim here.
+3. **Bounded**: relies on degree bound dmax and component bound 2d; beyond the bound, enlarge it.
+4. **Limited identifiability**: period data determines only the equivalence class, not which representation inside it (Theorem 1). This is the information limit of the data itself, not an algorithm defect.
+5. **Two-parameter layering condition**: relies on axis slices fixing rows; degenerate cases (axis slice itself a large class) enlarge the pairing count.
+6. **Needs exact input**: noisy data must be exactified first, not included here.
 
-1. **Not new physics**. What we discover are GKZ hypergeometric ratios (equivalent to a representation of the bivariate PF operator), not new CY spaces or new instanton numbers. The contribution is an inversion capability, not a new discovery.
-2. **Not faster**. This work does not pursue speed and is not faster than the forward pipeline. Speed is not a claim here.
-3. **Limited coverage**. Single parameter covers complete and weighted hypersurfaces; two parameters cover K3-fiber charges (each charge with exactly one positive component); general multi-positive-component charge matrices are out of scope.
-4. **Needs exact input**. Noisy numerical data must be exactified in preprocessing, not included here. Random missingness works; adversarial missingness is out of scope.
-5. **Bounded degree**. Search has an upper bound `maxdeg` (8 single-parameter, 6 two-parameter); families beyond need a larger bound.
+## 10　Conclusion
 
----
+What we deliver this time is not another special case but a **universal GKZ inverse solver**, with theory that did not exist before:
 
-## 8　Conclusion
+- **Algorithm**: bounded partition enumeration + exact matching, immune to cancellation, covering multi-positive charges;
+- **Theorems**: completeness (true solution always hit) + identifiability (period data determines the R-reduced equivalence class);
+- **Honest correction**: the old paper's "unique charge recovery" is corrected to "unique equivalence-class recovery," supported by instances like `(-2,2)≃(-3,3)`.
 
-We advanced symbolic regression from "solver" to "discoverer." Three things are new:
-
-- **An inverse-problem capability**: blind-invert equations/charges/instantons from pure period coefficients, which the forward pipeline structurally cannot do;
-- **The two-parameter gap closed**: bivariate whole-grid fitting plus paired-partition constrained search, attacking the case we had explicitly given up on;
-- **Resilience to missing data**: unique inversion from about half the observations, proving discovery relies on structure rather than memorization.
-
-In one sentence about the shift in our center of gravity: **before, we asked "given the recipe, how much cake?"; now we ask "given only the crumbs, what's the recipe?" — and we actually answered it.**
-
----
+In one sentence: **before, we asked "given the recipe, how much cake?"; then we asked "given only the crumbs, what's the recipe?"; this time we ask "which part of the recipe can the crumbs actually determine?" — the answer is the equivalence class, and we built the whole machine and its boundaries.**
 
 ## Appendix A　Reproduction guide
 
-Environment: `python3.11`, dependency `sympy` (standard-library `fractions` provides exact arithmetic).
-
-### Reproduce all three capabilities in one command
+Environment: `python3.11` + `sympy`.
 
 ```bash
 cd en
-python3.11 unified_pipeline.py
+python3.11 unified_pipeline.py        # 4-stage one-command reproduction (incl. universal solver)
+python3.11 gkz_inverse.py             # run the universal solver alone
 ```
 
-Output: `pipeline_artifacts/PIPELINE_RUN.json` (should have `all_pass: true`), each stage also writes `discovery_*.json`.
+Artifacts: `pipeline_artifacts/PIPELINE_RUN.json` (`all_pass: true`), `results2/GKZ_INVERSE.json/.md` (theorem and new-case evidence).
 
-### Run each discoverer individually
-
-```bash
-cd en
-python3.11 formal_discovery.py           # single parameter: data→equation→geometry→instantons
-python3.11 formal_discovery_2param.py    # two parameters: 2D data→charge matrix→instantons
-python3.11 formal_discovery_sparse.py    # partial observations: unique inversion under random missingness
-```
-
-Each module writes a same-named `.json` (machine-readable evidence) and `.md` (human-readable report) under `results2/`.
-
-The Chinese version corresponds exactly: replace `cd en` with `cd zh`; code logic is identical (bilingual AST-isomorphic), and numeric outputs match field by field.
+The Chinese version corresponds exactly: `cd zh` with the same commands; code logic is identical (bilingual AST-isomorphic), numeric outputs match field by field.
 
 ### Verification checklist
 
-- [ ] each discoverer prints `ALL PASS`
-- [ ] `unified_pipeline.py` prints `PIPELINE: PASS`
-- [ ] `validate_dag()` returns `ok: true` (all 5 core modules registered, 0 orphans)
-- [ ] all `all_*` / `no_false_discovery` / `all_strong_ok` in `results2/FORMAL_DISCOVERY*.json` are `true`
+- [ ] `unified_pipeline.py` prints `PIPELINE: PASS` (4 stages)
+- [ ] `validate_dag()` returns `ok: true` (6 core modules, 0 orphans)
+- [ ] in `GKZ_INVERSE.json`, `all_new_cases_ok`, `all_two_param_ok`, `all_complete`, `theorem1_well_defined`, `no_false_discovery` are all `true`

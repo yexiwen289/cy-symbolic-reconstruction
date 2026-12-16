@@ -1,0 +1,11 @@
+{
+  "stage": "S4_inverse",
+  "all_pass": true,
+  "verdict": {
+    "all_new_cases_ok": true,
+    "all_two_param_ok": true,
+    "all_complete": true,
+    "no_false_discovery": true,
+    "theorem1_well_defined": true
+  }
+}
