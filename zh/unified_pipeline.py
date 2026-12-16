@@ -169,7 +169,7 @@ STAGES = OrderedDict([
                     "moduli_verify.py", "verify_gkz_native.py", "verify_gkz_two_param.py", "verify_gkz_frobenius.py",
                     "method_input_scope.py", "method_input_widening.py",
                     "independent_reproduction.py", "x18_jit_engine.py",
-                    "jit_speedup.py", "formal_discovery.py", "formal_discovery_2param.py"],
+                    "jit_speedup.py", "formal_discovery.py", "formal_discovery_2param.py", "formal_discovery_sparse.py"],
         "consumes": ["yukawa.json", "instantons.json"],
         "produces": ["verification.json"],
         "runner": "stage_verify",
@@ -404,6 +404,13 @@ def stage_verify(cfg):
         }
     except Exception as exc:
         formal2 = {"ran": True, "all_pass": False, "error": str(exc)}
+    # S3 增强：部分观测下的鲁棒形式发现（随机缺失周期数据仍唯一反演电荷）
+    try:
+        import formal_discovery_sparse as FD
+        fs = FD.main()
+        formal_sparse = {"ran": True, "all_strong_ok": fs["all_strong_ok"]}
+    except Exception as exc:
+        formal_sparse = {"ran": True, "all_pass": False, "error": str(exc)}
     data = {
         "stage": "S3_verify",
         "consumes_yukawa": True,
@@ -414,6 +421,7 @@ def stage_verify(cfg):
         "levels": 7,
         "input_widening": widening,
         "formal_discovery_2param": formal2,
+        "formal_discovery_sparse": formal_sparse,
     }
     write_artifact("verification.json", data)
     return data

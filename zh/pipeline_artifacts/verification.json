@@ -24,5 +24,9 @@
     "all_charge_unique": true,
     "all_instanton_roundtrip": true,
     "no_false_discovery": true
+  },
+  "formal_discovery_sparse": {
+    "ran": true,
+    "all_strong_ok": true
   }
 }

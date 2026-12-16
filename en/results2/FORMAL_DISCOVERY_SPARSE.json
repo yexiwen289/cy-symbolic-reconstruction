@@ -1,0 +1,198 @@
+{
+  "method": "sparse-observation blind formal discovery (randomly missing period data)",
+  "discoverer_inputs": "subset of bivariate period coefficients only; charge hidden",
+  "arithmetic": "exact Fraction, zero floating point",
+  "capability": "unique charge-matrix recovery from ~50% randomly observed period grid; fails honestly when equations < 2(dp+1)(dq+1)",
+  "cases": [
+    {
+      "name": "X18",
+      "keep": 1.0,
+      "discovered": true,
+      "observed": 289,
+      "grid": 289,
+      "degrees": {
+        "dp": 4,
+        "dq": 4
+      },
+      "equations": 272,
+      "unknowns": 50,
+      "positive_column": [
+        6,
+        3
+      ],
+      "recovered_charge": [
+        [
+          6,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "charge_uniqueness": 1,
+      "holdout": {
+        "checked": 0,
+        "mismatches": 0,
+        "bad": []
+      },
+      "instanton_roundtrip": true
+    },
+    {
+      "name": "X18",
+      "keep": 0.8,
+      "discovered": true,
+      "observed": 226,
+      "grid": 289,
+      "degrees": {
+        "dp": 4,
+        "dq": 4
+      },
+      "equations": 158,
+      "unknowns": 50,
+      "positive_column": [
+        6,
+        3
+      ],
+      "recovered_charge": [
+        [
+          6,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "charge_uniqueness": 1,
+      "holdout": {
+        "checked": 0,
+        "mismatches": 0,
+        "bad": []
+      },
+      "instanton_roundtrip": true
+    },
+    {
+      "name": "X18",
+      "keep": 0.6,
+      "discovered": true,
+      "observed": 177,
+      "grid": 289,
+      "degrees": {
+        "dp": 4,
+        "dq": 4
+      },
+      "equations": 95,
+      "unknowns": 50,
+      "positive_column": [
+        6,
+        3
+      ],
+      "recovered_charge": [
+        [
+          6,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "charge_uniqueness": 1,
+      "holdout": {
+        "checked": 0,
+        "mismatches": 0,
+        "bad": []
+      },
+      "instanton_roundtrip": true
+    },
+    {
+      "name": "X18",
+      "keep": 0.5,
+      "discovered": true,
+      "observed": 146,
+      "grid": 289,
+      "degrees": {
+        "dp": 4,
+        "dq": 4
+      },
+      "equations": 63,
+      "unknowns": 50,
+      "positive_column": [
+        6,
+        3
+      ],
+      "recovered_charge": [
+        [
+          6,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "charge_uniqueness": 1,
+      "holdout": {
+        "checked": 0,
+        "mismatches": 0,
+        "bad": []
+      },
+      "instanton_roundtrip": true
+    },
+    {
+      "name": "X18",
+      "keep": 0.4,
+      "discovered": false,
+      "reason": "UNDERDETERMINED",
+      "meta_i": {
+        "found": false
+      },
+      "meta_j": {
+        "dp": 2,
+        "dq": 2,
+        "equations": 48,
+        "unknowns": 18,
+        "used_points": 48
+      },
+      "observed": 121,
+      "grid": 289
+    },
+    {
+      "name": "X18",
+      "keep": 0.3,
+      "discovered": false,
+      "reason": "UNDERDETERMINED",
+      "meta_i": {
+        "found": false
+      },
+      "meta_j": {
+        "dp": 2,
+        "dq": 2,
+        "equations": 33,
+        "unknowns": 18,
+        "used_points": 33
+      },
+      "observed": 101,
+      "grid": 289
+    }
+  ],
+  "all_strong_ok": true,
+  "positioning": "robustness: discovery is not memorizing a full data table; forward pipeline cannot take incomplete period data as input"
+}
