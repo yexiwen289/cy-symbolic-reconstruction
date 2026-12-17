@@ -1,0 +1,186 @@
+{
+  "object": "multi-parameter period group Pi_m: m-param CY period vectors under pointwise multiplication",
+  "canonical_coordinate": "e_w = #{w_k=w} - #{w_k=-w}, w in upper half-plane H",
+  "lemma": {
+    "checked": 960,
+    "match": 960,
+    "hold": true
+  },
+  "identifiability": {
+    "tested": 277,
+    "distinct_periods": 221,
+    "contradictions": 0,
+    "hold": true
+  },
+  "group": {
+    "closure": true,
+    "associativity": true,
+    "identity": true,
+    "inverse": true,
+    "mul_add_compat": 200,
+    "total": 200,
+    "hold": true
+  },
+  "basis": {
+    "generated": 300,
+    "total": 300,
+    "basis": "b_w via (w, -e_1 x a_1, ...)",
+    "hold": true
+  },
+  "mobius": {
+    "algebraic_scan": "1500/1500",
+    "collinear_cases": "2/2",
+    "hold": true
+  },
+  "sympy_cases": {
+    "cases": [
+      {
+        "name": "bicubic",
+        "match": true,
+        "true": [
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            -3
+          ]
+        ],
+        "recovered": [
+          [
+            1,
+            1,
+            -3
+          ],
+          [
+            3,
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "X12",
+        "match": true,
+        "true": [
+          [
+            4,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            -1
+          ],
+          [
+            1,
+            1,
+            -2
+          ]
+        ],
+        "recovered": [
+          [
+            4,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            -1
+          ],
+          [
+            1,
+            1,
+            -2
+          ]
+        ]
+      },
+      {
+        "name": "X18",
+        "match": true,
+        "true": [
+          [
+            6,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            2,
+            1,
+            -1
+          ],
+          [
+            3,
+            1,
+            -1
+          ]
+        ],
+        "recovered": [
+          [
+            3,
+            1,
+            -1
+          ],
+          [
+            2,
+            1,
+            -1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            6,
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "quintic_slice",
+        "match": true,
+        "true": [
+          [
+            5,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            -3
+          ]
+        ],
+        "recovered": [
+          [
+            1,
+            1,
+            -3
+          ],
+          [
+            5,
+            3,
+            1
+          ]
+        ]
+      }
+    ],
+    "matched": 4,
+    "total": 4,
+    "hold": true
+  },
+  "arithmetic": "exact Fraction; zero floating point",
+  "all_pass": true
+}

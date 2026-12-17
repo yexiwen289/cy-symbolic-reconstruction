@@ -79,6 +79,13 @@ STAGES = OrderedDict([
         "evidence": ["PERIOD_GROUP.json", "PERIOD_GROUP.md"],
         "verdict_keys": ["all_pass"],
     }),
+    ("S6_period_group_multi", {
+        "label": "多参数周期群（推广到 m 参数）",
+        "modules": ["period_group_multi.py"],
+        "runner": "stage_period_group_multi",
+        "evidence": ["PERIOD_GROUP_MULTI.json", "PERIOD_GROUP_MULTI.md"],
+        "verdict_keys": ["all_pass"],
+    }),
 ])
 
 
@@ -169,12 +176,23 @@ def stage_period_group():
     return ok
 
 
+def stage_period_group_multi():
+    rep = _run_module("period_group_multi")
+    ok = _verdict(rep, STAGES["S6_period_group_multi"]["verdict_keys"])
+    with open(artifact_path("period_group_multi.json"), "w") as f:
+        json.dump({"stage": "S6_period_group_multi", "all_pass": ok,
+                   "verdict": {k: rep.get(k) for k in STAGES["S6_period_group_multi"]["verdict_keys"]}},
+                  f, indent=2, ensure_ascii=False)
+    return ok
+
+
 RUNNERS = {
     "stage_discover_1param": stage_discover_1param,
     "stage_discover_2param": stage_discover_2param,
     "stage_discover_sparse": stage_discover_sparse,
     "stage_inverse": stage_inverse,
     "stage_period_group": stage_period_group,
+    "stage_period_group_multi": stage_period_group_multi,
 }
 
 

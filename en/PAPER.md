@@ -1,8 +1,8 @@
-# The Period Group: Algebraic Structure and Möbius Canonical Inversion of One-Parameter Calabi–Yau Principal Periods
+# The Period Group: Algebraic Structure and Möbius Canonical Inversion of Calabi–Yau Principal Periods
 
 ## Abstract
 
-The principal-period coefficients of one-parameter Calabi–Yau models are given by the Frobenius method for GKZ hypergeometric systems. This paper introduces no new period formula; instead it studies the algebraic structure satisfied by these coefficients as a whole. We organize all one-parameter period sequences under pointwise multiplication into an object, called the **period group** $\Pi$, and prove the following results. (1) Period sequences are in one-to-one correspondence with **canonical charges**. (2) $\Pi$ is a free abelian group, with the canonical charge providing integral coordinates. (3) $\Pi$ has an explicit basis $g_v=c(v,-1^{\times v})\ (v\ge 2)$, hence $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$. (4) From the zero/pole multiplicities of the period ratio $R(n)=c_{n+1}/c_n$, the canonical charge is recovered analytically by Möbius inversion, without enumerating the charge space. (5) Period data cannot distinguish a trivial pair $(a,-a)$; this characterizes the identifiability boundary of the inverse problem. All constructions are implemented in exact rational arithmetic and verified one by one over the $209$ valid one-parameter charges whose positive degree is at most $6$.
+The principal-period coefficients of Calabi–Yau models are given by the Frobenius method for GKZ hypergeometric systems. This paper introduces no new period formula; instead it studies the algebraic structure satisfied by these coefficients as a whole, extending the result from one to arbitrarily many parameters. We organize all $m$-parameter period sequences under pointwise multiplication into an object, called the **period group** $\Pi_m$, and prove the following results. (1) Period sequences are in one-to-one correspondence with **canonical charges**. (2) $\Pi_m$ is a free abelian group, with the canonical charge providing integral coordinates. (3) $\Pi_m$ has an explicit basis $g_w$, hence $\Pi_m\cong\bigoplus_w\mathbb{Z}$. (4) From the zero/pole multiplicities of the period ratio, the canonical charge is recovered analytically by Möbius inversion, without enumerating the charge space and immune to collinear cancellation. (5) Period data cannot distinguish a trivial pair $(w,-w)$; this characterizes the identifiability boundary of the inverse problem. The one-parameter case reduces to $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$ with basis $g_v=c(v,-1^{\times v})$, verified over $209$ valid charges; the multi-parameter extension is verified on the bicubic, X12, X18 models and large random samples. All constructions use exact rational arithmetic with zero floating point.
 
 **Keywords**: mirror symmetry; GKZ systems; period group; canonical charge; Möbius inversion; free abelian group
 
@@ -23,6 +23,7 @@ This paper turns the phenomenon into a question about algebraic structure: is th
 - Give the explicit basis $g_v=c(v,-1^{\times v})\ (v\ge 2)$, yielding $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$ and the unique factorization $c=\prod_{v\ge 2}g_v^{e_v}$ (Section 3.4).
 - Establish an analytic inversion tool: read the canonical charge directly from the zero/pole multiplicities of the period ratio $R(n)=c_{n+1}/c_n$ via Möbius inversion (Section 4).
 - Characterize the identifiability boundary: periods cannot distinguish a trivial pair $(a,-a)$, and this is a necessary consequence of the group structure (Section 5).
+- **Extend the whole structure to arbitrarily many parameters**: the canonical charge is indexed by linear-form vectors, $\Pi_m$ is isomorphic to the kernel of a lattice homomorphism with an explicit basis, and Möbius inversion holds on the vector lattice and is immune to collinear cancellation (Section 9).
 
 We emphasize that the contribution is **structural**: the period coefficients themselves are still taken from the existing GKZ formula; what we study is the algebraic object formed by these coefficients and its inversion theory. All theorems are implemented in exact rational arithmetic and accompanied by executable verification.
 
@@ -197,11 +198,37 @@ The relation between these tasks and the period group is that between "using a t
 
 ## 8 Scope and Limitations
 
-The scope of this study is explicitly bounded as follows. The period group characterizes the structure of **one-parameter Calabi–Yau principal periods**; the structure of a two-parameter period group is outside the scope of this paper. Möbius inversion requires **exact** period ratios; noisy data would need additional robustification, also outside the current scope. As stated in the introduction, the period coefficients themselves are taken from the existing GKZ formula; the novelty of this work lies in studying these coefficients as an algebraic object and in providing a complete set of theorems and an analytic inversion tool.
+The scope of this study is explicitly bounded as follows. The period group characterizes the structure of Calabi–Yau **principal periods**; the extension covers one-parameter slices of GKZ of arbitrary dimension but not non-principal periods (e.g. mixed logarithmic solution structures). Möbius inversion requires **exact** period ratios; noisy data would need additional robustification, outside the current scope. Multi-parameter on-the-fly factorization becomes slower as the number of variables grows, so in practice the algebraic summatory function is primary and on-the-fly factorization serves as corroboration. As stated in the introduction, the period coefficients themselves are taken from the existing GKZ formula; the novelty of this work lies in studying these coefficients as an algebraic object and in providing a complete set of theorems and an analytic inversion tool.
 
-## 9 Conclusion
+## 9 Multi-Parameter Extension
 
-We elevate the principal periods of one-parameter Calabi–Yau models from a collection of used numbers to an algebraic object that is studied in its own right: we prove they form a free abelian group $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$, give the canonical charge as integral coordinates, the explicit basis $g_v=c(v,-1^{\times v})$, the unique integer power factorization, and a Möbius canonical-inversion tool derived from the zero/pole multiplicities of the period ratio. All theorems are implemented in exact arithmetic and fully verified over a finite charge space. This structure provides a rigorous characterization of well-posedness and identifiability boundaries for the inverse problem of period coefficients.
+The one-parameter structure extends completely to $m$-parameter GKZ. Let the charge be a family of vectors $w_k=(w_{1k},\dots,w_{mk})\in\mathbb{Z}^m$ with row-wise condition $\sum_k w_k=0$. Take half-plane representatives $H=\{w:\text{first nonzero component positive}\}$ and define the vector-indexed canonical charge
+
+$$
+e_w=\#\{k:w_k=w\}-\#\{k:w_k=-w\},\qquad w\in H.
+$$
+
+The period coefficient generalizes to $c_n=\prod_{w\in H}(\langle w,n\rangle !)^{e_w}$ (factorial to the denominator when $\langle w,n\rangle<0$). All periods then form a free abelian group under pointwise multiplication,
+
+$$
+\Pi_m\;\cong\;\ker\Big(\textstyle\bigoplus_{w\in H}\mathbb{Z}\to\mathbb{Z}^m,\ e\mapsto\sum_w w\,e_w\Big),
+$$
+
+with the canonical charge as coordinates. An explicit basis is given by, for $w=(a_1,\dots,a_m)\in H$ excluding the $m$ unit vectors, the charge columns $[(w),\,(-e_1)^{\times a_1},\dots,(-e_m)^{\times a_m}]$ (negative components cancelled by positive unit vectors), with period basis element $g_w$; every period factors uniquely as $\prod_w g_w^{e_w}$. For $m=1$, $H=\{v\ge 1\}$ and $\Pi_1\cong\bigoplus_{v\ge 2}\mathbb{Z}$, exactly Theorem 3.
+
+Möbius inversion holds on the vector lattice as well: with $M_w=\sum_{k\ge 1}e_{k w}$ (the zero/pole multiplicity of the period ratio along ray $w$),
+
+$$
+e_w=\sum_{k\ge 1}\mu(k)\,M_{k w},
+$$
+
+immune to collinear cancellation — e.g. $(6,3)=3(2,1)$ is correctly distinguished from $(2,1)$, the higher-dimensional analogue of the $6i+3=3(2i+1)$ cancellation pitfall in one parameter. The implementation records primitive multiplicities of linear factors by triples $(a,b,s)$ and takes the $s=1$ branch to build $M$, so it is unaffected by overall factor cancellation.
+
+Verification: lemma 960/960, identifiability 0 contradictions, group structure 200/200, explicit basis 300/300, Möbius algebraic scan 1500/1500 with collinear cases 2/2, on-the-fly factorization 4/4 on bicubic/X12/X18/quintic slices. Bilingual implementations are AST-isomorphic with field-by-field identical evidence, integrated as stage 6 of the unified pipeline.
+
+## 10 Conclusion
+
+We elevate Calabi–Yau principal periods from a collection of used numbers to an algebraic object studied in its own right: we prove they form a free abelian group $\Pi_m$, give the canonical charge as integral coordinates, the explicit basis $g_w$, the unique integer power factorization, and a Möbius canonical-inversion tool derived from the zero/pole multiplicities of the period ratio; and we extend the structure completely from one parameter to GKZ slices of arbitrary dimension. All theorems are implemented in exact arithmetic and fully verified over finite charge spaces and representative models. This structure provides a rigorous characterization of well-posedness and identifiability boundaries for the inverse problem of period coefficients.
 
 ## References
 
@@ -229,11 +256,19 @@ python3.11 period_group.py
 # generates results2/PERIOD_GROUP.json and results2/PERIOD_GROUP.md
 ```
 
-Five-stage unified pipeline (four inversion tasks and the period-group theorems):
+Independent reproduction of the multi-parameter period group:
+
+```bash
+cd en
+python3.11 period_group_multi.py
+# generates results2/PERIOD_GROUP_MULTI.json and .md
+```
+
+Six-stage unified pipeline (four inversion tasks, one-parameter and multi-parameter period-group theorems):
 
 ```bash
 cd en
 python3.11 unified_pipeline.py
 ```
 
-Verification checklist: all five theorems in `period_group.py` hold; the Chinese and English implementations are AST-isomorphic with field-by-field identical evidence; the unified pipeline passes with $5$ stages, $7$ modules and $0$ orphans.
+Verification checklist: all five theorems in `period_group.py` hold; the lemma and four theorems in `period_group_multi.py` hold (including on-the-fly factorization 4/4); the Chinese and English implementations are AST-isomorphic with field-by-field identical evidence; the unified pipeline passes with $6$ stages, $8$ modules and $0$ orphans.
