@@ -1,135 +1,239 @@
-# The Period Group: Making Mirror Periods into an Algebraic Object
+# The Period Group: Algebraic Structure and Möbius Canonical Inversion of One-Parameter Calabi–Yau Principal Periods
 
-## Abstract (plain language first: what we actually do)
+## Abstract
 
-This version differs from the previous one in one fundamental way. Previously we did **inversion**: hide the equation and charges, feed in only period coefficients, and let the program invert them. That still **used formulas built by others** — the GKZ factorial ratio, the Frobenius method; we merely turned the question around.
+The principal-period coefficients of one-parameter Calabi–Yau models are given by the Frobenius method for GKZ hypergeometric systems. This paper introduces no new period formula; instead it studies the algebraic structure satisfied by these coefficients as a whole. We organize all one-parameter period sequences under pointwise multiplication into an object, called the **period group** $\Pi$, and prove the following results. (1) Period sequences are in one-to-one correspondence with **canonical charges**. (2) $\Pi$ is a free abelian group, with the canonical charge providing integral coordinates. (3) $\Pi$ has an explicit basis $g_v=c(v,-1^{\times v})\ (v\ge 2)$, hence $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$. (4) From the zero/pole multiplicities of the period ratio $R(n)=c_{n+1}/c_n$, the canonical charge is recovered analytically by Möbius inversion, without enumerating the charge space. (5) Period data cannot distinguish a trivial pair $(a,-a)$; this characterizes the identifiability boundary of the inverse problem. All constructions are implemented in exact rational arithmetic and verified one by one over the $209$ valid one-parameter charges whose positive degree is at most $6$.
 
-This time we did something not done before: **instead of merely using periods, we equip the whole collection of periods with a structure, turning it into a mathematical object that can be studied on its own**. We prove that when these periods are combined by *pointwise multiplication*, they form a **free abelian group** (which we call the **period group Π**); moreover this group has an explicit basis, and any period can be written uniquely as an integer power product of that basis.
+**Keywords**: mirror symmetry; GKZ systems; period group; canonical charge; Möbius inversion; free abelian group
 
-In one sentence:
+## 1 Introduction
 
-> Before, we treated periods as **data** to compute with; now, for the first time, we treat periods as an **object in algebra** to study — proving it is a group, and producing its coordinate (the canonical charge) and an inversion tool (Möbius canonical inversion).
+In mirror symmetry, the principal periods of a Calabi–Yau model are typically given by Frobenius solutions of a GKZ hypergeometric system [1,3]. For one-parameter models the period coefficients have the explicit factorial-ratio form [2]: given a charge vector $l=(l_1,\dots,l_k)\in\mathbb{Z}^k$ satisfying the Calabi–Yau condition $\sum_i l_i=0$, the principal-period coefficients are
 
-This object, this set of theorems, and this tool are defined and proved by us, not copied from the literature. Honestly: the periods themselves still come from the existing GKZ formula, and we have found no new physics; the "new" is the **first systematic study of the object and its theorems**.
+$$
+c_n(l)=\frac{\prod_{l_i>0}(l_i n)!}{\prod_{l_i<0}(-l_i n)!},\qquad n\ge 0.
+$$
 
-## 1　Why build an object instead of computing more numbers
+In studying the inversion of period coefficients we observed a phenomenon: several mutually distinct charge vectors yield exactly the same period sequence. For instance $l=(5,-1,-1,-1,-1,-1)$ and $l'=(5,-1,-1,-1,-1,-1,2,-2)$ have period sequences that agree term by term. From the inverse-problem viewpoint this is usually described as "information loss" or as "determination only up to an equivalence class".
 
-### 1.1　A recurring phenomenon
+This paper turns the phenomenon into a question about algebraic structure: is the collection of all period sequences closed under pointwise multiplication, what group laws does it satisfy, and does it possess coordinates and a basis? The answer is affirmative, and the structure is quite rigid. The main contributions are as follows.
 
-While inverting charges we hit a strange phenomenon: several **completely different charges** give **exactly the same period sequence**. For example the charges `(-2, 2)`, `(-1,-1,1,1)`, `(-3, 3)` all have period `c_n = 1`; none can be told apart.
+- Define the **canonical charge** $N(l)=(e_v)_{v\ge 1}$ and prove that a period sequence depends only on $N(l)$ and is uniquely determined by it (Section 3.2).
+- Prove that all period sequences form a free abelian group $\Pi$, with the canonical charge giving a group isomorphism (Section 3.3).
+- Give the explicit basis $g_v=c(v,-1^{\times v})\ (v\ge 2)$, yielding $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$ and the unique factorization $c=\prod_{v\ge 2}g_v^{e_v}$ (Section 3.4).
+- Establish an analytic inversion tool: read the canonical charge directly from the zero/pole multiplicities of the period ratio $R(n)=c_{n+1}/c_n$ via Möbius inversion (Section 4).
+- Characterize the identifiability boundary: periods cannot distinguish a trivial pair $(a,-a)$, and this is a necessary consequence of the group structure (Section 5).
 
-Previously we treated this as an "information defect" — inversion could only determine an equivalence class. But seen another way, it is precisely a **structural clue**: certain transformations (adding a pair `(a,-a)` to a charge) leave the period entirely unchanged. Transformations that "do not change" something are the seed of a **group** in algebra.
+We emphasize that the contribution is **structural**: the period coefficients themselves are still taken from the existing GKZ formula; what we study is the algebraic object formed by these coefficients and its inversion theory. All theorems are implemented in exact rational arithmetic and accompanied by executable verification.
 
-### 1.2　From "defect" to "object"
+## 2 Preliminaries
 
-So we stopped asking "how do we compute the period" and started asking:
+### 2.1 Charges and principal periods
 
-- Can all periods be gathered with an operation under which they are closed?
-- If so, what laws does that operation satisfy?
-- Does the structure have coordinates, and a basis?
+Call $l=(l_1,\dots,l_k)\in\mathbb{Z}^k$ a **one-parameter charge** if $\sum_{i=1}^k l_i=0$. The integer $d=\sum_{l_i>0}l_i=\sum_{l_i<0}(-l_i)$ is the **degree** of the charge. The principal-period coefficients are given by the displayed formula above; we write the period sequence as $c(l)=(c_0(l),c_1(l),c_2(l),\dots)$.
 
-These three questions had not been systematically asked before. The answer: yes, it is a free abelian group, with a basis and with coordinates.
+**Definition 1 (canonical charge)** For a charge $l$, define
 
-## 2　Object and theorems (precise version)
+$$
+e_v=\#\{i:l_i=+v\}-\#\{i:l_i=-v\},\qquad v\ge 1,
+$$
 
-### 2.1　Object definition
+and write $N(l)=(e_v)_{v\ge 1}$. A charge $l$ satisfies the Calabi–Yau condition if and only if $\sum_v v\,e_v=\sum_i l_i=0$. A pair $(a,-a)\ (a\ge 1)$ is called **trivial**; it contributes zero net amount to every $e_v$.
 
-A one-parameter CY charge `l=(l₁,…,l_k)` satisfies `Σ lᵢ = 0`. The principal period coefficients are
+### 2.2 A key identity
 
-```
-c_n(l) = ∏_{lᵢ>0} (lᵢ n)!  /  ∏_{lᵢ<0} (-lᵢ n)!
-```
+The following identity underlies the whole paper: it links periods directly to canonical charges.
 
-Call `c(l) = (c₀, c₁, c₂, …)` the **period sequence**. Define the **period group**
+**Lemma 1** For any one-parameter charge $l$,
 
-```
-Π = { c(l) : l valid }, operation = pointwise multiplication: (c·c')_n = c_n · c'_n
-```
+$$
+c_n(l)=\prod_{v\ge 1}\bigl((v n)!\bigr)^{e_v}.
+$$
 
-Then define the **canonical charge**: signed counts of the charge entries
+*Proof.* By definition $c_n=\prod_{l_i>0}(l_i n)!\,/\,\prod_{l_i<0}(-l_i n)!$. Group all components with $|l_i|=v$: a positive component $l_i=+v$ contributes a factor $(vn)!$ once, a negative component $l_i=-v$ contributes a factor $(vn)!$ once in the denominator, so the net exponent is $\#\{l_i=+v\}-\#\{l_i=-v\}=e_v$. Multiplying over $v\ge 1$ gives the claim. $\square$
 
-```
-e_v = #{i : lᵢ = +v} − #{i : lᵢ = −v}      (v ≥ 1)
-```
+Lemma 1 shows that the period sequence $c(l)$ depends only on the canonical charge $N(l)$, and not on the ordering of the charge components or on trivial pairs.
 
-The CY condition `Σlᵢ=0` is equivalent to `Σ_v v·e_v = 0`. Adding a pair `(a,−a)` changes no `e_v` — this is the "cancellation" mechanism of the group.
+## 3 The Period Group: Object and Structure
 
-### 2.2　Five theorems (all executably verified in this repository)
+### 3.1 Definition of the object
 
-| Theorem | Content | Measured |
+Let $\mathcal{E}=\{e=(e_v)_{v\ge 1}\in\bigoplus_{v\ge 1}\mathbb{Z}\;:\;\sum_{v\ge 1}v\,e_v=0\}$, the set of finite-support integral vectors satisfying the Calabi–Yau condition. By Lemma 1 and Definition 1, every valid charge gives an $e\in\mathcal{E}$; conversely any $e\in\mathcal{E}$ is realized by the charge that, for each $v$, contains $e_v$ copies of $+v$ if $e_v>0$ and $|e_v|$ copies of $-v$ if $e_v<0$, so that $\sum_i l_i=\sum_v v e_v=0$. Hence the canonical charges of charges are exactly $\mathcal{E}$.
+
+**Definition 2 (period group)** Let
+
+$$
+\Pi=\{c(l): l\ \text{is a valid one-parameter charge}\},
+$$
+
+with pointwise multiplication $(c\cdot c')_n=c_n\,c'_n$.
+
+### 3.2 Identifiability
+
+**Theorem 1 (identifiability)** Let $l,l'$ be valid one-parameter charges. Then
+
+$$
+c(l)=c(l')\quad\Longleftrightarrow\quad N(l)=N(l').
+$$
+
+*Proof.* Write $e=N(l)$, $e'=N(l')$. If $e=e'$, Lemma 1 gives $c_n(l)=c_n(l')$ term by term, proving the reverse implication. Conversely suppose $c(l)=c(l')$. Then the period ratios $R(n)=c_{n+1}(l)/c_n(l)$ and $R'(n)=c_{n+1}(l')/c_n(l')$ agree at infinitely many integers $n=0,1,2,\dots$, hence are equal as rational functions. By the factorization of Section 4.1, the multiplicity of $R$ at a reduced root $-a/b$ is $M(b)=\sum_{k\ge 1}e_{kb}$; by Theorem 4, Möbius inversion $e_v=\sum_{k\ge 1}\mu(k)M(kv)$ determines $e$ uniquely. Hence $e=e'$. $\square$
+
+Theorem 1 says that "equal periods" and "equal canonical charges" are the same statement; the inverse problem can recover only the canonical charge from periods, which is the best possible outcome.
+
+### 3.3 Group structure
+
+**Theorem 2 (group structure)** $\Pi$ is a free abelian group under pointwise multiplication, and the canonical-charge map $N:\Pi\to\mathcal{E}$ is a group isomorphism. Its identity element is the constant sequence $1$, the inverse of $c$ is given by $e\mapsto -e$, and
+
+$$
+N(c\cdot c')=N(c)+N(c').
+$$
+
+*Proof.* Pointwise multiplication inherits commutativity and associativity from multiplication in $\mathbb{Q}$. By Lemma 1, $c(l)\cdot c(l')$ has exponent vector $e+e'$, so $N$ is a homomorphism. The identity corresponds to $e=0$, realized by any trivial pair $(a,-a)$, hence lies in $\Pi$. If $e\in\mathcal{E}$ then $-e$ satisfies $\sum_v v(-e_v)=0$, so $-e\in\mathcal{E}$ and is realized by some valid charge, hence the inverse lies in $\Pi$. By Theorem 1, $N$ is a bijection, so $\Pi\cong\mathcal{E}$. Moreover $\mathcal{E}$ is a subgroup of the free abelian group $\bigoplus_{v\ge 1}\mathbb{Z}$; since $\mathbb{Z}$ is a principal ideal domain, a submodule of a free module is free, so $\mathcal{E}$ is free and $\Pi$ is a free abelian group. $\square$
+
+### 3.4 Explicit basis
+
+**Theorem 3 (explicit basis)** For $v\ge 2$, let $b_v\in\mathcal{E}$ have components $(b_v)_v=1$, $(b_v)_1=-v$, and zero otherwise; the corresponding period basis element is
+
+$$
+g_v=c(v,\underbrace{-1,\dots,-1}_{v\ \text{copies}}),\qquad (g_v)_n=\frac{(vn)!}{(n!)^v}.
+$$
+
+Then $\{b_v\}_{v\ge 2}$ is a basis of $\mathcal{E}$, hence $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$, and every period has a unique factorization
+
+$$
+c=\prod_{v\ge 2} g_v^{e_v}.
+$$
+
+*Proof.* For any $e\in\mathcal{E}$ the constraint $\sum_v v e_v=0$ gives $e_1=-\sum_{v\ge 2}v e_v$, so $e$ is uniquely determined by the family $(e_v)_{v\ge 2}$; the map $(e_v)_{v\ge 2}\mapsto e$ is an isomorphism $\bigoplus_{v\ge 2}\mathbb{Z}\to\mathcal{E}$ sending the standard basis to $\{b_v\}$, hence $\{b_v\}$ is a basis. The basis element $b_v$ corresponds to the charge $(v,-1^{\times v})$, which satisfies the Calabi–Yau condition and whose period is, by Lemma 1, $(g_v)_n=(vn)!/(n!)^v$. Through the isomorphism $N$, any period $c$ corresponds to $e=\sum_{v\ge 2}e_v b_v$, i.e. $c=\prod_{v\ge 2}g_v^{e_v}$; uniqueness follows from uniqueness of basis representation. $\square$
+
+Theorem 3 may be regarded as a period analogue of the fundamental theorem of arithmetic: the atomic periods $g_v$ play the role of primes, and every period is written uniquely as an integer power product of these atoms. In particular $v=1$ yields no new basis element — $g_1=c(1,-1)$ has period identically $1$, the identity of the group.
+
+## 4 Möbius Canonical Inversion
+
+### 4.1 Rational-function factorization of the period ratio
+
+**Lemma 2 (period-ratio factorization)** For any one-parameter charge $l$, the period ratio $R(n)=c_{n+1}(l)/c_n(l)$ satisfies
+
+$$
+R(n)=\prod_{v\ge 1}\prod_{s=1}^{v}(v n+s)^{e_v}.
+$$
+
+*Proof.* By Lemma 1, $c_{n+1}=\prod_v((v(n+1))!)^{e_v}=\prod_v\bigl[(vn)!\cdot\prod_{s=1}^{v}(vn+s)\bigr]^{e_v}=c_n\cdot\prod_v\prod_{s=1}^{v}(vn+s)^{e_v}$. Dividing both sides by $c_n$ gives the claim. $\square$
+
+### 4.2 The inversion theorem
+
+**Theorem 4 (Möbius canonical inversion)** Suppose a zero or pole of $R$ lies at $n=-a/b$, where $a/b\in(0,1]$ is a reduced fraction ($\gcd(a,b)=1$). Let $m_{a/b}$ be the multiplicity of $R$ at that point (positive for a zero, negative for a pole). Then
+
+$$
+m_{a/b}=\sum_{k\ge 1}e_{k b},
+$$
+
+in particular independent of the numerator $a$. Setting $M(b):=m_{1/b}$, Möbius inversion gives
+
+$$
+e_v=\sum_{k\ge 1}\mu(k)\,M(kv),
+$$
+
+where $\mu$ is the Möbius function. The procedure is analytic: it requires neither enumerating the charge space nor presupposing the degree of the charge.
+
+*Proof.* By Lemma 2, a linear factor $(vn+s)$ of $R$ has root $n=-s/v$. Reducing $s/v$ to the lowest form $a/b$, there is $k\ge 1$ with $v=kb$, $s=ka$ (the condition $1\le s\le v$ is equivalent to $a\le b$, always true). This factor can be written $k(bn+a)$ and contributes multiplicity $e_v=e_{kb}$ at $n=-a/b$. Summing over all factors with $s/v=a/b$ gives $m_{a/b}=\sum_{k\ge 1}e_{kb}$, depending only on $b$. Taking $a=1$ defines $M(b)=\sum_{k\ge 1}e_{kb}$. This is the classical summatory-function relation, and Möbius inversion (see [6]) gives $e_v=\sum_{k\ge 1}\mu(k)M(kv)$. $\square$
+
+### 4.3 A technical remark
+
+The roots $-a/b$ corresponding to reduced fractions $a/b$ ($1\le a\le b$, $\gcd(a,b)=1$) are distinct even though their multiplicities are all equal to $M(b)$. These multiplicities must therefore **not** be added by common denominator; when defining $M(b)$ one branch must be fixed, and we take $a=1$. The implementation accordingly includes a "same-denominator consistency" check (verifying that the multiplicity of every reduced root equals $M(b)$) and constructs $M$ only from the $a=1$ branch. Ignoring this distinction makes the inversion deviate from the exact value, and it is a crucial detail in implementing the tool.
+
+Table 1 reports the inversion results for five representative charges, including the quintic, a multi-positive component case, a one-parameterization of X18, a case with a trivial pair, and the sextic.
+
+**Table 1** Representative examples of Möbius canonical inversion
+
+| Model | Charge $l$ | True $N(l)$ | Recovered | $M(b)$ |
+|---|---|---|---|---|
+| quintic | $(5,-1^{\times 5})$ | $\{(1,-5),(5,1)\}$ | match | $M(1)=-4,\ M(5)=1$ |
+| multi-positive | $(3,3,-2,-2,-1,-1)$ | $\{(1,-2),(2,-2),(3,2)\}$ | match | $M(1)=-2,\ M(2)=-2,\ M(3)=2$ |
+| X18 (one-parameter) | $(6,-1,-2,-3)$ | $\{(1,-1),(2,-1),(3,-1),(6,1)\}$ | match | $M(1)=-2,\ M(6)=1$ |
+| with trivial pair | $(5,-1^{\times 5},2,-2)$ | $\{(1,-5),(5,1)\}$ | match | $M(1)=-4,\ M(5)=1$ |
+| sextic | $(6,-1^{\times 6})$ | $\{(1,-6),(6,1)\}$ | match | $M(1)=-5,\ M(2)=M(3)=M(6)=1$ |
+
+## 5 Identifiability Boundary
+
+**Theorem 5 (identifiability boundary)** Let $l$ be a valid charge and $a\ge 1$. Then $l$ and $l\cup(a,-a)$ have the same canonical charge and the same period sequence. Conversely, if two charges have the same period, they differ by finitely many trivial pairs.
+
+*Proof.* The trivial pair $(a,-a)$ contributes $+1-1=0$ to $e_a$ and leaves all other components unchanged, so $N$ is unchanged and, by Theorem 1, so is the period. Conversely, if the periods agree then by Theorem 1 the canonical charges agree; equal canonical charges mean that on every absolute value $v$ the difference between positive and negative counts is the same, so the difference of the two charges decomposes into a union of pairs $(v,-v)$. $\square$
+
+Thus the solutions of the inverse problem "recover the charge from the period" are exactly the equivalence classes modulo trivial pairs. The structure of the period group shows that this non-identifiability is not a data defect but a necessary consequence of using the canonical charge as coordinates — trivial pairs are precisely the way the zero element is realized in the group action.
+
+## 6 Computational Implementation and Verification
+
+All constructions are implemented in Python's exact rational arithmetic (`Fraction`), with factorization and rational-function simplification computed on the fly by SymPy [7]. The key safeguards against error are as follows.
+
+- **Zero floating point**: period coefficients, Möbius inversion and factorization use exact arithmetic throughout, with no numerical approximation.
+- **On-the-fly computation**: the multiplicities $M(b)$ in Theorem 4 are obtained by factoring $R$ with SymPy at run time, not from hardcoded labels, avoiding circular reasoning.
+- **Full comparison**: Theorem 1 is checked by grouping over $209$ valid charges; Theorem 3 verifies basis generation over all charges; Theorem 4 inverts all $209$ charges one by one.
+
+Table 2 reports the verification over the space of valid charges with $\sum_{l_i>0}l_i\le 6$ ($209$ charges in total).
+
+**Table 2** Theorem verification summary ($209$ valid one-parameter charges)
+
+| Theorem | Check | Result |
 |---|---|---|
-| **1 Identifiability** | same period ⇔ same canonical charge | 209 charges → 83 periods → 83 canonical charges, 0 contradictions |
-| **2 Group structure** | Π is a free abelian group; identity `c_n≡1`, inverse `1/c_n`; period multiplication ⇔ canonical-charge addition | four axioms hold, compatibility 300/300 |
-| **3 Explicit basis** | `Π ≅ ⊕_{v≥2} ℤ`, basis `g_v = c(v, −1×v)`; period decomposes uniquely as `∏ g_v^{e_v}` | 209/209 generated |
-| **4 Möbius inversion** | from pole/zero multiplicities `M(b)` of `R(n)=c_{n+1}/c_n`, recover charge via `e_v=Σμ(k)M(kv)` | 5 detailed cases + full scan 209/209 exactly recovered |
-| **5 Identifiability boundary** | period determines canonical charge but not trivial pairs `(a,−a)` | 5/5 examples same period |
+| Theorem 1 identifiability | $209$ charges $\to 83$ distinct periods $\to 83$ distinct canonical charges | $0$ contradictions, holds |
+| Theorem 2 group structure | closure / associativity / identity / inverse; multiplication compatible with addition | four axioms hold, $300/300$ compatible |
+| Theorem 3 explicit basis | all charges generated by $\{g_v\}_{v\ge 2}$ | $209/209$, holds |
+| Theorem 4 Möbius inversion | $5$ detailed cases + full charge scan | $5/5$ cases, $209/209$ scan hits |
+| Theorem 5 identifiability boundary | trivial pairs do not change the period | $5/5$, holds |
 
-Theorems 1, 2, 3 say "what kind of object this is"; theorem 4 says "what this object is good for" (the tool below); theorem 5 says "where its boundary lies".
+The periods are rational sequences; the $209$ charges collapse to $83$ distinct periods, in one-to-one correspondence with the $83$ distinct canonical charges, consistent with Theorem 1. The Chinese and English implementation files are abstract-syntax-tree isomorphic, and the evidence data agree field by field; the unified pipeline organizes the theorems and the accompanying inversion tasks into a five-stage directed acyclic graph of $7$ modules with $0$ orphans, all passing.
 
-### 2.3　What theorem 3 means (plain language)
+## 7 Inverse-Problem Applications
 
-`g_v = c(v, −1×v)` is an "atomic period" — for `v=5`, `g₅` is the quintic period. Theorem 3 says: **every period is an integer power product of these atomic periods, and the expression is unique**. This is like "every integer factors uniquely into primes" — we have found the "primes" of periods, namely the basis `g_v (v≥2)`.
+The period group provides the structural foundation for the inverse problem of period coefficients: since periods and canonical charges are in one-to-one correspondence, recovering a charge from period data is in principle well posed, with solutions unique up to trivial pairs. As a complement, we implement four inversion tasks in the unified pipeline, all taking period coefficients as input.
 
-## 3　New tool: Möbius canonical inversion
+- **One-parameter formal discovery**: invert weights, charges and instanton numbers from the rational coefficients of the period ratio $R(n)$.
+- **Two-parameter formal discovery**: global fitting in a bivariate monomial basis, handling the coupled constraints of two-parameter models.
+- **Robust inversion from partial observations**: recover the canonical charge when part of the period data is randomly missing, with an underdetermination criterion.
+- **Universal inversion engine**: exact matching of periods by bounded integer-partition enumeration, immune to factorial cancellation, returning canonical equivalence classes.
 
-With the group structure in hand, we build an analytic tool no one had before: read the charge **directly** off the pole/zero structure of the period ratio `R(n)=c_{n+1}/c_n` — no charge enumeration, no degree guessing.
+The relation between these tasks and the period group is that between "using a tool" and "building a tool": the well-posedness and equivalence-class structure of the former are guaranteed by the theorems of the latter.
 
-Principle (theorem 4): a factor `(v n + s)` of `R` has root `n = −s/v`. Reduce `s/v` to the lowest form `a/b`; the net multiplicity contributed by that fraction depends only on the denominator `b`, and equals `Σ_{k≥1} e_{k·b}`. Taking `M(b)` to be that multiplicity, Möbius inversion
+## 8 Scope and Limitations
 
+The scope of this study is explicitly bounded as follows. The period group characterizes the structure of **one-parameter Calabi–Yau principal periods**; the structure of a two-parameter period group is outside the scope of this paper. Möbius inversion requires **exact** period ratios; noisy data would need additional robustification, also outside the current scope. As stated in the introduction, the period coefficients themselves are taken from the existing GKZ formula; the novelty of this work lies in studying these coefficients as an algebraic object and in providing a complete set of theorems and an analytic inversion tool.
+
+## 9 Conclusion
+
+We elevate the principal periods of one-parameter Calabi–Yau models from a collection of used numbers to an algebraic object that is studied in its own right: we prove they form a free abelian group $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$, give the canonical charge as integral coordinates, the explicit basis $g_v=c(v,-1^{\times v})$, the unique integer power factorization, and a Möbius canonical-inversion tool derived from the zero/pole multiplicities of the period ratio. All theorems are implemented in exact arithmetic and fully verified over a finite charge space. This structure provides a rigorous characterization of well-posedness and identifiability boundaries for the inverse problem of period coefficients.
+
+## References
+
+[1] Gelfand, I. M., Kapranov, M. M., & Zelevinsky, A. V. (1994). *Discriminants, Resultants, and Multidimensional Determinants*. Birkhäuser.
+
+[2] Candelas, P., de la Ossa, X. C., Green, P. S., & Parkes, L. (1991). A pair of Calabi–Yau manifolds as an exactly soluble superconformal theory. *Nuclear Physics B*, 359(1), 21–74.
+
+[3] Hosono, S., Lian, B. H., & Yau, S.-T. (1997). Maximal degeneracy points of GKZ systems. *Journal of the American Mathematical Society*, 10(2), 427–443.
+
+[4] Batyrev, V. V. (1994). Dual polyhedra and mirror symmetry for Calabi–Yau hypersurfaces in toric varieties. *Journal of Algebraic Geometry*, 3, 493–535.
+
+[5] Candelas, P., de la Ossa, X. C., Font, A., Katz, S., & Morrison, D. R. (1994). Mirror symmetry for two-parameter models—I. *Nuclear Physics B*, 416(2), 481–538.
+
+[6] Hardy, G. H., & Wright, E. M. (2008). *An Introduction to the Theory of Numbers* (6th ed.). Oxford University Press.
+
+[7] Meurer, A., et al. (2017). SymPy: symbolic computing in Python. *PeerJ Computer Science*, 3, e103.
+
+## Appendix A　Reproduction Guide
+
+Independent reproduction of the period-group theorems:
+
+```bash
+cd en
+python3.11 period_group.py
+# generates results2/PERIOD_GROUP.json and results2/PERIOD_GROUP.md
 ```
-e_v = Σ_{k≥1} μ(k) · M(k·v)
-```
 
-recovers the charge `e_v` one by one. This is a purely analytic process, with no enumeration of the charge space.
-
-A technical detail (a pitfall we hit): the multiplicity depends on the **whole reduced fraction `a/b`**, not only the denominator `b`; `1/5, 2/5, 3/5, 4/5` have equal multiplicities but must not be added together. The correct move is to take the `a=1` branch to define `M(b)`. This correction makes the inversion exact.
-
-## 4　Relation to the four inverse capabilities (previous work, as application background)
-
-The repository also has four parallel stages — the "application face" of this machine:
-
-- **single-parameter formal discovery**: invert weights, charges, instantons from `R(n)`;
-- **two-parameter formal discovery**: bivariate global fitting closes the "two-parameter not covered" gap;
-- **robust inversion from partial observations**: unique charge recovery even after randomly dropping half the period data;
-- **universal inversion engine**: bounded partition enumeration immune to cancellation, covering multi-positive charges.
-
-They all **use** period coefficients; the period group instead studies the periods themselves as an object, answering "what structure do these periods form together". The former is **using a tool**; this chapter is **building a tool**.
-
-## 5　How we prevent wrong answers
-
-- **Zero floating point**: exact `Fraction` arithmetic throughout; Möbius inversion and factorization use no numerical approximation.
-- **On-the-fly computation**: theorem 4's `M(b)` is obtained by on-the-fly sympy factorization of `R`, not hardcoded labels — avoiding circular reasoning.
-- **Equivalence-class honesty**: theorem 5 explicitly states "trivial pairs are unidentifiable" instead of pretending a unique charge was recovered.
-- **Full-scan checking**: theorem 1 does an all-pairs grouping over 209 charges; theorem 3 verifies generation over all charges; theorem 4 inverts all 209 charges one by one (209/209).
-
-## 6　Honest boundaries
-
-- The period group is the structure of **one-parameter CY principal periods**; the two-parameter group structure is not included in this version.
-- Inversion requires **exact** period ratios; noisy data is out of scope.
-- This is a **new object + new theorems**, **not new physics**, and makes no claim of being faster than forward methods. Periods still come from the existing GKZ formula.
-- "First systematic study" means we treat it as an object and give the full theorem set; we do not rule out related but unsystematized observations in the literature.
-
-## 7　Conclusion
-
-We elevated "mirror periods" from **data** that is used to an **algebraic object** that is studied: proving they form a free abelian group `Π ≅ ⊕_{v≥2} ℤ`, and giving the canonical charge as coordinate, the basis `g_v`, and the Möbius canonical-inversion tool. This is the project's first delivery of "an object and theorems of our own", rather than another application of formulas from others.
-
-## Appendix A　Reproduction guide
+Five-stage unified pipeline (four inversion tasks and the period-group theorems):
 
 ```bash
 cd en
 python3.11 unified_pipeline.py
 ```
 
-Five stages run in sequence: four inverse capabilities + the period-group new object. Reproduce the period group alone:
-
-```bash
-cd en
-python3.11 period_group.py
-# artifacts results2/PERIOD_GROUP.json / .md
-```
-
-### Verification checklist
-
-- `period_group.py`: all five theorems ALL PASS;
-- bilingual `period_group.py` AST-isomorphic, evidence JSON field-by-field identical;
-- main pipeline DAG 5 stages 7 modules 0 orphans, all PASS.
+Verification checklist: all five theorems in `period_group.py` hold; the Chinese and English implementations are AST-isomorphic with field-by-field identical evidence; the unified pipeline passes with $5$ stages, $7$ modules and $0$ orphans.
