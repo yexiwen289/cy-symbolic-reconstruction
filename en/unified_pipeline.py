@@ -33,7 +33,7 @@ S1–S4 are four parallel inverse-problem capabilities; S5 is different — it i
 first "object defined by us + theorems proved by us", lifting the periods used by the first
 four stages into an algebraic structure to study.
 The DAG check validate_dag() requires every .py in the repo to belong to exactly one stage
-(no orphans, no duplicate registration). The five stages are independent (they all start
+(no orphans, no duplicate registration). The six stages are independent (they all start
 from the common premise of "period observations"); we do not fabricate a consumption chain —
 honestly, this is not one physical causal chain.
 """
@@ -91,6 +91,13 @@ STAGES = OrderedDict([
         "modules": ["period_group_multi.py"],
         "runner": "stage_period_group_multi",
         "evidence": ["PERIOD_GROUP_MULTI.json", "PERIOD_GROUP_MULTI.md"],
+        "verdict_keys": ["all_pass"],
+    }),
+    ("S7_mzv_grade", {
+        "label": "MZV grading and level collapse (analytic theory)",
+        "modules": ["mzv_grade.py"],
+        "runner": "stage_mzv_grade",
+        "evidence": ["MZV_GRADE.json", "MZV_GRADE.md"],
         "verdict_keys": ["all_pass"],
     }),
 ])
@@ -193,6 +200,16 @@ def stage_period_group_multi():
     return ok
 
 
+def stage_mzv_grade():
+    rep = _run_module("mzv_grade")
+    ok = _verdict(rep, STAGES["S7_mzv_grade"]["verdict_keys"])
+    with open(artifact_path("mzv_grade.json"), "w") as f:
+        json.dump({"stage": "S7_mzv_grade", "all_pass": ok,
+                   "verdict": {k: rep.get(k) for k in STAGES["S7_mzv_grade"]["verdict_keys"]}},
+                  f, indent=2, ensure_ascii=False)
+    return ok
+
+
 RUNNERS = {
     "stage_discover_1param": stage_discover_1param,
     "stage_discover_2param": stage_discover_2param,
@@ -200,13 +217,14 @@ RUNNERS = {
     "stage_inverse": stage_inverse,
     "stage_period_group": stage_period_group,
     "stage_period_group_multi": stage_period_group_multi,
+    "stage_mzv_grade": stage_mzv_grade,
 }
 
 
 def run_all():
     dag = validate_dag()
     print("=" * 72)
-    print("Unified pipeline: %d stages (four inverse-problem capabilities + one new object)" % len(STAGES))
+    print("Unified pipeline: %d stages (four inverse-problem capabilities + period-group and MZV theories)" % len(STAGES))
     print("=" * 72)
     print("  DAG check: %s (%d stages, %d modules registered)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
@@ -233,7 +251,7 @@ def run_all():
             break
     ok = all(results.values()) and len(results) == len(STAGES)
     print("=" * 72)
-    print("  PIPELINE:", "PASS — four capabilities + period-group new object all reproduced" if ok else "FAIL")
+    print("  PIPELINE:", "PASS — four capabilities + period-group and MZV theories all reproduced" if ok else "FAIL")
     print("  elapsed %.1fs, artifacts -> %s" % (time.time() - t0, ART))
     print("=" * 72)
     with open(artifact_path("PIPELINE_RUN.json"), "w") as f:

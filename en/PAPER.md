@@ -2,9 +2,9 @@
 
 ## Abstract
 
-The principal-period coefficients of Calabi–Yau models are given by the Frobenius method for GKZ hypergeometric systems. This paper introduces no new period formula; instead it studies the algebraic structure satisfied by these coefficients as a whole, extending the result from one to arbitrarily many parameters. We organize all $m$-parameter period sequences under pointwise multiplication into an object, called the **period group** $\Pi_m$, and prove the following results. (1) Period sequences are in one-to-one correspondence with **canonical charges**. (2) $\Pi_m$ is a free abelian group, with the canonical charge providing integral coordinates. (3) $\Pi_m$ has an explicit basis $g_w$, hence $\Pi_m\cong\bigoplus_w\mathbb{Z}$. (4) From the zero/pole multiplicities of the period ratio, the canonical charge is recovered analytically by Möbius inversion, without enumerating the charge space and immune to collinear cancellation. (5) Period data cannot distinguish a trivial pair $(w,-w)$; this characterizes the identifiability boundary of the inverse problem. The one-parameter case reduces to $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$ with basis $g_v=c(v,-1^{\times v})$, verified over $209$ valid charges; the multi-parameter extension is verified on the bicubic, X12, X18 models and large random samples. All constructions use exact rational arithmetic with zero floating point.
+The principal-period coefficients of Calabi–Yau models are given by the Frobenius method for GKZ hypergeometric systems. This paper introduces no new period formula; instead it studies the algebraic structure satisfied by these coefficients as a whole, extending the result from one to arbitrarily many parameters. We organize all $m$-parameter period sequences under pointwise multiplication into an object, called the **period group** $\Pi_m$, and prove the following results. (1) Period sequences are in one-to-one correspondence with **canonical charges**. (2) $\Pi_m$ is a free abelian group, with the canonical charge providing integral coordinates. (3) $\Pi_m$ has an explicit basis $g_w$, hence $\Pi_m\cong\bigoplus_w\mathbb{Z}$. (4) From the zero/pole multiplicities of the period ratio, the canonical charge is recovered analytically by Möbius inversion, without enumerating the charge space and immune to collinear cancellation. (5) Period data cannot distinguish a trivial pair $(w,-w)$; this characterizes the identifiability boundary of the inverse problem. (6) In the one-parameter case, the coefficient of $\zeta(k)$ in the $k$-th derivative of the Frobenius logarithm solution $L(\rho)=\log c_{n+\rho}$ equals $(-1)^k(k-1)!\,p_k$, where $p_k=\sum_v e_v v^k$ is a power moment of the canonical charge; this yields a family of charges for which $\zeta(2),\dots,\zeta(n-1)$ all vanish and the first nonzero single-zeta term sits at weight $n$. The one-parameter case reduces to $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$ with basis $g_v=c(v,-1^{\times v})$, verified over $209$ valid charges; the multi-parameter extension is verified on the bicubic, X12, X18 models and large random samples. All constructions use exact rational arithmetic with zero floating point.
 
-**Keywords**: mirror symmetry; GKZ systems; period group; canonical charge; Möbius inversion; free abelian group
+**Keywords**: mirror symmetry; GKZ systems; period group; canonical charge; Möbius inversion; free abelian group; multiple zeta values; level collapse
 
 ## 1 Introduction
 
@@ -23,7 +23,8 @@ This paper turns the phenomenon into a question about algebraic structure: is th
 - Give the explicit basis $g_v=c(v,-1^{\times v})\ (v\ge 2)$, yielding $\Pi\cong\bigoplus_{v\ge 2}\mathbb{Z}$ and the unique factorization $c=\prod_{v\ge 2}g_v^{e_v}$ (Section 3.4).
 - Establish an analytic inversion tool: read the canonical charge directly from the zero/pole multiplicities of the period ratio $R(n)=c_{n+1}/c_n$ via Möbius inversion (Section 4).
 - Characterize the identifiability boundary: periods cannot distinguish a trivial pair $(a,-a)$, and this is a necessary consequence of the group structure (Section 5).
-- **Extend the whole structure to arbitrarily many parameters**: the canonical charge is indexed by linear-form vectors, $\Pi_m$ is isomorphic to the kernel of a lattice homomorphism with an explicit basis, and Möbius inversion holds on the vector lattice and is immune to collinear cancellation (Section 9).
+- Establish the MZV weight grading of the Frobenius logarithm solution: prove that the top-layer coefficient of $\zeta(k)$ is given by the power moment $p_k$ of the canonical charge, and construct a level-collapse charge family with vanishing low-weight terms (Section 6).
+- **Extend the whole structure to arbitrarily many parameters**: the canonical charge is indexed by linear-form vectors, $\Pi_m$ is isomorphic to the kernel of a lattice homomorphism with an explicit basis, and Möbius inversion holds on the vector lattice and is immune to collinear cancellation (Section 10).
 
 We emphasize that the contribution is **structural**: the period coefficients themselves are still taken from the existing GKZ formula; what we study is the algebraic object formed by these coefficients and its inversion theory. All theorems are implemented in exact rational arithmetic and accompanied by executable verification.
 
@@ -163,13 +164,104 @@ Table 1 reports the inversion results for five representative charges, including
 
 Thus the solutions of the inverse problem "recover the charge from the period" are exactly the equivalence classes modulo trivial pairs. The structure of the period group shows that this non-identifiability is not a data defect but a necessary consequence of using the canonical charge as coordinates — trivial pairs are precisely the way the zero element is realized in the group action.
 
-## 6 Computational Implementation and Verification
+## 6 MZV Grading of the Frobenius Logarithm Solution and Level Collapse
 
-All constructions are implemented in Python's exact rational arithmetic (`Fraction`), with factorization and rational-function simplification computed on the fly by SymPy [7]. The key safeguards against error are as follows.
+This section reveals an analytic consequence of the canonical charge: the top-layer coefficients of the multiple-zeta-value (MZV) terms in the Frobenius logarithm solution are given exactly by the power moments of the charge. Consequently one can construct a class of charges for which the low-weight terms vanish systematically. This complements the algebraic structure of the previous sections: group operations are addition in charge coordinates, while the analytic expansion is graded in moment coordinates.
+
+### 6.1 Power moments and ζ(k) coefficients
+
+**Definition 3 (power moments of a canonical charge)** For a canonical charge $e=(e_v)$, define its $k$-th power moment by
+
+$$
+p_k(e)=\sum_{v\ge 1}e_v\,v^k,\qquad k\ge 1.
+$$
+
+By Definition 1, the Calabi–Yau condition is exactly $p_1(e)=0$. Extending the period coefficients by the $\Gamma$ function, define the Frobenius logarithm solution
+
+$$
+L(\rho)=\log c_{n+\rho}=\sum_{v\ge 1}e_v\log\Gamma\bigl(v(n+\rho)+1\bigr).
+$$
+
+**Lemma 3 (polygamma identity)** For integers $k\ge 2$ and $m\ge 1$,
+
+$$
+\psi^{(k-1)}(m+1)=(-1)^k(k-1)!\bigl[\zeta(k)-H_m^{(k)}\bigr],\qquad H_m^{(k)}=\sum_{j=1}^{m}j^{-k}.
+$$
+
+*Proof.* This is the standard identity for the polygamma function $\psi^{(r)}(z)=(-1)^{r+1}r!\sum_{j=0}^{\infty}(j+z)^{-(r+1)}$ at integer points; taking $r=k-1,\ z=m+1$ gives $\psi^{(k-1)}(m+1)=(-1)^k(k-1)!\sum_{j=m+1}^{\infty}j^{-k}=(-1)^k(k-1)![\zeta(k)-H_m^{(k)}]$. $\square$
+
+**Theorem 6 (power-moment formula for the ζ(k) coefficient)** For $k\ge 2$, the coefficient of $\zeta(k)$ in the expansion of $L^{(k)}(0):=\dfrac{d^k}{d\rho^k}L(\rho)\big|_{\rho=0}$ equals
+
+$$
+(-1)^k(k-1)!\,p_k(e),
+$$
+
+and this coefficient is independent of the expansion point $n$.
+
+*Proof.* Differentiating term by term gives $L^{(k)}(0)=\sum_v e_v v^k\,\psi^{(k-1)}(vn+1)$. Substituting Lemma 3 (with $m=vn$):
+
+$$
+L^{(k)}(0)=(-1)^k(k-1)!\Bigl[\zeta(k)\sum_v e_v v^k-\sum_v e_v v^k H_{vn}^{(k)}\Bigr]
+=(-1)^k(k-1)!\,p_k(e)\,\zeta(k)-\underbrace{(-1)^k(k-1)!\sum_v e_v v^k H_{vn}^{(k)}}_{\text{lies in }\mathbb{Q}(n)}.
+$$
+
+The second term is a rational function of $n$ (since $H_{vn}^{(k)}\in\mathbb{Q}$) and contains no zeta value. Hence the coefficient of $\zeta(k)$ is exactly $(-1)^k(k-1)!p_k(e)$, independent of $n$. $\square$
+
+### 6.2 MZV weight grading
+
+Since $c_{n+\rho}=\exp L(\rho)$, its $\rho^k$ coefficient is given by the complete Bell polynomial $B_k(L'(0),\dots,L^{(k)}(0))$. Assigning $\zeta(s)$ weight $s$ and $H_{vn}^{(s)}$ (a rational number) weight $0$, the combinatorial structure of Bell polynomials implies every monomial of $B_k$ has total weight at most $k$. We thus define the grading
+
+$$
+\mathcal{P}=\bigoplus_{k\ge 0}\mathcal{P}_k,\qquad \mathcal{P}_k\subseteq\{\text{MZVs of weight}\le k\},
+$$
+
+where $\mathcal{P}_0$ corresponds to the period group (weight $0$, i.e. the $\mathbb{Q}$ part), $\mathcal{P}_1$ lies in $\mathbb{Q}$ (harmonic sums), $\mathcal{P}_2$ lies in $\mathbb{Q}+\mathbb{Q}\zeta(2)$, and so on; the top-layer $\zeta(k)$ coefficient of the $k$-th layer is given by Theorem 6. This matches the MZV weight of the analytic expansion with the order of the charge power moment.
+
+### 6.3 The level-collapse theorem
+
+**Theorem 7 (level collapse)** Let $n\ge 2$ and define the binomial-difference charge
+
+$$
+e_v^{(n)}=(-1)^v\binom{n}{v},\qquad v=1,\dots,n.
+$$
+
+Then $p_k(e^{(n)})=0$ for $1\le k\le n-1$, while $p_n(e^{(n)})=(-1)^n n!$. Consequently the coefficient of $\zeta(k)$ in $L^{(k)}(0)$ vanishes for all $k=2,\dots,n-1$, and the first nonzero zeta top-layer term occurs at weight $n$, with coefficient
+
+$$
+(-1)^n(n-1)!\cdot p_n(e^{(n)})=(n!)^2.
+$$
+
+That is, the Frobenius solution of this charge contains none of $\zeta(2),\dots,\zeta(n-1)$, and its MZV weights begin at $n$.
+
+*Proof.* By the binomial theorem, for $1\le k\le n-1$,
+
+$$
+\sum_{v=0}^{n}(-1)^v\binom{n}{v}v^k=0,
+$$
+
+the standard identity that the $n$-th finite difference $\Delta^n$ of a polynomial $v^k$ of degree $<n$ vanishes; since the $v=0$ term is $0$ ($k\ge1$), we have $p_k(e^{(n)})=\sum_{v=1}^n(-1)^v\binom{n}{v}v^k=0$. For $k=n$, $\sum_{v=0}^n(-1)^v\binom{n}{v}v^n=(-1)^n n!$, so $p_n(e^{(n)})=(-1)^n n!$. Substituting into Theorem 6, the $\zeta(k)$ coefficient vanishes for $k<n$ and equals $(-1)^n(n-1)!\cdot(-1)^n n!=(n!)^2$ for $k=n$. $\square$
+
+Table 3 lists the power moments for $n=2,\dots,8$, numerically confirming $p_1=\cdots=p_{n-1}=0$ and $p_n=(-1)^n n!$. Theorem 7 elevates the "level collapse" previously observed in isolated models to a family of explicit charge constructions whose starting weight can be prescribed arbitrarily.
+
+**Table 3** Power moments of the binomial-difference charge (first $n-1$ orders vanish, $p_n=(-1)^n n!$)
+
+| $n$ | $p_1$ | $p_2$ | $p_3$ | $p_4$ | $p_5$ | $p_n$ |
+|---|---|---|---|---|---|---|
+| 2 | 0 | $2$ | — | — | — | $2$ |
+| 3 | 0 | 0 | $-6$ | — | — | $-6$ |
+| 4 | 0 | 0 | 0 | $24$ | — | $24$ |
+| 5 | 0 | 0 | 0 | 0 | $-120$ | $-120$ |
+| 6 | 0 | 0 | 0 | 0 | 0 | $720$ |
+| 7 | 0 | 0 | 0 | 0 | 0 | $-5040$ |
+| 8 | 0 | 0 | 0 | 0 | 0 | $40320$ |
+
+## 7 Computational Implementation and Verification
+
+All constructions are implemented in Python's exact rational arithmetic (`Fraction`), with factorization and rational-function simplification computed on the fly by SymPy [7]. The $\zeta(k)$ coefficients of Section 6 are independently checked with SymPy's `polygamma`: for four models, $k=2,\dots,6$, $n=1,2,3$, each value is compared term by term, with even $k$ first converting the $\pi^{k}$ coefficient to $\zeta(k)$ via the Bernoulli-number relation in [8]; all agree with $(-1)^k(k-1)!p_k$. The key safeguards against error are as follows.
 
 - **Zero floating point**: period coefficients, Möbius inversion and factorization use exact arithmetic throughout, with no numerical approximation.
-- **On-the-fly computation**: the multiplicities $M(b)$ in Theorem 4 are obtained by factoring $R$ with SymPy at run time, not from hardcoded labels, avoiding circular reasoning.
-- **Full comparison**: Theorem 1 is checked by grouping over $209$ valid charges; Theorem 3 verifies basis generation over all charges; Theorem 4 inverts all $209$ charges one by one.
+- **On-the-fly computation**: the multiplicities $M(b)$ in Theorem 4 are obtained by factoring $R$ with SymPy at run time, not from hardcoded labels, avoiding circular reasoning; the polygamma expansion in Theorem 6 is likewise computed independently by SymPy (see [8]), without presupposing the conclusion.
+- **Full comparison**: Theorem 1 is checked by grouping over $209$ valid charges; Theorem 3 verifies basis generation over all charges; Theorem 4 inverts all $209$ charges one by one; Theorem 7 computes power moments for $n=2,\dots,8$ and checks level collapse case by case.
 
 Table 2 reports the verification over the space of valid charges with $\sum_{l_i>0}l_i\le 6$ ($209$ charges in total).
 
@@ -182,10 +274,12 @@ Table 2 reports the verification over the space of valid charges with $\sum_{l_i
 | Theorem 3 explicit basis | all charges generated by $\{g_v\}_{v\ge 2}$ | $209/209$, holds |
 | Theorem 4 Möbius inversion | $5$ detailed cases + full charge scan | $5/5$ cases, $209/209$ scan hits |
 | Theorem 5 identifiability boundary | trivial pairs do not change the period | $5/5$, holds |
+| Theorem 6 ζ(k) coefficient | $4$ models $\times\ k=2..6\ \times\ n=1,2,3$ polygamma check | all equal $(-1)^k(k-1)!p_k$ |
+| Theorem 7 level collapse | power moments of $n=2,\dots,8$ binomial charges | $p_1=\cdots=p_{n-1}=0$, $p_n=(-1)^n n!$, holds |
 
-The periods are rational sequences; the $209$ charges collapse to $83$ distinct periods, in one-to-one correspondence with the $83$ distinct canonical charges, consistent with Theorem 1. The Chinese and English implementation files are abstract-syntax-tree isomorphic, and the evidence data agree field by field; the unified pipeline organizes the theorems and the accompanying inversion tasks into a five-stage directed acyclic graph of $7$ modules with $0$ orphans, all passing.
+The periods are rational sequences; the $209$ charges collapse to $83$ distinct periods, in one-to-one correspondence with the $83$ distinct canonical charges, consistent with Theorem 1. The Chinese and English implementation files are abstract-syntax-tree isomorphic, and the evidence data agree field by field; the unified pipeline organizes the theorems and the accompanying inversion tasks into a seven-stage directed acyclic graph of $9$ modules with $0$ orphans, all passing.
 
-## 7 Inverse-Problem Applications
+## 8 Inverse-Problem Applications
 
 The period group provides the structural foundation for the inverse problem of period coefficients: since periods and canonical charges are in one-to-one correspondence, recovering a charge from period data is in principle well posed, with solutions unique up to trivial pairs. As a complement, we implement four inversion tasks in the unified pipeline, all taking period coefficients as input.
 
@@ -196,11 +290,11 @@ The period group provides the structural foundation for the inverse problem of p
 
 The relation between these tasks and the period group is that between "using a tool" and "building a tool": the well-posedness and equivalence-class structure of the former are guaranteed by the theorems of the latter.
 
-## 8 Scope and Limitations
+## 9 Scope and Limitations
 
 The scope of this study is explicitly bounded as follows. The period group characterizes the structure of Calabi–Yau **principal periods**; the extension covers one-parameter slices of GKZ of arbitrary dimension but not non-principal periods (e.g. mixed logarithmic solution structures). Möbius inversion requires **exact** period ratios; noisy data would need additional robustification, outside the current scope. Multi-parameter on-the-fly factorization becomes slower as the number of variables grows, so in practice the algebraic summatory function is primary and on-the-fly factorization serves as corroboration. As stated in the introduction, the period coefficients themselves are taken from the existing GKZ formula; the novelty of this work lies in studying these coefficients as an algebraic object and in providing a complete set of theorems and an analytic inversion tool.
 
-## 9 Multi-Parameter Extension
+## 10 Multi-Parameter Extension
 
 The one-parameter structure extends completely to $m$-parameter GKZ. Let the charge be a family of vectors $w_k=(w_{1k},\dots,w_{mk})\in\mathbb{Z}^m$ with row-wise condition $\sum_k w_k=0$. Take half-plane representatives $H=\{w:\text{first nonzero component positive}\}$ and define the vector-indexed canonical charge
 
@@ -226,9 +320,9 @@ immune to collinear cancellation — e.g. $(6,3)=3(2,1)$ is correctly distinguis
 
 Verification: lemma 960/960, identifiability 0 contradictions, group structure 200/200, explicit basis 300/300, Möbius algebraic scan 1500/1500 with collinear cases 2/2, on-the-fly factorization 4/4 on bicubic/X12/X18/quintic slices. Bilingual implementations are AST-isomorphic with field-by-field identical evidence, integrated as stage 6 of the unified pipeline.
 
-## 10 Conclusion
+## 11 Conclusion
 
-We elevate Calabi–Yau principal periods from a collection of used numbers to an algebraic object studied in its own right: we prove they form a free abelian group $\Pi_m$, give the canonical charge as integral coordinates, the explicit basis $g_w$, the unique integer power factorization, and a Möbius canonical-inversion tool derived from the zero/pole multiplicities of the period ratio; and we extend the structure completely from one parameter to GKZ slices of arbitrary dimension. All theorems are implemented in exact arithmetic and fully verified over finite charge spaces and representative models. This structure provides a rigorous characterization of well-posedness and identifiability boundaries for the inverse problem of period coefficients.
+We elevate Calabi–Yau principal periods from a collection of used numbers to an algebraic object studied in its own right: we prove they form a free abelian group $\Pi_m$, give the canonical charge as integral coordinates, the explicit basis $g_w$, the unique integer power factorization, and a Möbius canonical-inversion tool derived from the zero/pole multiplicities of the period ratio; and we extend the structure completely from one parameter to GKZ slices of arbitrary dimension. We further establish the MZV weight grading of the Frobenius logarithm solution: the top-layer coefficient of $\zeta(k)$ is given by the power moment $p_k$, and we construct a level-collapse charge family for which $\zeta(2),\dots,\zeta(n-1)$ all vanish and the first nonzero term sits at weight $n$. All theorems are implemented in exact arithmetic and fully verified over finite charge spaces and representative models. This structure provides a rigorous characterization of well-posedness and identifiability boundaries for the inverse problem of period coefficients, and a constructive view, controlled by the canonical charge, of the MZV weight distribution of periods.
 
 ## References
 
@@ -245,6 +339,8 @@ We elevate Calabi–Yau principal periods from a collection of used numbers to a
 [6] Hardy, G. H., & Wright, E. M. (2008). *An Introduction to the Theory of Numbers* (6th ed.). Oxford University Press.
 
 [7] Meurer, A., et al. (2017). SymPy: symbolic computing in Python. *PeerJ Computer Science*, 3, e103.
+
+[8] Abramowitz, M., & Stegun, I. A. (1964). *Handbook of Mathematical Functions with Formulas, Graphs, and Mathematical Tables*. Dover Publications. (Section 6.1 polygamma identity and the Bernoulli-number expression of $\zeta(2m)$.)
 
 ## Appendix A　Reproduction Guide
 
@@ -264,11 +360,19 @@ python3.11 period_group_multi.py
 # generates results2/PERIOD_GROUP_MULTI.json and .md
 ```
 
-Six-stage unified pipeline (four inversion tasks, one-parameter and multi-parameter period-group theorems):
+Independent reproduction of the MZV grading and level collapse of Section 6 (SymPy polygamma check and power moments):
+
+```bash
+cd en
+python3.11 mzv_grade.py
+# generates results2/MZV_GRADE.json and results2/MZV_GRADE.md
+```
+
+Seven-stage unified pipeline (four inversion tasks, one-parameter and multi-parameter period-group theorems, MZV grading and level-collapse theorems):
 
 ```bash
 cd en
 python3.11 unified_pipeline.py
 ```
 
-Verification checklist: all five theorems in `period_group.py` hold; the lemma and four theorems in `period_group_multi.py` hold (including on-the-fly factorization 4/4); the Chinese and English implementations are AST-isomorphic with field-by-field identical evidence; the unified pipeline passes with $6$ stages, $8$ modules and $0$ orphans.
+Verification checklist: all five theorems in `period_group.py` and both theorems in `mzv_grade.py` hold; the lemma and four theorems in `period_group_multi.py` hold (including on-the-fly factorization 4/4); the Chinese and English implementations are AST-isomorphic with field-by-field identical evidence; the unified pipeline passes with $7$ stages, $9$ modules and $0$ orphans.

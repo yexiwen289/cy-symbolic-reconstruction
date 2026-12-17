@@ -1,7 +1,7 @@
 {
   "dag": {
-    "stages": 6,
-    "registered_modules": 8,
+    "stages": 7,
+    "registered_modules": 9,
     "registered": [
       "formal_discovery.py",
       "formal_discovery_2param.py",
@@ -9,6 +9,7 @@
       "gkz_inverse.py",
       "gkz_native.py",
       "gkz_two_param.py",
+      "mzv_grade.py",
       "period_group.py",
       "period_group_multi.py"
     ],
@@ -22,7 +23,8 @@
     "S3_discover_sparse": true,
     "S4_inverse": true,
     "S5_period_group": true,
-    "S6_period_group_multi": true
+    "S6_period_group_multi": true,
+    "S7_mzv_grade": true
   },
   "all_pass": true
 }

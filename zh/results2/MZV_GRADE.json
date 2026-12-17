@@ -1,0 +1,620 @@
+{
+  "lemma3_polygamma": {
+    "hold": true,
+    "checks": 15,
+    "details": [
+      {
+        "k": 2,
+        "m": 1,
+        "equal": true
+      },
+      {
+        "k": 2,
+        "m": 2,
+        "equal": true
+      },
+      {
+        "k": 2,
+        "m": 4,
+        "equal": true
+      },
+      {
+        "k": 3,
+        "m": 1,
+        "equal": true
+      },
+      {
+        "k": 3,
+        "m": 2,
+        "equal": true
+      },
+      {
+        "k": 3,
+        "m": 4,
+        "equal": true
+      },
+      {
+        "k": 4,
+        "m": 1,
+        "equal": true
+      },
+      {
+        "k": 4,
+        "m": 2,
+        "equal": true
+      },
+      {
+        "k": 4,
+        "m": 4,
+        "equal": true
+      },
+      {
+        "k": 5,
+        "m": 1,
+        "equal": true
+      },
+      {
+        "k": 5,
+        "m": 2,
+        "equal": true
+      },
+      {
+        "k": 5,
+        "m": 4,
+        "equal": true
+      },
+      {
+        "k": 6,
+        "m": 1,
+        "equal": true
+      },
+      {
+        "k": 6,
+        "m": 2,
+        "equal": true
+      },
+      {
+        "k": 6,
+        "m": 4,
+        "equal": true
+      }
+    ]
+  },
+  "theorem6_zeta_coeff": {
+    "hold": true,
+    "checks": 60,
+    "details": [
+      {
+        "model": "quintic",
+        "k": 2,
+        "n": 1,
+        "expect": "20",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 2,
+        "n": 2,
+        "expect": "20",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 2,
+        "n": 3,
+        "expect": "20",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 3,
+        "n": 1,
+        "expect": "-240",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 3,
+        "n": 2,
+        "expect": "-240",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 3,
+        "n": 3,
+        "expect": "-240",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 4,
+        "n": 1,
+        "expect": "3720",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 4,
+        "n": 2,
+        "expect": "3720",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 4,
+        "n": 3,
+        "expect": "3720",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 5,
+        "n": 1,
+        "expect": "-74880",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 5,
+        "n": 2,
+        "expect": "-74880",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 5,
+        "n": 3,
+        "expect": "-74880",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 6,
+        "n": 1,
+        "expect": "1874400",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 6,
+        "n": 2,
+        "expect": "1874400",
+        "equal": true
+      },
+      {
+        "model": "quintic",
+        "k": 6,
+        "n": 3,
+        "expect": "1874400",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 2,
+        "n": 1,
+        "expect": "30",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 2,
+        "n": 2,
+        "expect": "30",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 2,
+        "n": 3,
+        "expect": "30",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 3,
+        "n": 1,
+        "expect": "-420",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 3,
+        "n": 2,
+        "expect": "-420",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 3,
+        "n": 3,
+        "expect": "-420",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 4,
+        "n": 1,
+        "expect": "7740",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 4,
+        "n": 2,
+        "expect": "7740",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 4,
+        "n": 3,
+        "expect": "7740",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 5,
+        "n": 1,
+        "expect": "-186480",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 5,
+        "n": 2,
+        "expect": "-186480",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 5,
+        "n": 3,
+        "expect": "-186480",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 6,
+        "n": 1,
+        "expect": "5598000",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 6,
+        "n": 2,
+        "expect": "5598000",
+        "equal": true
+      },
+      {
+        "model": "sextic",
+        "k": 6,
+        "n": 3,
+        "expect": "5598000",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 2,
+        "n": 1,
+        "expect": "12",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 2,
+        "n": 2,
+        "expect": "12",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 2,
+        "n": 3,
+        "expect": "12",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 3,
+        "n": 1,
+        "expect": "-96",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 3,
+        "n": 2,
+        "expect": "-96",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 3,
+        "n": 3,
+        "expect": "-96",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 4,
+        "n": 1,
+        "expect": "936",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 4,
+        "n": 2,
+        "expect": "936",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 4,
+        "n": 3,
+        "expect": "936",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 5,
+        "n": 1,
+        "expect": "-11520",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 5,
+        "n": 2,
+        "expect": "-11520",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 5,
+        "n": 3,
+        "expect": "-11520",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 6,
+        "n": 1,
+        "expect": "174240",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 6,
+        "n": 2,
+        "expect": "174240",
+        "equal": true
+      },
+      {
+        "model": "bicubic",
+        "k": 6,
+        "n": 3,
+        "expect": "174240",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 2,
+        "n": 1,
+        "expect": "38",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 2,
+        "n": 2,
+        "expect": "38",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 2,
+        "n": 3,
+        "expect": "38",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 3,
+        "n": 1,
+        "expect": "-480",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 3,
+        "n": 2,
+        "expect": "-480",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 3,
+        "n": 3,
+        "expect": "-480",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 4,
+        "n": 1,
+        "expect": "8292",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 4,
+        "n": 2,
+        "expect": "8292",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 4,
+        "n": 3,
+        "expect": "8292",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 5,
+        "n": 1,
+        "expect": "-192960",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 5,
+        "n": 2,
+        "expect": "-192960",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 5,
+        "n": 3,
+        "expect": "-192960",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 6,
+        "n": 1,
+        "expect": "5692560",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 6,
+        "n": 2,
+        "expect": "5692560",
+        "equal": true
+      },
+      {
+        "model": "X18",
+        "k": 6,
+        "n": 3,
+        "expect": "5692560",
+        "equal": true
+      }
+    ]
+  },
+  "theorem7_level_collapse": {
+    "hold": true,
+    "cases": 7,
+    "details": [
+      {
+        "n": 2,
+        "moments": [
+          0,
+          2
+        ],
+        "low_all_zero": true,
+        "p_n": 2,
+        "expect_p_n": 2,
+        "hold": true
+      },
+      {
+        "n": 3,
+        "moments": [
+          0,
+          0,
+          -6
+        ],
+        "low_all_zero": true,
+        "p_n": -6,
+        "expect_p_n": -6,
+        "hold": true
+      },
+      {
+        "n": 4,
+        "moments": [
+          0,
+          0,
+          0,
+          24
+        ],
+        "low_all_zero": true,
+        "p_n": 24,
+        "expect_p_n": 24,
+        "hold": true
+      },
+      {
+        "n": 5,
+        "moments": [
+          0,
+          0,
+          0,
+          0,
+          -120
+        ],
+        "low_all_zero": true,
+        "p_n": -120,
+        "expect_p_n": -120,
+        "hold": true
+      },
+      {
+        "n": 6,
+        "moments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          720
+        ],
+        "low_all_zero": true,
+        "p_n": 720,
+        "expect_p_n": 720,
+        "hold": true
+      },
+      {
+        "n": 7,
+        "moments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -5040
+        ],
+        "low_all_zero": true,
+        "p_n": -5040,
+        "expect_p_n": -5040,
+        "hold": true
+      },
+      {
+        "n": 8,
+        "moments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40320
+        ],
+        "low_all_zero": true,
+        "p_n": 40320,
+        "expect_p_n": 40320,
+        "hold": true
+      }
+    ]
+  },
+  "all_pass": true,
+  "summary": {
+    "lemma3_hold": true,
+    "theorem6_hold": true,
+    "theorem7_hold": true,
+    "all_hold": true
+  }
+}
