@@ -23,11 +23,19 @@ Three stages (each = one inverse-problem capability, from weaker to richer data)
                        returns the canonical equivalence class instead of inventing a unique charge
                        module gkz_inverse.py
                        artifacts GKZ_INVERSE.json / .md
+  S5_period_group      period group (new object + theorems): make all one-parameter periods
+                       a free abelian group Π≅⊕_(v≥2)ℤ under pointwise multiplication,
+                       canonical charge as coordinates; Möbius canonical-inversion tool
+                       module period_group.py
+                       artifacts PERIOD_GROUP.json / .md
 
+S1–S4 are four parallel inverse-problem capabilities; S5 is different — it is the project's
+first "object defined by us + theorems proved by us", lifting the periods used by the first
+four stages into an algebraic structure to study.
 The DAG check validate_dag() requires every .py in the repo to belong to exactly one stage
-(no orphans, no duplicate registration). The four stages are independent (they all start
+(no orphans, no duplicate registration). The five stages are independent (they all start
 from the common premise of "period observations"); we do not fabricate a consumption chain —
-honestly, these are four parallel inverse-problem capabilities, not one physical causal chain.
+honestly, this is not one physical causal chain.
 """
 import json
 import os
@@ -70,6 +78,13 @@ STAGES = OrderedDict([
         "evidence": ["GKZ_INVERSE.json", "GKZ_INVERSE.md"],
         "verdict_keys": ["all_new_cases_ok", "all_two_param_ok", "all_complete",
                          "no_false_discovery", "theorem1_well_defined"],
+    }),
+    ("S5_period_group", {
+        "label": "period group (new object + theorems)",
+        "modules": ["period_group.py"],
+        "runner": "stage_period_group",
+        "evidence": ["PERIOD_GROUP.json", "PERIOD_GROUP.md"],
+        "verdict_keys": ["all_pass"],
     }),
 ])
 
@@ -151,18 +166,29 @@ def stage_inverse():
     return ok
 
 
+def stage_period_group():
+    rep = _run_module("period_group")
+    ok = _verdict(rep, STAGES["S5_period_group"]["verdict_keys"])
+    with open(artifact_path("period_group.json"), "w") as f:
+        json.dump({"stage": "S5_period_group", "all_pass": ok,
+                   "verdict": {k: rep.get(k) for k in STAGES["S5_period_group"]["verdict_keys"]}},
+                  f, indent=2, ensure_ascii=False)
+    return ok
+
+
 RUNNERS = {
     "stage_discover_1param": stage_discover_1param,
     "stage_discover_2param": stage_discover_2param,
     "stage_discover_sparse": stage_discover_sparse,
     "stage_inverse": stage_inverse,
+    "stage_period_group": stage_period_group,
 }
 
 
 def run_all():
     dag = validate_dag()
     print("=" * 72)
-    print("Formal-discovery unified pipeline: %d stages (four inverse-problem capabilities)" % len(STAGES))
+    print("Unified pipeline: %d stages (four inverse-problem capabilities + one new object)" % len(STAGES))
     print("=" * 72)
     print("  DAG check: %s (%d stages, %d modules registered)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
@@ -189,7 +215,7 @@ def run_all():
             break
     ok = all(results.values()) and len(results) == len(STAGES)
     print("=" * 72)
-    print("  PIPELINE:", "PASS — all four inverse-problem capabilities reproduced" if ok else "FAIL")
+    print("  PIPELINE:", "PASS — four capabilities + period-group new object all reproduced" if ok else "FAIL")
     print("  elapsed %.1fs, artifacts -> %s" % (time.time() - t0, ART))
     print("=" * 72)
     with open(artifact_path("PIPELINE_RUN.json"), "w") as f:

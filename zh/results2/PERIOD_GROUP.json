@@ -1,0 +1,358 @@
+{
+  "object": "Period Group Pi = single-parameter CY period sequences under pointwise multiplication",
+  "canonical_coordinate": "N(l) = signed counts e_v = #{l_i=+v} - #{l_i=-v}",
+  "tool": "Mobius canonical inversion: e_v = sum_k mu(k) M(kv) from pole/zero multiplicities of R(n)",
+  "theorem1_identifiability": {
+    "charges": 209,
+    "distinct_periods": 83,
+    "distinct_canonical": 83,
+    "contradictions": 0,
+    "hold": true,
+    "detail": []
+  },
+  "theorem2_group": {
+    "closure": true,
+    "associativity": true,
+    "identity": true,
+    "inverse": true,
+    "mul_add_compat": 300,
+    "compat_total": 300,
+    "hold": true
+  },
+  "theorem3_basis": {
+    "generated": 209,
+    "total": 209,
+    "basis": "g_v = c(v, -1 x v), v >= 2",
+    "hold": true
+  },
+  "theorem4_mobius": {
+    "cases": [
+      {
+        "name": "quintic",
+        "charge": [
+          5,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "V": 5,
+        "canonical_true": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "canonical_recovered": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "M_b": {
+          "1": -4,
+          "5": 1
+        },
+        "same_denominator_consistent": true,
+        "match": true
+      },
+      {
+        "name": "multi_pos",
+        "charge": [
+          3,
+          3,
+          -2,
+          -2,
+          -1,
+          -1
+        ],
+        "V": 3,
+        "canonical_true": [
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "canonical_recovered": [
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "M_b": {
+          "1": -2,
+          "2": -2,
+          "3": 2
+        },
+        "same_denominator_consistent": true,
+        "match": true
+      },
+      {
+        "name": "X18_1p",
+        "charge": [
+          6,
+          -1,
+          -2,
+          -3
+        ],
+        "V": 6,
+        "canonical_true": [
+          [
+            1,
+            -1
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "canonical_recovered": [
+          [
+            1,
+            -1
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "M_b": {
+          "1": -2,
+          "6": 1
+        },
+        "same_denominator_consistent": true,
+        "match": true
+      },
+      {
+        "name": "with_trivial_pair",
+        "charge": [
+          5,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          2,
+          -2
+        ],
+        "V": 5,
+        "canonical_true": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "canonical_recovered": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "M_b": {
+          "1": -4,
+          "5": 1
+        },
+        "same_denominator_consistent": true,
+        "match": true
+      },
+      {
+        "name": "sextic",
+        "charge": [
+          6,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "V": 6,
+        "canonical_true": [
+          [
+            1,
+            -6
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "canonical_recovered": [
+          [
+            1,
+            -6
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "M_b": {
+          "1": -5,
+          "2": 1,
+          "3": 1,
+          "6": 1
+        },
+        "same_denominator_consistent": true,
+        "match": true
+      }
+    ],
+    "full_scan": {
+      "total": 209,
+      "recovered": 209
+    },
+    "all_match": true,
+    "hold": true
+  },
+  "theorem5_boundary": {
+    "base_charge": [
+      5,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "rows": [
+      {
+        "trivial_pair": [],
+        "canonical": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "same_canonical": true,
+        "same_period": true
+      },
+      {
+        "trivial_pair": [
+          2,
+          -2
+        ],
+        "canonical": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "same_canonical": true,
+        "same_period": true
+      },
+      {
+        "trivial_pair": [
+          3,
+          -3
+        ],
+        "canonical": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "same_canonical": true,
+        "same_period": true
+      },
+      {
+        "trivial_pair": [
+          1,
+          -1
+        ],
+        "canonical": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "same_canonical": true,
+        "same_period": true
+      },
+      {
+        "trivial_pair": [
+          4,
+          -4
+        ],
+        "canonical": [
+          [
+            1,
+            -5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "same_canonical": true,
+        "same_period": true
+      }
+    ],
+    "hold": true
+  },
+  "arithmetic": "exact Fraction; zero floating point",
+  "all_pass": true
+}

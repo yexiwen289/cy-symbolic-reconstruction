@@ -1,14 +1,15 @@
 {
   "dag": {
-    "stages": 4,
-    "registered_modules": 6,
+    "stages": 5,
+    "registered_modules": 7,
     "registered": [
       "formal_discovery.py",
       "formal_discovery_2param.py",
       "formal_discovery_sparse.py",
       "gkz_inverse.py",
       "gkz_native.py",
-      "gkz_two_param.py"
+      "gkz_two_param.py",
+      "period_group.py"
     ],
     "unregistered_modules": [],
     "problems": [],
@@ -18,7 +19,8 @@
     "S1_discover_1param": true,
     "S2_discover_2param": true,
     "S3_discover_sparse": true,
-    "S4_inverse": true
+    "S4_inverse": true,
+    "S5_period_group": true
   },
   "all_pass": true
 }

@@ -19,10 +19,16 @@
                        给出可辨识性定理与复杂度边界；返回规范等价类而非臆造唯一电荷
                        模块 gkz_inverse.py
                        产物 GKZ_INVERSE.json / .md
+  S5_period_group      周期群（新对象+定理）：把全部单参数周期在逐点相乘下做成
+                       自由阿贝尔群 Π≅⊕_(v≥2)ℤ，规范电荷为坐标；Möbius 规范反解工具
+                       模块 period_group.py
+                       产物 PERIOD_GROUP.json / .md
 
+S1–S4 是四种并列的反问题能力；S5 不同——它是本项目第一个「自己定义的对象 +
+自己证明的定理」，把前四阶段用到的周期提升为代数结构来研究。
 DAG 校验 validate_dag()：仓库每个 .py 必须归入恰好一个阶段（无孤儿、无悬空依赖）。
-四阶段彼此独立（都从「周期观测」这个共同前提出发），不强造消费链——诚实说明：
-这是四种并列的反问题能力，不是一条物理因果链。
+五阶段彼此独立（都从「周期观测」这个共同前提出发），不强造消费链——诚实说明：
+这不是一条物理因果链。
 """
 import json
 import os
@@ -65,6 +71,13 @@ STAGES = OrderedDict([
         "evidence": ["GKZ_INVERSE.json", "GKZ_INVERSE.md"],
         "verdict_keys": ["all_new_cases_ok", "all_two_param_ok", "all_complete",
                          "no_false_discovery", "theorem1_well_defined"],
+    }),
+    ("S5_period_group", {
+        "label": "周期群（新对象+定理）",
+        "modules": ["period_group.py"],
+        "runner": "stage_period_group",
+        "evidence": ["PERIOD_GROUP.json", "PERIOD_GROUP.md"],
+        "verdict_keys": ["all_pass"],
     }),
 ])
 
@@ -146,18 +159,29 @@ def stage_inverse():
     return ok
 
 
+def stage_period_group():
+    rep = _run_module("period_group")
+    ok = _verdict(rep, STAGES["S5_period_group"]["verdict_keys"])
+    with open(artifact_path("period_group.json"), "w") as f:
+        json.dump({"stage": "S5_period_group", "all_pass": ok,
+                   "verdict": {k: rep.get(k) for k in STAGES["S5_period_group"]["verdict_keys"]}},
+                  f, indent=2, ensure_ascii=False)
+    return ok
+
+
 RUNNERS = {
     "stage_discover_1param": stage_discover_1param,
     "stage_discover_2param": stage_discover_2param,
     "stage_discover_sparse": stage_discover_sparse,
     "stage_inverse": stage_inverse,
+    "stage_period_group": stage_period_group,
 }
 
 
 def run_all():
     dag = validate_dag()
     print("=" * 72)
-    print("形式发现统一流水线：%d 阶段（四种反问题能力）" % len(STAGES))
+    print("统一流水线：%d 阶段（四种反问题能力 + 一个新对象）" % len(STAGES))
     print("=" * 72)
     print("  DAG 校验: %s (%d 阶段, %d 模块登记)" %
           ("PASS" if dag["ok"] else "FAIL", dag["stages"], dag["registered_modules"]))
@@ -184,7 +208,7 @@ def run_all():
             break
     ok = all(results.values()) and len(results) == len(STAGES)
     print("=" * 72)
-    print("  PIPELINE:", "PASS — 四种反问题能力全部复现" if ok else "FAIL")
+    print("  PIPELINE:", "PASS — 四种能力 + 周期群新对象全部复现" if ok else "FAIL")
     print("  elapsed %.1fs, artifacts -> %s" % (time.time() - t0, ART))
     print("=" * 72)
     with open(artifact_path("PIPELINE_RUN.json"), "w") as f:
