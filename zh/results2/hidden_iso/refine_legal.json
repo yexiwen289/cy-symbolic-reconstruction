@@ -1,0 +1,1291 @@
+{
+  "note": "有限扫描 d<=12, j+k<=8；不表述为全称定理。",
+  "L2": [
+    3,
+    -1,
+    -1,
+    -1
+  ],
+  "WEIERSTRASS_neg": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "R1_original_criteria_recheck": {
+    "all_pass_four_criteria": true,
+    "families": [
+      {
+        "l1": [
+          2,
+          -1,
+          -1
+        ],
+        "original_red": true,
+        "original_nonint": 18,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "4",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        "original_red": false,
+        "original_nonint": 0,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "27",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          4,
+          -1,
+          -1,
+          -2
+        ],
+        "original_red": false,
+        "original_nonint": 0,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "64",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "original_red": true,
+        "original_nonint": 29,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "256",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          5,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "original_red": true,
+        "original_nonint": 41,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "3125",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -2,
+          -3
+        ],
+        "original_red": false,
+        "original_nonint": 0,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "432",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -1,
+          -2,
+          -2
+        ],
+        "original_red": true,
+        "original_nonint": 35,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "2916",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -1,
+          -1,
+          -3
+        ],
+        "original_red": true,
+        "original_nonint": 19,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "1728",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -1,
+          -1,
+          -1,
+          -2
+        ],
+        "original_red": true,
+        "original_nonint": 22,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "11664",
+          "gcd": 1
+        }
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "original_red": true,
+        "original_nonint": 19,
+        "passes_four_criteria": true,
+        "criteria_detail": {
+          "sum_zero": true,
+          "one_positive": true,
+          "delta_integer": true,
+          "gcd_primitive": true,
+          "delta": "46656",
+          "gcd": 1
+        }
+      }
+    ],
+    "conclusion": "原四条判据对 10 族全部放行，含 7 个 RED：四判据是假阳性来源。"
+  },
+  "R2_refined_criterion": {
+    "statement": "第一电荷行负权重分拆 ∈ {(1,1,1),(1,1,2),(1,2,3)}（Kodaira 三种椭圆纤维），等价 Δ1∈{27,64,432}。",
+    "delta_values_of_yes": [
+      "27",
+      "432",
+      "64"
+    ],
+    "delta_equivalence_holds": true
+  },
+  "R3_full_validation": {
+    "rows_scanned": 41,
+    "criterion_yes": 3,
+    "criterion_no": 38,
+    "false_positive": 0,
+    "false_negative": 0,
+    "all_consistent": true,
+    "conclusion": "新判据成立 <=> 瞬子数全整数，在 d<=12 样本上 0 假阳性 0 假阴性。",
+    "rows": [
+      {
+        "l1": [
+          2,
+          -1,
+          -1
+        ],
+        "neg": [
+          1,
+          1
+        ],
+        "delta1": "4",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 7,
+        "lowest_nonint_key": [
+          2,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        "neg": [
+          1,
+          1,
+          1
+        ],
+        "delta1": "27",
+        "criterion": true,
+        "instantons_integral": true,
+        "nonint_count": 0,
+        "lowest_nonint_key": null,
+        "consistent": true
+      },
+      {
+        "l1": [
+          4,
+          -1,
+          -1,
+          -2
+        ],
+        "neg": [
+          1,
+          1,
+          2
+        ],
+        "delta1": "64",
+        "criterion": true,
+        "instantons_integral": true,
+        "nonint_count": 0,
+        "lowest_nonint_key": null,
+        "consistent": true
+      },
+      {
+        "l1": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "delta1": "256",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 8,
+        "lowest_nonint_key": [
+          3,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          5,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "delta1": "3125",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 14,
+        "lowest_nonint_key": [
+          2,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -2,
+          -3
+        ],
+        "neg": [
+          1,
+          2,
+          3
+        ],
+        "delta1": "432",
+        "criterion": true,
+        "instantons_integral": true,
+        "nonint_count": 0,
+        "lowest_nonint_key": null,
+        "consistent": true
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -1,
+          -2,
+          -2
+        ],
+        "neg": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "delta1": "2916",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 12,
+        "lowest_nonint_key": [
+          2,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -1,
+          -1,
+          -3
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "delta1": "1728",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -1,
+          -1,
+          -1,
+          -2
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "delta1": "11664",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          6,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "delta1": "46656",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          8,
+          -1,
+          -1,
+          -2,
+          -4
+        ],
+        "neg": [
+          1,
+          1,
+          2,
+          4
+        ],
+        "delta1": "16384",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 8,
+        "lowest_nonint_key": [
+          3,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          8,
+          -1,
+          -1,
+          -2,
+          -2,
+          -2
+        ],
+        "neg": [
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "delta1": "262144",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 8,
+        "lowest_nonint_key": [
+          3,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          8,
+          -1,
+          -1,
+          -1,
+          -1,
+          -4
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          4
+        ],
+        "delta1": "65536",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 7,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          8,
+          -1,
+          -1,
+          -1,
+          -1,
+          -2,
+          -2
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "delta1": "1048576",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 8,
+        "lowest_nonint_key": [
+          3,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          9,
+          -1,
+          -1,
+          -1,
+          -3,
+          -3
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          3,
+          3
+        ],
+        "delta1": "531441",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 17,
+        "lowest_nonint_key": [
+          2,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          10,
+          -1,
+          -4,
+          -5
+        ],
+        "neg": [
+          1,
+          4,
+          5
+        ],
+        "delta1": "12500",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 26,
+        "lowest_nonint_key": [
+          2,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          10,
+          -1,
+          -2,
+          -2,
+          -5
+        ],
+        "neg": [
+          1,
+          2,
+          2,
+          5
+        ],
+        "delta1": "200000",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 5,
+        "lowest_nonint_key": [
+          3,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          10,
+          -1,
+          -1,
+          -2,
+          -2,
+          -2,
+          -2
+        ],
+        "neg": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "delta1": "39062500",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 9,
+        "lowest_nonint_key": [
+          2,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          10,
+          -1,
+          -1,
+          -1,
+          -2,
+          -5
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          2,
+          5
+        ],
+        "delta1": "800000",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 5,
+        "lowest_nonint_key": [
+          3,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          10,
+          -1,
+          -1,
+          -1,
+          -1,
+          -2,
+          -4
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          4
+        ],
+        "delta1": "9765625",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 15,
+        "lowest_nonint_key": [
+          2,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          10,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -5
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ],
+        "delta1": "3200000",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 5,
+        "lowest_nonint_key": [
+          3,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -2,
+          -3,
+          -3,
+          -4
+        ],
+        "neg": [
+          2,
+          3,
+          3,
+          4
+        ],
+        "delta1": "11943936",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -2,
+          -2,
+          -2,
+          -3,
+          -3
+        ],
+        "neg": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "delta1": "191102976",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -3,
+          -8
+        ],
+        "neg": [
+          1,
+          3,
+          8
+        ],
+        "delta1": "19683",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 35,
+        "lowest_nonint_key": [
+          1,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -3,
+          -4,
+          -4
+        ],
+        "neg": [
+          1,
+          3,
+          4,
+          4
+        ],
+        "delta1": "5038848",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 5,
+        "lowest_nonint_key": [
+          5,
+          1
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -2,
+          -3,
+          -6
+        ],
+        "neg": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "delta1": "1769472",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -2,
+          -3,
+          -3,
+          -3
+        ],
+        "neg": [
+          1,
+          2,
+          3,
+          3,
+          3
+        ],
+        "delta1": "113246208",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -2,
+          -2,
+          -3,
+          -4
+        ],
+        "neg": [
+          1,
+          2,
+          2,
+          3,
+          4
+        ],
+        "delta1": "80621568",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -2,
+          -2,
+          -2,
+          -2,
+          -3
+        ],
+        "neg": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3
+        ],
+        "delta1": "1289945088",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -4,
+          -6
+        ],
+        "neg": [
+          1,
+          1,
+          4,
+          6
+        ],
+        "delta1": "746496",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -3,
+          -3,
+          -4
+        ],
+        "neg": [
+          1,
+          1,
+          3,
+          3,
+          4
+        ],
+        "delta1": "47775744",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -2,
+          -4,
+          -4
+        ],
+        "neg": [
+          1,
+          1,
+          2,
+          4,
+          4
+        ],
+        "delta1": "34012224",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -2,
+          -2,
+          -6
+        ],
+        "neg": [
+          1,
+          1,
+          2,
+          2,
+          6
+        ],
+        "delta1": "11943936",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -2,
+          -2,
+          -3,
+          -3
+        ],
+        "neg": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "delta1": "764411904",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -2,
+          -2,
+          -2,
+          -4
+        ],
+        "neg": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4
+        ],
+        "delta1": "544195584",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -1,
+          -3,
+          -6
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          3,
+          6
+        ],
+        "delta1": "7077888",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -1,
+          -3,
+          -3,
+          -3
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "delta1": "452984832",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -1,
+          -2,
+          -3,
+          -4
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          4
+        ],
+        "delta1": "322486272",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -1,
+          -1,
+          -8
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          8
+        ],
+        "delta1": "531441",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 35,
+        "lowest_nonint_key": [
+          1,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -1,
+          -1,
+          -4,
+          -4
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          4,
+          4
+        ],
+        "delta1": "136048896",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      },
+      {
+        "l1": [
+          12,
+          -1,
+          -1,
+          -1,
+          -1,
+          -2,
+          -6
+        ],
+        "neg": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          6
+        ],
+        "delta1": "47775744",
+        "criterion": false,
+        "instantons_integral": false,
+        "nonint_count": 6,
+        "lowest_nonint_key": [
+          5,
+          0
+        ],
+        "consistent": true
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "core_sha256": "5129696f1c94fa5eecd573915a64e17fc909427d15635cd2561b50d24215584c",
+  "evidence_sha256": "650e25fa7c24e1ee298932436cbdda2059a1a96be6c3a5133f16ebe28360d53a"
+}
