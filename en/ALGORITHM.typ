@@ -174,7 +174,15 @@ Under *same-language pure Python, both sides without prior support, identical in
   [$104005 × $],
 )
 
-All B/C checks pass. The speedup grows with $d^(3)$ (traditional $O(d^(3))$, this algorithm $O(d)$). Ordinary cases: $d=101$ already $115 × $, $d ≥ 240$ far beyond $20 × $; ideal prime/two-point support reaches hundred-thousandfold, far beyond the hundredfold target.
+All B/C checks pass. The speedup grows with $d^(3)$ (traditional $O(d^(3))$, this algorithm $O(d)$). Ordinary cases: $d=101$ already $115 × $, $d ≥ 240$ far beyond $20 × $; ideal prime/two-point support reaches hundred-thousandfold, far beyond the hundredfold target. Figure 1 compares the measured runtimes of both algorithms at four scales on a logarithmic axis; Figure 2 plots the speedup growth against $d$ together with the $20 × /100 × $ target lines.
+
+#figure(image("fig_benchmark.svg", width: 92%),
+  supplement: [Figure],
+  caption: [Measured runtime of traditional factorization versus the two-moment direct solve at four scales, in same-language pure Python with identical input and no prior support (log scale). Bars are labeled with the measured speedup.])
+
+#figure(image("fig_speedup.svg", width: 92%),
+  supplement: [Figure],
+  caption: [Measured speedup versus charge-row dimension $d$ (log-log). Dashed lines mark the normal target $20 × $ and ideal target $100 × $; all four scales far exceed the targets.])
 
 *Scope boundary*: prime/sparse support is optimal; when $d$ has many close divisors (e.g. 960), $K$ grows and full peeling is used, reducing speedup.
 
