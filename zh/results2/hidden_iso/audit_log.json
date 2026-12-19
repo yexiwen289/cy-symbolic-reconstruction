@@ -1,0 +1,95 @@
+{
+  "summary": {
+    "protocol": "S1-S8",
+    "all_steps_pass": true,
+    "negative_control_false_positive": false,
+    "candidate_count": 0,
+    "collapse_family_count": 3,
+    "instanton_red_count": 7,
+    "ast_isomorph": true,
+    "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd"
+  },
+  "steps": [
+    {
+      "step": "S1-S2",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "S1_S2_period_coeffs.json",
+      "output_sha256": "e55aa668c461fd269c0e64965dd2b103a45e7bbc583e9be6969bc1d754dd1ab0",
+      "verdict": "PASS",
+      "detail": "单参数电荷 209 个 Fraction 系数+规范电荷"
+    },
+    {
+      "step": "S2",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "S2_identifiability.json",
+      "output_sha256": "857fa7cfc8759b897210c0c4f54e3c202b2fd10b58cbcc117140935a7d36f1ad",
+      "verdict": "PASS",
+      "detail": "可辨识性 True"
+    },
+    {
+      "step": "S3-S5",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "S3_S4_S5_records.json",
+      "output_sha256": "273f1ce8b70ae461cee6b4f2c162ef99e2b4fa4effa0e192754c7a357fc635e7",
+      "verdict": "PASS",
+      "detail": "记录 219 条，KMAX=12"
+    },
+    {
+      "step": "S6-S7",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "S6_pairwise.json",
+      "output_sha256": "8a073ae2276a0db0a499faa1958367862a2020f746a931662605625d697da97d",
+      "verdict": "PASS",
+      "detail": "谱一致 744 对（TRIVIAL 744，非平凡 0）；滤过层 3 组；核 3 组"
+    },
+    {
+      "step": "S6c",
+      "command": "python3.11 hidden_iso.py --collapse",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "collapse_families.json",
+      "output_sha256": "e01750bbc9cea1540f24381255e43340db7072e9fabc887b77b3e7d2e4733328",
+      "verdict": "PASS",
+      "detail": "非二项式塌缩族 3 个"
+    },
+    {
+      "step": "NEG",
+      "command": "python3.11 hidden_iso.py --negative",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "negative_control.json",
+      "output_sha256": "d9347f50ac1fbeba580b048fe0b87d0145031090f62e00c21e5e06ec9355f152",
+      "verdict": "PASS",
+      "detail": "假阳性 0"
+    },
+    {
+      "step": "S8",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "candidate_pairs.json",
+      "output_sha256": "d88a6741a685fbdad2f7041acf8e7c2e8a05704e50f586bc1f5f25b346ed0731",
+      "verdict": "PASS",
+      "detail": "候选 0（已剔除 TRIVIAL）"
+    },
+    {
+      "step": "RED",
+      "command": "python3.11 hidden_iso.py --red",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "instanton_red.json",
+      "output_sha256": "db85504cc97552dbfff42e4500484ff38de7d14ca8bca7153d59e550ada3297f",
+      "verdict": "RED",
+      "detail": "非整数瞬子数族 7"
+    },
+    {
+      "step": "AST",
+      "command": "python3.11 hidden_iso.py --ast",
+      "input_sha256": "d35329d50be18a038d9b5e2ff79cd073d3809c0142e517963ddae591686025dd",
+      "output_file": "ast_isomorph.json",
+      "output_sha256": "f3dce4644cbaa9994124fed1b7740ed65a80f9dddb2b82a191874a9d02116f9a",
+      "verdict": "PASS",
+      "detail": "中英 AST 同构 True"
+    }
+  ]
+}

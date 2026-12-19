@@ -1,0 +1,169 @@
+{
+  "hypothesis": "电荷卷积代数 / 幂矩特征标 / 周期群为理想 / 层级滤过分次",
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "H1 卷积交换/结合/单位",
+      "pass": true,
+      "detail": "comm=True assoc=True unit=True (200组)"
+    },
+    {
+      "name": "H2 幂矩 p_k 为代数同态",
+      "pass": true,
+      "detail": "p_k(e*f)=p_k(e)p_k(f), k=1..6, 300组"
+    },
+    {
+      "name": "H2' 完全积性特征标族",
+      "pass": true,
+      "detail": "{'p_k(k=1..6)': True, 'p_0(全1)': True, 'Liouville': True, '二次特征mod4': True}"
+    },
+    {
+      "name": "H3 (E,*)≅Z[y_2,y_3,...] 素数分解",
+      "pass": true,
+      "detail": "delta_v=prod delta_p, v=2..59"
+    },
+    {
+      "name": "H4 Pi=ker(p1) 为卷积理想",
+      "pass": true,
+      "detail": "e∈Pi, g任意 => e*g∈Pi, 120例"
+    },
+    {
+      "name": "H4' Pi 作为理想由素原子 b_p 生成",
+      "pass": true,
+      "detail": "e=sum_p h_p*b_p 重建一致, 120例"
+    },
+    {
+      "name": "H5 F_m 理想降链且 F_m*F_n⊆F_max(m,n)",
+      "pass": true,
+      "detail": "150组(m,n=2..5)"
+    },
+    {
+      "name": "H5' 周期群上层级卷积取 max",
+      "pass": true,
+      "detail": "level(e*f)=max, 150组"
+    },
+    {
+      "name": "H6 二项式电荷完整幂矩谱=Stirling数",
+      "pass": true,
+      "detail": "p_k(e^(n))=(-1)^n n! S(k,n), n=2..8, k=1..12"
+    },
+    {
+      "name": "H6' 卷积后谱逐点相乘",
+      "pass": true,
+      "detail": "p_k(e*f)=p_k(e)p_k(f) 作用于塌缩电荷"
+    },
+    {
+      "name": "H7 ζ(k)顶层系数归一化后乘性",
+      "pass": true,
+      "detail": "p_k(e*f)=p_k(e)p_k(f) 的解析改写"
+    },
+    {
+      "name": "H7' 塌缩电荷 ζ(k)系数闭式",
+      "pass": true,
+      "detail": "c_k(e^(n))=(-1)^(k+n)(k-1)! n! S(k,n)"
+    },
+    {
+      "name": "H8 Π 在(+,*)下为交换环",
+      "pass": true,
+      "detail": "加法封闭=True, 卷积封闭=True, 分配=True; 150组"
+    },
+    {
+      "name": "H9 电荷环 = Z·δ_1 ⊕ Π (模分裂)",
+      "pass": true,
+      "detail": "e=p1(e)·δ_1 + π, π∈Π 唯一, 200组"
+    }
+  ],
+  "examples_collapse_convolution": [
+    {
+      "n": 2,
+      "k": 1,
+      "p_k": 0,
+      "Stirling_formula": 0
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "p_k": 2,
+      "Stirling_formula": 2
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "p_k": 6,
+      "Stirling_formula": 6
+    },
+    {
+      "n": 2,
+      "k": 4,
+      "p_k": 14,
+      "Stirling_formula": 14
+    },
+    {
+      "n": 2,
+      "k": 5,
+      "p_k": 30,
+      "Stirling_formula": 30
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "p_k": 0,
+      "Stirling_formula": 0
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "p_k": 0,
+      "Stirling_formula": 0
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "p_k": -6,
+      "Stirling_formula": -6
+    },
+    {
+      "n": 3,
+      "k": 4,
+      "p_k": -36,
+      "Stirling_formula": -36
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "p_k": -150,
+      "Stirling_formula": -150
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "p_k": 0,
+      "Stirling_formula": 0
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "p_k": 0,
+      "Stirling_formula": 0
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "p_k": 0,
+      "Stirling_formula": 0
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "p_k": 24,
+      "Stirling_formula": 24
+    },
+    {
+      "n": 4,
+      "k": 5,
+      "p_k": 240,
+      "Stirling_formula": 240
+    }
+  ],
+  "note": "探索脚本，尚未写入正式论文；全部精确整数算术。"
+}

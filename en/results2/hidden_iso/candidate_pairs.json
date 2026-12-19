@@ -1,0 +1,10 @@
+{
+  "note": "Auditable candidates from finite scan (d<=6, k<=12); must not be stated as a universal theorem.",
+  "candidate_count": 0,
+  "candidates": [],
+  "type_breakdown": {
+    "spectrum_nontrivial": 0,
+    "filter_level_groups": 3,
+    "mzv_kernel_groups": 3
+  }
+}

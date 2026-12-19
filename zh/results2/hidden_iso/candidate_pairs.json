@@ -1,0 +1,10 @@
+{
+  "note": "有限扫描（d<=6, k<=12）的可审计候选；不得表述为全称定理。",
+  "candidate_count": 0,
+  "candidates": [],
+  "type_breakdown": {
+    "spectrum_nontrivial": 0,
+    "filter_level_groups": 3,
+    "mzv_kernel_groups": 3
+  }
+}

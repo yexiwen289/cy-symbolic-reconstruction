@@ -1,0 +1,95 @@
+{
+  "summary": {
+    "protocol": "S1-S8",
+    "all_steps_pass": true,
+    "negative_control_false_positive": false,
+    "candidate_count": 0,
+    "collapse_family_count": 3,
+    "instanton_red_count": 7,
+    "ast_isomorph": true,
+    "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb"
+  },
+  "steps": [
+    {
+      "step": "S1-S2",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "S1_S2_period_coeffs.json",
+      "output_sha256": "e55aa668c461fd269c0e64965dd2b103a45e7bbc583e9be6969bc1d754dd1ab0",
+      "verdict": "PASS",
+      "detail": "209 single charges: Fraction coefficients + canonical charge"
+    },
+    {
+      "step": "S2",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "S2_identifiability.json",
+      "output_sha256": "857fa7cfc8759b897210c0c4f54e3c202b2fd10b58cbcc117140935a7d36f1ad",
+      "verdict": "PASS",
+      "detail": "identifiability True"
+    },
+    {
+      "step": "S3-S5",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "S3_S4_S5_records.json",
+      "output_sha256": "273f1ce8b70ae461cee6b4f2c162ef99e2b4fa4effa0e192754c7a357fc635e7",
+      "verdict": "PASS",
+      "detail": "219 records, KMAX=12"
+    },
+    {
+      "step": "S6-S7",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "S6_pairwise.json",
+      "output_sha256": "22ebfaf53140b515ba92c22ec493250b44087b1f849f65992bbe10aa191ed79c",
+      "verdict": "PASS",
+      "detail": "spectrum matches 744 (TRIVIAL 744, nontrivial 0); filter levels 3; kernels 3"
+    },
+    {
+      "step": "S6c",
+      "command": "python3.11 hidden_iso.py --collapse",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "collapse_families.json",
+      "output_sha256": "f92d7707bf26989454e4baacc44a68a90459991de4a12a6ce43989a656ad642f",
+      "verdict": "PASS",
+      "detail": "3 non-binomial collapse families"
+    },
+    {
+      "step": "NEG",
+      "command": "python3.11 hidden_iso.py --negative",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "negative_control.json",
+      "output_sha256": "d9347f50ac1fbeba580b048fe0b87d0145031090f62e00c21e5e06ec9355f152",
+      "verdict": "PASS",
+      "detail": "0 false positives"
+    },
+    {
+      "step": "S8",
+      "command": "python3.11 hidden_iso.py",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "candidate_pairs.json",
+      "output_sha256": "3c44521d36fcf63268dcd4374a33ce0c68c45b227aefa15b35b25b988e7042aa",
+      "verdict": "PASS",
+      "detail": "0 candidates (TRIVIAL removed)"
+    },
+    {
+      "step": "RED",
+      "command": "python3.11 hidden_iso.py --red",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "instanton_red.json",
+      "output_sha256": "5ab10e401a0396229d718a92473e4a24c0157ad62e439002e26cf17d58cb21da",
+      "verdict": "RED",
+      "detail": "7 families with non-integer instantons"
+    },
+    {
+      "step": "AST",
+      "command": "python3.11 hidden_iso.py --ast",
+      "input_sha256": "3488080124a443b3e2d8ccc3cd71ebdba817bbf08d5f8479400f4613cec014eb",
+      "output_file": "ast_isomorph.json",
+      "output_sha256": "f3dce4644cbaa9994124fed1b7740ed65a80f9dddb2b82a191874a9d02116f9a",
+      "verdict": "PASS",
+      "detail": "ZH/EN AST isomorphism True"
+    }
+  ]
+}

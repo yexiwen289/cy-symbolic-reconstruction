@@ -1,0 +1,6 @@
+{
+  "zh_file": "zh/hidden_iso.py",
+  "en_file": "en/hidden_iso.py",
+  "normalized_ast_equal": true,
+  "method": "归一化所有字符串常量后比较 ast.dump"
+}
