@@ -24,7 +24,7 @@ def build(lang, stem, outname):
     typ = os.path.join(BASE, lang, stem + ".typ")
     out = os.path.join(BASE, outname)
     md = open(src, encoding="utf-8").read()
-    open(typ, "w", encoding="utf-8").write(convert(md))
+    open(typ, "w", encoding="utf-8").write(convert(md, lang=lang))
     typst.compile(typ, output=out)
     print("生成", out)
     return out

@@ -109,7 +109,8 @@ def tex_to_typst_math(tex):
     return tex
 
 
-def convert(md_text):
+def convert(md_text, lang="zh"):
+    sup = "图" if lang == "zh" else "Figure"
     lines = md_text.split("\n")
     out, i, n = [], 0, len(lines)
     while i < n:
@@ -130,6 +131,15 @@ def convert(md_text):
             out.append("$ " + tex + " $")
             out.append("")
             continue
+
+        # 图片 -> typst figure（矢量 SVG，路径相对 typ 文件所在目录）
+        m = re.match(r"^!\[(.*?)\]\((.*?)\)$", line)
+        if m:
+            caption, path = m.group(1), m.group(2)
+            out.append("#figure(image(\"%s\", width: 92%%),\n  supplement: [%s],\n  caption: [%s])"
+                       % (path, sup, typst_inline(caption)))
+            out.append("")
+            i += 1; continue
 
         # 代码块 -> typst raw block
         if line.startswith("```"):
@@ -199,7 +209,7 @@ def convert(md_text):
         buf = [line]; i += 1
         while i < n:
             nxt = lines[i].strip()
-            if (not nxt or nxt.startswith(("#", "$$", "```", "|", ">", "-"))
+            if (not nxt or nxt.startswith(("#", "$$", "```", "|", ">", "-", "!["))
                     or re.match(r"^\d+\.\s", nxt)):
                 break
             buf.append(nxt); i += 1
