@@ -104,6 +104,8 @@ def tex_to_typst_math(tex):
     # 二元运算符两侧补空格，否则 c·c 会被读成单一变量 c·
     tex = re.sub(r"\s*([·×÷±≤≥≠≅≈∈∉⊆∪∩])\s*", r" \1 ", tex)
     tex = re.sub(r"\x02F(\d+)\x02", lambda m: slots[int(m.group(1))], tex)
+    # typst 数学模式里孤立 * 报 "unexpected star"；转义为字面星号（卷积运算符）。
+    tex = tex.replace("*", "\\*")
     return tex
 
 
@@ -180,7 +182,8 @@ def convert(md_text):
             i += 1; continue
 
         if line.startswith(">"):
-            out.append("#quote(" + typst_inline(line.lstrip("> ")) + ")")
+            # 用内容块 [...] 而非代码参数 (...)；后者会把 * 等当 typst 代码运算符。
+            out.append("#quote[" + typst_inline(line.lstrip("> ")) + "]")
             i += 1; continue
 
         m = re.match(r"^[-*]\s+(.*)$", line)

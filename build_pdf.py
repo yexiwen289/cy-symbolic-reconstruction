@@ -63,6 +63,8 @@ SYM = {
     "mathbb": "", "mathcal": "", "textstyle": "", "displaystyle": "",
     "bigl": "", "bigr": "", "Bigl": "", "Bigr": "", "big": "", "Big": "",
     "left": "", "right": "", "quad": "  ", "qquad": "    ", " ": " ",
+    "iff": "⟺", "Longleftrightarrow": "⟺", "varphi": "φ", "setminus": "\\",
+    "bmod": "mod", "ast": "⋆", "star": "⋆", "mid": "∣",
 }
 BB = {"Z": "ℤ", "Q": "ℚ", "R": "ℝ", "C": "ℂ", "N": "ℕ", "P": "ℙ", "F": "𝔽"}
 
