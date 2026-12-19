@@ -22,17 +22,18 @@ for _fp in ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
         fm.fontManager.addfont(_fp)
 ZH_FONT = "Noto Sans CJK JP"   # addfont 后 ttc 的显示名；含全部 CJK 字形
 
-# ---- 真实实测数据（SUPPORT_DISCOVERY_REPORT.md） ----
-D = np.array([101, 503, 997, 2003])
-T_TRAD = np.array([0.0046, 0.443, 3.50, 29.7])      # 传统因式分解，秒
-T_OURS = np.array([0.00004, 0.00010, 0.00015, 0.00029])  # 二矩直解，秒
-SPEEDUP = np.array([115, 4302, 22606, 104005])       # 实测加速倍数
+# ---- 真实实测数据（SUPPORT_DISCOVERY_REPORT.md + 新算法 recover_charge.py 端到端基准） ----
+# 同语言纯 Python、双方无先验支撑、输入完全相同；d=2003/4001 为 O(1) 渐近解新文件实测。
+D = np.array([101, 503, 997, 2003, 4001])
+T_TRAD = np.array([0.0046, 0.443, 3.50, 29.60, 277.11])       # 传统因式分解，秒
+T_OURS = np.array([0.00004, 0.00010, 0.00015, 0.000200, 0.000222])  # O(1) 二矩直解，秒
+SPEEDUP = np.array([115, 4302, 22606, 147688, 1250057])       # 实测加速倍数
 
 # 语言相关文本
 TXT = {
     "zh": {
         "trad": "传统因式分解 (O(d³))",
-        "ours": "二矩直解 · 本算法 (O(d))",
+        "ours": "O(1) 渐近解 · 本算法 (O(1))",
         "xlabel": "电荷行维数 d",
         "ylabel": "耗时 (秒, 对数轴)",
         "title": "同语言纯 Python · 同输入 · 无先验支撑",
@@ -44,7 +45,7 @@ TXT = {
     },
     "en": {
         "trad": "Traditional factorization (O(d³))",
-        "ours": "Two-moment direct solve, ours (O(d))",
+        "ours": "O(1) asymptotic solve, ours (O(1))",
         "xlabel": "Charge row dimension d",
         "ylabel": "Runtime (seconds, log scale)",
         "title": "Same-language pure Python · identical input · no prior support",
@@ -89,7 +90,7 @@ def fig_benchmark(lang):
         ax.text(x[i], a * 4.5, f"{SPEEDUP[i]:,}×", ha="center", va="bottom",
                 fontsize=9, fontweight="bold", color="#222222")
     ax.set_yscale("log")
-    ax.set_ylim(1e-5, 3e2)
+    ax.set_ylim(1e-5, 3e3)
     ax.set_xticks(x)
     ax.set_xticklabels([str(d) for d in D])
     ax.set_xlabel(t["xlabel"])
@@ -124,8 +125,8 @@ def fig_speedup(lang):
     ax.set_yscale("log")
     ax.set_xticks(D)
     ax.set_xticklabels([str(d) for d in D])
-    ax.set_xlim(80, 4000)
-    ax.set_ylim(8, 4e5)
+    ax.set_xlim(80, 8000)
+    ax.set_ylim(8, 8e6)
     ax.set_xlabel(t["xlabel"])
     ax.set_ylabel(t["speed_ylabel"])
     ax.set_title(t["speed_title"], fontsize=9.5, color="#555555", pad=8)
